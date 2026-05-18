@@ -53,5 +53,10 @@ notes/convertible_bond_basics/
 # anchored as a citation source.
 01_Quantitative_Methods/*.pdf
 
+# Fixed-income textbook PDFs kept on-disk for reference (Veronesi,
+# Tuckman). Same policy as 01: promote with `git add -f <path>` once
+# anchored as a citation source via matrix activation.
+06_Fixed_Income_and_Credit/*.pdf
+
 # Partial browser downloads (e.g., *.crdownload from Chrome)
 *.crdownload
