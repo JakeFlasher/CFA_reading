@@ -8,7 +8,7 @@ Supporting sources:
 Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-conversion-feature-mechanics.md
   - .claude/knowledge/08_convertible_bonds/cb-china-trading-mechanics.md
-Out of scope: signaling / strategic-investor / game-theoretic analysis of 下修 (deferred to the planned `cb-china-downward-reset-signaling` card); legal-disclosure timing of board resolutions; share-class-specific voting weights; voting-trustee abstention rules
+Out of scope: signaling / strategic-investor / game-theoretic analysis of 下修 (covered by sibling [`cb-china-downward-reset-signaling`](./cb-china-downward-reset-signaling.md)); legal-disclosure timing of board resolutions; share-class-specific voting weights; voting-trustee abstention rules
 Version family: 安道全 2014 2ed; DeSpiegeleer 2014 1ed; 安道全 2023 3ed (added v13a Round 3 ADD_SUPPORTING); 攻守 1ed PDF (added v13a Round 3 ADD_SUPPORTING); Koziol 2004 1ed dropped from Supporting in v13a Round 4 (strategic-investor framework migrates to `cb-china-downward-reset-signaling`)
 CFA Relevance: extension
 Source Stance: primary-anduquan
@@ -29,9 +29,10 @@ level, the clause is the contractual lever the issuer can pull when
 share price has drifted far below `K_c`, and lowering `K_c` mechanically
 increases dilution (`q = F / K_c` rises). The strategic / signaling
 implications of when the board chooses to pull this lever, and the
-game-theoretic interaction with holder put behavior, live in the planned
-`cb-china-downward-reset-signaling` card; this card stays at the
-mechanics layer. **Source:** 安道全 (2014) §5-§7 pp.100-200.
+game-theoretic interaction with holder put behavior, live in the
+sibling [`cb-china-downward-reset-signaling`](./cb-china-downward-reset-signaling.md)
+card; this card stays at the mechanics layer.
+**Source:** 安道全 (2014) §5-§7 pp.100-200.
 
 ```
 downward-conversion (下修) lifecycle:
@@ -104,9 +105,9 @@ shares-per-lot count increases. **Source:** 安道全 (2014) §6 pp.130-160;
 DeSpiegeleer et al. (2014) §4.2 pp.115-130.
 
 Asymptotic behavior of the **mechanical** clause (no game-theory framing
-here — the strategic-interaction analysis lives in the planned
-`cb-china-downward-reset-signaling` card). **Source:** 安道全 (2014)
-§5-§7 pp.100-200.
+here — the strategic-interaction analysis lives in the sibling
+[`cb-china-downward-reset-signaling`](./cb-china-downward-reset-signaling.md)
+card). **Source:** 安道全 (2014) §5-§7 pp.100-200.
 
 - `S → 0` deeply: the trigger is well below threshold; the 下修
   mechanism is available for the board to propose, but actual exercise

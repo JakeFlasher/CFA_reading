@@ -126,7 +126,7 @@ The `fi-hjm-forward-rate-framework` material is the chapter-3 contribution; see 
 
 ## Chapter 4 Overview
 
-The Credit Risk and Default Modeling chapter develops 3 cards.
+The Credit Risk and Default Modeling chapter develops 4 cards.
 
 The `fi-credit-risk-fundamentals` material is the chapter-4 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** CFA L1 (2022) Vol.5/pp.330-370.
 

@@ -204,8 +204,8 @@ this is the regime that the 2027 maturity-cliff projection occupies.
 
 ## See Also
 
-- [`../08_convertible_bonds/cb-china-default-cohort-attribution.md`](../08_convertible_bonds/cb-china-default-cohort-attribution.md) — 08-vertical paired card carrying the per-case taxonomy (per-issuer 4-stage life-cycle staging, 蓝盾 / 鸿达 / 搜特 case sequence, 2024 ramp-up, 2027 maturity-cliff)
-- [`../08_convertible_bonds/cb-china-distressed-workouts.md`](../08_convertible_bonds/cb-china-distressed-workouts.md) — 08-vertical sibling for the distressed-CB workout taxonomy (6-rung escalation: 条款博弈 -> 提前赎回 -> 引入战投 -> 债务重组 -> 破产清算 -> 退市联动)
+- [[cb-china-default-cohort-attribution]] — [`../08_convertible_bonds/cb-china-default-cohort-attribution.md`](../08_convertible_bonds/cb-china-default-cohort-attribution.md) — 08-vertical paired card carrying the per-case taxonomy (per-issuer 4-stage life-cycle staging, 蓝盾 / 鸿达 / 搜特 case sequence, 2024 ramp-up, 2027 maturity-cliff)
+- [[cb-china-distressed-workouts]] — [`../08_convertible_bonds/cb-china-distressed-workouts.md`](../08_convertible_bonds/cb-china-distressed-workouts.md) — 08-vertical sibling for the distressed-CB workout taxonomy (6-rung escalation: 条款博弈 -> 提前赎回 -> 引入战投 -> 债务重组 -> 破产清算 -> 退市联动)
 - [`rm-credit-risk-metrics-restatement.md`](rm-credit-risk-metrics-restatement.md) — PD/LGD/EAD restatement at the portfolio level (the single-counterparty derivation is owned by 06)
 - [`rm-credit-var-portfolio.md`](rm-credit-var-portfolio.md) — portfolio-level Credit-VaR estimator that the cohort-attribution framework uses
 - [`rm-loss-distribution-anatomy.md`](rm-loss-distribution-anatomy.md) — generic loss-distribution decomposition that the cohort-attribution applies to the Chinese-CB-specific case

@@ -1,11 +1,11 @@
 # Project Status — CFA_reading
 
-**Last refreshed:** 2026-05-19 (v13a Round 17 interim closure AC-13.1 verdict pending Codex re-review; v13a card-authoring complete with 10 v13a-authored 08 cards + 2 cross-vertical companions on disk).
-**Active milestone:** **ten Codex-verified-complete verticals + v13a interim closure pending Codex re-review**. v13a extends the 08 vertical with a 10-card Chinese-CB sub-vertical (Batches 5-9 closed) plus 2 cross-vertical companions in 11 + 06 per AC-9. Total inventory now 231 cards across 11 active verticals.
+**Last refreshed:** 2026-05-19 (v13a/v13b plan FULLY CLOSED — AC-13.2 GT-AC-7-b Codex final cross-vertical review verdict AGREE at Round 18; `_phase_0_delta_list.md` deleted per AC-13.2 positive test).
+**Active milestone:** **ten Codex-verified-complete verticals + v13a/v13b Chinese-CB sub-vertical extension fully closed**. v13a/v13b extends the 08 vertical with a 10-card Chinese-CB sub-vertical (Batches 5-9 closed) plus 2 cross-vertical companions in 11 + 06 per AC-9. Total inventory: 231 cards across 11 active verticals.
 
-## v13a Interim Closure (Round 17 — pending Codex re-review)
+## v13a/v13b Final Closure (Round 18 — Codex AGREE)
 
-The v13a (Chinese Convertible Bonds Deep Research) plan extends the closed 24-card 08 vertical with a Chinese-market sub-vertical. v13a interim closure (AC-13.1) scope is card-authoring discipline only; volume/cross-vertical/HTML closure is AC-13.2 (Round 18).
+The v13a/v13b (Chinese Convertible Bonds Deep Research) plan at `plans/cfa-quick-read-kb-plan-v13-china-cb-deep-research.md` extended the closed 24-card 08 vertical with a deep Chinese-market sub-vertical across 19 rounds (Round 0 discovery → Round 18 final closure). The plan was split per resolved plan-local DEC-2 into v13a (M0-M3 source-activation + card-authoring; interim closure AC-13.1 sealed at Round 17 with Codex GT-AC-7-a verdict AGREE) and v13b (M4-M6 cross-vertical + volume + HTML + final closure; AC-13.2 sealed at Round 18 with Codex GT-AC-7-b verdict AGREE).
 
 **v13a-authored 08 cards (10)**:
 1. `cb-china-csrc-disclosure-timing` (R2; primary-csrc anchor CSRC Disclosure Standard No. 60)
@@ -32,9 +32,30 @@ The v13a (Chinese Convertible Bonds Deep Research) plan extends the closed 24-ca
 - DEC-2: One-large-plan vs split-plans cadence — RESOLVED split into v13a (M0-M3) + v13b (M4-M6) with AC-13.1 interim + AC-13.2 final.
 - DEC-3: Cross-agent re-revision policy on `deferred_books/` snapshot finality — RESOLVED add pre-RLCR preflight (task0).
 
-**Status of `_phase_0_delta_list.md`**: RETAINED through v13a interim (v13b carry-over per AC-13.1 positive test). Deletion is Round 18 / AC-13.2 work.
+**Status of `_phase_0_delta_list.md`**: DELETED at Round 18 v13b final closure per AC-13.2 positive test ("transient-artifact convention; deleted at v13b final closure"). The Section A/B/C/D/E history is archived in the round-summary files under `.humanize/rlcr/2026-05-18_22-06-48/`.
 
-**v13a closure work pending Codex re-review**: Round 17 closed Codex Round-16 blockers (HKEX Escalate-to-Raw prevalence wording removed; Section E refreshed) + Codex Round-17 first-review blockers (AC-12 citation-count consolidation on 4 cards; 08-side reciprocal links updated from planned/deferred to live sibling links; STATUS.md v13a interim entry added; `_phase_0_delta_list.md` Section E self-contradiction repaired). All deterministic gates pass (lint, deps, skills, style-guide, primitives, source-matrix, manifest-retraction, check_volume_citations, check-document, smoke_manifest_scaling, pytest 137-passed).
+**v13b cross-vertical closure (Codex GT-AC-7-b verdict AGREE at Round 18 re-review)**: Round 18 ran the v11 Round 9 AC-20 Phase A/B template:
+
+- **Phase A (08-side cross-vertical consistency)**: 3 v13a 08 cards have live (not planned/deferred) Out-of-scope + See-Also surfaces to their authored siblings — `cb-china-distressed-workouts` ↔ `fi-chinese-cb-recovery` + `cb-china-default-cohort-attribution`; `cb-china-default-cohort-attribution` ↔ `rm-chinese-cb-default-cohort-attribution` + `fi-chinese-cb-recovery`; `cb-china-no-call-commitments` ↔ `cb-china-strong-call-game-theory`. Plus Round 18 cleaned up `cb-china-downward-conversion` references to live sibling `cb-china-downward-reset-signaling`.
+- **Phase B (11 + 06 companion-card discipline)**: Per Crepey-precedent, the 2 cross-vertical companion cards anchor on already-admitted per-subcorpus primaries (`rm-chinese-cb-default-cohort-attribution` on `primary-mcneil`; `fi-chinese-cb-recovery` on `primary-lando`) rather than on the Chinese-CB practitioner stances (`primary-nafmii-dajia` / `primary-lianhe-research`) which appear as Supporting only on 11 + 06. This decouples cross-vertical citation from per-subcorpus stance-vocabulary churn. Both companions back-link to their 08 pairs via `[[card-name]]` wiki-syntax (added Round 18) in addition to Markdown-link form. Both companions are listed in their subcorpora's `_chapter_overviews.md` Chapter-3 / Chapter-4 explicit maps with per-card sourced paragraphs.
+
+**Final closure-gate evidence (Round 18 re-verification)**:
+
+- `python scripts/kb/lint_cards.py` → exit 0
+- `python scripts/kb/lint_cards.py --check-deps` → exit 0
+- `python scripts/kb/lint_cards.py --check-skills` → exit 0
+- `python scripts/kb/lint_cards.py --check-style-guide` → exit 0
+- `python scripts/kb/lint_cards.py --check-primitives` → exit 0
+- `python scripts/kb/check_source_matrix.py` → exit 0
+- `python scripts/kb/build_manifest.py --retraction-check` → exit 0 (231 cards: 34 in 08, 24 in 11, 23 in 06)
+- `python scripts/kb/check_volume_citations.py volumes/cb-volume-draft.md` → exit 0
+- `python scripts/kb/lint_cards.py --check-document volumes/cb-volume-draft.md` → exit 0
+- `python scripts/kb/smoke_manifest_scaling.py` → exit 0 (MIN_CARDS=231; all 8 cb_required FTS5 predicates hit)
+- `pytest scripts/kb/tests/ tools/tests/` → 137 passed
+
+**Final HTML deterministic rebuild** (byte-identical SHA256 across two successive `--strict` runs):
+- `cb-book.html`: `5f57581c6bfeafb12a776727bb698dd9566499a763ee66aef3fbb3f00d786296`
+- `volume_manifest.json`: `0ac8d43129043d4bfc6e7a36671c1c9421b16ce5a40b2c89de66844c2190ee89`
 
 ---
 

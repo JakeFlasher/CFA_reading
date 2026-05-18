@@ -191,8 +191,8 @@ described in Lianhe / NAFMII Dajia's case-by-case workout outcomes.
 
 ## See Also
 
-- [`../08_convertible_bonds/cb-china-distressed-workouts.md`](../08_convertible_bonds/cb-china-distressed-workouts.md) — 08-vertical paired card carrying the 6-rung distressed-CB workout taxonomy (the practitioner-side process whose recovery implications this card models)
-- [`../08_convertible_bonds/cb-china-default-cohort-attribution.md`](../08_convertible_bonds/cb-china-default-cohort-attribution.md) — 08-vertical sibling for the post-2014 default-cohort case-study taxonomy
+- [[cb-china-distressed-workouts]] — [`../08_convertible_bonds/cb-china-distressed-workouts.md`](../08_convertible_bonds/cb-china-distressed-workouts.md) — 08-vertical paired card carrying the 6-rung distressed-CB workout taxonomy (the practitioner-side process whose recovery implications this card models)
+- [[cb-china-default-cohort-attribution]] — [`../08_convertible_bonds/cb-china-default-cohort-attribution.md`](../08_convertible_bonds/cb-china-default-cohort-attribution.md) — 08-vertical sibling for the post-2014 default-cohort case-study taxonomy
 - [`fi-default-models-and-recovery.md`](fi-default-models-and-recovery.md) — generic single-name PD / R(tau) calibration that this card specializes to the Chinese-CB cohort
 - [`fi-credit-spread-machinery.md`](fi-credit-spread-machinery.md) — credit-spread framework that the cohort recovery distribution feeds into
 - [`fi-credit-risk-fundamentals.md`](fi-credit-risk-fundamentals.md) — CFA L1 baseline for credit-risk metrics
