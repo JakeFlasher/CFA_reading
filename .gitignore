@@ -46,3 +46,12 @@ references_template/
 # Promote to tracked content only when wired into a build-script consumer
 # under Critical Rule 3 constraints, or remove if abandoned.)
 notes/convertible_bond_basics/
+
+# Quantitative-methods textbook PDFs kept on-disk for reference but
+# not tracked in git (Greene, Wooldridge, Tsay, ISL, ESL). Promote
+# individual files with `git add -f <path>` if a specific edition is
+# anchored as a citation source.
+01_Quantitative_Methods/*.pdf
+
+# Partial browser downloads (e.g., *.crdownload from Chrome)
+*.crdownload
