@@ -1,0 +1,2873 @@
+{
+  "chapters": [
+    {
+      "ledger_position": 0,
+      "chapter_title": "Quantitative Methods — multiple linear regression, ANOVA, R² / adjusted R², AIC, BIC, hypothesis testing, regression assumption violations, influence analysis",
+      "pdf_pp": "1-10",
+      "intended_subcorpus": "01_quantitative_methods",
+      "topics": [
+        {
+          "topic_label": "Multiple linear regression model",
+          "note": "OLS multiple regression specifies $$Y_{i} = b_{0} + b_{1} X_{1i} + \\dots + b_{k} X_{ki} + \\varepsilon_{i},$$ choosing slope estimates to minimise the sum of squared residuals. Each slope $$b_{j}$$ is the expected change in $$Y$$ per unit change in $$X_{j},$$ holding the other regressors fixed; inference on $$b_{j}$$ is conditional on the OLS assumptions stated below.",
+          "anchor_pdf_pp": 1,
+          "excerpts": [
+            {
+              "pdf_pp": 1,
+              "rec_text_index": 1,
+              "raw_text": "1. Muttiple liner regression",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 1,
+              "rec_text_index": 2,
+              "raw_text": "(1)Yi=bo+bix1+b2xi++bkxki+Ei",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 1,
+              "rec_text_index": 5,
+              "raw_text": "lexpectedincrease in dependent variable for",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Regression assumptions",
+          "note": "Classical OLS requires linearity in parameters, homoskedasticity (constant error variance), independence and zero serial correlation of residuals, approximate normality of residuals, and no perfect multicollinearity among the regressors. Violations distort standard errors and break the t and F tests even when point estimates remain unbiased.",
+          "anchor_pdf_pp": 1,
+          "excerpts": [
+            {
+              "pdf_pp": 1,
+              "rec_text_index": 7,
+              "raw_text": "(2)Assumption",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 1,
+              "rec_text_index": 8,
+              "raw_text": "① Linearitys&12",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 1,
+              "rec_text_index": 9,
+              "raw_text": "Homoskedasticity 15u",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 1,
+              "rec_text_index": 13,
+              "raw_text": "④ Independance= uncorrelated",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "ANOVA decomposition",
+          "note": "The ANOVA identity $$\\text{SST} = \\text{SSR} + \\text{SSE}$$ splits total variation of $$Y$$ into explained variation (regression sum of squares) and unexplained variation (error sum of squares). Mean squares $$\\text{MSR} = \\frac{\\text{SSR}}{k}$$ and $$\\text{MSE} = \\frac{\\text{SSE}}{n - k - 1}$$ feed the joint F-test $$F = \\frac{\\text{MSR}}{\\text{MSE}}$$ for overall significance.",
+          "anchor_pdf_pp": 2,
+          "excerpts": [
+            {
+              "pdf_pp": 2,
+              "rec_text_index": 0,
+              "raw_text": "Analysis of Variance ( ANovA ) Table",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 2,
+              "rec_text_index": 12,
+              "raw_text": "SSR = Σi=1(Yi − Y)²",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 2,
+              "rec_text_index": 19,
+              "raw_text": "SSE = ∑i=1(Yi − Yi)²",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 2,
+              "rec_text_index": 35,
+              "raw_text": "F = MSR/ MSE",
+              "category": "formula"
+            }
+          ]
+        },
+        {
+          "topic_label": "Goodness of fit (R² and adjusted R²)",
+          "note": "The coefficient of determination $$R^{2} = \\frac{\\text{SSR}}{\\text{SST}} = 1 - \\frac{\\text{SSE}}{\\text{SST}}$$ measures the share of variation in $$Y$$ that the regressors explain. Adjusted $$\\bar{R}^{2}$$ penalises extra regressors via the $$\\frac{n - 1}{n - k - 1}$$ correction and can fall when a weak variable is added; $$\\bar{R}^{2} \\le R^{2}$$ and may even be negative when the model fits poorly.",
+          "anchor_pdf_pp": 3,
+          "excerpts": [
+            {
+              "pdf_pp": 3,
+              "rec_text_index": 0,
+              "raw_text": "Measures of Goodness of Fit",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 3,
+              "rec_text_index": 17,
+              "raw_text": "Coefficient of determination (R²) = SSR / SST = 1 - SSE / SST",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 4,
+              "rec_text_index": 21,
+              "raw_text": "R2 ≤ R² and may less than zero, if R² is low enough or the",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "AIC and BIC model selection",
+          "note": "$$\\text{AIC} = n \\cdot \\ln\\!\\left(\\frac{\\text{SSE}}{n}\\right) + 2(k + 1)$$ and $$\\text{BIC} = n \\cdot \\ln\\!\\left(\\frac{\\text{SSE}}{n}\\right) + \\ln(n) \\cdot (k + 1);$$ lower is better. The $$2(k + 1)$$ and $$\\ln(n) \\cdot (k + 1)$$ terms penalise added regressors; $$\\text{BIC}$$ penalises harder as $$n$$ grows, so it favours parsimony, while $$\\text{AIC}$$ tends to favour predictive fit.",
+          "anchor_pdf_pp": 5,
+          "excerpts": [
+            {
+              "pdf_pp": 5,
+              "rec_text_index": 2,
+              "raw_text": "AIC (Akaike's information criterion)",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 5,
+              "rec_text_index": 11,
+              "raw_text": "The lower the better.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 5,
+              "rec_text_index": 12,
+              "raw_text": "2(k + 1) is the penalty for adding independent variable.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 6,
+              "rec_text_index": 5,
+              "raw_text": "BIC (Schwarz's Bayesian information criterion)",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Regression hypothesis testing",
+          "note": "Each slope is tested via $$t = \\frac{\\hat{b}_{j} - b_{j, H_{0}}}{\\operatorname{SE}(\\hat{b}_{j})}$$ against the two-tailed t distribution with $$n - k - 1$$ degrees of freedom. The overall F-test ($$H_{0}\\!:\\ b_{1} = b_{2} = \\dots = b_{k} = 0$$) and partial F-test (restricted vs unrestricted $$\\text{SSE}$$) jointly test multiple coefficients.",
+          "anchor_pdf_pp": 7,
+          "excerpts": [
+            {
+              "pdf_pp": 7,
+              "rec_text_index": 0,
+              "raw_text": "4 Hypotheses Testing for regression cefficient",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 7,
+              "rec_text_index": 29,
+              "raw_text": "H0∶ b1= b2= b3= . =bk=0",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 7,
+              "rec_text_index": 38,
+              "raw_text": "H{at least one bj≠0 (j = 1 to k)",
+              "category": "formula"
+            }
+          ]
+        },
+        {
+          "topic_label": "Assumption violations: heteroskedasticity, serial correlation, multicollinearity",
+          "note": "Conditional heteroskedasticity inflates t-statistics (type I error) and is tested by Breusch–Pagan via $$n \\cdot R^{2}$$ of residuals-squared on regressors. Serial correlation, detected by Durbin–Watson or Breusch–Godfrey, similarly distorts standard errors. High $$\\text{VIF}$$ ($$>5$$ or $$>10$$) flags multicollinearity, which inflates standard errors and deflates t-statistics.",
+          "anchor_pdf_pp": 7,
+          "excerpts": [
+            {
+              "pdf_pp": 7,
+              "rec_text_index": 144,
+              "raw_text": "(6) Violation of Regression Assumptions.",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 7,
+              "rec_text_index": 149,
+              "raw_text": "① Heteroskedastiuty F1p",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 7,
+              "rec_text_index": 150,
+              "raw_text": "②Serial correlation",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 8,
+              "rec_text_index": 65,
+              "raw_text": "VIFj = 1−R",
+              "category": "formula"
+            }
+          ]
+        },
+        {
+          "topic_label": "Influence analysis: leverage, studentised residuals, Cook's distance",
+          "note": "Leverage $$h_{ii}$$ measures the geometric distance of $$x_{i}$$ from the mean of regressors; the rule of thumb is $$h_{ii} > \\frac{3(k + 1)}{n}$$ indicating potential influence. Studentised residuals identify outliers using a t-test on the residual rescaled by standard error excluding observation $$i.$$ Cook's distance $$D_{i}$$ combines leverage and residual magnitude to flag observations that materially shift the fitted coefficients.",
+          "anchor_pdf_pp": 10,
+          "excerpts": [
+            {
+              "pdf_pp": 10,
+              "rec_text_index": 0,
+              "raw_text": "(1) Intlence Analysis",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 10,
+              "rec_text_index": 4,
+              "raw_text": "Leverage  measures he distance between the value ",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 10,
+              "rec_text_index": 28,
+              "raw_text": "Cook's distance",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 10,
+              "rec_text_index": 40,
+              "raw_text": "A large D; indicates that the ith observation strongly",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        1,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "ledger_position": 1,
+      "chapter_title": "Quantitative Methods — time-series analysis (trend, ARCH conditioning), penalized regression (LASSO), decision trees, projection / dimensionality reduction, structured-data ML",
+      "pdf_pp": "11-20",
+      "intended_subcorpus": "01_quantitative_methods",
+      "topics": [
+        {
+          "topic_label": "Trend and autoregressive time-series models",
+          "note": "Linear trend $$y_{t} = b_{0} + b_{1} \\cdot t$$ and log-linear $$\\ln(y_{t}) = b_{0} + b_{1} \\cdot t$$ fit deterministic growth, while AR(p) models $$x_{t} = b_{0} + b_{1} x_{t-1} + \\dots + b_{p} x_{t-p} + \\varepsilon_{t}$$ describe persistence. Covariance stationarity (constant mean, constant variance, and constant autocovariance at each lag) is required for OLS-based AR estimation to be valid.",
+          "anchor_pdf_pp": 11,
+          "excerpts": [
+            {
+              "pdf_pp": 11,
+              "rec_text_index": 2,
+              "raw_text": "(1) Trend model",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 11,
+              "rec_text_index": 11,
+              "raw_text": "Log-liner trend model",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 11,
+              "rec_text_index": 36,
+              "raw_text": "(2) Autoregressive Model (AR)EhD",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 11,
+              "rec_text_index": 44,
+              "raw_text": "Covariance stationary",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Unit root and Dickey–Fuller test",
+          "note": "When the AR(1) slope $$b_{1}$$ equals $$1$$ the series is a random walk with a unit root, has no finite mean-reverting level, and OLS estimation is invalid. The Dickey–Fuller test subtracts $$x_{t-1}$$ from both sides and tests $$g_{1} = b_{1} - 1 = 0$$ with revised critical values; failure to reject implies a unit root and the series must be first-differenced before fitting an AR model.",
+          "anchor_pdf_pp": 12,
+          "excerpts": [
+            {
+              "pdf_pp": 12,
+              "rec_text_index": 13,
+              "raw_text": "② Unit Root 3i2+&",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 12,
+              "rec_text_index": 26,
+              "raw_text": "b. Simple random waik ⇒ Ta unit root",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 12,
+              "rec_text_index": 40,
+              "raw_text": "Dickey-Fuller test for unit root",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 12,
+              "rec_text_index": 79,
+              "raw_text": "If fail to reject Ho, there is a unit root and the time series is",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "ARCH conditional heteroskedasticity",
+          "note": "ARCH(1) models $$\\varepsilon_{t}^{2} = a_{0} + a_{1} \\varepsilon_{t-1}^{2} + u_{t};$$ a significant $$a_{1}$$ means residual variance depends on the previous squared residual, so risk forecasts must use the conditional $$\\sigma_{t}$$ rather than the unconditional $$\\sigma.$$ When ARCH is present, generalised least squares is the appropriate estimator.",
+          "anchor_pdf_pp": 13,
+          "excerpts": [
+            {
+              "pdf_pp": 13,
+              "rec_text_index": 0,
+              "raw_text": "aconditionalARCH",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 13,
+              "rec_text_index": 49,
+              "raw_text": "If the coefficient a is statistically significantly different from",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 13,
+              "rec_text_index": 50,
+              "raw_text": "0, the time series has conditional heteroskedasticity problem.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 13,
+              "rec_text_index": 51,
+              "raw_text": "If a time series model has conditional heteroskedasticity",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Penalised regression (LASSO)",
+          "note": "LASSO minimises $$\\text{SSE} + \\lambda \\cdot \\sum_{j} |b_{j}|$$ where $$\\lambda \\ge 0$$ is a hyperparameter. The $$L_{1}$$ penalty shrinks coefficient magnitudes and forces some $$\\hat{b}_{j}$$ exactly to zero, simultaneously regularising the fit and performing automatic feature selection.",
+          "anchor_pdf_pp": 16,
+          "excerpts": [
+            {
+              "pdf_pp": 16,
+              "rec_text_index": 0,
+              "raw_text": "Penalized Regression (LAsso)",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 16,
+              "rec_text_index": 1,
+              "raw_text": "LAsso: least absolate shrinkage selection operatov",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 16,
+              "rec_text_index": 8,
+              "raw_text": "Penalty term = λ∑|bk|",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 16,
+              "rec_text_index": 12,
+              "raw_text": "LASSO involves minimizing the sum of the absolute values of",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Classification and regression trees (CART)",
+          "note": "CART partitions the feature space by recursive binary splits chosen to maximise separation of the labelled data, typically by minimising classification error or $$\\text{MSE}.$$ Splitting stops at a terminal node when further splits no longer materially reduce error; classification terminals predict the majority class, regression terminals predict the mean of the labels.",
+          "anchor_pdf_pp": 16,
+          "excerpts": [
+            {
+              "pdf_pp": 16,
+              "rec_text_index": 82,
+              "raw_text": "④Uassifiation  rgNesSion tree CCARTIEND",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 17,
+              "rec_text_index": 0,
+              "raw_text": "root node and each decision node that generates the widest",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 17,
+              "rec_text_index": 1,
+              "raw_text": "separation of the labeled data to minimize classification error.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 17,
+              "rec_text_index": 3,
+              "raw_text": "At any level of the tree, when the classification error does not",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Principal components / dimensionality reduction",
+          "note": "PCA rotates the original feature matrix onto the orthogonal eigenvectors of its covariance matrix; each principal component captures the next-largest share of variance and is uncorrelated with the others. Procedurally: standardise the data, take the first PC to maximise spread, take the next PC orthogonal to it, and stop once the cumulative explained variance exceeds the chosen threshold.",
+          "anchor_pdf_pp": 17,
+          "excerpts": [
+            {
+              "pdf_pp": 17,
+              "rec_text_index": 59,
+              "raw_text": "① Principal components Analysis (Dimension reduction)",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 17,
+              "rec_text_index": 61,
+              "raw_text": "summarizehighlycorrelated features of data",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 18,
+              "rec_text_index": 11,
+              "raw_text": "Step 2: find the first PC according to the rules.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 18,
+              "rec_text_index": 13,
+              "raw_text": "Step 3: find the second PC which is at right angles to the first",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Supervised ML pipeline and bias–variance",
+          "note": "Supervised learning maps input features $$X$$ to a target $$Y$$ using labelled data; the model is trained, validated, and tested on disjoint samples. Holding model complexity constant, in-sample error reflects bias while out-of-sample error reflects variance; K-fold cross-validation mitigates the holdout problem by averaging validation errors across $$K$$ shuffled splits.",
+          "anchor_pdf_pp": 14,
+          "excerpts": [
+            {
+              "pdf_pp": 14,
+              "rec_text_index": 74,
+              "raw_text": "Supervised ML",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 15,
+              "rec_text_index": 71,
+              "raw_text": "Prevent overfitting in supervised ML",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 15,
+              "rec_text_index": 84,
+              "raw_text": "K-fold cross-validation: the data are shuffled randomly and",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        13,
+        16,
+        19,
+        20
+      ]
+    },
+    {
+      "ledger_position": 2,
+      "chapter_title": "Equity Investment — dividend valuation, justified leading dividend yield, MV decomposition, residual income (RI) valuation, earnings normalization",
+      "pdf_pp": "21-30",
+      "intended_subcorpus": "05_equity",
+      "topics": [
+        {
+          "topic_label": "Intrinsic value and sources of mispricing",
+          "note": "The mispricing decomposition $$E(\\text{IV}) - P = (\\text{IV} - P) + (E(\\text{IV}) - \\text{IV})$$ separates true mispricing (the gap between intrinsic value and market price) from estimation error (the gap between the analyst's estimate and the unobservable $$\\text{IV}$$). True mispricing is the source of abnormal returns; estimation error is the source of alpha that disappears when the model is refined.",
+          "anchor_pdf_pp": 21,
+          "excerpts": [
+            {
+              "pdf_pp": 21,
+              "rec_text_index": 10,
+              "raw_text": "(2) soures of perceived Mispricing LVE-P",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 21,
+              "rec_text_index": 11,
+              "raw_text": "E(IV) − P = (IV − P) + (E(IV) − IV)",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 21,
+              "rec_text_index": 12,
+              "raw_text": "IV is intrinsic value",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 21,
+              "rec_text_index": 15,
+              "raw_text": " IV - P = true mispricing",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Dividend discount model (DDM) and Gordon growth",
+          "note": "The general DDM expresses $$V_{0}$$ as the present value of all future dividends, $$V_{0} = \\sum_{i=1}^{\\infty} \\frac{D_{i}}{(1 + r)^{i}}.$$ In the single-stage Gordon model $$V_{0} = \\frac{D_{1}}{r - g}$$ with constant growth $$g < r;$$ the two-stage and H-models extend it to companies that transition from high to sustainable growth.",
+          "anchor_pdf_pp": 21,
+          "excerpts": [
+            {
+              "pdf_pp": 21,
+              "rec_text_index": 44,
+              "raw_text": "2.DiscountedDividendValuation",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 21,
+              "rec_text_index": 55,
+              "raw_text": "①DDM: non-controllinginvestors",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 22,
+              "rec_text_index": 14,
+              "raw_text": "(One-Period DDM)",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 22,
+              "rec_text_index": 25,
+              "raw_text": "(N-Period DDM)",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Justified P/E and justified leading dividend yield",
+          "note": "The justified leading P/E equals $$\\frac{1 - b}{r - g},$$ where $$b$$ is the retention ratio and $$1 - b$$ is the payout ratio. The justified leading dividend yield equals $$\\frac{D_{1}}{P_{0}} = r - g,$$ so mature payers carry high justified yields while high-growth names carry low ones; the trailing P/E adds a $$1 + g$$ factor on top of the leading version.",
+          "anchor_pdf_pp": 22,
+          "excerpts": [
+            {
+              "pdf_pp": 22,
+              "rec_text_index": 96,
+              "raw_text": "(Leading P/E)",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 22,
+              "rec_text_index": 118,
+              "raw_text": "(Justified P/E)",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 25,
+              "rec_text_index": 0,
+              "raw_text": "Justified leading dividend yield",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Market-value decomposition and enterprise value",
+          "note": "Firm value equals market value of equity plus market value of debt plus market value of preferred stock; enterprise value adds debt and minority interest and subtracts cash and short-term investments. The cost of preferred equity equals the junior-ranked debt yield plus a spread, reflecting its position between debt and common equity in the capital stack.",
+          "anchor_pdf_pp": 22,
+          "excerpts": [
+            {
+              "pdf_pp": 22,
+              "rec_text_index": 70,
+              "raw_text": "rps =rd (junior ranking debt yield)+ spread",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 22,
+              "rec_text_index": 208,
+              "raw_text": "EV = mv of common stock + mv of preferred stock",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 22,
+              "rec_text_index": 212,
+              "raw_text": "+ mv of debt - cash and investments",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 26,
+              "rec_text_index": 0,
+              "raw_text": "= MV of common stock + MV of preferred stock + MV of debt",
+              "category": "formula"
+            }
+          ]
+        },
+        {
+          "topic_label": "Residual income (RI) valuation",
+          "note": "Residual income $$\\text{RI}_{t} = \\text{NI}_{t} - r_{e} \\cdot B_{t-1} = (\\text{ROE} - r_{e}) \\cdot B_{t-1}$$ is the earnings in excess of the equity charge. Equity value equals book value plus the present value of expected $$\\text{RI}\\!:\\ V_{0} = B_{0} + \\sum_{t=1}^{\\infty} \\frac{\\text{RI}_{t}}{(1 + r_{e})^{t}}.$$ $$\\text{RI}$$ valuation is less sensitive to terminal-value assumptions than DDM or FCF models because $$B_{0}$$ typically dominates $$V_{0}.$$",
+          "anchor_pdf_pp": 26,
+          "excerpts": [
+            {
+              "pdf_pp": 26,
+              "rec_text_index": 49,
+              "raw_text": "4. Residual Income (awaiable to owners)",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 27,
+              "rec_text_index": 1,
+              "raw_text": "RIt = NIt − BV(Et−1)× re",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 27,
+              "rec_text_index": 2,
+              "raw_text": "RIt = BV(Et-1) × (ROE, - re)",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 27,
+              "rec_text_index": 42,
+              "raw_text": "For RI valuation model, Bo usually represents a large percentage of Vo",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Earnings normalisation and non-recurring items",
+          "note": "Forward-looking valuation focuses on persistent earnings (also called continuing or core earnings); transitory items must be stripped before projecting $$\\text{EPS}.$$ Typical non-recurring removals include gains and losses on asset sales, impairment write-downs, loss provisions, and one-off changes in accounting estimates.",
+          "anchor_pdf_pp": 24,
+          "excerpts": [
+            {
+              "pdf_pp": 24,
+              "rec_text_index": 1,
+              "raw_text": "Transitory and non-recurring components of earnings are company-specific",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 24,
+              "rec_text_index": 3,
+              "raw_text": "Non-recurring earnings are needed to be removed because valuation",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 24,
+              "rec_text_index": 5,
+              "raw_text": "(persistent earnings, continuing earnings, or core earnings)",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 24,
+              "rec_text_index": 7,
+              "raw_text": "Non-recurring items to remove include:",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "ledger_position": 3,
+      "chapter_title": "Fixed Income — spot / par / forward curves, implied spot curve, parallel yield-curve movements, forward contract pricing, term-structure models, callable / putable bonds, Macaulay / effective duration, ratchet bond",
+      "pdf_pp": "31-43",
+      "intended_subcorpus": "06_fixed_income_and_credit",
+      "topics": [
+        {
+          "topic_label": "Spot, par, and forward rate definitions",
+          "note": "The spot rate is the yield on a zero-coupon bond maturing at a given date, the par rate is the coupon that prices a fresh-issue bond at par given today's spot curve, and the forward rate $$f(j, k)$$ is the rate for a $$k$$-period loan starting $$j$$ periods from today. No-arbitrage ties them together: any two pin down the third.",
+          "anchor_pdf_pp": 31,
+          "excerpts": [
+            {
+              "pdf_pp": 31,
+              "rec_text_index": 2,
+              "raw_text": "Spot rate is the rate of interest on a security that makes a single",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 31,
+              "rec_text_index": 3,
+              "raw_text": "YTM and Spot Rates",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 31,
+              "rec_text_index": 66,
+              "raw_text": "Par rate is the coupon rate for bond that would result in bond price",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 31,
+              "rec_text_index": 76,
+              "raw_text": "Spot rates may be obtained from the par curve by bootstrapping",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Forward pricing model and forward–spot link",
+          "note": "The no-arbitrage relation $$[1 + s_{j+k}]^{j+k} = (1 + s_{j})^{j} \\cdot [1 + f(j, k)]^{k}$$ extracts forwards from the spot curve. The forward price of a future cash flow is $$\\frac{P_{j+k}}{P_{j}},$$ so a forward contract is fairly priced when its value at initiation is zero and remains so as long as future spot rates evolve in line with today's forward.",
+          "anchor_pdf_pp": 31,
+          "excerpts": [
+            {
+              "pdf_pp": 31,
+              "rec_text_index": 27,
+              "raw_text": "Forward rate models show how forward rates can be",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 31,
+              "rec_text_index": 29,
+              "raw_text": "[1 + S( j + k)]j+ =(1 + Sj)j× [1 + f( j,k)]k",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 31,
+              "rec_text_index": 36,
+              "raw_text": "The forward pricing model describes the valuation of forward contracts",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 35,
+              "rec_text_index": 0,
+              "raw_text": "Forward contract's price is settled today",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Yield-curve movements: level, slope, curvature",
+          "note": "Empirically about 77% of yield-curve variance is parallel shifts (level), 17% is slope (steepening or flattening), and 3% is curvature. Effective duration captures the bond's sensitivity to a parallel shift, while key-rate duration captures sensitivity to a shift at a specific maturity — critical when the change is non-parallel.",
+          "anchor_pdf_pp": 34,
+          "excerpts": [
+            {
+              "pdf_pp": 34,
+              "rec_text_index": 0,
+              "raw_text": "(1 paredlevemovementox)+ 1hat",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 34,
+              "rec_text_index": 5,
+              "raw_text": "Changes in Level rates — 77%",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 34,
+              "rec_text_index": 14,
+              "raw_text": " Non-parallel shift  key rate duration",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 34,
+              "rec_text_index": 19,
+              "raw_text": "Slope changes — 17%",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Macaulay, modified, and effective duration",
+          "note": "Macaulay duration is the weighted-average time to receipt of a bond's cash flows; modified duration $$D_{\\text{mod}} = \\frac{D_{\\text{Mac}}}{1 + r}$$ measures percentage price sensitivity to a small change in YTM; effective duration uses $$D_{\\text{eff}} = \\frac{P_{-} - P_{+}}{2 \\cdot \\Delta\\text{curve} \\cdot P_{0}}$$ for bonds with embedded options or uncertain cash flows where YTM is not well-defined. Convexity is the second-order correction added back to the duration-only approximation.",
+          "anchor_pdf_pp": 34,
+          "excerpts": [
+            {
+              "pdf_pp": 34,
+              "rec_text_index": 26,
+              "raw_text": "•Macaulay duration =",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 34,
+              "rec_text_index": 28,
+              "raw_text": "Modified duration=",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 41,
+              "rec_text_index": 48,
+              "raw_text": "option-free bond+ yild wurve absoutely flat",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 41,
+              "rec_text_index": 70,
+              "raw_text": "(Effective Convexity)",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Term-structure models (equilibrium and arbitrage-free)",
+          "note": "Equilibrium models like Vasicek and Cox–Ingersoll–Ross (CIR) derive the curve from a stochastic short rate $$d r_{t} = k \\cdot (\\theta - r_{t}) \\, dt + \\sigma \\, dZ_{t},$$ with CIR's $$\\sigma \\sqrt{r_{t}}$$ volatility ensuring non-negative rates. Arbitrage-free models like Ho–Lee and Black–Derman–Toy take today's curve as input and choose drift terms $$\\theta_{t}$$ to fit it exactly; the Kalotay–Williams–Fabozzi model models log-rates to prevent negatives.",
+          "anchor_pdf_pp": 36,
+          "excerpts": [
+            {
+              "pdf_pp": 36,
+              "rec_text_index": 0,
+              "raw_text": "(3) Term strutute models",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 36,
+              "rec_text_index": 2,
+              "raw_text": "equ si   u  oa",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 36,
+              "rec_text_index": 21,
+              "raw_text": " dr = k(θ − rt)dt + σZ",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 36,
+              "rec_text_index": 25,
+              "raw_text": "② Arbitrage free model",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Callable and putable bonds and OAS",
+          "note": "A callable bond decomposes as $$V_{\\text{callable}} = V_{\\text{straight}} - V_{\\text{call}}$$ (issuer's right to repay early) and a putable bond as $$V_{\\text{putable}} = V_{\\text{straight}} + V_{\\text{put}}$$ (holder's right to sell back). The option-adjusted spread (OAS) strips out the option value, so a callable bond's OAS is less than its Z-spread, while a putable bond's OAS exceeds it.",
+          "anchor_pdf_pp": 37,
+          "excerpts": [
+            {
+              "pdf_pp": 37,
+              "rec_text_index": 56,
+              "raw_text": "bondwich embeddedoption value",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 37,
+              "rec_text_index": 57,
+              "raw_text": "cauanle =Sstraight-Voption",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 37,
+              "rec_text_index": 58,
+              "raw_text": "putable = straight + Vogrtion ",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 37,
+              "rec_text_index": 77,
+              "raw_text": "Callable bond → option value > 0 → OAS < Z-spread",
+              "category": "formula"
+            }
+          ]
+        },
+        {
+          "topic_label": "Ratchet bond mechanics",
+          "note": "A ratchet bond is a floating-rate bond whose coupon can only step down, not up; once the rate ratchets lower it is fixed at the new floor. This embeds a one-way contingent put for the issuer: the coupon behaves like a capped floater on the downside with no symmetric upward adjustment.",
+          "anchor_pdf_pp": 43,
+          "excerpts": [
+            {
+              "pdf_pp": 43,
+              "rec_text_index": 0,
+              "raw_text": "b. Ratchet Bond B 'e, floating-rate",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 43,
+              "rec_text_index": 1,
+              "raw_text": "as capped floater",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 43,
+              "rec_text_index": 3,
+              "raw_text": "bonds back to the issuer at par",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 43,
+              "rec_text_index": 4,
+              "raw_text": "The embedded option is called a \"contingent put\"",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        31,
+        32,
+        34,
+        35,
+        36,
+        37,
+        40,
+        41
+      ]
+    },
+    {
+      "ledger_position": 4,
+      "chapter_title": "Fixed Income — expected loss (PD × LGD), VND − CVA fair-value, basis trade, protection-buyer / -seller (CDS)",
+      "pdf_pp": "44-49",
+      "intended_subcorpus": "06_fixed_income_and_credit",
+      "topics": [
+        {
+          "topic_label": "Expected loss = PD × LGD",
+          "note": "Expected loss equals the probability of default times the loss given default, $$\\text{EL} = \\text{PD} \\cdot \\text{LGD};$$ $$\\text{LGD}$$ as a percentage equals $$1 - \\text{Recovery rate},$$ and in dollar terms equals expected exposure minus expected recovery. The hazard rate is the conditional $$\\text{PD}$$ given no prior default, so multi-period survival multiplies $$1 - \\text{hazard rate}$$ factors.",
+          "anchor_pdf_pp": 44,
+          "excerpts": [
+            {
+              "pdf_pp": 44,
+              "rec_text_index": 0,
+              "raw_text": "Expected loss = Probability of default  Loss given default",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 44,
+              "rec_text_index": 1,
+              "raw_text": "Loss given default (LGD) is the amount of loss if a default occurs",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 44,
+              "rec_text_index": 2,
+              "raw_text": "Loss given default (%) =100% - Recovery rate",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 44,
+              "rec_text_index": 21,
+              "raw_text": "Hazard rate is the conditional default rate, which means the",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Fair value of a credit bond = VND − CVA",
+          "note": "The fair value of a risky bond equals its value assuming no default $$\\text{VND}$$ (discount cash flows at the government-bond curve) minus the credit valuation adjustment $$\\text{CVA}$$ (the present value of expected losses): $$\\text{Fair value} = \\text{VND} - \\text{CVA}.$$ The $$\\text{CVA}$$ decomposes into the sum across dates of $$\\text{PD} \\cdot \\text{LGD} \\cdot \\text{discount factor},$$ capturing the price the market pays the bondholder for bearing credit risk.",
+          "anchor_pdf_pp": 44,
+          "excerpts": [
+            {
+              "pdf_pp": 44,
+              "rec_text_index": 30,
+              "raw_text": "Fair value of corporate bond = VND - CVA",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 44,
+              "rec_text_index": 31,
+              "raw_text": "vND: the value for the corporate bond assuming no default",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 44,
+              "rec_text_index": 32,
+              "raw_text": "Credit valuation adjustment (CvA) is the value of the credit risk in",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 44,
+              "rec_text_index": 34,
+              "raw_text": "CVA is the sum of PV of expected loss",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "CDS protection-buyer / -seller mechanics",
+          "note": "In a single-name CDS, the protection buyer pays a periodic CDS spread or upfront premium, and the protection seller pays the buyer the loss if a credit event occurs on the reference obligation. Settlement is physical (deliver the bond against par) or cash with $$\\text{Payout} = (1 - \\text{Recovery rate}) \\cdot \\text{Notional}.$$",
+          "anchor_pdf_pp": 48,
+          "excerpts": [
+            {
+              "pdf_pp": 48,
+              "rec_text_index": 0,
+              "raw_text": "Protection buyer",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 48,
+              "rec_text_index": 2,
+              "raw_text": "Protection seller",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 48,
+              "rec_text_index": 5,
+              "raw_text": "CDS spread (%) is the premium that the buyer of a CDS pays to",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 48,
+              "rec_text_index": 19,
+              "raw_text": "Payout amount = Payout ratio (%) × Notional amount",
+              "category": "formula"
+            }
+          ]
+        },
+        {
+          "topic_label": "Basis trade (bond market vs CDS market spread)",
+          "note": "A basis trade exploits a divergence between the credit spread observed on the cash bond and the CDS spread on the same reference entity. If the bond is cheap relative to the CDS, a trader buys the bond and buys CDS protection to lock in the basis; the reverse trade applies when the CDS is cheap.",
+          "anchor_pdf_pp": 49,
+          "excerpts": [
+            {
+              "pdf_pp": 49,
+              "rec_text_index": 0,
+              "raw_text": "① Basis trade ",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 49,
+              "rec_text_index": 1,
+              "raw_text": "e difference of credit spreadbond market",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 49,
+              "rec_text_index": 2,
+              "raw_text": "cDs market",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 49,
+              "rec_text_index": 4,
+              "raw_text": "sameentity",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        44,
+        45
+      ]
+    },
+    {
+      "ledger_position": 5,
+      "chapter_title": "Derivatives — derivative anatomy, FRA pricing (2×5), futures fair-value formula, swap payer / receiver mechanics, option payoff anatomy, call payoff diagrams, theta (time decay)",
+      "pdf_pp": "50-58",
+      "intended_subcorpus": "07_derivatives_and_volatility",
+      "topics": [
+        {
+          "topic_label": "No-arbitrage forward pricing",
+          "note": "The cash-and-carry argument pins the forward price to $$F_{0}(T) = S_{0} \\cdot (1 + r_{f})^{T}$$ (or $$S_{0} \\cdot e^{r T}$$ under continuous compounding). If $$F_{0}(T) > S_{0} \\cdot (1 + r_{f})^{T},$$ borrow at $$r_{f},$$ buy the spot, sell forward; if $$F_{0}(T) < S_{0} \\cdot (1 + r_{f})^{T},$$ short the spot, lend at $$r_{f},$$ buy forward. Benefits like dividends lower $$F;$$ costs like storage raise $$F.$$",
+          "anchor_pdf_pp": 50,
+          "excerpts": [
+            {
+              "pdf_pp": 50,
+              "rec_text_index": 1,
+              "raw_text": "no arbitrage pricing",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 50,
+              "rec_text_index": 6,
+              "raw_text": "Fo(T) = SoerT",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 50,
+              "rec_text_index": 19,
+              "raw_text": " borrow So at risk- free rate, long spot asset  se forward at Folts",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 50,
+              "rec_text_index": 51,
+              "raw_text": "Benefits will decrease forwards' price at initiation",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "FRA pricing (a×b convention)",
+          "note": "An $$a \\times b$$ FRA fixes today the interest rate on a deposit starting in $$a$$ months and ending in $$b$$ months. The fair fixed rate solves the no-arbitrage equation $$\\left[1 + S_{a} \\cdot \\frac{a}{360}\\right] \\cdot \\left[1 + \\text{FR} \\cdot \\frac{b - a}{360}\\right] = \\left[1 + S_{b} \\cdot \\frac{b}{360}\\right];$$ a long FRA position profits when realised LIBOR exceeds the FRA rate (locks in a future borrowing rate).",
+          "anchor_pdf_pp": 51,
+          "excerpts": [
+            {
+              "pdf_pp": 51,
+              "rec_text_index": 9,
+              "raw_text": "2×5 FRA :",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 51,
+              "rec_text_index": 14,
+              "raw_text": "LongFRA → lock future fixed borrowing rate  if UBoR ↑ vong↑",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 51,
+              "rec_text_index": 71,
+              "raw_text": "(1 + Sb−t )b−t =(1+ Sa−t )a−t×(1+ FR)b−a",
+              "category": "formula"
+            }
+          ]
+        },
+        {
+          "topic_label": "Swap payer / receiver mechanics",
+          "note": "In a plain-vanilla interest-rate swap, one party pays a fixed rate and receives a floating rate (usually LIBOR or SOFR) on the same notional; notional is not exchanged. The fair swap rate at initiation makes the value zero: it is the coupon that prices a hypothetical fixed-rate bond at par given the discount factors derived from the floating curve.",
+          "anchor_pdf_pp": 52,
+          "excerpts": [
+            {
+              "pdf_pp": 52,
+              "rec_text_index": 6,
+              "raw_text": ".swaps cororauts -int. rate swap",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 52,
+              "rec_text_index": 7,
+              "raw_text": "Plain vanilla interest rate swap is an interest rate swap in which one party",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 52,
+              "rec_text_index": 61,
+              "raw_text": "For fixed-rate payer (floating-rate receiver)",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 52,
+              "rec_text_index": 69,
+              "raw_text": "For fixed-rate receiver (floating-rate payer)",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Option payoff anatomy and put–call parity",
+          "note": "A European call pays $$\\max(S_{T} - X,\\ 0)$$ and a European put pays $$\\max(X - S_{T},\\ 0).$$ Put–call parity $$c + \\frac{X}{(1 + r_{f})^{T}} = S + p_{0}$$ ties a fiduciary call (call plus PV of strike) to a protective put (stock plus put); arbitrage enforces it for European options on non-dividend-paying stocks.",
+          "anchor_pdf_pp": 55,
+          "excerpts": [
+            {
+              "pdf_pp": 55,
+              "rec_text_index": 1,
+              "raw_text": "Fiduciary call",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 55,
+              "rec_text_index": 2,
+              "raw_text": "Protective put",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 55,
+              "rec_text_index": 12,
+              "raw_text": "Put-call parity: c + X/(1+R,)T= S + P0",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 55,
+              "rec_text_index": 13,
+              "raw_text": "The options must be European-style, and the put and call option",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Theta (time decay)",
+          "note": "Theta measures the change in option price as time passes. For most calls and puts theta is negative — the option loses extrinsic value as expiration approaches — with the exception of deep in-the-money European puts. Theta is most pronounced for at-the-money options and grows in absolute value as expiration approaches.",
+          "anchor_pdf_pp": 58,
+          "excerpts": [
+            {
+              "pdf_pp": 58,
+              "rec_text_index": 0,
+              "raw_text": "is the sensitivity of the option price against time",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 58,
+              "rec_text_index": 1,
+              "raw_text": "passage (t)",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 58,
+              "rec_text_index": 8,
+              "raw_text": "Theta varies with changes in stock prices and as time passes",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 58,
+              "rec_text_index": 10,
+              "raw_text": "Theta usually increases in absolute value as expiration approaches",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        57
+      ]
+    },
+    {
+      "ledger_position": 6,
+      "chapter_title": "Corporate Finance — share repurchases, governance (say-on-pay), implied beta, defined-benefit pensions",
+      "pdf_pp": "59-67",
+      "intended_subcorpus": "04_corporate_finance",
+      "topics": [
+        {
+          "topic_label": "Share repurchases: mechanics and EPS effect",
+          "note": "A share repurchase reduces shares outstanding by buying back stock via open market, fixed-price tender offer, or Dutch auction. When financed by excess cash, assets and equity fall, leverage rises, and EPS rises only if the cash was not earning its cost of capital; when financed by debt, EPS rises only if $$\\frac{E}{P}$$ exceeds the after-tax cost of debt, otherwise $$\\text{EPS}$$ declines.",
+          "anchor_pdf_pp": 59,
+          "excerpts": [
+            {
+              "pdf_pp": 59,
+              "rec_text_index": 64,
+              "raw_text": "3 Share repurchase",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 59,
+              "rec_text_index": 65,
+              "raw_text": "Share repurchase: a transaction in which a company buys back",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 60,
+              "rec_text_index": 12,
+              "raw_text": "If earning yield (E/P)> after-tax cost of debt, EPS will increase.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 60,
+              "rec_text_index": 15,
+              "raw_text": "Share repurchase will result book value per share (BVPS):",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Governance: say-on-pay and remuneration controls",
+          "note": "Say-on-pay provisions give shareholders an advisory or binding vote on executive compensation; clawback policies require executives to return previously paid bonuses when financial statements are restated or misconduct is found. Both are designed to align managers with long-term shareholder interests and curb excessive remuneration.",
+          "anchor_pdf_pp": 61,
+          "excerpts": [
+            {
+              "pdf_pp": 61,
+              "rec_text_index": 0,
+              "raw_text": "say-on-pay",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 61,
+              "rec_text_index": 3,
+              "raw_text": "Caw-backpolicy",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 61,
+              "rec_text_index": 5,
+              "raw_text": "Excessive remuneration",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Implied (bottom-up) beta for private companies",
+          "note": "For a private firm with no traded equity, beta is estimated bottom-up: pick a peer group of public comparables, unlever each comparable's equity beta to its asset (unlevered) beta, average the asset betas, then relever using the target's capital structure via $$\\beta_{e} = \\beta_{u} \\cdot \\left[1 + (1 - \\tau) \\cdot \\frac{D}{E}\\right].$$ Industry-wide implied beta is taken as $$1.0$$ by default before re-levering.",
+          "anchor_pdf_pp": 62,
+          "excerpts": [
+            {
+              "pdf_pp": 62,
+              "rec_text_index": 87,
+              "raw_text": "Beta for a public company",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 62,
+              "rec_text_index": 88,
+              "raw_text": "• Regressing the company's returns on the market index",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 63,
+              "rec_text_index": 0,
+              "raw_text": "Implied beta is 1.0",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Defined-benefit pension funded status and components",
+          "note": "Funded status equals the fair value of plan assets minus the present value of the defined-benefit obligation, $$\\text{Funded status} = \\text{FV(plan assets)} - \\text{PBO};$$ a positive value is an overfunded plan, a negative value is underfunded. Total periodic pension cost ($$\\text{TPPC}$$) under both IFRS and US GAAP equals the change in net pension liability adjusted for the employer contribution.",
+          "anchor_pdf_pp": 67,
+          "excerpts": [
+            {
+              "pdf_pp": 67,
+              "rec_text_index": 1,
+              "raw_text": "Defined benefit",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 67,
+              "rec_text_index": 25,
+              "raw_text": "Funded Status = fair value of the plan assets  PV of the defined benefit obligation",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 67,
+              "rec_text_index": 45,
+              "raw_text": "The total periodic pension cost (TPPC) of a company's DB pension",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 67,
+              "rec_text_index": 47,
+              "raw_text": " TPPC = PPC in I/S + PPC in OCI",
+              "category": "formula"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        66
+      ]
+    },
+    {
+      "ledger_position": 7,
+      "chapter_title": "Financial Reporting & Analysis — IFRS vs US GAAP (employer contributions, pension presentation), currency translation (presentation currency), financial reporting quality",
+      "pdf_pp": "68-75",
+      "intended_subcorpus": "03_financial_reporting_analysis",
+      "topics": [
+        {
+          "topic_label": "IFRS vs US GAAP — pension cost recognition",
+          "note": "Under IFRS, periodic pension cost splits into a net interest cost (using the discount rate on the net pension liability), current service cost, past service cost, and remeasurements; remeasurements (including actuarial gains and losses) flow through OCI and are not amortised to P&L. Under US GAAP, the expected return on plan assets reduces income-statement cost and past service cost and actuarial gains are amortised to P&L over the average service life.",
+          "anchor_pdf_pp": 68,
+          "excerpts": [
+            {
+              "pdf_pp": 68,
+              "rec_text_index": 0,
+              "raw_text": "Chen's Summary - IFRS vs. US GAAP",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 68,
+              "rec_text_index": 1,
+              "raw_text": "IFRS",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 68,
+              "rec_text_index": 3,
+              "raw_text": "US GAAP",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 68,
+              "rec_text_index": 31,
+              "raw_text": "are not amortized to P&L",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Pension cost impact on the financial statements",
+          "note": "On the income statement, IFRS-style net interest cost and current and past service cost flow through operating and non-operating lines, while US GAAP nets expected return on plan assets against interest cost. On the balance sheet, the net pension liability equals the funded-status shortfall; the cash-flow reconciliation reclassifies any over-contribution as a financing activity.",
+          "anchor_pdf_pp": 69,
+          "excerpts": [
+            {
+              "pdf_pp": 69,
+              "rec_text_index": 31,
+              "raw_text": "Total Periodic Pension Costs",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 69,
+              "rec_text_index": 43,
+              "raw_text": "PPC in I/S = current service cost + interest cost - expected return on plan assets + amot of PSC",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 71,
+              "rec_text_index": 55,
+              "raw_text": "periodic pension cost between operating and non-operating items",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Foreign currency translation — current-rate vs temporal method",
+          "note": "When the subsidiary's functional currency equals its local currency, the parent uses the current-rate method: assets and liabilities at the current rate, equity at historical rates, revenue and expenses at average rates, with the cumulative translation adjustment plugged into OCI. When the functional currency equals the parent's presentation currency, the temporal method remeasures monetary items at current rates and non-monetary items at historical rates, with remeasurement gains and losses through P&L.",
+          "anchor_pdf_pp": 71,
+          "excerpts": [
+            {
+              "pdf_pp": 71,
+              "rec_text_index": 125,
+              "raw_text": "Foreign Currency",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 72,
+              "rec_text_index": 0,
+              "raw_text": "Presentation Currency",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 72,
+              "rec_text_index": 14,
+              "raw_text": "Remeasure:",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 72,
+              "rec_text_index": 17,
+              "raw_text": "Translate:",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Direction of FX move and translation outcome",
+          "note": "Under the current-rate method, a strengthening foreign currency produces a translation gain when the subsidiary is a net asset (positive translation adjustment to OCI); a weakening foreign currency produces a translation loss. Under the temporal method, a strengthening foreign currency produces a remeasurement loss when the subsidiary is a net monetary liability (because liabilities denominated in the strengthening currency become more expensive in the parent's currency).",
+          "anchor_pdf_pp": 73,
+          "excerpts": [
+            {
+              "pdf_pp": 73,
+              "rec_text_index": 0,
+              "raw_text": "Strengthens",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 73,
+              "rec_text_index": 1,
+              "raw_text": "Weakens",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 73,
+              "rec_text_index": 3,
+              "raw_text": "Translation Gain",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 73,
+              "rec_text_index": 4,
+              "raw_text": "Translation Loss",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Financial reporting quality framework",
+          "note": "Financial reporting quality is high when statements faithfully represent the firm's economics under GAAP and are free from bias; earnings quality is high when the reported earnings are sustainable and convertible to cash. High reporting quality enables assessment of earnings quality; aggressive accounting choices (e.g., overstating revenues, understating expenses) lower reporting quality and degrade decision-usefulness.",
+          "anchor_pdf_pp": 75,
+          "excerpts": [
+            {
+              "pdf_pp": 75,
+              "rec_text_index": 1,
+              "raw_text": "Financial Reporting Quality",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 75,
+              "rec_text_index": 9,
+              "raw_text": "Earnings Quality",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 71,
+              "rec_text_index": 1,
+              "raw_text": "Conservative or",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 71,
+              "rec_text_index": 17,
+              "raw_text": "Aggressive",
+              "category": "header"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        69,
+        70,
+        73,
+        75
+      ]
+    },
+    {
+      "ledger_position": 8,
+      "chapter_title": "Equity (cont.) — actual P/E vs. justified P/E",
+      "pdf_pp": "76-77",
+      "intended_subcorpus": "05_equity",
+      "topics": [
+        {
+          "topic_label": "Actual P/E vs justified P/E and associate-stripping adjustment",
+          "note": "When a parent company carries equity-method associates on its books, the actual reported P/E mixes the parent's earnings with its share of the associates' earnings. To compare the parent on a like-for-like basis with single-business peers, strip the associates' share from net income and the parent-attributable value of associates from market cap; the adjusted ratio (implied P/E after adjustment of associates) reveals the parent's standalone P/E.",
+          "anchor_pdf_pp": 76,
+          "excerpts": [
+            {
+              "pdf_pp": 76,
+              "rec_text_index": 1,
+              "raw_text": "Actual BY's P/E",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 76,
+              "rec_text_index": 2,
+              "raw_text": "net income - parent's share of associates' earnings",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 76,
+              "rec_text_index": 3,
+              "raw_text": "Implied BY's P/E after adjustment of SY 11.0 ($49,800 /$4,520)",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 76,
+              "rec_text_index": 4,
+              "raw_text": "implied value of parent excluding associates",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        76
+      ]
+    },
+    {
+      "ledger_position": 9,
+      "chapter_title": "Portfolio Management — index vs fund tracking, asset class exposure management, benchmark factor sensitivities",
+      "pdf_pp": "78-80",
+      "intended_subcorpus": "09_portfolio_management_and_asset_pricing",
+      "topics": [
+        {
+          "topic_label": "Sources of tracking error between fund and index",
+          "note": "An ETF or index fund deviates from its benchmark through several mechanical channels: fees and expenses, representative sampling and optimisation (instead of full replication), depositary-receipt versus underlying-stock mismatches, index changes and reconstitution timing, fund accounting practices, regulatory and tax differences, and asset-manager operational decisions such as securities lending.",
+          "anchor_pdf_pp": 78,
+          "excerpts": [
+            {
+              "pdf_pp": 78,
+              "rec_text_index": 0,
+              "raw_text": "performance between the index and the fund tracking the index",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 78,
+              "rec_text_index": 1,
+              "raw_text": "sources oftracking error.",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 78,
+              "rec_text_index": 2,
+              "raw_text": "<1) Fees /expenses(× frictionless)",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 78,
+              "rec_text_index": 5,
+              "raw_text": "4 Index changes",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Asset-class exposure management with ETFs",
+          "note": "Liquid ETFs let portfolios maintain target exposures while transitioning managers, equitising cash, or adjusting industry tilts. Excess cash can be parked in an ETF (cash equitisation) to avoid drag, small dividend or income flows can be invested cheaply, and external-manager underweights or overweights can be offset by an ETF position.",
+          "anchor_pdf_pp": 78,
+          "excerpts": [
+            {
+              "pdf_pp": 78,
+              "rec_text_index": 80,
+              "raw_text": "ETFs can be used to invest excess cash balances guickly (known as",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 78,
+              "rec_text_index": 82,
+              "raw_text": "cash equitization), thereby minimizing potential cash drag",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 78,
+              "rec_text_index": 89,
+              "raw_text": "Portfolio rebalancing",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 78,
+              "rec_text_index": 96,
+              "raw_text": "exposure up or down to the desired level",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Benchmark factor sensitivities and active risk",
+          "note": "Active return decomposes as the sum across factors of $$(\\beta_{p,k} - \\beta_{b,k}) \\cdot F_{k},$$ where $$F_{k}$$ is the factor return; active risk squared equals active factor risk plus active specific risk. A portfolio that matches the benchmark's factor exposures has zero active factor risk but can still have non-zero active specific risk from individual security weights.",
+          "anchor_pdf_pp": 80,
+          "excerpts": [
+            {
+              "pdf_pp": 80,
+              "rec_text_index": 1,
+              "raw_text": "to the benchmark factor sensitivities",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 80,
+              "rec_text_index": 2,
+              "raw_text": "Factor return = ∑=(  B× factor ",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 80,
+              "rec_text_index": 4,
+              "raw_text": "Active risk is the standard deviation of active returns",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 80,
+              "rec_text_index": 14,
+              "raw_text": "Active risk squared = Active factor risk + Active specific risk",
+              "category": "formula"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        79
+      ]
+    },
+    {
+      "ledger_position": 10,
+      "chapter_title": "Risk Management — Value at Risk (VaR), delta-gamma-vega P&L decomposition, backtesting investment strategies, real rate, policy rate, value added / active return, forecasted outcomes",
+      "pdf_pp": "81-88",
+      "intended_subcorpus": "11_risk_management",
+      "topics": [
+        {
+          "topic_label": "Value at Risk (VaR) definition and estimation",
+          "note": "$$\\text{VaR}$$ is the minimum loss expected at a given probability over a stated horizon; a 5% one-month $$\\text{VaR}$$ states the loss threshold the portfolio is expected to exceed only 5% of the time. The parametric (variance–covariance) method assumes a return distribution and reports $$\\text{VaR}(\\alpha) = E(R) - Z_{\\alpha} \\cdot \\sigma;$$ historical simulation uses the empirical return distribution; Monte Carlo simulates from a chosen model.",
+          "anchor_pdf_pp": 81,
+          "excerpts": [
+            {
+              "pdf_pp": 81,
+              "rec_text_index": 0,
+              "raw_text": "\"Value at risk",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 81,
+              "rec_text_index": 2,
+              "raw_text": "Value at risk is an estimate of the maximum (or minimum) expected",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 81,
+              "rec_text_index": 21,
+              "raw_text": "i. Parametric (variance -covatiance) Method to estimate vak",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 81,
+              "rec_text_index": 23,
+              "raw_text": "VaR(α) = E(R) - Zα×σ",
+              "category": "formula"
+            }
+          ]
+        },
+        {
+          "topic_label": "Delta–gamma–vega P&L decomposition for options",
+          "note": "For an option position, the change in P&L approximates $$\\Delta P \\approx \\Delta \\cdot \\Delta S + \\tfrac{1}{2} \\Gamma \\cdot (\\Delta S)^{2} + \\nu \\cdot \\Delta\\sigma.$$ $$\\Delta$$ captures first-order sensitivity to the underlying; $$\\Gamma$$ captures the convexity correction; $$\\nu$$ captures sensitivity to implied volatility, letting a risk manager separate directional, convexity, and vol-of-vol exposures.",
+          "anchor_pdf_pp": 83,
+          "excerpts": [
+            {
+              "pdf_pp": 83,
+              "rec_text_index": 0,
+              "raw_text": "Pal = DeltaS + 1/2× Gamma× (S)2 + Vegaσ",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 83,
+              "rec_text_index": 1,
+              "raw_text": "Delensitivity  option price against the underlying asset ice",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 83,
+              "rec_text_index": 2,
+              "raw_text": "Gama ensitivi ption del againsthe underlyin ass ",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 83,
+              "rec_text_index": 3,
+              "raw_text": "Vega:sensitivity of option price against underlying asset price volatility",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Backtesting biases: survivorship, look-ahead, data-mining",
+          "note": "Survivorship bias treats only entities that survived to the test date as the sample, overstating returns and understating risk. Look-ahead bias uses information not actually available at the backtested decision date. Data-mining (or p-hacking) repeats analyses until a significant result is found, inflating apparent skill while undermining out-of-sample replicability.",
+          "anchor_pdf_pp": 84,
+          "excerpts": [
+            {
+              "pdf_pp": 84,
+              "rec_text_index": 0,
+              "raw_text": "Problems in Backtesting an Investment Strategy",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 84,
+              "rec_text_index": 2,
+              "raw_text": "s to deriving conclusions from data that reflects only",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 84,
+              "rec_text_index": 7,
+              "raw_text": "Look-ahead",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 84,
+              "rec_text_index": 9,
+              "raw_text": "unavailable during the historical periods over which the backtest is conducted",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Real rate, expected inflation, and the policy rate (Taylor rule)",
+          "note": "The short-term nominal default-free rate decomposes into the real risk-free rate plus expected inflation. The Taylor rule prescribes the central-bank policy rate as $$R = (R_{\\text{neutral}} + \\pi) + \\tfrac{1}{2}(\\pi - \\pi^{*}) + \\tfrac{1}{2}(Y - Y^{*}),$$ where $$\\pi$$ is inflation, $$\\pi^{*}$$ the inflation target, and $$Y,\\ Y^{*}$$ are actual and target real GDP growth. The break-even inflation rate equals the gap between a nominal bond yield and a TIPS yield of the same maturity.",
+          "anchor_pdf_pp": 85,
+          "excerpts": [
+            {
+              "pdf_pp": 85,
+              "rec_text_index": 29,
+              "raw_text": "The yield is short-term nominal default-free interest rate, which",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 85,
+              "rec_text_index": 39,
+              "raw_text": "Taylor Rule",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 85,
+              "rec_text_index": 47,
+              "raw_text": "R = (Rneutral +θ) + 0.5×(θ- θ*)+ 0.5×(Y-γ*)",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 85,
+              "rec_text_index": 60,
+              "raw_text": "Break-even inflation rate (BEl) is the yield difference between a",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Value added and Sharpe / information ratios",
+          "note": "Value added (active return) is $$R_{A} = R_{p} - R_{B},$$ the portfolio return minus the benchmark return. The Sharpe ratio measures total risk-adjusted excess return $$\\text{SR} = \\frac{R_{p} - r_{f}}{\\sigma_{p}};$$ the information ratio measures active risk-adjusted active return $$\\text{IR} = \\frac{R_{p} - R_{B}}{\\sigma_{A}}.$$ The optimal-portfolio identity $$\\text{SR}_{p}^{2} = \\text{SR}_{B}^{2} + \\text{IR}^{2}$$ ties active management to the benchmark Sharpe.",
+          "anchor_pdf_pp": 87,
+          "excerpts": [
+            {
+              "pdf_pp": 87,
+              "rec_text_index": 19,
+              "raw_text": "Sharpe Ratio",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 87,
+              "rec_text_index": 20,
+              "raw_text": "Sharpe ratio measures the total risk-adjusted value added, and",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 87,
+              "rec_text_index": 28,
+              "raw_text": "Information Ratio",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 87,
+              "rec_text_index": 29,
+              "raw_text": "Information ratio measure the relative risk-adjusted value added,",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Sensitivity and scenario risk measures",
+          "note": "Sensitivity measures ($$\\Delta,$$ duration, $$\\beta$$) capture portfolio response to a small change in a single risk factor; scenario measures examine the joint impact of large changes across multiple risk factors. Historical scenarios replay past events; hypothetical scenarios construct novel stress patterns; stress tests deliberately push beyond historical experience.",
+          "anchor_pdf_pp": 82,
+          "excerpts": [
+            {
+              "pdf_pp": 82,
+              "rec_text_index": 29,
+              "raw_text": "(4) Sensitivityandscenario RiskMeasures",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 82,
+              "rec_text_index": 30,
+              "raw_text": "Sensitivity risk measures",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 82,
+              "rec_text_index": 33,
+              "raw_text": "Scenario risk measures",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 83,
+              "rec_text_index": 30,
+              "raw_text": "Scenario analysis is anopen-ended exercise that could look at",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        81,
+        82,
+        84,
+        85,
+        87,
+        88
+      ]
+    },
+    {
+      "ledger_position": 11,
+      "chapter_title": "Active Management — fundamental law of active management (IR = IC × √BR; full form IR = TC × IC × √BR), aggressiveness, transfer coefficient",
+      "pdf_pp": "89",
+      "intended_subcorpus": "09_portfolio_management_and_asset_pricing",
+      "topics": [
+        {
+          "topic_label": "Fundamental law of active management",
+          "note": "The basic fundamental law expresses the information ratio as $$\\text{IR} = \\text{IC} \\cdot \\sqrt{\\text{BR}},$$ where $$\\text{IC}$$ is the information coefficient (correlation between forecasted and realised active returns) and $$\\text{BR}$$ is breadth (number of independent active bets per year). The full form $$\\text{IR} = \\text{TC} \\cdot \\text{IC} \\cdot \\sqrt{\\text{BR}}$$ adds the transfer coefficient $$\\text{TC}$$ (correlation between forecasted active returns and actual active weights), which falls below $$1$$ when constraints prevent full forecast implementation.",
+          "anchor_pdf_pp": 89,
+          "excerpts": [
+            {
+              "pdf_pp": 89,
+              "rec_text_index": 0,
+              "raw_text": "IR = IC × √BR",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 89,
+              "rec_text_index": 3,
+              "raw_text": "The full fundamental law",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 89,
+              "rec_text_index": 4,
+              "raw_text": "IR = TC× IC × √BR",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 89,
+              "rec_text_index": 38,
+              "raw_text": "Limitations of the Fundamental Law",
+              "category": "header"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        89
+      ]
+    },
+    {
+      "ledger_position": 12,
+      "chapter_title": "Economics — currency exchange rates, bid-offer spread, covered interest-rate parity, absolute and relative purchasing power parity (PPP), capital flows and currency appreciation, Mundell-Fleming framework (monetary and fiscal under capital mobility)",
+      "pdf_pp": "90-94",
+      "intended_subcorpus": "02_economics",
+      "topics": [
+        {
+          "topic_label": "Currency exchange-rate quotation conventions",
+          "note": "FX quotes are pairs of bid (the dealer's buy price) and offer (the dealer's sell price); the offer exceeds the bid by the spread. Spreads are typically quoted in pips (the fourth decimal place, except for yen pairs), and dealer spreads to clients are wider than interbank-market spreads.",
+          "anchor_pdf_pp": 90,
+          "excerpts": [
+            {
+              "pdf_pp": 90,
+              "rec_text_index": 2,
+              "raw_text": "1. Currency exchange rate",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 90,
+              "rec_text_index": 3,
+              "raw_text": "The bid-offer spread",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 90,
+              "rec_text_index": 4,
+              "raw_text": "The bid-offer spread: The diference between the offer and bid",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 90,
+              "rec_text_index": 6,
+              "raw_text": "Spreads are often stated as 'pips', except yen.",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Covered interest rate parity (CIRP)",
+          "note": "Covered IRP is an arbitrage relation: an investor who borrows domestically, converts at the spot rate, invests abroad, and hedges via a forward contract must earn the same return as a domestic deposit. The result is $$\\frac{F}{S} = \\frac{1 + i_{f} \\cdot \\frac{\\text{days}}{360}}{1 + i_{d} \\cdot \\frac{\\text{days}}{360}};$$ the higher-yielding currency trades at a forward discount, and CIRP holds tightly because arbitrage enforces it.",
+          "anchor_pdf_pp": 90,
+          "excerpts": [
+            {
+              "pdf_pp": 90,
+              "rec_text_index": 50,
+              "raw_text": "International Parity Conditions",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 90,
+              "rec_text_index": 58,
+              "raw_text": "Covered IRP",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 91,
+              "rec_text_index": 3,
+              "raw_text": "exchange rate risk should yield exactly the same return as an",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 91,
+              "rec_text_index": 4,
+              "raw_text": "otherwise identical domestic money market investment.",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Purchasing power parity (absolute and relative)",
+          "note": "Absolute PPP says the equilibrium foreign-per-domestic exchange rate $$S$$ equals the ratio of national price levels, $$S = \\frac{P_{f}}{P_{d}},$$ but it rarely holds because consumption baskets differ across countries. Relative PPP says the percentage change in the spot rate equals the inflation differential, $$\\frac{\\Delta S}{S} \\approx \\pi_{f} - \\pi_{d};$$ ex-ante PPP applies the same identity to expected inflation differences.",
+          "anchor_pdf_pp": 92,
+          "excerpts": [
+            {
+              "pdf_pp": 92,
+              "rec_text_index": 0,
+              "raw_text": "Absolute PPP: the equilibrium exchange rate between two",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 92,
+              "rec_text_index": 9,
+              "raw_text": "Relative PPP: the percentage change in the spot exchange rate",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 92,
+              "rec_text_index": 13,
+              "raw_text": "Ex-ante version of Ppp asserts that the expected changes in",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 92,
+              "rec_text_index": 22,
+              "raw_text": "%Δ / ≈ π − ",
+              "category": "formula"
+            }
+          ]
+        },
+        {
+          "topic_label": "Capital flows and currency appreciation",
+          "note": "Capital inflows raise demand for the recipient country's currency and produce appreciation; persistent inflows can also seed asset bubbles, currency over-valuation, and external-debt buildup. In an emerging market, excessive capital inflows often precede a crisis by encouraging unsustainable consumption growth and over-investment in risky projects.",
+          "anchor_pdf_pp": 93,
+          "excerpts": [
+            {
+              "pdf_pp": 93,
+              "rec_text_index": 0,
+              "raw_text": "As capital flows into (out) a country, demand for that country's",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 93,
+              "rec_text_index": 1,
+              "raw_text": "currency increases (decreases), resulting in appreciation",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 93,
+              "rec_text_index": 3,
+              "raw_text": "Excessive emerging market capital inflows often plant the",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 93,
+              "rec_text_index": 4,
+              "raw_text": "seeds of a crisis by contributing to:",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Mundell–Fleming framework (monetary + fiscal under capital mobility)",
+          "note": "Under high capital mobility, expansionary monetary policy lowers domestic rates, drives capital outflows, and depreciates the currency; expansionary fiscal policy raises rates, attracts capital, and appreciates the currency. Under low capital mobility the trade-balance channel dominates: expansionary monetary or fiscal policy boosts imports, worsens the trade balance, and depreciates the currency.",
+          "anchor_pdf_pp": 93,
+          "excerpts": [
+            {
+              "pdf_pp": 93,
+              "rec_text_index": 19,
+              "raw_text": "Mundell-Fleming model",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 93,
+              "rec_text_index": 20,
+              "raw_text": "It describes how changes in monetary and fiscal policy within a",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 93,
+              "rec_text_index": 25,
+              "raw_text": "Mundell-Fleming approach focuses on the short-term",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 93,
+              "rec_text_index": 28,
+              "raw_text": "Monetary-fiscal policy mix with high capital mobility",
+              "category": "header"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        90,
+        91
+      ]
+    },
+    {
+      "ledger_position": 13,
+      "chapter_title": "Economics — marginal product of capital (MPK = rental price), production function specification, classical Malthus model (population-growth-driven), Solow growth model (capital per worker convergence), absolute convergence vs conditional convergence",
+      "pdf_pp": "95-99",
+      "intended_subcorpus": "02_economics",
+      "topics": [
+        {
+          "topic_label": "Marginal product of capital and the rental price",
+          "note": "Profit-maximising firms hire capital until its marginal product equals the rental price $$r\\!:\\ \\text{MPK} = r.$$ Under the Cobb–Douglas form $$Y = A K^{\\alpha} L^{1 - \\alpha},$$ $$\\text{MPK} = \\alpha \\cdot \\frac{Y}{K},$$ so the capital share of output $$\\alpha$$ also equals $$\\frac{K}{Y} \\cdot r$$ and can be inferred from national accounts data.",
+          "anchor_pdf_pp": 95,
+          "excerpts": [
+            {
+              "pdf_pp": 95,
+              "rec_text_index": 2,
+              "raw_text": "To maximize profits, marginal product of capital (MPK)",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 95,
+              "rec_text_index": 3,
+              "raw_text": "equals to rental price of capital, r:",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 95,
+              "rec_text_index": 8,
+              "raw_text": "α−11−α = α",
+              "category": "formula"
+            }
+          ]
+        },
+        {
+          "topic_label": "Production function specification",
+          "note": "Per-worker output $$y = \\frac{Y}{L} = A k^{\\alpha}$$ depends on capital-per-worker $$k = \\frac{K}{L},$$ and Cobb–Douglas inputs satisfy constant returns to scale and diminishing marginal productivity. An expanded specification expands the input list to include raw materials, ICT capital, non-ICT capital, human capital, and public infrastructure, treating each as a substitute or complement to labour and physical capital.",
+          "anchor_pdf_pp": 95,
+          "excerpts": [
+            {
+              "pdf_pp": 95,
+              "rec_text_index": 13,
+              "raw_text": "Constant returns to scale: increasing all inputs by a fixed",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 95,
+              "rec_text_index": 19,
+              "raw_text": "Diminishing marginal productivity: at some point the extra",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 95,
+              "rec_text_index": 28,
+              "raw_text": "Where y is labor productivity and k is capital-labor ratio.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 96,
+              "rec_text_index": 0,
+              "raw_text": "A more complete specification of the production function",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Classical Malthus growth model",
+          "note": "The Malthusian model assumes population growth accelerates whenever per-capita income exceeds subsistence. A technological advance raises labour productivity, which raises population growth, which drives diminishing marginal returns of labour and pushes per-capita income back to subsistence — long-run living standards are stuck at the subsistence floor in this framework.",
+          "anchor_pdf_pp": 97,
+          "excerpts": [
+            {
+              "pdf_pp": 97,
+              "rec_text_index": 0,
+              "raw_text": "\" y (y Imonas Maltnus)",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 97,
+              "rec_text_index": 1,
+              "raw_text": "The key assumption underlying the classical model is that",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 97,
+              "rec_text_index": 2,
+              "raw_text": "population growth accelerates when the level of per capita",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 97,
+              "rec_text_index": 5,
+              "raw_text": "Technological advances → labor productivity↑ → higher",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Solow growth model and capital-per-worker convergence",
+          "note": "The neoclassical Solow model finds a balanced-growth path where capital per worker and output per worker grow at $$g^{*} = \\frac{\\theta}{1 - \\alpha},$$ driven by total factor productivity growth $$\\theta.$$ The steady-state output-per-worker level is fixed when saving $$s \\cdot y$$ equals investment needed to cover depreciation $$\\delta,$$ population growth $$n,$$ and TFP-driven capital deepening. Higher saving raises the steady-state level but not the long-run growth rate.",
+          "anchor_pdf_pp": 97,
+          "excerpts": [
+            {
+              "pdf_pp": 97,
+              "rec_text_index": 9,
+              "raw_text": "Neoclassical growth theory (by Robert Solow)",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 97,
+              "rec_text_index": 18,
+              "raw_text": "This equilibrium is the balanced or steady-state rate of growth",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 97,
+              "rec_text_index": 20,
+              "raw_text": "Growth is balanced in the sense that capital per worker and",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 97,
+              "rec_text_index": 56,
+              "raw_text": "ISteady state",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Absolute vs conditional vs club convergence",
+          "note": "Absolute convergence predicts every developing economy will eventually match per-capita output of developed ones. The neoclassical model implies only conditional convergence: countries with the same saving rate, population growth, and production function converge to the same steady-state. Club convergence sharpens this further — only countries with similar institutions converge to the rich-country level; countries lacking institutional reform fall into a non-convergence trap.",
+          "anchor_pdf_pp": 99,
+          "excerpts": [
+            {
+              "pdf_pp": 99,
+              "rec_text_index": 0,
+              "raw_text": "Absolute convergence: developing countries, regardless of",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 99,
+              "rec_text_index": 10,
+              "raw_text": "Conditional convergence: convergence is conditional on the",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 99,
+              "rec_text_index": 19,
+              "raw_text": "Club convergence: only rich and middle-income countries that",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 99,
+              "rec_text_index": 25,
+              "raw_text": "Countries may fall into a non-convergence trap if they do not",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": []
+    },
+    {
+      "ledger_position": 14,
+      "chapter_title": "Alternative Investments — commodities (six sectors), cash vs physical settlement, futures hedging, commodity swaps, private-equity strategies (highest-risk new-development opportunistic), direct capitalization (NOI / cap rate), real-estate appraisal aggregation, NAVPS for REITs / REOCs",
+      "pdf_pp": "100-106",
+      "intended_subcorpus": "12_alternative_investments",
+      "topics": [
+        {
+          "topic_label": "Six commodity sectors and price drivers",
+          "note": "Commodities are grouped into six sectors: energy (crude oil, natural gas, coal, gasoline, heating oil), industrial or base metals (copper, aluminum, nickel, zinc, lead, tin, iron), precious metals (gold, silver, platinum), grains (corn, soy, wheat, rice), softs (cotton, cocoa, sugar, coffee), and livestock (hogs, cattle, sheep, poultry). Common price drivers include GDP growth, weather, consumer income and preference, monetary policy, and geopolitics, with different sectors weighting differently.",
+          "anchor_pdf_pp": 100,
+          "excerpts": [
+            {
+              "pdf_pp": 100,
+              "rec_text_index": 3,
+              "raw_text": "1.Commodities and commodity Derivatives",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 100,
+              "rec_text_index": 4,
+              "raw_text": "Six commodity sectors",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 100,
+              "rec_text_index": 6,
+              "raw_text": "Energy: Crude oil, natural gas, coal, gasoline and heating oil",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 100,
+              "rec_text_index": 9,
+              "raw_text": "Precious metals: Gold, silver, and platinum",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Cash vs physical settlement",
+          "note": "Cash-settled contracts close out by exchanging the difference between the contract price and the prevailing spot price; this enables higher speculative and arbitrage involvement because no delivery infrastructure is needed. Physically settled contracts require delivery of the underlying commodity at expiration, which forces convergence of futures and spot prices but limits hedging flexibility to locations where delivery is feasible.",
+          "anchor_pdf_pp": 101,
+          "excerpts": [
+            {
+              "pdf_pp": 101,
+              "rec_text_index": 0,
+              "raw_text": "asn settlement enables higNer Invoivement or specuiators and",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 101,
+              "rec_text_index": 1,
+              "raw_text": "arbitrageurs.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 101,
+              "rec_text_index": 3,
+              "raw_text": "Physical settlement ensures a convergence of the futures and",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 101,
+              "rec_text_index": 4,
+              "raw_text": "spot price, which may not occur in a cash-settlement market.",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Futures hedging and roll yield (contango vs backwardation)",
+          "note": "Backwardation occurs when the spot price exceeds the futures price (or near-term futures exceed longer-term futures), producing a positive roll yield as a hedger rolls forward. Contango is the opposite — futures above spot, near-term below longer-term — producing a negative roll yield. The theory of storage attributes contango to storage costs and backwardation to convenience yield: $$F = S + \\text{Storage costs} - \\text{Convenience yield}.$$",
+          "anchor_pdf_pp": 100,
+          "excerpts": [
+            {
+              "pdf_pp": 100,
+              "rec_text_index": 70,
+              "raw_text": "Backwardation is the situation in which spot price exceeds the",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 100,
+              "rec_text_index": 74,
+              "raw_text": "The opposite case of backwardation is contango.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 101,
+              "rec_text_index": 20,
+              "raw_text": "Futures price = Spot price + Storage costs - Convenience yield",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 101,
+              "rec_text_index": 46,
+              "raw_text": "Roll return is the return generated by contract replacement.",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Commodity swaps",
+          "note": "A commodity swap exchanges payments over multiple dates tied to commodity reference prices, providing risk management without managing a chain of futures roll-overs. Basis swaps exchange payments on two imperfectly correlated reference prices; variance and volatility swaps exchange realised variance against a contract-fixed variance level.",
+          "anchor_pdf_pp": 101,
+          "excerpts": [
+            {
+              "pdf_pp": 101,
+              "rec_text_index": 55,
+              "raw_text": "2. Commoodityswap",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 101,
+              "rec_text_index": 56,
+              "raw_text": "A legal contract involving the exchange of payments over",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 102,
+              "rec_text_index": 19,
+              "raw_text": "Basis swap",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 102,
+              "rec_text_index": 24,
+              "raw_text": "Variance swaps and volatility swaps",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Private real-estate strategies (opportunistic / value-add / core)",
+          "note": "Real-estate strategies sit on a risk–return spectrum: opportunistic (highest risk, new development, equity-like returns), value-add (lease-up, repositioning, partial renovation), core-plus (minimal renovation, relatively stable cash flow), and core (lowest risk, stable income-producing properties). Senior debt and investment-grade CMBS occupy the lower-risk debt end of the same spectrum.",
+          "anchor_pdf_pp": 103,
+          "excerpts": [
+            {
+              "pdf_pp": 103,
+              "rec_text_index": 2,
+              "raw_text": "Highest risk",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 103,
+              "rec_text_index": 3,
+              "raw_text": " New development",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 103,
+              "rec_text_index": 4,
+              "raw_text": "Opportunistic",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 103,
+              "rec_text_index": 12,
+              "raw_text": "Invest in stable income generating properties",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Direct capitalisation method (NOI / cap rate)",
+          "note": "Direct capitalisation values income-producing real estate as $$V = \\frac{\\text{NOI}}{\\text{cap rate}},$$ where the cap rate equals $$r - g$$ (required return minus implied perpetual growth). $$\\text{NOI}$$ equals effective gross rental income minus operating expenses; the going-in cap rate uses next year's expected $$\\text{NOI},$$ while the terminal cap rate values the resale at the end of an explicit forecast horizon.",
+          "anchor_pdf_pp": 104,
+          "excerpts": [
+            {
+              "pdf_pp": 104,
+              "rec_text_index": 0,
+              "raw_text": "Direct capitalization method",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 104,
+              "rec_text_index": 1,
+              "raw_text": "Assuming the NOl grows at a constant rate indefinitely.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 104,
+              "rec_text_index": 3,
+              "raw_text": "Cap rate = r - g",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 102,
+              "rec_text_index": 41,
+              "raw_text": "NOI = Effective GRI  Operating expenses",
+              "category": "formula"
+            }
+          ]
+        },
+        {
+          "topic_label": "Real-estate appraisal aggregation (NCREIF-style indexes)",
+          "note": "Appraisal-based indexes (e.g., NCREIF) aggregate professionally appraised values; they capture market direction but understate volatility because appraisals lag transactions. Drawbacks include appraisal lag, downward-biased volatility, understated correlations with other asset classes, and overstated Sharpe ratios — transaction-based and repeat-sales indexes (e.g., hedonic) reduce smoothing.",
+          "anchor_pdf_pp": 105,
+          "excerpts": [
+            {
+              "pdf_pp": 105,
+              "rec_text_index": 0,
+              "raw_text": "The combination of professionally appraised values.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 105,
+              "rec_text_index": 8,
+              "raw_text": "Appraisal lags",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 105,
+              "rec_text_index": 22,
+              "raw_text": "Transaction-based indexes",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 105,
+              "rec_text_index": 28,
+              "raw_text": "Hedonic indexes: use independent regression variables",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "NAVPS valuation for REITs / REOCs",
+          "note": "Net Asset Value per Share starts from estimated cash $$\\text{NOI}$$ (stripping straight-line rent and depreciation), capitalises at an assumed cap rate to produce the value of operating real estate, then adds non-real-estate tangible assets and subtracts debt and other liabilities, excluding goodwill, deferred tax assets, and deferred tax liabilities. Dividing by shares outstanding yields $$\\text{NAVPS}.$$",
+          "anchor_pdf_pp": 106,
+          "excerpts": [
+            {
+              "pdf_pp": 106,
+              "rec_text_index": 0,
+              "raw_text": "Steps in NAVPS approach",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 106,
+              "rec_text_index": 21,
+              "raw_text": "Estimated cash NOl( straight lining  depreciation)",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 106,
+              "rec_text_index": 23,
+              "raw_text": "= Estimated value of operating real estate",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 106,
+              "rec_text_index": 27,
+              "raw_text": "= Net asset value",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        104
+      ]
+    },
+    {
+      "ledger_position": 15,
+      "chapter_title": "Alternative Investments — hedge-fund regulatory overview, accredited-investor income/net-worth gates, short-selling limits in extreme markets, soft-catalyst event-driven approach, convertible-arbitrage strategy (CB = bond + call decomposition), global macro, VIX volatility futures, life-settlement contracts, fund-of-funds benefits",
+      "pdf_pp": "107-113",
+      "intended_subcorpus": "12_alternative_investments",
+      "topics": [
+        {
+          "topic_label": "Hedge-fund regulatory and structural overview",
+          "note": "Hedge funds typically restrict access to accredited investors (income or net-worth gates) and impose lock-up periods, liquidity gates, and exit windows to protect against forced selling. Regulatory oversight is far lighter than for mutual funds, except for liquid-alts vehicles (daily-redeemable ETFs and closed-end funds), which face mutual-fund-style rules and cannot charge incentive fees.",
+          "anchor_pdf_pp": 107,
+          "excerpts": [
+            {
+              "pdf_pp": 107,
+              "rec_text_index": 0,
+              "raw_text": "Legal/regulatory overview",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 107,
+              "rec_text_index": 1,
+              "raw_text": "Limit access to hedge funds from investors with a minimum",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 107,
+              "rec_text_index": 2,
+              "raw_text": "income or net-worth requirement.i",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 107,
+              "rec_text_index": 16,
+              "raw_text": "Hedge fund liquidity constraints:Lock-up period, Liquidity",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Short-selling limits in extreme markets (uptick rule)",
+          "note": "When a stock falls 10% or more from its previous close, regulators impose an uptick rule that allows new short-sale orders to execute only at a price higher than the current best bid. The intent is to prevent runaway downward pressure in dislocated markets, and activist short-sellers must operate within these constraints.",
+          "anchor_pdf_pp": 108,
+          "excerpts": [
+            {
+              "pdf_pp": 108,
+              "rec_text_index": 0,
+              "raw_text": "Limits could be placed on short selling during extreme",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 108,
+              "rec_text_index": 2,
+              "raw_text": "market environments",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 108,
+              "rec_text_index": 5,
+              "raw_text": "Uptick rule: when a stock decline by 10% or more from its",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 108,
+              "rec_text_index": 7,
+              "raw_text": "previous close price, a short sale order should be executed",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Soft-catalyst event-driven strategies",
+          "note": "Soft-catalyst event-driven investments are placed in anticipation of an event (e.g., a merger that has not yet been announced or a restructuring rumour). These are more speculative than hard-catalyst trades, which react to already-announced events where security prices have not yet fully converged; soft-catalyst trades capture larger spreads but carry more uncertainty.",
+          "anchor_pdf_pp": 109,
+          "excerpts": [
+            {
+              "pdf_pp": 109,
+              "rec_text_index": 0,
+              "raw_text": "Soft-catalyst event-driven approach",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 109,
+              "rec_text_index": 2,
+              "raw_text": "Focus on firms that either are in bankruptcy, facing potential",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 109,
+              "rec_text_index": 5,
+              "raw_text": "yet to occur.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 109,
+              "rec_text_index": 7,
+              "raw_text": "Hard-catalyst event-driven approach",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Convertible-bond arbitrage (CB = straight bond + call decomposition)",
+          "note": "A convertible bond decomposes into a straight bond plus a long equity call: out-of-the-money on the call, it trades like a bond; in-the-money, it trades like equity. A classic arbitrage longs the relatively cheap convertible and shorts the relatively rich underlying stock to isolate the embedded option value.",
+          "anchor_pdf_pp": 110,
+          "excerpts": [
+            {
+              "pdf_pp": 110,
+              "rec_text_index": 1,
+              "raw_text": "Convertible bonds can be viewed as a combination of straight",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 110,
+              "rec_text_index": 3,
+              "raw_text": "bond plus a long equity call option.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 110,
+              "rec_text_index": 5,
+              "raw_text": "If the conversion value < convertible bond price, or the",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 110,
+              "rec_text_index": 12,
+              "raw_text": " If the conversion value > convertible bond price, or the",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Global macro strategies",
+          "note": "Global macro managers take directional and relative-value bets across asset classes (equities, fixed income, FX, commodities) driven by fundamental views on macroeconomic regimes, and most use leverage via derivatives. Outcomes are heterogeneous because the strategy spans many instruments and methods; successful execution requires both a correct fundamental view and tactical timing.",
+          "anchor_pdf_pp": 111,
+          "excerpts": [
+            {
+              "pdf_pp": 111,
+              "rec_text_index": 9,
+              "raw_text": "Global macro managers use fundamental and technical",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 111,
+              "rec_text_index": 11,
+              "raw_text": "analysis to value markets and use discretionary and",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 111,
+              "rec_text_index": 35,
+              "raw_text": "Global macro strategies are typically top-down and employ a",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 111,
+              "rec_text_index": 36,
+              "raw_text": "bonds makes them an attractive addition to traditional",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "VIX volatility futures and volatility trading",
+          "note": "VIX index futures are the most liquid pure volatility instruments; long-volatility positions exhibit positive convexity, which is useful for hedging tail risk. Short-volatility positions earn option premium steadily under normal market conditions but bleed in crises; cross-asset volatility trades and time-zone arbitrage are other implementations.",
+          "anchor_pdf_pp": 112,
+          "excerpts": [
+            {
+              "pdf_pp": 112,
+              "rec_text_index": 0,
+              "raw_text": "The most liquid vofatility contracts are short-term ViX index",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 112,
+              "rec_text_index": 3,
+              "raw_text": "futures contracts.",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 112,
+              "rec_text_index": 18,
+              "raw_text": "To extract an outright long volatility view, exchange traded",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 112,
+              "rec_text_index": 46,
+              "raw_text": "Long volatility positioning exhibits positive convexity, which",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Life-settlement contracts",
+          "note": "A life-settlement contract is the purchase of an in-force life-insurance policy from the original insured, paying a price above the insurer's surrender value but below the death benefit. The hedge fund seeks policies where the surrender value is relatively low, premiums are low, and the insured has a relatively short remaining life expectancy; the key inputs are expected policy cash flows and time to mortality.",
+          "anchor_pdf_pp": 112,
+          "excerpts": [
+            {
+              "pdf_pp": 112,
+              "rec_text_index": 1,
+              "raw_text": "Life settlement",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 112,
+              "rec_text_index": 4,
+              "raw_text": "Hedge fund would look for the following policy",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 112,
+              "rec_text_index": 6,
+              "raw_text": "characteristics:",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 112,
+              "rec_text_index": 19,
+              "raw_text": "Two key inputs in the hedge fund manager's analysis are the",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Fund-of-funds (FoF) benefits and drawbacks",
+          "note": "Funds of funds provide diversification across single-manager hedge funds, access to closed funds, better liquidity terms, portfolio-level leverage management, and economies of scale in due-diligence. Drawbacks include a double layer of fees, lack of transparency into the underlying managers, inability to net performance fees across managers, and added principal–agent layers; multi-strategy hedge funds offer faster reallocation and lower fees but less manager diversification.",
+          "anchor_pdf_pp": 113,
+          "excerpts": [
+            {
+              "pdf_pp": 113,
+              "rec_text_index": 0,
+              "raw_text": "Benefits",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 113,
+              "rec_text_index": 3,
+              "raw_text": "Provide diversification across hedge fund strategies",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 113,
+              "rec_text_index": 16,
+              "raw_text": "Drawbacks",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 113,
+              "rec_text_index": 18,
+              "raw_text": "Double layer of fees",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        110
+      ]
+    },
+    {
+      "ledger_position": 16,
+      "chapter_title": "Multifactor Returns — multi-factor regression of asset return on factor returns (R_i = α + β_1·F_1 + ... + β_K·F_K + ε)",
+      "pdf_pp": "114",
+      "intended_subcorpus": "09_portfolio_management_and_asset_pricing",
+      "topics": [
+        {
+          "topic_label": "Multifactor regression of asset return on factor returns",
+          "note": "A multifactor model regresses asset return in period $$t$$ on a constant plus a linear combination of $$K$$ factor returns, $$R_{i,t} = \\alpha + \\sum_{k=1}^{K} \\beta_{i,k} \\cdot F_{k,t} + \\varepsilon_{i,t};$$ each $$\\beta_{i,k}$$ is the asset's exposure to factor $$k.$$ A dummy variable $$D_{t}$$ can multiply additional slopes to capture incremental sensitivity during crisis vs normal periods, and stepwise regression drops correlated factors to fight multicollinearity.",
+          "anchor_pdf_pp": 114,
+          "excerpts": [
+            {
+              "pdf_pp": 114,
+              "rec_text_index": 0,
+              "raw_text": "(Return on Hi)t = α + , 1(actor 1)t + ,2(Factor 2)t + . +",
+              "category": "formula"
+            },
+            {
+              "pdf_pp": 114,
+              "rec_text_index": 3,
+              "raw_text": "(Return on HFi)t is the return of hedge fund i in period t;",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 114,
+              "rec_text_index": 4,
+              "raw_text": "βi, K(Factor K)t is the exposure to risk factor K for hedge",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 114,
+              "rec_text_index": 23,
+              "raw_text": "'Stepwise regression\" steps for building models",
+              "category": "header"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": []
+    },
+    {
+      "ledger_position": 17,
+      "chapter_title": "Ethics — subordinating personal obligations to employer, material non-public information (Ghosh case), pension-fund-trustee advisory ethics",
+      "pdf_pp": "115-117",
+      "intended_subcorpus": "17_cross_cutting",
+      "topics": [
+        {
+          "topic_label": "Subordinating personal obligations to employer (Loyalty)",
+          "note": "Standard IV(A) Loyalty requires members to act for the benefit of their employer and to refrain from independent business activities while still employed that would conflict with or harm the employer. Personal commitments must not interfere with the duty to place the employer's interests above one's own.",
+          "anchor_pdf_pp": 115,
+          "excerpts": [
+            {
+              "pdf_pp": 115,
+              "rec_text_index": 1,
+              "raw_text": "subordinate any personal obligations to their wor",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 115,
+              "rec_text_index": 2,
+              "raw_text": "place the interests of their employer below the intere",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 115,
+              "rec_text_index": 3,
+              "raw_text": "refrain from entering into an independent business while still employed.\"",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 115,
+              "rec_text_index": 58,
+              "raw_text": "(A) Loyalty",
+              "category": "header"
+            }
+          ]
+        },
+        {
+          "topic_label": "Material non-public information (Ghosh fact pattern)",
+          "note": "Standard II(A) Material Nonpublic Information prohibits trading on, or causing others to trade on, information that is both material and not yet publicly disseminated. The Ghosh fact pattern (exploiting a perceived time delay in one market factoring material public disclosures already in another market) illustrates that perceived market inefficiencies based on already-public information do not, by themselves, violate II(A).",
+          "anchor_pdf_pp": 115,
+          "excerpts": [
+            {
+              "pdf_pp": 115,
+              "rec_text_index": 22,
+              "raw_text": "material:ppi",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 115,
+              "rec_text_index": 30,
+              "raw_text": " (A) Material Nonpublic Information",
+              "category": "header"
+            },
+            {
+              "pdf_pp": 116,
+              "rec_text_index": 0,
+              "raw_text": "irkets. Ghosh concludes the price difference is because of tiife delay",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 116,
+              "rec_text_index": 12,
+              "raw_text": "preveived market inefficeny→ok",
+              "category": "prose"
+            }
+          ]
+        },
+        {
+          "topic_label": "Pension-trustee advisory diligence",
+          "note": "Standard V(A) Diligence and Reasonable Basis requires that investment recommendations rest on adequate research and analysis. An advisor recommending a new asset class (e.g., Islamic products) to pension-fund trustees after only cursory research lacks a reasonable basis; suitability assessments and supporting analysis must be commensurate with the recommendation's stakes.",
+          "anchor_pdf_pp": 117,
+          "excerpts": [
+            {
+              "pdf_pp": 117,
+              "rec_text_index": 1,
+              "raw_text": "to advise the firm's pension fund trustees on available investments in the",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 117,
+              "rec_text_index": 3,
+              "raw_text": "market including Islamic products. On the day prior to the meeting, Hussein",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 117,
+              "rec_text_index": 22,
+              "raw_text": "No, it did not comply with the Standard relating to diligence and",
+              "category": "prose"
+            },
+            {
+              "pdf_pp": 117,
+              "rec_text_index": 24,
+              "raw_text": "an howr not Sufficient",
+              "category": "prose"
+            }
+          ]
+        }
+      ],
+      "worked_example_pages": [
+        116
+      ]
+    }
+  ]
+}

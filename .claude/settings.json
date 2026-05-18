@@ -1,0 +1,4 @@
+{
+  "_comment": "Project-level Claude Code settings. The previous UserPromptSubmit hook (scripts/kb/route_query.py) was wired to the pre-canonical kebab-case layout and is now archived under .archive/pre-canonical-scaffolding-20260503/scripts/. A canonical replacement that consults the topic-numbered subcorpora and _corpus_planning/05_source_matrix.md is planned as cross-vertical infrastructure in the v2 continuation plan (plans/cfa-quick-read-kb-plan-v2.md). Until then, the hook is disabled — agents reach the knowledge base via .claude/skills/ routers.",
+  "hooks": {}
+}

@@ -1,0 +1,385 @@
+<!-- CHAPTER_OVERVIEW_MAP_V1
+{
+  "schema_version": 1,
+  "subcorpus": "08_convertible_bonds",
+  "chapters": [
+    {"n": 1, "title": "Structure and Mechanics", "cards": [
+      "cb-bond-anatomy-and-cashflows",
+      "cb-conversion-feature-mechanics",
+      "cb-call-and-put-protection",
+      "cb-mandatory-vs-optional-conversion",
+      "cb-mandatory-and-exotic-structures",
+      "cb-issuer-motives",
+      "cb-investor-clientele"
+    ]},
+    {"n": 2, "title": "Valuation Models", "cards": [
+      "cb-parity-and-conversion-value",
+      "cb-bond-floor-investment-value",
+      "cb-conversion-premium",
+      "cb-payoff-decomposition-bond-plus-call",
+      "cb-binomial-tree-valuation",
+      "cb-pde-and-free-boundary",
+      "cb-monte-carlo-pricing"
+    ]},
+    {"n": 3, "title": "Credit Component", "cards": [
+      "cb-credit-spread-machinery",
+      "cb-default-and-recovery",
+      "cb-credit-vs-equity-decomposition",
+      "cb-greeks-delta-gamma-vega",
+      "cb-bond-floor-investment-value"
+    ]},
+    {"n": 4, "title": "Equity Component", "cards": [
+      "cb-greeks-delta-gamma-vega",
+      "cb-volatility-surface",
+      "cb-credit-vs-equity-decomposition"
+    ]},
+    {"n": 5, "title": "Arbitrage Strategies", "cards": [
+      "cb-arbitrage-strategy",
+      "cb-relative-value-screens",
+      "cb-greeks-delta-gamma-vega",
+      "cb-bond-floor-investment-value"
+    ]},
+    {"n": 6, "title": "Chinese-Market Practice", "cards": [
+      "cb-china-trading-mechanics",
+      "cb-china-call-redemption-rules",
+      "cb-china-downward-conversion"
+    ]}
+  ],
+  "preface_cards": ["cb-bond-anatomy-and-cashflows"],
+  "closing_cards": ["cb-bond-anatomy-and-cashflows"],
+  "out_of_scope": [
+    {"section": "6.4", "title": "Onshore Distressed-CB Practice", "rationale": "covered obliquely under stressed credit; out-of-scope for this volume"}
+  ],
+  "allow_duplicate_card_coverage": true
+}
+-->
+
+# Subcorpus 08 — Chapter Overviews (Volume Backing Index)
+
+This auxiliary file provides chapter-level backing index entries for the
+convertible-bond volume draft at `volumes/cb-volume-draft.md`. Each chapter
+overview below enumerates the chapter's cards with their primary anchor
+sources, so a chapter-lead paragraph in the volume that previews multiple
+cards can cite this file via
+`[Backing card](_chapter_overviews.md#chapter-N-overview)` and transitively
+inherit the per-card source markers in the corresponding section body.
+
+The file is auxiliary (filename starts with `_`) and is not a deliverable
+card; the card linter skips it. The volume citation checker accepts
+anchored backing-card links to it because each chapter section below
+carries inline source citations in its body.
+
+The machine-readable explicit chapter→card mapping at the top of this
+file (the `CHAPTER_OVERVIEW_MAP_V1` HTML comment block) is the canonical
+source of truth for which cards belong to which chapter. Because the CB
+volume's chapters are topically organized rather than dependency-ordered,
+some cards (`cb-greeks-delta-gamma-vega`, `cb-bond-floor-investment-value`,
+`cb-credit-vs-equity-decomposition`, `cb-bond-anatomy-and-cashflows`)
+appear in multiple chapter overviews — the explicit map's
+`allow_duplicate_card_coverage: true` flag permits this many-to-many
+coverage, which the planned `TRANS-002-EXPLICIT-MAP` linter diagnostic
+will validate. The FRA-pattern `TRANS-001` diagnostic (which assumes 1:1
+H3→card mapping derived from dependency-order slicing) does not apply
+here.
+
+## Chapter 1 Overview
+
+The Structure-and-Mechanics chapter develops the structural primitives
+of a convertible bond as a hybrid bond-plus-option instrument: its
+anatomy as a coupon-paying claim with an embedded option, the mechanics
+of the embedded conversion right, the issuer's call protection and the
+holder's put protection that bracket the issuer–holder game, the
+special-case mandatory and exotic structures that flip option
+ownership, and finally the two-sided "why issue / who holds" questions
+that frame the market.
+
+The bond-anatomy material defines the convertible's cash-flow ladder —
+face value, coupon stream, maturity, conversion ratio q, conversion
+price K_c = F / q — and the prospectus fields a holder reads first to
+understand what is owned. **Source:** DeSpiegeleer et al. (2014) §2.1-§2.2
+pp.21-30; Calamos (2003) §1 pp.3-12.
+
+The conversion-feature-mechanics material develops the embedded
+American-call structure: the rational-conversion threshold q · S > V,
+the dilution mathematics that distinguishes a CB exercise from a vanilla
+listed-call exercise, and the continuation-value early-exercise rule
+that governs when a rational holder converts before maturity.
+**Source:** Hull §10.11 pp.241-242; DeSpiegeleer et al. (2014) §2.3
+pp.30-44.
+
+The call-and-put-protection material catalogs the issuer-side hard and
+soft call provisions, the holder-side put options, the parity-based
+trigger mechanics that condition exercisability on stock-price history,
+and the screw-clause forced-conversion mechanism that lets the issuer
+collapse the embedded option by calling and forcing holders to elect
+between conversion and redemption. **Source:** DeSpiegeleer et al. (2014)
+§2.5 pp.50-65; Calamos (2003) §5 pp.95-130.
+
+The mandatory-vs-optional-conversion material distinguishes
+optional-conversion holder-owned American calls from mandatory PEPS/DECS
+family contracts where option ownership flips to the issuer and the
+maturity payoff turns concave within the price band [L, U] that defines
+the variable conversion ratio. **Source:** DeSpiegeleer et al. (2014)
+§4.1-§4.2 pp.110-130; Calamos (2003) §6 pp.180-220.
+
+The mandatory-and-exotic-structures material extends the structural
+taxonomy beyond PEPS/DECS to the ACES/ELKS variants, the
+contingent-capital CoCo family with regulatory capital triggers, the
+refix/reset features that periodically reprice the conversion strike,
+and the cap-and-floor exotic decompositions that introduce additional
+embedded option positions. **Source:** DeSpiegeleer et al. (2014)
+§4.1-§4.6 pp.110-200; Zubulake §2-§3 pp.50-150.
+
+The issuer-motives material develops the four canonical reasons firms
+issue convertible debt: the coupon savings versus straight debt, the
+delayed-equity issuance at a premium to spot, the Stein-style asymmetric-
+information signaling for growth-issuer contexts, and the distressed-
+funding access for issuers locked out of vanilla debt markets.
+**Source:** Calamos (2003) §10 pp.220-245; DeSpiegeleer et al. (2014)
+§2.1 pp.20-30.
+
+The investor-clientele material segments the secondary-market holders
+into arbitrage funds, dedicated CB long-only funds, real-money buy-and-
+hold accounts, and retail investors; it then introduces the clientele-
+flow imbalance term and the price elasticity that drives short-horizon
+mispricings when one clientele unwinds. **Source:** Calamos (2003) §10
+pp.220-245; Philips (1997) §2-§3 pp.50-130.
+
+## Chapter 2 Overview
+
+The Valuation-Models chapter develops the valuation lower bounds (the
+parity equity-floor and the credit-risky bond floor), the conversion-
+premium gap between the convertible's price and its higher lower bound,
+the special-case bond-plus-call decomposition identity that closes-form
+the European non-default case, and the three production pricing engines
+that handle the general case — the credit-augmented binomial tree, the
+PDE with three free boundaries, and the Longstaff-Schwartz Monte Carlo.
+
+The parity-and-conversion-value material defines parity
+P(t) = q · S(t) as the equity-side lower bound on the convertible's
+value V(t), with ratio asymptotics in the deep-out-of-the-money,
+at-the-money, and deep-in-the-money regimes; the parity floor is the
+"if-converted-now" valuation that anchors the equity leg. **Source:**
+DeSpiegeleer et al. (2014) §2.3 pp.32-50; Calamos (2003) §4 pp.40-65.
+
+The bond-floor-investment-value material defines B(t) as the credit-
+risky straight-bond present value — the discount-the-surviving-cash-
+flows-plus-discount-the-recovery lower bound — and identifies the
+double-signed gamma that emerges in stressed regimes when the
+underlying stock drops and credit spreads widen together, eroding both
+the equity floor and the bond floor at once. **Source:** DeSpiegeleer
+et al. (2014) §2.4 pp.40-58; Lando (2004) §3 pp.60-90.
+
+The conversion-premium material defines the gap V(t) − q · S(t) as the
+embedded-call time value plus the bond-floor cushion, with regime-
+asymptotic compression toward zero in the deep-equity limit (where the
+bond floor is irrelevant) and toward the bond-floor-minus-parity
+distance in the deep-bond limit (where the embedded call has minimal
+intrinsic). **Source:** Calamos (2003) §4 pp.50-80; DeSpiegeleer et al.
+(2014) §3.1 pp.55-65.
+
+The payoff-decomposition-bond-plus-call material derives the special-
+case identity V = B + q · c(S, K_c, σ, r, δ, τ) valid for European,
+non-default, non-callable convertibles, and labels the four failure
+modes that break it: American early exercise, credit risk, issuer call
+provisions, and dividend-modified replication; the identity is
+pedagogically central even when it does not literally hold.
+**Source:** Hull §10.11 pp.241-242; Hull §27.4 pp.650-653.
+
+The binomial-tree-valuation material extends a CRR tree with a default
+branch and a recovery-payoff R · F node, performs backward induction
+with the American-conversion / issuer-call / holder-put boundaries
+layered into the continuation value, and resolves the
+continuation-value-versus-exercise circularity that defeats naive
+recursion. **Source:** Hull §27.4 pp.650-653; DeSpiegeleer et al. (2014)
+§3.6 pp.95-110.
+
+The PDE-and-free-boundary material derives the credit-augmented Black-
+Scholes-Merton partial differential equation, identifies the three
+free boundaries (the conversion boundary S*_conv(t), the issuer-call
+boundary S*_call(t), the holder-put boundary S*_put(t)), and states
+the smooth-pasting condition at the optimal conversion boundary that
+closes the variational inequality. **Source:** DeSpiegeleer et al.
+(2014) §3.6-§3.8 pp.95-145; Hull §27.4 pp.650-653.
+
+The monte-carlo-pricing material develops the Longstaff-Schwartz
+regression-on-paths algorithm that approximates the American-conversion
+early-exercise decision via regression of continuation value on path
+basis functions, the soft-call trailing-window handling that requires
+path memory, and the default-event Bernoulli draw per path that
+implements the reduced-form intensity. **Source:** Glasserman (2003)
+§8 pp.300-450; DeSpiegeleer et al. (2014) §3.6 pp.95-145.
+
+## Chapter 3 Overview
+
+The Credit-Component chapter develops the credit machinery a
+convertible inherits from being subordinated debt: the hazard-rate /
+credit-spread translation that lets practitioners move between
+intensity-model and yield-model inputs, the structural-versus-
+reduced-form choice of default model, the practitioner credit-vs-equity
+decomposition that quotes a CB's allocation between the two legs, and
+the credit-side Greeks that drive P&L in stressed regimes.
+
+The credit-spread-machinery material defines the risk-neutral hazard
+rate h(t), develops the credit-triangle approximation s ≈ h · (1 − R)
+that connects the credit spread to the hazard intensity, and
+introduces the equity-coupled doubly-stochastic intensity used in
+production CB pricers to capture the empirical co-movement of stock
+drops and spread widening. **Source:** Lando (2004) §3-§5 pp.60-130;
+DeSpiegeleer et al. (2014) §3.2-§3.4 pp.95-130.
+
+The default-and-recovery material contrasts the structural Merton-
+style models (default endogenous to a firm-value process) with the
+reduced-form intensity models (default exogenous via a Poisson trigger),
+catalogs the three recovery conventions — Recovery-of-Face-Value (RFV),
+Recovery-of-Market-Value (RMV), Recovery-of-Treasury (RTV) — and notes
+the practitioner senior-unsecured recovery convention near one third of
+face value that anchors the bond-floor calculation when no name-specific
+recovery quote exists. **Source:** Lando (2004) §6-§9 pp.100-200;
+DeSpiegeleer et al. (2014) §3.3-§3.4 pp.95-130.
+
+The credit-vs-equity-decomposition material introduces the practitioner-
+quoted credit_pct and equity_pct ratios that allocate a CB's price
+between the bond-floor leg and the embedded-call leg, and characterizes
+the regime-asymptotic limits these ratios approach in deep-bond
+(equity_pct → 0) and deep-equity (credit_pct → 0) regimes.
+**Source:** Calamos (2003) §7 pp.130-170; DeSpiegeleer et al. (2014)
+§3.2 pp.65-78.
+
+The Greeks material (introduced here from the credit-side perspective)
+defines the convertible-specific Δ, Γ, ν, ρ, Θ, ε, ψ sensitivities and
+develops the double-signed gamma that appears in stressed-credit
+regimes where equity and credit move together, producing a gamma that
+flips sign at the credit-stress boundary and confounds vanilla-option
+hedging intuition. **Source:** DeSpiegeleer et al. (2014) §2.3 pp.40-58;
+Calamos (2003) §8 pp.250-300.
+
+The bond-floor-investment-value material (revisited from the credit-
+side perspective) develops how the credit-risky straight-bond floor
+B(t) erodes in stressed regimes: as hazard intensity rises, the
+discounted survival probability falls and the recovery-weighted
+discount factor on the recovery payoff also moves, so the floor
+co-moves with the spread; the double-signed gamma diagnosed under the
+Greeks material is the empirical signature of this co-movement at the
+bond-floor level. **Source:** DeSpiegeleer et al. (2014) §2.4 pp.40-58;
+Lando (2004) §3 pp.60-90.
+
+## Chapter 4 Overview
+
+The Equity-Component chapter develops the equity-side machinery — the
+option Greeks viewed from the convertible's perspective with vega and
+theta dominant, the implied-volatility surface that prices the embedded
+American call across the convertible's strike-and-maturity profile, and
+the credit-vs-equity allocation viewed from the equity asymptote where
+the bond-floor cushion becomes irrelevant.
+
+The Greeks material (revisited from the equity-side perspective)
+emphasizes vega and theta — the volatility-input sensitivity and the
+time decay — which dominate convertible-arbitrage P&L in the
+deep-equity regime where the bond-floor cushion is thin and the
+embedded call's time value is the principal source of return.
+**Source:** DeSpiegeleer et al. (2014) §2.3 pp.40-58; Calamos (2003) §8
+pp.250-300.
+
+The volatility-surface material develops the implied-vol surface
+σ(K, T), the smile/skew/term-structure features that single-vol Black-
+Scholes cannot reproduce, the practitioner choice of input vol for the
+American embedded call (typically the at-the-money implied vol for the
+convertible's maturity), and the smile-aware decomposition that
+respects the convertible's strike-and-maturity profile rather than
+collapsing to a single vol input. **Source:** Hull §20 pp.450-510;
+DeSpiegeleer et al. (2014) §3.7-§3.9 pp.130-180.
+
+The credit-vs-equity-decomposition material (revisited from the
+equity-side perspective) tracks the equity_pct ratio's approach to
+100% as parity diverges from the call strike, the regime where the
+bond-floor cushion becomes negligible and the convertible behaves
+asymptotically like a long-call-on-equity position. **Source:**
+Calamos (2003) §7 pp.130-170; DeSpiegeleer et al. (2014) §3.2
+pp.65-78.
+
+## Chapter 5 Overview
+
+The Arbitrage-Strategies chapter develops the convertible-arbitrage
+playbook from its Thorp-Kassouf 1967 origins to the modern delta-
+hedged structure: the long-CB plus short-Δ_S underlying-stock position,
+the gamma-scalping P&L generated by rebalancing through realized vol,
+the multi-leg P&L attribution across delta / gamma / vega / theta /
+borrow legs, and the relative-value screens that rank candidate names
+across an issuer universe for portfolio construction.
+
+The arbitrage-strategy material develops the long-CB plus short-Δ_S
+shares structure, the gamma-scalp P&L from rebalancing the equity hedge
+through realized stock moves (which generates positive P&L from
+realized volatility when long gamma), the vega and theta legs that
+respond to implied-vol changes and time decay, and the borrow-cost
+attribution that subtracts the equity-hedge financing from the gross
+return. **Source:** Thorp+Kassouf (1967) §3-§5 pp.50-130; Calamos
+(2003) §1 pp.3-30.
+
+The relative-value-screens material catalogs the practitioner ranking
+screens used to identify cheap convertibles across a peer universe —
+the adjusted conversion premium, the credit/equity allocation ratio,
+the implied-versus-realized vol gap, and the parity-spread — plus the
+peer-group z-score normalization that drives the names-list output of
+a daily screen. **Source:** Calamos (2003) §7-§11 pp.130-300;
+DeSpiegeleer et al. (2014) §3.2-§3.4 pp.65-110.
+
+The Greeks material (revisited from the arbitrage perspective) maps
+each Greek directly to a P&L leg in the daily attribution: Δ to the
+underlying-stock drift not captured by the hedge, Γ to the realized-
+vol scalping P&L, ν to the implied-vol level changes, Θ to the time
+decay of the embedded call, and ρ/ε/ψ to the rates / dividend /
+borrow-cost sensitivities that close the attribution. **Source:**
+DeSpiegeleer et al. (2014) §2.3 pp.40-58; Calamos (2003) §8 pp.250-300.
+
+The cb-bond-floor-investment-value material is invoked from the
+arbitrage perspective in the credit-stress-hedging context: when the
+stock falls toward distressed regimes, the convertible's bond floor
+`B(t)` dominates the value and the delta-hedge shrinks, leaving the
+position exposed to credit-spread widening that erodes the floor
+itself. The arbitrageur sizes single-name CDS or a short straight-bond
+leg against this residual `B(t)` exposure, converting the long-CB plus
+short-Δ_S structure into a credit-neutralized convertible-arbitrage
+position. **Source:** DeSpiegeleer et al. (2014) §2 pp.40-58; Calamos
+(2003) §2-§3 pp.30-50.
+
+## Chapter 6 Overview
+
+The Chinese-Market-Practice chapter develops the China-onshore
+(可转债) convertible market's distinctive mechanics, which diverge
+from US-market norms in face/lot conventions and settlement, in the
+strong-call (强赎) parity-trigger rule that lets issuers force
+conversion mid-life, and in the issuer downward-conversion (下修)
+strike-lowering mechanism that prevents forced put. Section 6.4 on
+onshore distressed-CB practice is declared out-of-scope for this
+volume in the explicit map's `out_of_scope` array; the conceptual
+underpinning is covered obliquely under the stressed-credit material
+in Chapter 3.
+
+The china-trading-mechanics material describes the Shanghai and
+Shenzhen onshore exchanges' face/lot trading conventions (one lot is
+ten bonds quoted at face), T+0 settlement (intraday round-tripping is
+permitted), the intraday-suspension price-limit rules that halt
+trading on extreme moves, and the short-stock-borrow gating that
+distinguishes the onshore venue from US-market arbitrage norms.
+**Source:** 安道全 (2014) §1-§3 pp.20-100; Zubulake §3 pp.50-90.
+
+The china-call-redemption-rules material details the China strong-call
+(强赎) `15-of-30` parity-trigger rule that lets the issuer call when
+the underlying trades above 130% of the conversion strike on 15 of any
+30 consecutive trading days, the screw-clause forced-conversion
+mechanism the call triggers, the call-date announcement window and
+its market impact, and the post-trigger liquidity dynamics that
+compress the bid-ask spread as conversion certainty rises.
+**Source:** 安道全 (2014) §3-§5 pp.80-150; Calamos (2003) §5
+pp.95-130.
+
+The china-downward-conversion material describes the issuer-board
+(下修) strike-lowering proposal mechanism, the two-thirds shareholder-
+vote requirement that approves the new strike, the recent-price floor
+that constrains how far the new strike can drop, and the dilution-
+versus-cash tradeoff that drives the issuer's decision to propose
+downward conversion (typically to prevent a holder-put exercise that
+would force a large cash outflow). **Source:** 安道全 (2014) §5-§7
+pp.100-200; Koziol (2004) §2-§3 pp.50-100.

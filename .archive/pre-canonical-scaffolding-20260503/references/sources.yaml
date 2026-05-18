@@ -1,0 +1,280 @@
+# Stable source catalog for the local CFA and finance corpus.
+# Cards should cite source_id values; filesystem paths live here.
+
+sources:
+  - source_id: cfa_l1_2022
+    title: CFA Program Curriculum 2022 Level I, Volumes 1-6
+    type: pdf
+    topic: cfa-curriculum
+    role: Core curriculum source for Level I concepts and CFA framing.
+    path: CFA_Program_Curriculum/CFA_2022_Level_I_Volumes_1-6.pdf
+    pages: 4353
+
+  - source_id: cfa_l2_2023
+    title: CFA Program Curriculum 2023 Level II, Volumes 1-6
+    type: pdf
+    topic: cfa-curriculum
+    role: Core curriculum source for Level II analysis, valuation, and case-style application.
+    path: CFA_Program_Curriculum/CFA_2023_Level_II_Volumes_1-6.pdf
+    pages: 3369
+
+  - source_id: cfa_l3_2022
+    title: CFA Program Curriculum 2022 Level III, Volumes 1-6
+    type: pdf
+    topic: cfa-curriculum
+    role: Core curriculum source for Level III portfolio construction, wealth planning, and essay-style synthesis.
+    path: CFA_Program_Curriculum/CFA_2022_Level_III_Volumes_1-6.pdf
+    pages: 3863
+
+  - source_id: mascolell_micro_theory_1995
+    title: Microeconomic Theory
+    authors: Mas-Colell, Whinston, Green
+    type: pdf
+    topic: economics
+    role: Formal microeconomic foundations, general equilibrium, uncertainty, and game theory.
+    path: 02_Economics/MasColell_Whinston_Green_1995_Microeconomic_Theory.pdf
+    pages: 1001
+
+  - source_id: romer_macro_5e
+    title: Advanced Macroeconomics, 5th ed.
+    authors: Romer
+    type: pdf
+    topic: economics
+    role: Macro growth, monetary policy, fiscal policy, and open-economy foundations.
+    path: 02_Economics/Romer_Advanced_Macroeconomics_5ed.pdf
+    pages: 801
+
+  - source_id: cochrane_fiscal_theory_price_level
+    title: The Fiscal Theory of the Price Level
+    authors: Cochrane
+    type: pdf
+    topic: economics
+    role: Advanced macro-finance bridge for inflation, government debt, and discounting.
+    path: 02_Economics/Cochrane_Fiscal_Theory_of_the_Price_Level.pdf
+    pages: 585
+
+  - source_id: hart_mascolell_regret_matching
+    title: Simple Adaptive Strategies, Regret Matching
+    authors: Hart, Mas-Colell
+    type: pdf
+    topic: economics
+    role: Game-theoretic learning and adaptive behavior reference.
+    path: 02_Economics/Hart_MasColell_Simple_Adaptive_Strategies_Regret_Matching.pdf
+    pages: 335
+
+  - source_id: mascolell_general_equilibrium_game_theory
+    title: General Equilibrium and Game Theory
+    authors: Mas-Colell
+    type: pdf
+    topic: economics
+    role: Advanced equilibrium and strategic-interaction supplement.
+    path: 02_Economics/MasColell_General_Equilibrium_and_Game_Theory.pdf
+    pages: 254
+
+  - source_id: penman_fsa_security_valuation_5e
+    title: Financial Statement Analysis and Security Valuation, 5th ed.
+    authors: Penman
+    type: pdf
+    topic: financial-reporting-analysis
+    role: Primary source for accounting analysis, residual income, accrual quality, and valuation integration.
+    path: 03_Financial_Reporting_Analysis/Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf
+    pages: 769
+
+  - source_id: damodaran_investment_valuation_4e
+    title: Investment Valuation, 4th ed.
+    authors: Damodaran
+    type: pdf
+    topic: equity
+    role: Primary source for DCF, multiples, terminal value, cost of capital, and valuation problem framing.
+    path: 05_Equity/Damodaran_Investment_Valuation_4ed.pdf
+    pages: 1356
+
+  - source_id: brigo_mercurio_interest_rate_models
+    title: Interest Rate Models - Theory and Practice
+    authors: Brigo, Mercurio
+    type: pdf
+    topic: fixed-income-credit
+    role: Primary source for short-rate, HJM/LMM, calibration, and rates derivatives modeling.
+    path: 06_Fixed_Income_and_Credit/Brigo_Mercurio_Interest_Rate_Models_Theory_and_Practice.pdf
+    pages: 1014
+
+  - source_id: crepey_bielecki_brigo_counterparty_risk
+    title: Counterparty Risk and Funding
+    authors: Crepey, Bielecki, Brigo
+    type: pdf
+    topic: fixed-income-credit
+    role: Counterparty credit risk, collateral, funding, CVA/DVA/FVA, and XVA source.
+    path: 06_Fixed_Income_and_Credit/Crepey_Bielecki_Brigo_Counterparty_Risk_and_Funding.pdf
+    pages: 380
+
+  - source_id: lando_credit_risk_modeling
+    title: Credit Risk Modeling - Theory and Applications
+    authors: Lando
+    type: pdf
+    topic: fixed-income-credit
+    role: Reduced-form credit risk, default intensities, ratings transitions, and credit derivatives.
+    path: Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf
+    pages: 329
+
+  - source_id: hull_options_futures_derivatives
+    title: Options, Futures, and Other Derivatives
+    authors: Hull
+    type: pdf
+    topic: derivatives
+    role: Primary derivatives textbook for forwards, futures, options, swaps, Greeks, binomial trees, and Black-Scholes.
+    path: Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf
+    pages: 880
+
+  - source_id: glasserman_monte_carlo_financial_engineering
+    title: Monte Carlo Methods in Financial Engineering
+    authors: Glasserman
+    type: pdf
+    topic: derivatives
+    role: Simulation, variance reduction, Greeks, American options, and risk estimation.
+    path: Convertible_Bonds/classic_pricing_books_english/Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf
+    pages: 610
+
+  - source_id: cochrane_asset_pricing_2005
+    title: Asset Pricing, Revised Edition
+    authors: Cochrane
+    type: pdf
+    topic: portfolio-management
+    role: Stochastic discount factor, factor pricing, consumption CAPM, term structure, and empirical asset pricing.
+    path: 09_Portfolio_Management_and_Asset_Pricing/Cochrane_2005_Asset_Pricing_Revised.pdf
+    pages: 553
+
+  - source_id: pedersen_efficiently_inefficient
+    title: Efficiently Inefficient
+    authors: Pedersen
+    type: pdf
+    topic: portfolio-management
+    role: Active management, delegated portfolio management, limits to arbitrage, and real-world trading frictions.
+    path: 09_Portfolio_Management_and_Asset_Pricing/Pedersen_2015_Efficiently_Inefficient.pdf
+    pages: 369
+
+  - source_id: mcneil_frey_embrechts_qrm
+    title: Quantitative Risk Management
+    authors: McNeil, Frey, Embrechts
+    type: pdf
+    topic: risk-management
+    role: Market, credit, operational, and extreme-value risk; VaR and expected shortfall.
+    path: 11_Risk_Management/McNeil_Frey_Embrechts_Quantitative_Risk_Management.pdf
+    pages: 721
+
+  - source_id: shleifer_inefficient_markets
+    title: Inefficient Markets
+    authors: Shleifer
+    type: pdf
+    topic: behavioral-finance
+    role: Behavioral finance, arbitrage limits, investor sentiment, and market inefficiency.
+    path: 10_Behavioral_Finance/Shleifer_2000_Inefficient_Markets.pdf
+    pages: 225
+
+  - source_id: gennaioli_shleifer_crisis_beliefs
+    title: A Crisis of Beliefs
+    authors: Gennaioli, Shleifer
+    type: pdf
+    topic: behavioral-finance
+    role: Belief formation, financial crises, extrapolation, and neglected risk.
+    path: 10_Behavioral_Finance/Gennaioli_Shleifer_A_Crisis_of_Beliefs.pdf
+    pages: 265
+
+  - source_id: calamos_convertible_arbitrage
+    title: Convertible Arbitrage
+    authors: Calamos
+    type: pdf
+    topic: convertible-bonds
+    role: Convertible arbitrage strategy, Greeks, hedging, credit, and issuer/investor perspective.
+    path: Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf
+    pages: 307
+
+  - source_id: despiegeler_hybrid_securities
+    title: The Handbook of Hybrid Securities
+    authors: De Spiegeleer, Schoutens, Van Hulle
+    type: pdf
+    topic: convertible-bonds
+    role: Convertibles, hybrids, valuation, credit-equity interaction, and structured features.
+    path: Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf
+    pages: 410
+
+  - source_id: maitland_convertible_securities_2022
+    title: Convertible Securities
+    authors: Maitland, Nelson, Partlow
+    type: epub
+    topic: convertible-bonds
+    role: Modern convertible securities market structure and investment practice.
+    path: Convertible_Bonds/classic_books_CB_english/Maitland_Nelson_Partlow_2022_Convertible_Securities.epub
+
+  - source_id: philips_convertible_bond_markets
+    title: Convertible Bond Markets
+    authors: Philips
+    type: pdf
+    topic: convertible-bonds
+    role: Market practice, issuance, convertible analysis, and global convertibles.
+    path: Convertible_Bonds/classic_books_CB_english/Philips_1997_Convertible_Bond_Markets.pdf
+    pages: 159
+
+  - source_id: thorp_kassouf_beat_market
+    title: Beat the Market
+    authors: Thorp, Kassouf
+    type: pdf
+    topic: convertible-bonds
+    role: Historical origin of convertible hedging and option-arbitrage thinking.
+    path: Convertible_Bonds/classic_books_CB_english/Thorp_Kassouf_1967_Beat_the_Market.pdf
+    pages: 229
+
+  - source_id: zubulake_convertible_securities_worldwide
+    title: Complete Guide to Convertible Securities Worldwide
+    authors: Zubulake
+    type: pdf
+    topic: convertible-bonds
+    role: Global convertible terms, market conventions, and security features.
+    path: Convertible_Bonds/classic_books_CB_english/Zubulake_Complete_Guide_to_Convertible_Securities_Worldwide.pdf
+    pages: 328
+
+  - source_id: koziol_convertible_bonds_strategic_investors
+    title: Valuation of Convertible Bonds When Investors Act Strategically
+    authors: Koziol
+    type: pdf
+    topic: convertible-bonds
+    role: Academic convertible valuation with strategic exercise and call behavior.
+    path: Convertible_Bonds/classic_pricing_books_english/Koziol_2004_Valuation_of_Convertible_Bonds_Strategic_Investors.pdf
+    pages: 215
+
+  - source_id: andaoquan_china_cb_magic_book_2014
+    title: Convertible Bond Investment Magic Book, 2nd ed.
+    authors: An Daoquan
+    type: pdf
+    topic: convertible-bonds
+    role: China A-share convertible bond market practice, retail strategy, and trading conventions.
+    path: Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf
+    pages: 308
+
+  - source_id: taotao_china_cb_practical_handbook
+    title: Practical Handbook of Convertible Bond Investment
+    authors: Taotao Hai, Youmei, Dingfengbo
+    type: epub
+    topic: convertible-bonds
+    role: China convertible bond rules, process, defensive/offensive strategy, and retail workflow.
+    path: Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.epub
+
+  - source_id: corpus_planning_recommended_books
+    title: Recommended Books Planning Notes
+    type: markdown
+    topic: corpus-planning
+    role: Local planning note for corpus expansion.
+    path: _corpus_planning/02_recommended_books.md
+
+  - source_id: corpus_planning_directory_structure
+    title: Topic-First Directory Structure Proposal
+    type: markdown
+    topic: corpus-planning
+    role: Path-independence invariant and future corpus reorganization plan.
+    path: _corpus_planning/03_directory_structure_proposal.md
+
+  - source_id: corpus_planning_pdf_quality
+    title: PDF Quality Audit
+    type: markdown
+    topic: corpus-planning
+    role: Local procedure for auditing extractable text quality before card seeding.
+    path: _corpus_planning/04_pdf_quality_audit.md

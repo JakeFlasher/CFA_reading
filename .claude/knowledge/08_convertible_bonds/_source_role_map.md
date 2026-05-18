@@ -1,0 +1,88 @@
+# Subcorpus 08 — Source-Role Map
+
+This file maps every authored 08 card to its primary anchor source, its
+supporting anchors, and explicit page spans, plus the per-card
+`CFA Relevance` and `Source Stance` declarations enforced by the per-08
+FM006 branch. The map is reverse-engineered from the 24 already-closed
+`cb-*.md` cards' frontmatter. The finalized admissible 08 stance
+vocabulary is recorded in
+`_corpus_planning/07_subcorpus_08_stance_vocabulary.md`.
+
+## Source-stance vocabulary
+
+The seven allowed values for `Source Stance:` on subcorpus 08 cards
+(inventory-exact; matches the 24 `cb-*.md` cards' actual stance
+distribution plus `supporting-only`) are:
+
+- `primary-calamos` — `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf`.
+- `primary-despiegeleer` — `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf`.
+- `primary-anduquan` — `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf`.
+- `primary-hull` — `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf`.
+- `primary-lando` — `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf`.
+- `primary-glasserman` — `Convertible_Bonds/classic_pricing_books_english/Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf`.
+- `supporting-only` — `Primary raw source:` is any of the six admissible
+  08 primaries above.
+
+Philips, Thorp+Kassouf, and Zubulake are matrix-registered as
+`primary_or_supporting: supporting`; their corresponding `primary-*`
+stance values are NOT admitted (CITE-009 would reject the citation).
+Koziol is matrix-registered as `primary` but no current `cb-*.md` card
+declares it as primary; the inventory-exact rule excludes it. All four
+remain available as quotable `Supporting sources:` entries.
+
+Stance distribution across the 24 closed `cb-*.md` cards:
+
+| Stance | Count | Cards |
+|--------|------:|-------|
+| `primary-calamos` | 6 | `cb-arbitrage-strategy`, `cb-conversion-premium`, `cb-credit-vs-equity-decomposition`, `cb-investor-clientele`, `cb-issuer-motives`, `cb-relative-value-screens` |
+| `primary-despiegeleer` | 9 | `cb-bond-anatomy-and-cashflows`, `cb-bond-floor-investment-value`, `cb-call-and-put-protection`, `cb-conversion-feature-mechanics`, `cb-greeks-delta-gamma-vega`, `cb-mandatory-and-exotic-structures`, `cb-mandatory-vs-optional-conversion`, `cb-parity-and-conversion-value`, `cb-pde-and-free-boundary` |
+| `primary-anduquan` | 3 | `cb-china-call-redemption-rules`, `cb-china-downward-conversion`, `cb-china-trading-mechanics` |
+| `primary-hull` | 3 | `cb-binomial-tree-valuation`, `cb-payoff-decomposition-bond-plus-call`, `cb-volatility-surface` |
+| `primary-lando` | 2 | `cb-credit-spread-machinery`, `cb-default-and-recovery` |
+| `primary-glasserman` | 1 | `cb-monte-carlo-pricing` |
+
+## Per-anchor chapter / page-span index
+
+- **Calamos 2003**: Ch.1-12 anchored via `pp.3-95` (arbitrage foundations), `pp.50-80` (conversion premium), `pp.130-260` (credit/equity decomposition and screens), `pp.220-260` (investor clientele, issuer motives).
+- **DeSpiegeleer 2014**: Ch.1-7 anchored via `pp.21-200` covering bond anatomy, parity, conversion features, call/put protection, Greeks, mandatory/exotic structures, PDE/free-boundary.
+- **Hull**: §10.11 `pp.241-242` (embedded-call view of convertibles), §27.4 `pp.650-653` (convertible tree with credit), §20-21 `pp.450-550` (vol surface).
+- **Lando**: Ch.2-3 `pp.60-200` (hazard-rate + defaultable term structure for CB credit machinery).
+- **Glasserman**: Ch.4-5 + Ch.7 `pp.300-450` (variance reduction + Greeks for CB Monte Carlo).
+- **安道全**: Ch.3-8 `pp.20-200` (Chinese-market mechanics).
+
+## Per-card source-role map (24 rows)
+
+| Card | Stance | CFA Relevance | Primary anchor + span | Supporting anchors + spans | Coverage verdict |
+|------|--------|----------------|------------------------|------------------------------|-------------------|
+| `cb-arbitrage-strategy.md` | primary-calamos | extension | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.3-95 | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.260-300; `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.95-110; `Convertible_Bonds/classic_books_CB_english/Thorp_Kassouf_1967_Beat_the_Market.pdf` pp.50-130 | sufficient |
+| `cb-binomial-tree-valuation.md` | primary-hull | extension | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.241-242 | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653; `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.95-145; `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` pp.60-90 | sufficient |
+| `cb-bond-anatomy-and-cashflows.md` | primary-despiegeleer | core | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.21-30 | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.3-12; `Convertible_Bonds/classic_books_CB_english/Zubulake_Complete_Guide_to_Convertible_Securities_Worldwide.pdf` pp.5-18; `CFA_Program_Curriculum/CFA_2022_Level_I_Volumes_1-6.pdf` Vol.5/pp.42-58 | sufficient |
+| `cb-bond-floor-investment-value.md` | primary-despiegeleer | adjacent | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.40-58 | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.30-50; `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` pp.60-90 | sufficient |
+| `cb-call-and-put-protection.md` | primary-despiegeleer | extension | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.50-78 | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.95-130; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653 | sufficient |
+| `cb-china-call-redemption-rules.md` | primary-anduquan | extension | `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` pp.80-150 | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.95-130; `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.50-78 | sufficient |
+| `cb-china-downward-conversion.md` | primary-anduquan | extension | `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` pp.100-200 | `Convertible_Bonds/classic_pricing_books_english/Koziol_2004_Valuation_of_Convertible_Bonds_Strategic_Investors.pdf` pp.50-100; `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.110-145 | sufficient |
+| `cb-china-trading-mechanics.md` | primary-anduquan | extension | `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` pp.20-100 | `Convertible_Bonds/classic_books_CB_english/Zubulake_Complete_Guide_to_Convertible_Securities_Worldwide.pdf` pp.50-90; `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.95-130 | sufficient |
+| `cb-conversion-feature-mechanics.md` | primary-despiegeleer | adjacent | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.30-44 | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.13-30; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.241-242; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653 | sufficient |
+| `cb-conversion-premium.md` | primary-calamos | adjacent | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.50-80 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.55-80; `Convertible_Bonds/classic_books_CB_english/Philips_1997_Convertible_Bond_Markets.pdf` pp.30-55 | sufficient |
+| `cb-credit-spread-machinery.md` | primary-lando | extension | `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` pp.60-130 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.95-130; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653 | sufficient |
+| `cb-credit-vs-equity-decomposition.md` | primary-calamos | extension | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.130-170 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.65-110; `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` pp.60-90 | sufficient |
+| `cb-default-and-recovery.md` | primary-lando | extension | `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` pp.100-200 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.95-130; `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.130-170 | sufficient |
+| `cb-greeks-delta-gamma-vega.md` | primary-despiegeleer | extension | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.40-58 | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.250-300; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.241-242; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653 | sufficient |
+| `cb-investor-clientele.md` | primary-calamos | extension | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.220-260 | `Convertible_Bonds/classic_books_CB_english/Philips_1997_Convertible_Bond_Markets.pdf` pp.50-130; `Convertible_Bonds/classic_books_CB_english/Zubulake_Complete_Guide_to_Convertible_Securities_Worldwide.pdf` pp.90-150 | sufficient |
+| `cb-issuer-motives.md` | primary-calamos | extension | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.220-260 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.20-30; `Convertible_Bonds/classic_books_CB_english/Philips_1997_Convertible_Bond_Markets.pdf` pp.15-50; `Convertible_Bonds/classic_pricing_books_english/Koziol_2004_Valuation_of_Convertible_Bonds_Strategic_Investors.pdf` pp.20-50 | sufficient |
+| `cb-mandatory-and-exotic-structures.md` | primary-despiegeleer | extension | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.110-200 | `Convertible_Bonds/classic_books_CB_english/Zubulake_Complete_Guide_to_Convertible_Securities_Worldwide.pdf` pp.50-150; `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.180-220; `Convertible_Bonds/classic_books_CB_english/Philips_1997_Convertible_Bond_Markets.pdf` pp.30-100 | sufficient |
+| `cb-mandatory-vs-optional-conversion.md` | primary-despiegeleer | extension | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.110-145 | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.180-220; `Convertible_Bonds/classic_books_CB_english/Zubulake_Complete_Guide_to_Convertible_Securities_Worldwide.pdf` pp.50-90 | sufficient |
+| `cb-monte-carlo-pricing.md` | primary-glasserman | extension | `Convertible_Bonds/classic_pricing_books_english/Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf` pp.300-450 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.95-145; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653 | sufficient |
+| `cb-parity-and-conversion-value.md` | primary-despiegeleer | adjacent | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.32-50 | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.40-65; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.241-242; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653 | sufficient |
+| `cb-payoff-decomposition-bond-plus-call.md` | primary-hull | extension | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.241-242 | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653; `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.65-110; `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.80-120 | sufficient |
+| `cb-pde-and-free-boundary.md` | primary-despiegeleer | extension | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.95-145 | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653; `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` pp.60-130 | sufficient |
+| `cb-relative-value-screens.md` | primary-calamos | extension | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.130-260 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.65-110; `Convertible_Bonds/classic_books_CB_english/Philips_1997_Convertible_Bond_Markets.pdf` pp.90-130 | sufficient |
+| `cb-volatility-surface.md` | primary-hull | extension | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.450-550 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.130-180; `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.260-300 | sufficient |
+
+## Boundary deferrals
+
+- **Koziol (Strategic-Investor Valuation), Philips (Market History), Thorp+Kassouf (Historical Arbitrage), Zubulake (Worldwide Overview)** — RESERVED for possible future 08 specialty cards. Currently appear only in `Supporting sources:` of existing cards.
+- **CFA Vol.5 derivatives readings (R45-R46)** — CROSS-LINK to subcorpus 07 (`deriv-*.md`) for the CFA-aligned derivatives core. 08 currently does not author standalone CFA-anchored cards because the convertible specialty cards subsume the CFA L1 surface.
+- **Lando Pt.II+ (advanced reduced-form dynamics)** — DEFER.
+- **Glasserman Ch.8+ (American options, advanced MC)** — DEFER.
+- **Hull §35-37 (energy/weather/insurance/real options/case studies)** — OUT OF L1 SCOPE.

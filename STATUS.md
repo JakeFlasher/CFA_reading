@@ -1,0 +1,306 @@
+# Project Status — CFA_reading
+
+**Last refreshed:** 2026-05-18 (post-v11 closure; Round 9 GT-AC-7 final cross-vertical Codex review verdict AGREE_WITH_CHANGES_APPLIED).
+**Active milestone:** **ten Codex-verified-complete verticals** (subcorpora 08, 06, 07, 09, 05, 03, 01, 17, 02, 11 = 219 cards) following v11 Risk Management vertical closure (Round 8) on top of v10 Economics-vertical closure per resolved DEC-1. The v10 build added 29 economics cards under the tri-anchor FRA-mirror hybrid design (per-02 FM006 stance branch admits `{primary-cfa, primary-mwg, primary-romer, primary-cfa-notes}`), 6 economics diagram primitives, per-02 source-role map + dependency-order + style guide, `.claude/skills/understanding-economics/SKILL.md`, `volumes/cfa-quick-read-economics-volume-outline.md` + `volumes/economics-volume-draft.md` + `.claude/knowledge/02_economics/_chapter_overviews.md`, smoke_manifest_scaling.py extended to `MIN_CARDS = 192` with 10 econ-required FTS5 predicates (elasticity, aggregate demand, aggregate supply, monetary policy, fiscal policy, exchange rate, Solow, Phillips, business cycle, comparative advantage), and AC-7.1/AC-11 cross-vertical closure rewriting the 05 equity `future-02 Economics` deferral as a cross-link to `ec-commodity-price-forecasting.md`. The v11 build added 23 risk-management cards across 4 topical chapters (6 Foundations + 11 Market Risk + 5 notes + 6 market-depth + 3 Credit Risk + 3 Operational Risk), 5 risk diagram primitives, per-11 source-role map + dependency-order + style guide, `.claude/skills/understanding-risk-management/SKILL.md`, `volumes/cfa-quick-read-risk-management-volume-outline.md` + `volumes/rm-volume-draft.md` + `.claude/knowledge/11_risk_management/_chapter_overviews.md`, smoke_manifest_scaling.py bumped to `MIN_CARDS = 214` with 10 risk-required FTS5 predicates (VaR, expected shortfall, backtesting, coherent risk, stress test, scenario analysis, hazard rate, default probability, value-added, active return), 4 Track C1 `_chapter_overviews.md` backfill for 05/06/07/09, and AC-20 Phase A/B cross-vertical closure rewriting 5 substantive content-card `future-11` deferrals + ~30 infrastructure `future-11` references as concrete cross-links to authored `rm-*` cards. Named follow-on plans queued: v12 Behavioral Finance vertical (subcorpus 10; Shleifer 2000 + Gennaioli-Shleifer registered); Aggregate-HTML-Book-Bundle infrastructure (multi-volume orchestrator generalizing the 08 cb-book.html pattern to all 10 closed verticals).
+**Active branch:** `main`.
+**Git head:** see `git log --oneline -1`.
+
+## What is done
+
+Ten topic verticals are now closed end-to-end (24+22+20+24+24+24+13+16+29+23 = 219 cards in the aggregate FTS5 manifest), plus the 08-vertical FRA-pattern closure + interactive HTML book:
+
+- **08 — Convertible Bonds (specialty drill).** AC-1..AC-13 closed in continuation-plan v1 Round 4 (Codex AGREE/COMPLETE). **08-vertical FRA-pattern closure + interactive HTML book**: AC-1..AC-20 of `plans/cb-interactive-html-book-plan.md` closed across Rounds 0-3 (Round 0 = closure-foundation, Round 1 = full plan attempt, Round 2 = Codex-directive repair of 5 builder semantic gaps, Round 3 = Codex-directive repair of 5 more gaps + queued 6.4 cleanup). Authored `.claude/knowledge/08_convertible_bonds/_chapter_overviews.md` with the `CHAPTER_OVERVIEW_MAP_V1` explicit chapter→card JSON map (24 cards across 6 topical chapters with `allow_duplicate_card_coverage=true`); added the new `TRANS-002-EXPLICIT-MAP` diagnostic in `scripts/kb/lint_cards.py` as a sibling to `TRANS-001` (FRA path untouched); added 6 chapter-lead `[Backing card]` links to `volumes/cb-volume-draft.md`; instantiated all 6 canonical primitives (`call-payoff`, `put-payoff`, `parity-and-floor`, `conversion-decision`, `cb-cashflow-ladder`, `cb-t-account`) in the appropriate CB cards; built `scripts/kb/_volume_resolver.py` (CardSection dataclass with nested-heading-inclusive section extraction) and `scripts/kb/build_html_volumes.py` (currently ~1924 LOC; original 08-vertical landing was ~1100 LOC and has since accreted cross-vertical extensions — interactive book builder: generalized anchored-card-link parser handling both volume-draft and sibling styles, internal-href integrity scanner with sibling-fallback fixup, cross-subcorpus extraction validated against `.claude/kb_manifest.sqlite` with deduplication, tightened `_safe_href_volume` rejecting all path-traversal escapes, math post-processor mirroring `build_html_cards._mathify_code_blocks`, Markdown-rendered 6.4 out-of-scope aside); shipped `.claude/dist_volumes/cb-book.html` (single-page, zero-JS, CSS-Grid sticky-TOC, `<details>/<summary>` collapsibles, `:target` highlighting, `prefers-color-scheme`, deterministic byte-identical re-builds, all 24 cards inlined, all 6 primitives in `<pre>` blocks, zero unresolved fragment hrefs, 10 deduplicated cross-subcorpus references to 06_fixed_income_and_credit and 07_derivatives_and_volatility) plus `volume_manifest.json` deterministic sidecar; added pytest suites `scripts/kb/tests/test_trans_002_explicit_map.py` (8 fixtures, all green) and `scripts/kb/tests/test_build_html_volumes.py` (36 fixtures, all green); `.claude/dist_volumes/` added to `.gitignore`.
+- **06 — Fixed Income & Credit (curriculum-core).** AC-20..AC-27 closed in continuation-plan v2 Round 14 (Codex AGREE/COMPLETE).
+- **07 — Derivatives & Volatility (curriculum-core).** AC-28..AC-31 closed in continuation-plan v2 Round 21 (Codex AGREE/COMPLETE).
+- **09 — Portfolio Management & Asset Pricing (curriculum-core + Cochrane / Pedersen extensions).** AC-34..AC-49 closed in continuation-plan v3 Round 7 (Codex AGREE_WITH_CHANGES_APPLIED).
+- **05 — Equity (curriculum-core + Damodaran extension).** AC-50..AC-66 closed in continuation-plan v4 Round 29 (Codex AGREE/COMPLETE; manifest scaling smoke test extended to `MIN_CARDS = 114`).
+- **03 — Financial Reporting & Analysis (curriculum-core + Penman extension).** AC-67..AC-83 closed across continuation-plan v5 Rounds 0-21 plus the v6 closure loop (post-Option-D backing-card-link pattern through `.claude/knowledge/03_financial_reporting_analysis/_chapter_overviews.md`; AC-81R re-verified AGREE/COMPLETE in v6 Round 0; AC-82 final cross-vertical review AGREE/COMPLETE in v6 Round 1; AC-83 manifest scaling smoke test extended to `MIN_CARDS = 136` with the 03-inclusive query set; AC-83A documentation refresh; AC-83B new TRANS-001 backing-card-transitivity diagnostic in `scripts/kb/lint_cards.py` with positive + negative regression tests).
+- **01 — Quantitative Methods (curriculum-core anchored on personal-notes OCR).** 13 cards closed in continuation-plan v7 Round 0 (Codex AGREE/COMPLETE). Anchored on `notes/CFA_note_2.ocr.pdf` pp.1-20 (the OCR'd CFA L1 quantitative-methods chapter) with CFA L1 Vol.1 as supporting reference; per-01 FM006 stance vocabulary narrowing in lint_cards.py and build_manifest.py admits `{primary-cfa-notes, primary-cfa}` only; manifest scaling smoke test extended to `MIN_CARDS = 151` with 8 QM-required FTS5 predicates.
+- **02 — Economics (curriculum-core + tri-anchor extension).** 29 cards closed in continuation-plan v10 Round 6 (AC-13 Codex final review verdict; manifest scaling smoke test extended to `MIN_CARDS = 192` with 10 econ-required FTS5 predicates). Decomposes into 12 cards under `primary-mwg` (Batch 0 Micro Foundations: 8 pure micro + 3 utility-theory bridge cards per resolved DEC-4 + 1 aggregation-bridge card), 9 cards under `primary-romer` (Batch 1 Macro Foundations anchored on Romer Advanced Macroeconomics 5ed), 7 cards under `primary-cfa` + `primary-cfa-notes` (Batch 2 L1-Core + Notes covering CFA L1 R8-R14 + Notes Ch.9 currency-and-parity content; includes `ec-commodity-price-forecasting` per resolved DEC-6 closing the prior 05 equity `future-02` deferral), and 1 card under `primary-mwg` (Batch 3 Cross-Cutting game theory). Per-02 FM006 stance branch in lint_cards.py and build_manifest.py admits `{primary-cfa, primary-mwg, primary-romer, primary-cfa-notes}` only; 12 fixtures verify admission and rejection. 6 ASCII diagram primitives authored (supply-demand-equilibrium, indifference-and-budget, solow-accumulation-steady-state, phillips-curve-inflation-unemployment, aggregate-supply-aggregate-demand, exchange-rate-parity-framework). The volume draft uses the TRANS-001 chapter-overviews pattern; the cross-vertical bridge to 05 (equity cycle-adjustment), 09 (CAPM / SDF), and the per-02 BOUNDARY-DISCIPLINE policy preserves no-duplication discipline.
+- **17 — Ethics & Professional Standards (curriculum-core anchored on CFA L1 Vol.6).** 16 cards closed in continuation-plan v8 Round 1 (per Codex Round-0 directive after the Round-0 contract's narrower AC-0-only scope was rejected). Anchored on CFA L1 Vol.6 Readings 56-60 (R56 Ethics & Trust pp.255-284, R57 Code & Standards pp.285-304, R58 Guidance for Standards I-VII pp.305-490, R59 GIPS basics pp.491-498, R60 Ethics Application pp.499-532); 15 cards declare `Source Stance: primary-cfa` and 1 application-case card (`cc-material-info-and-dissemination-delay`) declares `Source Stance: primary-cfa-notes` with the controlling Vol.6/pp.343-354 Standard II.A span in `Supporting sources:`; per-17 FM006 stance branch in lint_cards.py and build_manifest.py admits `{primary-cfa, primary-cfa-notes}` only; 10 fixtures verify admission and rejection across all non-admissible stances (the original 3 fixtures plus 7 added in the Round-1 review repair per Codex's REQUIRED_CHANGE). Standalone 4-chapter ethics volume + `understanding-ethics-and-professional-standards` skill router + `_chapter_overviews.md` with TRANS-001 backing-card-link transitivity coverage; manifest scaling smoke test extended to `MIN_CARDS = 167` with 13 ethics-required FTS5 predicates. GIPS scope is bounded to R59 claim-compliance basics per DEC-4; attribution methodology, composite construction depth, and return-computation drill are deferred to future-15. The original draft's mistaken Vol.1 ethics anchor was corrected to Vol.6 per Codex Round-1 verification of the combined-PDF TOC. The 17 directory's broadened semantics ("Ethics & Professional Standards + Cross-cutting Synthesis") allow future genuine multi-topic synthesis cards alongside the ethics doctrine without renaming the directory.
+- **11 — Risk Management (curriculum-core + McNeil-Frey-Embrechts QRM extension).** 23 cards closed in continuation-plan v11 across Rounds 0-9 (GT-AC-7 Round-9 Codex final cross-vertical review verdict AGREE_WITH_CHANGES_APPLIED, with one README.md skill-router-count hygiene fix applied directly by Codex; manifest scaling smoke test extended to `MIN_CARDS = 214` with 10 risk-required FTS5 predicates VaR / expected shortfall / backtesting / coherent risk / stress test / scenario analysis / hazard rate / default probability / value-added / active return). Decomposes into 6 Foundations cards under `primary-mcneil` + `primary-cfa` (Batch 0, anchored on McNeil-Frey-Embrechts QRM Ch.1-3 risk-measure axioms / VaR vs ES taxonomy / sensitivity-vs-simulation / risk-type taxonomy + CFA L1 Vol.6 risk-objectives content), 5 Notes-anchored Mechanics cards under `primary-cfa-notes` (Batch 1, anchored on `notes/CFA_note_2.ocr.pdf` Ch.11 pp.81-88: VaR notes / delta-gamma-vega P&L decomposition / backtesting / real-rate-policy-rate / value-added-active-return), 6 Market-Risk Depth cards under `primary-mcneil` (Batch 2, parametric VaR / historical-simulation VaR / Monte Carlo VaR / expected shortfall mechanics / scenario analysis / stress testing), and 6 Credit + Operational cards under `primary-mcneil` (Batch 3, credit-risk-metrics restatement / credit-VaR portfolio / portfolio XVA aggregation with Crepey supporting-only / operational risk basics / integrated firm-wide risk aggregation / operational risk quantification). Per-11 FM006 stance branch in lint_cards.py and build_manifest.py admits `{primary-cfa, primary-mcneil, primary-cfa-notes}` only; 17 fixtures verify admission and rejection (13 lint + 4 manifest mirrors). 5 ASCII diagram primitives authored (var-tail-and-es, pl-distribution-decomposition, scenario-pyramid, risk-aggregation-tree, backtest-failure-cones), all instantiated at least once across the 23 cards. Volume draft is 92,853 bytes (within AC-14's 80-110 KB band; topical 4-chapter structure per AC-13: Foundations / Market Risk / Credit Risk / Operational Risk). Track C1 deliverables: 4 new `_chapter_overviews.md` files for 05/06/07/09 with CHAPTER_OVERVIEW_MAP_V1 JSON blocks unlocking future Aggregate-HTML rendering for those verticals. Cross-vertical closure (AC-20 Phase A/B): 5 substantive content-card future-11 deferrals rewritten with concrete `rm-*` cross-links (eq-intrinsic-value + 4 pm-* cards); ~30 infrastructure future-11 references rewritten across `_style_guide.md` / `_dependency_order.md` / `_source_role_map.md` / SKILL / volume-draft files. Crepey-Bielecki-Brigo Counterparty Risk and Funding registered as supporting-only on `rm-portfolio-xva-aggregation.md` via matrix Crepey row extension from `06` to `06, 11` per resolved DEC-2.
+
+The post-AC-13 v1 history below documents the 08 vertical's original methodology, which is the prototype the subsequent five verticals followed.
+
+### Acceptance criteria — verified
+
+| AC | Title | Verified Round | Evidence |
+|----|-------|----------------|----------|
+| AC-1 | PDF audit tool exists and rates the cite-scope corpus | 4 (full audit) | `tools/audit_pdf_quality.py`; 12 PDFs+EPUBs rated; SCAN/POOR/OK/GOOD bucketing |
+| AC-2 | Source-eligibility matrix at `_corpus_planning/05_source_matrix.md` | 4 (full audit) | `scripts/kb/check_source_matrix.py`; SHA256 + role + audit_rating columns |
+| AC-3 | EPUB-blacklist (DEC-2) wired into CLAUDE.md and matrix | 4 (full audit) | Maitland 2022 + 攻守 EPUBs `quotable: no`; linter EPUB-001..003 |
+| AC-4 | Card schema linter `scripts/kb/lint_cards.py` | 4 (full audit) | 41 diagnostic codes across 10 categories; 80-case fixture suite |
+| AC-5 | First-batch (6 cards) Codex-calibrated | 4 (full audit) | `round-0-codex-calibration.md`; all 13 REQUIRED_CHANGES applied |
+| AC-6 | `CFA Relevance:` and `Source Stance:` mandatory on every card | 4 (full audit) | All 24 cards declare both fields |
+| AC-7 | `_style_guide.md` derived from Codex calibration | 4 (full audit) | All 6 required subsections present; `--check-style-guide` clean |
+| AC-8 | `understanding-convertible-bonds/SKILL.md` + meta-router | 4 (full audit) | Lists all 24 cards; `--check-skills` clean |
+| AC-9 | `build_manifest.py` produces atomic SQLite (FTS5) + JSON | 4 (full audit) | 24 cards indexed; atomic publish; SHA-mismatch retraction |
+| AC-10 | Volume outline at `volumes/cfa-quick-read-cb-volume-outline.md` | 4 (Codex AGREE/COMPLETE) | Six chapters; every leaf section maps to ≥1 backing card |
+| AC-11 | `_diagram_primitives.md` library | 4 (full audit) | 6 primitives (call/put payoff, parity-and-floor, conversion-decision, cb-cashflow-ladder, cb-t-account) |
+| AC-12 | `_dependency_order.md` graph | 4 (full audit) | 24 cards in prerequisite order; symmetric DEP-004/DEP-005 enforcement |
+| AC-13 | Volume draft at `volumes/cb-volume-draft.md` | 4 (Codex AGREE/COMPLETE) | 6 chapters; every paragraph card-traced; passes `check_volume_citations.py` and `lint_cards.py --check-document` |
+
+### Deliverables
+
+- **24 deliverable-ready cards** at `.claude/knowledge/08_convertible_bonds/`
+  (within the 20-28 acceptance band):
+
+  | Batch | Cards |
+  |-------|-------|
+  | First (Round 0) | cb-bond-anatomy-and-cashflows, cb-conversion-feature-mechanics, cb-parity-and-conversion-value, cb-bond-floor-investment-value, cb-payoff-decomposition-bond-plus-call, cb-conversion-premium |
+  | Second (Round 2) | cb-call-and-put-protection, cb-credit-vs-equity-decomposition, cb-mandatory-vs-optional-conversion, cb-issuer-motives, cb-greeks-delta-gamma-vega, cb-arbitrage-strategy, cb-china-trading-mechanics |
+  | Third (Round 3) | cb-china-call-redemption-rules, cb-china-downward-conversion, cb-binomial-tree-valuation, cb-credit-spread-machinery, cb-pde-and-free-boundary, cb-default-and-recovery, cb-volatility-surface |
+  | Fourth (Round 4) | cb-investor-clientele, cb-monte-carlo-pricing, cb-relative-value-screens, cb-mandatory-and-exotic-structures |
+
+- **Volume outline** at `volumes/cfa-quick-read-cb-volume-outline.md` (6 chapters).
+- **Volume draft** at `volumes/cb-volume-draft.md` (6 chapters, ~card-traced).
+- **Skill router** at `.claude/skills/understanding-convertible-bonds/SKILL.md`.
+- **Meta-router** at `.claude/skills/navigating-cfa-kb/SKILL.md`.
+- **FTS5 manifest** at `.claude/kb_manifest.sqlite` + `.claude/kb_manifest.json`
+  (gitignored; rebuild with `python scripts/kb/build_manifest.py --retraction-check`).
+
+### Gate-tooling capability matrix
+
+The reusable methodology is encoded in five Python modules under `scripts/kb/`
+and `tools/`. All pass deterministically as of the migration snapshot.
+
+| Module | Lines | Role | Diagnostic codes / tests |
+|--------|------:|------|-------------------------|
+| `scripts/kb/lint_cards.py` | 1187 | Card schema + density + EPUB + numeric heuristic | 41 codes / 32 fixture buckets |
+| `scripts/kb/build_manifest.py` | 736 | Atomic SQLite-FTS5 + JSON manifest publish; retraction check | 19 unit tests (mirrors CITE-* invariants) |
+| `scripts/kb/check_volume_citations.py` | 295 | Volume-draft analog of DENS-001 | 10 unit tests |
+| `scripts/kb/check_source_matrix.py` | 137 | Matrix existence + SHA256 validity | 5 unit tests |
+| `tools/audit_pdf_quality.py` | 429 | `pdfinfo` / `pdftotext` text-density rating | 2 unit tests |
+
+Aggregate: **80 fixture/test cases** pass; **6 pytest entry points** discovered;
+**0 PytestReturnNotNoneWarning**.
+
+## What is not done
+
+7 of 17 topic areas remain empty placeholders after the v11 plan's
+Round 8 closure: 04 Corporate Finance, 10 Behavioral Finance,
+12 Alternative Investments, 13 Wealth & Institutional,
+14 Microstructure & Trading, 15 Performance & Attribution, 16 ESG.
+The 10 closed-vertical subcorpora (01, 02, 03, 05, 06, 07, 08, 09, 11,
+17) now all carry per-subcorpus `_source_role_map.md` files (06/07/08
+authored in v9 Round 1; 09 extended with explicit Cochrane/Pedersen
+boundary-deferral notes; 02 newly authored in v10 with the tri-anchor
+MWG/Romer/CFA/CFA-notes design; 11 newly authored in v11 with the
+McNeil + CFA L1 + notes hybrid design and the per-11 FM006 stance
+branch `{primary-cfa, primary-mcneil, primary-cfa-notes}`; 01/03/05/17
+unchanged from prior closures); the per-02/06/07/08/11 FM006 stance
+vocabularies are enforced in both validators; SCOPE-001/002/003
+diagnostics enforce role-map ↔ card-set symmetry across the 10 closed
+verticals; and legacy `{theoretical, practitioner, mixed}` stance
+vocabulary has been removed from the global `ALLOWED_SOURCE_STANCE` set.
+
+The source-eligibility matrix at `_corpus_planning/05_source_matrix.md`
+now carries **31 data rows** (post-v9 AC-1 closure): the 8 anchors for
+the 8 then-closed verticals plus the 11 new rows registered in v9 (5
+economics anchors that v10 then consumed for subcorpus 02, 2 behavioral
+anchors for future-10, McNeil-Frey-Embrechts QRM that v11 then consumed
+for subcorpus 11, Crepey-Bielecki-Brigo extended in v11 from `06` to
+`06, 11` per resolved DEC-2, CFA L2 (2023) + L3 (2022) as `supporting`
+for `13, 15, 16` only, and the raw-scan `notes/CFA_note_2.pdf` as
+`quotable: no`).
+
+The PDF corpus itself is partially organized: convertible-bond books are
+under `Convertible_Bonds/`, but the 17-topic directory tree at the repo
+root is partially populated (only `02`, `03`, `05`, `06`, `09`, `10`, `11`
+folders exist on disk; the rest hold no PDFs yet).
+
+## Methodology — what to copy when starting a new topic
+
+The convertible-bond vertical took 23 RLCR rounds total (Round 0 plan +
+Rounds 1-4 deliverable build + Rounds 5-23 defensive [P2] gate-tooling
+fixes). The replicable methodology is the gate-first pipeline:
+
+1. **Audit** every PDF in the new topic's cite-scope corpus
+   (`tools/audit_pdf_quality.py`); SCAN/POOR PDFs are non-quotable until
+   replaced.
+2. **Add matrix rows** in `_corpus_planning/05_source_matrix.md` for every
+   PDF the new subcorpus will cite (path + format + edition + audit_rating
+   + `quotable: yes/no` + `primary_or_supporting` + SHA256).
+3. **Author the dependency graph** at
+   `.claude/knowledge/<NN>_<topic>/_dependency_order.md` BEFORE writing any
+   card (`task8a precedes task8b` in the original plan; gate `--check-deps`
+   verifies the DAG and bidirectional graph-vs-on-disk consistency).
+4. **Author the diagram primitives library** at `_diagram_primitives.md` so
+   ASCII figures are reusable (`task17`; gate `--check-primitives`).
+5. **Author the style guide** at `_style_guide.md` derived from a Codex
+   calibration round (`task12`; gate `--check-style-guide`).
+6. **Author cards in dependency-order batches** of 5-8, each batch ending
+   with a Codex calibration round (`task9..task11`).
+7. **Author the SKILL.md router** at
+   `.claude/skills/<topic-skill>/SKILL.md`; meta-router at
+   `navigating-cfa-kb/SKILL.md` already exists.
+8. **Build the manifest** atomically (`build_manifest.py
+   --retraction-check`); cards with retraction triggers (SHA mismatch,
+   missing source, audit-rating downgrade) are downgraded to
+   `deliverable_ready: false`.
+9. **Author the volume outline** at
+   `volumes/cfa-quick-read-<topic>-volume-outline.md`; every leaf section
+   maps to ≥1 card by relative path.
+10. **Assemble the volume draft** at `volumes/<topic>-volume-draft.md`; every
+    non-heading paragraph carries a `**Source:**` marker or anchored
+    relative-path link (gate `check_volume_citations.py`).
+11. **Final cross-vertical Codex review** via `/humanize:ask-codex` until
+    AGREE/COMPLETE.
+
+The gate tooling is **subcorpus-agnostic** — pointing it at a new
+subcorpus directory works without code changes, provided the matrix rows
+and dependency graph exist.
+
+## Roadmap
+
+The published convertible-bond volume is one of seventeen quick-read books.
+The series cap (DEC-3 from the original plan) is the full 17-volume CFA
+Level 1 set, with subcorpus 08 retained as the deepest specialty drill.
+
+### Near-term (next 2-3 RLCR loops, post-v11)
+
+- **Subcorpus 10 (Behavioral Finance)**: nominated for v12 (per
+  resolved DEC-1 of v10 plan, now next-in-line after v11 closure).
+  Matrix-registered primary anchors (Shleifer 2000 Inefficient
+  Markets, Gennaioli+Shleifer A Crisis of Beliefs) audited GOOD;
+  Hart+Mas-Colell adaptive-strategies is the natural cross-link from
+  v10 Batch 3.
+- **Aggregate-HTML-Book-Bundle**: cross-vertical infrastructure to
+  generalize the 08 `cb-book.html` builder to all 10 closed
+  verticals. The four Track C1 `_chapter_overviews.md` files newly
+  authored in v11 Round 8 (for 05/06/07/09) plus the pre-existing
+  files for 02/03/08/11/17 give the builder explicit chapter→card
+  maps for 9 of the 10 closed verticals (01 still uses the simpler
+  TRANS-001 pattern via `volumes/qm-volume-draft.md` chapter leads).
+
+### Medium-term (matrix rows registered in v9; subcorpora awaiting first-time authoring)
+
+The subcorpora below have no `.claude/knowledge/<NN>_*/` cards yet (they
+were never authored). The v9 plan landed matrix rows for their primary
+anchors so their authoring plans can proceed without re-doing the
+audit + matrix work.
+
+- 10 Behavioral Finance — Shleifer 2000 + Gennaioli-Shleifer matrix-registered.
+
+Subcorpora 01 / 02 / 03 / 05 / 06 / 07 / 08 / 09 / 11 / 17 are CLOSED (carded) as
+of v8 / v9 / v10 / v11; no further entries below for those.
+
+### Long-term (sourcing required first)
+
+- 04 Corporate Finance, 12 Alternative Investments, 13 Wealth &
+  Institutional, 14 Microstructure & Trading, 15 Performance &
+  Attribution, 16 ESG — no on-disk PDFs identified yet. CFA L2 (2023)
+  and L3 (2022) combined PDFs ARE matrix-registered as
+  `primary_or_supporting: supporting` for subcorpora `13, 15, 16` only;
+  the curriculum-anchored content for 13/15 could open with L2/L3
+  authoring patterns once design plans land.
+
+### Cross-vertical work (independent of any single topic)
+
+- **Manifest scaling**: now profiled at the post-v11-Risk-Management card count
+  (219 cards: 24 cb + 22 fi + 20 deriv + 24 pm + 24 equity + 24 fra + 13 qm + 16 ethics + 29 econ + 23 risk).
+  The smoke-test driver `scripts/kb/smoke_manifest_scaling.py` runs all
+  required-predicate queries (12 legacy AC-33 / AC-49 shared terms +
+  7 AC-66 equity-required + 3 AC-66 cross-vertical 05 + 8 AC-83 fra-
+  required + 2 AC-83 cross-vertical 03 bridge terms IFRS / GAAP +
+  8 v7 AC-10 qm-required + 13 v8 AC-10 ethics-required + 10 v10 AC-10
+  economics-required + 10 v11 AC-16 risk-required (VaR, expected
+  shortfall, backtesting, coherent risk, stress test, scenario analysis,
+  hazard rate, default probability, value-added, active return)) at
+  `MIN_CARDS = 214`; all queries pass with median AND max latencies
+  well under the DEC-14 50 ms target (most under 0.05 ms on the
+  reference hardware). v10 AC-10 + v11 AC-16 negative-test enforcement:
+  any required-kind predicate missing its expected subcorpus hit fails
+  the script with non-zero exit.
+  The AC-33 scaling table immediately below documents the original v2
+  6-query historical run; subsequent extensions in AC-49 / AC-66 / AC-83
+  / v7 AC-10 / v8 AC-10 / v10 AC-10 / v11 AC-16 are documented in their
+  respective rounds.
+
+### AC-33 — Manifest scaling smoke test
+
+Latency semantics (DEC-14 RESOLVED): 50 ms median per query is the
+target; 200 ms median per query is the hard investigation threshold.
+The canonical smoke-test driver is
+`scripts/kb/smoke_manifest_scaling.py`, which queries six shared
+terms (`duration`, `delta`, `credit spread`, `volatility`,
+`convertible`, `yield curve`) over five timed runs each, joins
+`cards_fts` back to `cards`, asserts each query returns at least one
+hit from its expected subcorpus, and exits 1 on any failure
+(missing manifest, < 66 cards, missing expected-subcorpus hit, or
+median latency >= 200 ms).
+
+- Card count: 66 non-index cards.
+- Manifest size: 292.0 KB at `.claude/kb_manifest.sqlite`.
+- CPU: 12th Gen Intel(R) Core(TM) i9-12900.
+- Python: 3.12.12.
+- SQLite: 3.52.0.
+- Platform: Linux-7.0.3-arch1-2-x86_64-with-glibc2.43.
+
+| query | expected subcorpus | hit subcorpora (count) | total | median-of-5 ms |
+|-------|---------------------|------------------------|-------|----------------|
+| `duration` | 06 | 06_fixed_income_and_credit: 4 | 4 | 0.02 |
+| `delta` | 07 | 07_derivatives_and_volatility: 2, 08_convertible_bonds: 2 | 4 | 0.02 |
+| `credit spread` | 06, 08 | 06_fixed_income_and_credit: 2, 08_convertible_bonds: 1 | 3 | 0.02 |
+| `volatility` | 07, 08 | 07_derivatives_and_volatility: 5, 08_convertible_bonds: 2 | 7 | 0.02 |
+| `convertible` | 08 | 06_fixed_income_and_credit: 21, 07_derivatives_and_volatility: 20, 08_convertible_bonds: 24 | 65 | 0.05 |
+| `yield curve` | 06 | 06_fixed_income_and_credit: 2 | 2 | 0.02 |
+
+All six queries return expected-subcorpus hits and median
+latencies are well below the 50 ms target. The breadth of
+`convertible` hits (65 of 66 cards) reflects cross-references in
+06 / 07 cards naming the convertible-bond surface as a related
+topic, which is intentional given AC-32's additive cross-link
+work; 08 owns the convertible specialty content as expected.
+
+When the corpus grows (new verticals or synthesis cards), re-run
+`python scripts/kb/smoke_manifest_scaling.py` and refresh this
+table; investigate any query whose median latency reaches or
+exceeds 200 ms before AC-33 can re-close at the larger card count.
+- **Style-guide reconciliation**: DONE across the 10 closed verticals.
+  The shared `_style_guide_common.md` is live and every closed-vertical
+  `_style_guide.md` extends it. RULE-ROLE-MAP-COVERAGE was added in
+  v9 AC-9 as the latest shared-style-guide rule, with SCOPE-001/002/003
+  as its automatic enforcement codes.
+- **PDF audit re-run cadence**: a quarterly re-run of
+  `tools/audit_pdf_quality.py` against the matrix detects silent file
+  corruption / replacement; pipe into the retraction check.
+- **Book bundle assembly**: when ≥3 volume drafts are AGREE/COMPLETE,
+  assemble a printable bundle (PDF or pandoc-EPUB) — separate plan, not
+  in-scope for any single-topic loop.
+
+## Migration notes (this snapshot)
+
+- **Global memory mirrored to `.claude/memory/snapshot/`** and re-seeded
+  into `~/.claude/projects/-home-jakeshea-CFA-reading/memory/` on the
+  new machine. See `.claude/memory/README.md` for the re-sync procedure.
+- **`.humanize/rlcr/2026-05-04_16-59-10/`** is being retired. The 132
+  artifacts (round contracts, summaries, reviews) remain in the tree for
+  history, but no further rounds will be appended. The new continuation
+  plan starts a fresh RLCR loop directory.
+- **`.humanize/bitlesson.md`** is preserved — its two lessons
+  (`BL-20260504-manifest-source-sha256-defect`,
+  `BL-20260504-marker-resolution-check`) accumulate the failure-mode
+  patterns from Rounds 0-23 and continue to apply to the next vertical.
+- **`scripts/kb/`** + **`tools/`** transfer as-is — they're subcorpus-
+  agnostic and the test suite (6 pytest entry points / 80 fixture cases)
+  validates them on the new machine.
+- **Pre-canonical scaffolding archived to `.archive/pre-canonical-scaffolding-20260503/`**:
+  16 kebab-case knowledge dirs (21 broad one-per-topic cards using a
+  superseded lowercase `use_when:` schema with web-source citations),
+  8 corresponding kebab-case skill routers, 6 pre-canonical
+  reference files (`finance_corpus.md`, `sources.yaml`, `web_sources.md`,
+  `coverage_matrix.md`, `local_citation_index.md`, references README),
+  and 4 pre-canonical hook/script artifacts (`hooks/kb_reminder.sh`,
+  `scripts/route_query.py`, `scripts/search_sources.py`,
+  `scripts/smoke_test.py`) that wired the UserPromptSubmit hook to the
+  archived kebab layout. The `.claude/settings.json` UserPromptSubmit
+  hook is now disabled (`"hooks": {}`); a canonical replacement is
+  planned as cross-vertical infrastructure in the v2 continuation plan
+  (AC-14..AC-19 territory).
+  Web-source IDs extracted to a non-quotable lead inventory at
+  `_corpus_planning/nonquotable_web_source_leads_20260503.md`. The
+  archive scheme follows the subcorpus-08 precedent (untouched archive,
+  no in-place rewrite, no mixed schema in active knowledge paths) and
+  is enforced by Critical Rule 7 in `CLAUDE.md`. All 9 deterministic
+  gates pass clean post-archive (24 cards in 08; 0 cards elsewhere).

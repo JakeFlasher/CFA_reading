@@ -1,0 +1,580 @@
+# CFA Quick-Read — Convertible Bonds: A Specialty Volume
+
+## Preface
+
+A convertible bond (CB) is a hybrid security: a corporate bond that
+embeds the holder's right to convert into the issuer's common shares
+on a contracted schedule. The hybrid nature places the convertible at
+the intersection of fixed income, derivatives, and credit risk; that
+intersection is exactly what gives the instrument its analytic
+richness and what motivates this specialty volume. The volume's
+backing material is the curated card layer at
+[`.claude/knowledge/08_convertible_bonds/`](../.claude/knowledge/08_convertible_bonds/cb-bond-anatomy-and-cashflows.md#intuition);
+every claim in the chapters below carries either an inline `**Source:**`
+to a primary PDF or an anchored relative-path link to the backing card.
+**Source:** Calamos (2003) §1 pp.3-30.
+
+This volume is intuition-first but mathematically rigorous. The
+governing taste is "definitions and asymptotic arguments yes, plug-
+and-chug arithmetic no" — see the project's
+[`CLAUDE.md`](../CLAUDE.md#critical-rules) for the deliberate exclusion
+of worked numerical examples, which forces the reader's mental model
+to track what changes with `S`, `σ`, `r`, `δ`, `K_c`, `T`, and `h`,
+rather than confirming a single point estimate.
+**Source:** Calamos (2003) §1 pp.3-30.
+
+## Chapter 1 — Structure and Mechanics
+
+This chapter develops the structural primitives of a convertible bond as a hybrid bond-plus-option instrument: anatomy and the cash-flow ladder, the mechanics of the embedded conversion right, issuer call and holder put protection, mandatory and exotic structures that flip option ownership, plus the issuer-motives and investor-clientele framing that anchors the secondary market. The per-section primary sources are aggregated in the chapter overview index. [Backing card](../.claude/knowledge/08_convertible_bonds/_chapter_overviews.md#chapter-1-overview).
+
+### 1.1 What a Convertible Is at Issuance
+
+A convertible bond is a corporate bond with a fixed face `F`, a
+coupon rate `c`, a maturity `T`, and an embedded conversion right
+that lets the holder exchange the bond for `q = F / K_c` shares of
+the issuer's common stock at the conversion strike `K_c` from the
+conversion-eligible date until maturity (or earlier exercise). The
+prospectus also records the call schedule, the put schedule (if any),
+the dividend protection convention, and the anti-dilution adjustment
+rules.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-bond-anatomy-and-cashflows.md#definition).
+
+The holder's cash-flow stream consists of periodic coupons until the
+earlier of conversion or default, plus one of (a) face redemption at
+`T` if the bond is held to maturity unconverted, (b) `q · S(τ)` worth
+of shares if the holder converts at time `τ`, (c) the call price
+`K(τ_call)` if the issuer calls and the holder accepts the cash, or
+(d) the recovery PV `R · F` if the issuer defaults at `τ_default`
+before either option-related exit.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-bond-anatomy-and-cashflows.md#mathematical-reasoning).
+
+### 1.2 The Conversion Feature
+
+The holder's conversion right is an embedded **American call** on
+`q · S(t)` with strike `F`. The continuation value comparison is the
+free-boundary problem: convert when the immediate exchange value
+`q · S(t)` exceeds the convertible's continuation value
+`V_continue(S, t)`, otherwise hold. The conversion ratio `q = F / K_c`
+is held constant at issuance but is adjusted by anti-dilution
+provisions for stock splits, share issuance below `K_c`, and (in
+some prospectuses) cash dividend payments above a threshold.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-conversion-feature-mechanics.md#definition).
+
+The early-conversion threshold is **not** unconditional: the rational
+holder converts when `q · S(t) ≥ V_continue(S, t)`, where
+`V_continue` is the convertible's continuation value computed under
+the issuer-call / holder-put / credit-spread / volatility constraints.
+The threshold is the smooth-pasting point of the underlying
+continuation-value PDE — value matching plus slope matching jointly
+pin the boundary. The dividend-vs-coupon comparison
+`δ · S > c · F / q` is a leading-order practitioner heuristic for the
+no-call / no-put / stable-credit / European-style baseline, but it is
+a heuristic, not the boundary condition itself.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-conversion-feature-mechanics.md#mathematical-reasoning).
+
+### 1.3 Issuer Call and Holder Put Provisions
+
+A typical convertible adds two extra embedded options: the issuer's
+right to call the bond at price `K(t)` after a non-call period (a
+**hard call**) or after a parity-trigger condition (a **soft call**),
+and the holder's right to put the bond back at `P_put(t_put)` on a
+contracted put-eligible date.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-call-and-put-protection.md#definition).
+
+The bond-plus-call decomposition then carries two extra option terms:
+the issuer's call is a short call on the convertible's continuation
+value `V_continue` (struck at `K`); the holder's put is a long put on
+`V_continue` (struck at `P_put`). The joint exercise boundary is
+solved by the credit-aware tree because the embedded options are
+written on `V_continue` rather than on `q · S` directly.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-call-and-put-protection.md#mathematical-reasoning).
+
+### 1.4 Mandatory vs Optional Convertibles
+
+The convertibles introduced above are **optional**: holder discretion
+governs conversion. A separate family of **mandatory convertibles**
+(PEPS, ACES, DECS, ELKS) forces conversion at maturity into a
+variable number of shares, defined by a piecewise rule on `S(T)`
+against two thresholds `L < U`. The decomposition flips: the holder
+is short the upside above `U` (a short call to the issuer) and long
+exposure below `L` (a long put from the issuer).
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-mandatory-vs-optional-conversion.md#definition).
+
+The mandatory's coupon `c_mand` is higher than the optional's `c_opt`
+for the same issuer because the holder must be compensated for
+selling the upside. The instrument exhibits **maximum concavity**
+within `[L, U]` rather than the convexity that defines optional
+convertibles in the balanced regime.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-mandatory-vs-optional-conversion.md#mathematical-reasoning).
+
+### 1.5 Mandatory and Exotic Structures
+
+The mandatory family extends well beyond the basic two-threshold
+PEPS / DECS payoff: ACES adds a contingent-conversion gate, ELKS
+adjusts the participation rate within `[L, U]`, exchangeable
+convertibles convert into a third-party issuer's shares, and bank-
+issued **contingent capital instruments (CoCos)** force conversion
+when a regulatory-capital trigger is breached. Each variant adds a
+named option position on top of the base structure.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-mandatory-and-exotic-structures.md#definition).
+
+The optional family also has exotic variants: **refix / reset**
+structures periodically reset the conversion strike to the
+prevailing share price (clamped to a contractual floor and ceiling);
+**contingent-conversion** structures gate the holder's option on a
+parity threshold (typically 130% of `K_c`); and **cap-and-floor**
+structures explicitly bound the conversion-ratio adjustment.
+Pricing each variant reduces to the canonical optional-CB tree
+with the named option-position adjustment layered on top.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-mandatory-and-exotic-structures.md#mathematical-reasoning).
+
+### 1.6 Issuer Motives
+
+Why issue a convertible rather than straight debt or equity? Four
+practitioner motives appear in the literature: **coupon savings**
+(below-straight-bond coupons in exchange for potential dilution),
+**delayed-equity issuance** (selling shares at a future-higher price
+via the conversion premium), **information-asymmetry signaling**
+(under Stein-style models, convertibles signal moderate confidence in
+future cash flow), and **distressed funding access** (mandatory
+convertibles are issuable when the straight-bond market is gated).
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-issuer-motives.md#definition).
+
+The structuring problem is to minimize the issuer's all-in funding
+cost subject to investor demand for a specific risk/reward profile.
+The implicit embedded-call premium is the PV of the coupon savings
+between straight-debt and convertible coupons over the bond's life.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-issuer-motives.md#mathematical-reasoning).
+
+### 1.7 Investor Clientele
+
+The convertible market is **clientele-segmented**: arbitrage funds
+hedge gamma against a delta-hedged stock leg, dedicated long-only
+funds buy for the asymmetric upside-with-bond-floor profile, real-
+money buy-and-hold investors source convertible exposure as a
+balanced fixed-income / equity hybrid, and retail buyers (especially
+in China) chase coupon income and conversion optionality at
+exchange-listed prices.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-investor-clientele.md#definition).
+
+Each clientele's flow elasticity is qualitatively different —
+arbitrage funds respond quickly to borrow tightness and vol crashes,
+real-money rebalances on calendar intervals, retail tracks share-
+price moves and strong-call announcements. Practitioners read
+secondary-market discounts to fundamental value as clientele-flow
+imbalance signals; the empirical regularity is that arbitrage-fund
+unwinds in stress regimes widen the discount while dedicated long-
+only inflows in stable bulls narrow it.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-investor-clientele.md#mathematical-reasoning).
+
+## Chapter 2 — Valuation Models
+
+This chapter develops the valuation lower bounds (parity, bond floor, conversion premium gap), the special-case bond-plus-call decomposition identity that closes the European non-default case, and the three production pricing engines that handle the general case — the credit-augmented binomial tree, the PDE with three free boundaries, and the Longstaff-Schwartz Monte Carlo. The per-section primary sources are aggregated in the chapter overview index. [Backing card](../.claude/knowledge/08_convertible_bonds/_chapter_overviews.md#chapter-2-overview).
+
+### 2.1 Parity, Bond Floor, and the Conversion Premium
+
+Two natural lower bounds anchor the convertible's value: the
+**parity** (or conversion value) `q · S(t)`, which is the equity-side
+exit value; and the **bond floor** (or investment value) `B(t)`,
+which is the credit-risky straight-bond PV of the contracted coupons
+and face. The convertible's price `V(S, t)` is bounded below by the
+maximum of the two: `V(S, t) ≥ max(q · S(t), B(t))`.
+[Backing card on parity](../.claude/knowledge/08_convertible_bonds/cb-parity-and-conversion-value.md#definition);
+[backing card on bond floor](../.claude/knowledge/08_convertible_bonds/cb-bond-floor-investment-value.md#definition).
+
+The **conversion premium** is the practitioner-quoted gap
+`V(S, t) − q · S(t)`, expressed as a percentage of parity. It is
+positive in the balanced and bond-floor-dominated regimes and
+collapses toward zero as `S → ∞` (deep-ITM, where the embedded call
+is worth its intrinsic value plus negligible time value) or as the
+issuer-call gate approaches.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-conversion-premium.md#definition).
+
+### 2.2 Bond-Plus-Call Decomposition
+
+In the special case of a non-callable, non-puttable, non-defaultable,
+**European-conversion** convertible, the price decomposes into a
+straight-bond floor plus a Black-Scholes-Merton call on `q · S` with
+strike `F`: `V(S, t) = B(t) + q · c(S(t), K_c, σ, r, δ, T-t)`. This
+is the canonical identity that practitioners reach for first, even
+though real convertibles satisfy it only approximately because of
+American conversion, callable provisions, and credit risk.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-payoff-decomposition-bond-plus-call.md#definition).
+
+The decomposition fails for callable / credit-risky convertibles
+because the embedded options must be evaluated against the
+convertible's own continuation value `V_continue` rather than against
+`q · S` directly. The fix is the credit-aware tree (Section 2.3) or
+the equivalent PDE with free boundaries (Section 2.4).
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-payoff-decomposition-bond-plus-call.md#mathematical-reasoning).
+
+### 2.3 Credit-Aware Binomial Tree
+
+The standard CRR (Cox-Ross-Rubinstein) tree for the underlying share
+is augmented with a third **default branch** at each node, with
+risk-neutral probability `h(t) · Δt` per step (where `h(t)` is the
+hazard rate), absorbing the convertible to its recovery PV `R · F`.
+The remaining two branches (up and down) carry the surviving
+risk-neutral probabilities `p · (1 − h Δt)` and `(1 − p) · (1 − h
+Δt)` respectively.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-binomial-tree-valuation.md#definition).
+
+Backward induction at each non-terminal node computes the
+continuation value as the discounted expected next-step value, then
+takes the maximum against immediate-conversion `q · S_k` and the
+holder-put floor `P_put(t_k)`, then takes the minimum against the
+issuer-call cap `K(t_k)`. The decision at each node mirrors the
+free-boundary problem and replaces the special-case bond-plus-call
+identity with a credit-aware fixed-point iteration.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-binomial-tree-valuation.md#mathematical-reasoning).
+
+### 2.4 PDE and Free Boundaries
+
+As `Δt → 0` and `N → ∞`, the credit-aware CRR tree converges to a
+credit-augmented Black-Scholes-Merton PDE for `V(S, t)` with three
+free boundaries: holder-conversion at `S^*_conv(t)`, issuer-call at
+the call-price-binding boundary, and holder-put at the put-price-
+binding boundary. The PDE adds a `−(r + h) · V` discount term and a
+`+h · R · F` recovery-accrual term to the standard BSM operator.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-pde-and-free-boundary.md#definition).
+
+The smooth-pasting condition at `S^*_conv(t)` enforces continuity of
+both value and slope: `V(S^*_conv, t) = q · S^*_conv` and
+`∂V/∂S |_{S = S^*_conv} = q`. Together value matching and smooth
+pasting pin the boundary; `S^*_conv(t)` shifts with issuer calls,
+holder puts, credit spreads, volatility, and the dividend-vs-coupon
+trade-off. In the simplified no-call / no-put / stable-credit
+European setting, the dividend-yield-vs-coupon-yield comparison is
+a leading-order intuition for early conversion, but it is a heuristic,
+not the boundary condition itself.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-pde-and-free-boundary.md#mathematical-reasoning).
+
+### 2.5 Monte Carlo for Path-Dependent Triggers
+
+Soft-call triggers and other path-dependent provisions are awkward
+in the tree because each node collapses paths; the standard fix is
+to augment each node with a trailing-window count, at quadratic
+state-size cost. Monte Carlo simulation handles path dependence
+naturally — each simulated path carries its own trigger history —
+at the cost of harder American-exercise pricing, which is solved
+by the **Longstaff-Schwartz regression-on-paths** algorithm.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-monte-carlo-pricing.md#definition).
+
+The MC pricer simulates `M` paths forward, then sweeps backward
+regressing next-step discounted continuation values on basis
+functions of the current state; on in-the-money paths the
+regression-implied continuation is compared to immediate exercise.
+Default events are handled by an independent Bernoulli draw per
+step, terminating the path at recovery PV. The tradeoff against
+the tree is convergence rate — `O(1/√M)` for MC vs `O(1/N)` for
+the tree on European payoffs — but MC dominates when path
+dependence or stochastic vol is in play.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-monte-carlo-pricing.md#mathematical-reasoning).
+
+## Chapter 3 — Credit Component
+
+This chapter develops the credit machinery a convertible inherits from being subordinated debt: the hazard-rate / credit-spread translation, the structural-versus-reduced-form choice of default model, the practitioner credit-vs-equity decomposition, the credit-side Greeks, and the stressed-credit erosion of the bond floor. The per-section primary sources are aggregated in the chapter overview index. [Backing card](../.claude/knowledge/08_convertible_bonds/_chapter_overviews.md#chapter-3-overview).
+
+### 3.1 Credit-Spread Machinery and the Hazard Rate
+
+The hazard rate `h(t)` is the instantaneous risk-neutral default
+intensity; the survival probability is
+`P^Q(τ > t) = exp(− ∫_0^t h(u) du)`. The practitioner-quoted credit-
+triangle approximation `s ≈ h · (1 − R)` lets pricing systems map
+between observed bond yield spreads `s` and the hazard rate
+consumed by the credit-aware tree.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-credit-spread-machinery.md#definition).
+
+The hazard rate may itself be modeled as **equity-coupled**:
+`h(t) = h_0 · (S_0 / S(t))^η` for some positive elasticity `η`,
+which produces the practitioner's empirical fingerprint of rising
+default risk as the share price falls. This coupling is the
+structural origin of the **double-signed gamma** dynamic discussed
+in Section 3.4.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-credit-spread-machinery.md#mathematical-reasoning).
+
+### 3.2 Default Models and Recovery Conventions
+
+Two default-model families are in use: **structural** (Merton-style,
+where default arises endogenously when the firm's asset value falls
+below a debt-trigger barrier) and **reduced-form** (intensity-based,
+where default is the first jump of a Poisson process with intensity
+`h(t)`). Three recovery conventions are in use: **face-value**
+(`R · F`), **market-value** (`R · V_pre-default`), and
+**Treasury-value** (`R · D_rf · F`).
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-default-and-recovery.md#definition).
+
+The face-value-recovery / reduced-form-intensity combination is the
+most common production choice for convertible-bond pricing because
+of its simplicity and direct compatibility with the credit-aware
+tree's default branch. Practitioner-quoted convertible recovery
+rates cluster at `R = 30%-40%` for senior unsecured issues; the
+default of `R = 35%` is standard absent issuer-specific data.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-default-and-recovery.md#mathematical-reasoning).
+
+### 3.3 Credit/Equity Decomposition and Regime Classification
+
+Practitioners report a `credit_pct` / `equity_pct` split that
+classifies the convertible as bond-floor-dominated, balanced, or
+equity-dominated. The split is well-defined whenever the embedded-
+option leg is non-negative and the bond leg is bounded below by
+recovery PV; together these guarantee `0 ≤ credit_pct ≤ 1`.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-credit-vs-equity-decomposition.md#definition).
+
+The split's asymptotics mirror the parity-vs-bond-floor regime
+analysis: as `S → ∞` the equity leg dominates and `credit_pct → 0`;
+as `S → 0` with stable credit, the bond leg dominates and
+`credit_pct → 1`; near `S ≈ K_c`, the split is roughly even and the
+"balanced CB" classification applies. Stressed credit complicates
+the split because both legs shrink simultaneously.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-credit-vs-equity-decomposition.md#mathematical-reasoning).
+
+### 3.4 The Bond Floor in Stressed Credit
+
+The straight-bond PV `B(t)` decomposes into a survival cashflow PV
+and a recovery PV; when issuer credit deteriorates, `B(t)` collapses
+toward the recovery PV. This collapse is what produces the
+**double-signed gamma** dynamic: under joint share-price-and-credit
+stress, the convertible's gamma can flip sign relative to a
+constant-credit pricing model, because the bond-floor cushion and
+the equity-side exposure shrink simultaneously.
+[Backing card on bond floor](../.claude/knowledge/08_convertible_bonds/cb-bond-floor-investment-value.md#mathematical-reasoning);
+[backing card on credit-spread machinery](../.claude/knowledge/08_convertible_bonds/cb-credit-spread-machinery.md#mathematical-reasoning).
+
+The arbitrageur's response is to purchase separate single-name
+credit-default-swap protection or short the issuer's straight bonds,
+sized to neutralize the residual bond-leg exposure to spread
+widening. This is the practitioner's standard hedge against
+double-signed gamma; without it, the delta-hedged convertible
+position carries an unhedged credit term.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-bond-floor-investment-value.md#mathematical-reasoning).
+
+## Chapter 4 — Equity Component
+
+This chapter develops the equity-side machinery — the option Greeks viewed from the convertible's perspective with vega and theta dominant in the deep-equity regime, the implied-volatility surface that prices the embedded American call across the convertible's strike-and-maturity profile, and the equity-asymptote behavior of the credit-vs-equity allocation. The per-section primary sources are aggregated in the chapter overview index. [Backing card](../.claude/knowledge/08_convertible_bonds/_chapter_overviews.md#chapter-4-overview).
+
+### 4.1 Convertible Greeks
+
+The convertible's first-order and second-order risk sensitivities
+are the standard option Greeks specialized to the embedded-call leg
+plus the bond-leg contribution: delta `Δ = ∂V/∂S`, gamma
+`Γ = ∂²V/∂S²`, vega `ν = ∂V/∂σ`, rho `ρ = ∂V/∂r`, theta
+`Θ = -∂V/∂(T-t)`, dividend epsilon `ε = ∂V/∂q_div`, and borrow psi
+`ψ = ∂V/∂b`. Under the special-case bond-plus-call identity, the
+Greeks decompose linearly into bond-leg and call-leg contributions.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-greeks-delta-gamma-vega.md#definition).
+
+The decomposition fails for callable / credit-risky issues; the
+Greeks are then computed numerically from the credit-aware tree by
+finite differences. The asymptotic behavior is consistent with the
+dual-floor inequality: `S → ∞` gives `Δ → q`, `Γ → 0`, `ν → 0`;
+`S → 0` with stable credit gives `Δ → 0`, `Γ → 0`, `ν → 0`;
+`S ≈ K_c` puts all Greeks at peak magnitude.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-greeks-delta-gamma-vega.md#mathematical-reasoning).
+
+### 4.2 Volatility Surface as the Embedded-Call Input
+
+A single-vol Black-Scholes input is incomplete because real-world
+equity vol varies with strike (smile / skew) and with maturity (term
+structure). The practitioner-quoted choice is to use the listed-
+equity-option implied vol at the closest `(K_c, T)` point on the
+surface, with linear interpolation as needed; historical realized
+vol serves as a sanity check, and a credit-equity-coupled adjustment
+addresses the equity-coupled-hazard regime.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-volatility-surface.md#definition).
+
+The smile-aware extension of the bond-plus-call identity replaces
+the single-vol call with an integrated price across strikes near
+`K_c` weighted by a Carr-Madan / Breeden-Litzenberger replication
+kernel. In production, the credit-aware tree consumes node-level
+vols sliced from the calibrated surface, sidestepping the closed-
+form integral.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-volatility-surface.md#mathematical-reasoning).
+
+### 4.3 Asymptotic Equity Regimes
+
+The three asymptotic regimes — bond-floor-dominated (`S ≪ K_c` with
+stable credit), balanced (`S ≈ K_c`), and equity-dominated
+(`S ≫ K_c`) — differ in which lower bound binds, which Greek is at
+peak magnitude, and which embedded option is most valuable. The
+dual-floor inequality `V ≥ max(q · S, B)` holds across all three
+regimes; the conversion premium and the credit/equity ratios
+classify which side is binding.
+[Backing card on Greeks](../.claude/knowledge/08_convertible_bonds/cb-greeks-delta-gamma-vega.md#mathematical-reasoning);
+[backing card on credit-equity decomposition](../.claude/knowledge/08_convertible_bonds/cb-credit-vs-equity-decomposition.md#mathematical-reasoning).
+
+The volatility-surface chapter complements this asymptotic story:
+the relevant surface point shifts as the share price moves, so the
+convertible's effective vega is a moneyness-conditional quantity
+rather than a constant. Practitioners track the moneyness-vol-curve
+slice rather than a single-vol bump.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-volatility-surface.md#mathematical-reasoning).
+
+## Chapter 5 — Arbitrage Strategies
+
+This chapter develops the convertible-arbitrage playbook — the delta-hedged long-CB position, the gamma-scalp P&L generated by hedge rebalancing, the multi-leg P&L attribution across delta/gamma/vega/theta/borrow legs, and the relative-value screens that rank candidate names across an issuer universe. The per-section primary sources are aggregated in the chapter overview index. [Backing card](../.claude/knowledge/08_convertible_bonds/_chapter_overviews.md#chapter-5-overview).
+
+### 5.1 The Delta-Hedged Long-CB Position
+
+The canonical convertible-arbitrage trade is long a CB and short
+`Δ_S = Δ × N / 100` shares of the underlying stock, where `N` is
+the share count per face and `Δ` is the convertible's delta. The
+short neutralizes the first-order equity exposure; the residual
+exposure is dominated by the convertible's positive gamma, which
+generates P&L through dynamic rebalancing as the share price
+oscillates.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-arbitrage-strategy.md#definition).
+
+The strategy was first formalized by Thorp and Kassouf for warrants
+in 1967 and adapted to convertible bonds throughout the 1980s-2000s
+practitioner literature. The position is typically financed at the
+arbitrage book's marginal funding rate `r_fund` and rebalanced as
+`Δ_S` evolves; the rebalancing trades mechanically harvest gamma.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-arbitrage-strategy.md#mathematical-reasoning).
+
+### 5.2 P&L Attribution: Gamma, Vega, Theta, Borrow
+
+Decomposing the position's instantaneous P&L using a Taylor
+expansion of `V(S, σ, t)` and substituting the delta-cancellation
+identity yields the canonical attribution: gamma scalp
+`½ · Γ · σ² · S²`, vega P&L `ν · ∂σ/∂t`, theta drag `Θ`, coupon
+income `c · F`, dividend leg `−q_div · M · Δ_S · S`, and borrow cost
+`−b · M · Δ_S · S`. The break-even realized vol `σ_BE` solves the
+zero-sum equation among these components.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-arbitrage-strategy.md#mathematical-reasoning);
+[Greeks card](../.claude/knowledge/08_convertible_bonds/cb-greeks-delta-gamma-vega.md#mathematical-reasoning).
+
+When realized vol over the holding period exceeds `σ_BE` (and the
+implied vol used to compute Greeks does not move adversely), the
+trade earns positive expected P&L. The classical "long realized,
+short implied" volatility trade is the practitioner's mental model,
+adapted to the convertible setting.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-arbitrage-strategy.md#mathematical-reasoning).
+
+### 5.3 Credit-Stress Hedging and Double-Signed Gamma
+
+Under double-signed-gamma stress, the realized gamma differs from
+the constant-credit Greek used to set the hedge, and the
+arbitrageur picks up an unhedged credit term. The standard fix is
+to purchase single-name CDS or short the issuer's straight bonds,
+sized to neutralize `B(t)` exposure to spread widening.
+[Backing card on arbitrage strategy](../.claude/knowledge/08_convertible_bonds/cb-arbitrage-strategy.md#mathematical-reasoning);
+[backing card on bond floor](../.claude/knowledge/08_convertible_bonds/cb-bond-floor-investment-value.md#mathematical-reasoning).
+
+In the distressed regime (`S ≪ K_c`), the bond-floor exposure
+dominates and the short-stock leg shrinks toward zero; the trade
+becomes a credit play unless explicit credit hedges have been
+booked. Practitioners typically unwind or add credit hedges before
+reaching this regime to avoid the unhedged credit exposure.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-arbitrage-strategy.md#mathematical-reasoning).
+
+### 5.4 Relative-Value Screens
+
+Cross-issuer **relative-value screens** rank convertibles within a
+peer group by deviation from a fundamental fair value. The four
+practitioner-quoted screens are: adjusted conversion premium
+(corrected for dividend protection, time-to-maturity, and call
+schedule), credit/equity ratio comparison against peer-group mean,
+implied-vs-realized vol gap, and the parity-spread to bond-floor
+metric. Outliers (typically `|z| > 1.5` across the peer group)
+become the shortlist for case-by-case fundamental review.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-relative-value-screens.md#definition).
+
+The four screens are not orthogonal — adjusted conversion premium
+and the IV-RV gap are highly correlated, and the credit/equity
+ratio depends on parity, the bond floor, and the embedded-call
+vega. The practitioner's mental model is to use them jointly,
+within a peer group classified by credit rating, sector,
+geography, and convertible-structure family. Crisis regimes
+make screens noisy; stable bulls produce convergence across
+peers and narrow z-scores.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-relative-value-screens.md#mathematical-reasoning).
+
+## Chapter 6 — Chinese-Market Practice
+
+This chapter develops the China-onshore (可转债) market's distinctive mechanics: the face/lot trading conventions and T+0 settlement that distinguish the onshore venue, the strong-call (强赎) parity-trigger rule that lets issuers force conversion mid-life, and the issuer downward-conversion (下修) strike-lowering mechanism that prevents forced put. Section 6.4 on onshore distressed-CB practice is declared out-of-scope for this volume. The per-section primary sources are aggregated in the chapter overview index. [Backing card](../.claude/knowledge/08_convertible_bonds/_chapter_overviews.md#chapter-6-overview).
+
+### 6.1 Onshore Trading Mechanics
+
+China onshore convertibles (可转债) trade with three distinguishing
+mechanics relative to US-listed CBs: T+0 settlement (a CB bought
+today can be sold today, unlike T+1 stocks), face conventions (every
+issued bond has a fixed RMB face; one lot is ten bonds at one-手 =
+10-张), and intraday-suspension price-limit rules (no hard daily
+cap, but suspensions trigger at practitioner-quoted thresholds).
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-trading-mechanics.md#definition).
+
+The T+0 vs T+1 settlement asymmetry between bond and stock changes
+the arbitrageur's cash-flow timing but not the steady-state hedge
+math. Same-day round-trip is allowed for the bond; the matching
+short-stock leg cannot be unwound the same day.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-trading-mechanics.md#mathematical-reasoning).
+
+### 6.2 Strong-Call (强赎) Rules
+
+The China onshore strong-call provision is gated on a parity-
+trigger condition typically quoted as "15 of the last 30 trading
+days at ≥130% of `K_c`". Once triggered, the issuer's announcement
+gives holders a roughly month-long window to convert; remaining
+bonds are redeemed at face. The clause is the structural
+mechanism that mid-life converts the average China-onshore CB into
+equity.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-call-redemption-rules.md#definition).
+
+The post-trigger holder decision is the screw-clause comparison: if
+parity exceeds the par redemption price, rational holders convert;
+otherwise they accept par. With the trigger set at 130% of `K_c`,
+parity is roughly 130% of face at trigger time, so conversion
+dominates absent dividend, share-price collapse, or liquidity
+distress during the notice window.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-call-redemption-rules.md#mathematical-reasoning).
+
+### 6.3 Downward Conversion (下修)
+
+The 下修 clause lets the issuer's board propose lowering `K_c`
+after a stretch of share-price weakness; the proposal must pass a
+shareholder vote (typically two-thirds majority excluding
+convertible holders). The proposal is gated on a trigger threshold
+(`30 of last 30 days closing < 80% × K_c` is typical) and the new
+strike is floored at the maximum of the recent 20-day and 1-day
+average share prices.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-downward-conversion.md#definition).
+
+The board's first-order condition trades dilution at the margin
+against the avoided-put PV. The empirical regularity is that 下修
+votes pass when the issuer is approaching a put-eligible date and
+the put strike is close to par — the board lowers the strike to
+make conversion the equity-likely outcome rather than face cash-
+redemption stress.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-downward-conversion.md#mathematical-reasoning).
+
+### 6.4 Onshore Distressed-CB Practice
+
+This section is **out-of-scope for this volume**: the conceptual
+underpinning is covered obliquely under stressed credit and the
+distressed-regime liquidity dynamics, and a dedicated card is
+reserved for a later edition. See
+[`cb-bond-floor-investment-value.md`](../.claude/knowledge/08_convertible_bonds/cb-bond-floor-investment-value.md#mathematical-reasoning)
+and
+[`cb-china-trading-mechanics.md`](../.claude/knowledge/08_convertible_bonds/cb-china-trading-mechanics.md#mathematical-reasoning).
+
+## Closing Note
+
+The convertible's analytic richness comes from its hybrid nature:
+the bond floor sets a credit-risky lower bound, the parity sets an
+equity-side lower bound, and the embedded options (American
+conversion, issuer call, holder put, possibly mandatory conversion
+or downward conversion) layer on top. The card layer at
+[`.claude/knowledge/08_convertible_bonds/`](../.claude/knowledge/08_convertible_bonds/cb-bond-anatomy-and-cashflows.md#intuition)
+captures each piece in dependency order; the chapters above weave
+the cards into a single narrative without restating their
+derivations.
+**Source:** DeSpiegeleer et al. (2014) §1-§4 pp.20-200.
+
+This volume is intentionally a quick-read: a reader who has
+internalized the cards and the asymptotic regimes should be able to
+diagnose any new convertible's regime from `(S, K_c, F, c, T, σ, h,
+R)` alone, without computing a single price. Plug-and-chug
+arithmetic adds nothing to the mental model; the rigor lives in the
+definitions, the inequalities, and the asymptotic arguments.
+**Source:** Calamos (2003) §1 pp.3-30.
