@@ -53,9 +53,9 @@ The v13a/v13b (Chinese Convertible Bonds Deep Research) plan at `plans/cfa-quick
 - `python scripts/kb/smoke_manifest_scaling.py` → exit 0 (MIN_CARDS=231; all 8 cb_required FTS5 predicates hit)
 - `pytest scripts/kb/tests/ tools/tests/` → 137 passed
 
-**Final HTML deterministic rebuild** (byte-identical SHA256 across two successive `--strict` runs):
-- `cb-book.html`: `5f57581c6bfeafb12a776727bb698dd9566499a763ee66aef3fbb3f00d786296`
-- `volume_manifest.json`: `0ac8d43129043d4bfc6e7a36671c1c9421b16ce5a40b2c89de66844c2190ee89`
+**Final HTML deterministic rebuild** (byte-identical SHA256 across two successive `--strict` runs; post-Round-18-fix re-verified at Round 19):
+- `cb-book.html`: `a3ed8882f1b05d4670e4490c51c3b638389d2a848033656b61dfb8892ae815c1`
+- `volume_manifest.json`: `a6570032609d0e8d9e1afbe34230277db61c65aaff594b486a0b88ac27d6a5e1`
 
 ---
 
