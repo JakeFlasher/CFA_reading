@@ -81,6 +81,8 @@ Six market-risk cards anchored on McNeil Ch.2 / Ch.8 / Ch.9 covering parametric 
 
 Six credit + operational cards anchored on McNeil Ch.10 / Ch.11 / Ch.12 / Ch.13 / Ch.17, including three operational-risk cards (`rm-operational-risk-basics`, `rm-integrated-firm-wide-risk-aggregation`, `rm-operational-risk-quantification`). Crepey-Bielecki-Brigo appears as a Supporting source on `rm-portfolio-xva-aggregation.md` only (matrix authorizes `Crepey: 06, 11`; per-11 stance vocabulary excludes `primary-crepey`).
 
+The v13a Round-10 cross-vertical companion `rm-chinese-cb-default-cohort-attribution.md` extends Batch 3 with a Chinese-CB-specific portfolio-credit-risk-attribution card anchored on McNeil Ch.10 §10.4-§10.6 pp.425-470. NAFMII Dajia 2024 + Lianhe 2025 + SPC 2020 appear in `Supporting sources:` only (matrix authorizes those Chinese-CB-research PDFs as `primary` for `08, 11` and `08, 11, 06` respectively; per-11 stance vocabulary excludes `primary-nafmii-dajia` and `primary-lianhe-research`, mirroring the Crepey precedent — Chinese-CB practitioner sources are Supporting on 11, not Primary).
+
 - card: `rm-credit-risk-metrics-restatement.md`
   - prerequisite: rm-loss-distribution-anatomy.md
   - prerequisite: rm-risk-type-taxonomy.md
@@ -104,4 +106,9 @@ Six credit + operational cards anchored on McNeil Ch.10 / Ch.11 / Ch.12 / Ch.13 
 
 - card: `rm-operational-risk-quantification.md`
   - prerequisite: rm-operational-risk-basics.md
+  - prerequisite: rm-loss-distribution-anatomy.md
+
+- card: `rm-chinese-cb-default-cohort-attribution.md`
+  - prerequisite: rm-credit-risk-metrics-restatement.md
+  - prerequisite: rm-credit-var-portfolio.md
   - prerequisite: rm-loss-distribution-anatomy.md

@@ -42,35 +42,35 @@ Chinese CBs publicly decline to call.
 ```
 issuer's 强赎 strategic decision (game theory layer)
 
-           S/K_c ≥ 130% for 15 of last 30 days (trigger armed)
-                                 │
-                                 ▼
-          ┌──────────────────────────────────────────────┐
-          │  Option A: pull 强赎                          │
-          │    → forced conversion within ~30-day notice  │
-          │    → issuer gets equity (debt extinguished)   │
-          │    → dilution increases (issued shares q · F) │
-          │    → "缺钱时拿现金, 不缺钱时拿股权" — call when    │
-          │       the firm still needs the cash route     │
-          │       closed and equity is the cheap source.  │
-          │                                              │
-          │  Option B: 公告不赎回 (no-call commitment)     │
-          │    → bond stays outstanding for W months      │
-          │    → low coupon continues to accrue           │
-          │    → equity overhang stays positive (shares   │
-          │       not yet diluted; share price relieved)  │
-          │    → issuer retains its option for the next   │
-          │       trigger event after window expires.     │
-          │                                              │
-          │  Option C: silent (let trigger pass)          │
-          │    → no public commitment, but no call        │
-          │    → trigger window resets; next breach can   │
-          │       re-arm. Carries weaker signaling weight │
-          │       than Option B because no enforceable    │
-          │       commitment is created.                  │
-          └──────────────────────────────────────────────┘
-                                 │
-                                 ▼
+           S/K_c >= 130% for 15 of last 30 days (trigger armed)
+                                 |
+                                 v
+          +----------------------------------------------+
+          |  Option A: pull 强赎                          |
+          |    -> forced conversion within ~30-day notice |
+          |    -> issuer gets equity (debt extinguished)  |
+          |    -> dilution increases (issued shares q*F)  |
+          |    -> "缺钱时拿现金, 不缺钱时拿股权" --- call when |
+          |       the firm still needs the cash route     |
+          |       closed and equity is the cheap source.  |
+          |                                              |
+          |  Option B: 公告不赎回 (no-call commitment)     |
+          |    -> bond stays outstanding for W months     |
+          |    -> low coupon continues to accrue          |
+          |    -> equity overhang stays positive (shares  |
+          |       not yet diluted; share price relieved)  |
+          |    -> issuer retains its option for the next  |
+          |       trigger event after window expires.     |
+          |                                              |
+          |  Option C: silent (let trigger pass)          |
+          |    -> no public commitment, but no call       |
+          |    -> trigger window resets; next breach can  |
+          |       re-arm. Carries weaker signaling weight |
+          |       than Option B because no enforceable    |
+          |       commitment is created.                  |
+          +----------------------------------------------+
+                                 |
+                                 v
               issuer trades cash-now PV (forced conversion)
               against retained-optionality PV + low-coupon PV
               + signaling cost (announcement informs market)
@@ -103,19 +103,19 @@ three components above, schematically. **Source:** Koziol (2004)
 §1-§2 pp.20-50; 安道全 (2023 3ed) §1.10 pp.32-34.
 
 ```
-maximize over action ∈ {A: call, B: commit-no-call, C: silent}:
+maximize over action in {A: call, B: commit-no-call, C: silent}:
 
-   if A (call):   + E^Q[ q · S(t_call) · D_rf(0, t_call) ]    (forced-conversion equity PV)
-                  − F · D_rf(0, t_call)                       (debt extinguishment offset)
-                  − cost_dilution(q · F)                      (existing-shareholder dilution)
+   if A (call):   + E_Q[ q * S(t_call) * D_rf(0, t_call) ]    (forced-conversion equity PV)
+                  - F * D_rf(0, t_call)                       (debt extinguishment offset)
+                  - cost_dilution(q * F)                      (existing-shareholder dilution)
 
-   if B (commit): + E^Q[ Σ c · F · D_rf · 1{t > t_k} ]        (low-coupon retained PV over W)
-                  + E^Q[ option_value(S, t_now + W) ]         (retained-call optionality PV)
-                  − signaling_cost(public-announcement)       (information-disclosure cost)
+   if B (commit): + E_Q[ Sum c * F * D_rf * 1{t > t_k} ]      (low-coupon retained PV over W)
+                  + E_Q[ option_value(S, t_now + W) ]         (retained-call optionality PV)
+                  - signaling_cost(public-announcement)       (information-disclosure cost)
 
    if C (silent): same as B but with weaker signaling weight
                   and unenforceable de-facto commitment
-       subject to: trigger condition K(t) ≥ 15 (already satisfied)
+       subject to: trigger condition K(t) >= 15 (already satisfied)
 ```
 
 The first-order condition trades the **immediate cash route** (Option

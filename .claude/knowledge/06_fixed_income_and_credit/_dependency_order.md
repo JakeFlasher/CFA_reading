@@ -117,6 +117,14 @@ screens, collateralization).
   - prerequisite: `fi-counterparty-risk-cva.md`
   - prerequisite: `fi-yield-curve-construction.md`
 
+### v13a Round-10 cross-vertical companion
+
+The 08-vertical Chinese-CB sub-vertical (v13a/v13b) authored its 06-paired card as a cross-vertical companion anchored on Lando. Stance is `primary-lando` (already admitted to the per-06 FM006 branch). Chinese-CB practitioner sources (Lianhe 2025, NAFMII Dajia 2024, SPC 2020) appear in `Supporting sources:` only — mirroring the Crepey cross-vertical precedent on the 11-vertical `rm-portfolio-xva-aggregation.md` card (matrix authorizes those Chinese-CB-research PDFs for the multi-vertical scope; per-06 stance vocabulary excludes the corresponding `primary-*` values; Chinese-CB sources stay Supporting on 06).
+
+- card: `fi-chinese-cb-recovery.md`
+  - prerequisite: `fi-default-models-and-recovery.md`
+  - prerequisite: `fi-credit-spread-machinery.md`
+
 ## Sequencing notes
 
 The graph follows the proven subcorpus-08 protocol:
@@ -140,4 +148,7 @@ The graph follows the proven subcorpus-08 protocol:
 
 22 deliverable cards (lower band of the 22-26 target per
 DEC-7 RESOLVED). All declared as graph nodes; all
-prerequisites resolve.
+prerequisites resolve. v13a Round 10 adds 1 cross-vertical
+companion (`fi-chinese-cb-recovery`) extending the count
+to 23 on the on-disk node side, declared above under the
+"v13a Round-10 cross-vertical companion" subsection.
