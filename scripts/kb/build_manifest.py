@@ -198,6 +198,7 @@ ALLOWED_SOURCE_STANCE = {
     "primary-anduquan",
     "primary-anduquan-3ed",
     "primary-csrc",
+    "primary-lianhe-research",
 }
 
 CFA_NOTES_PDF = "notes/CFA_note_2.ocr.pdf"
@@ -271,6 +272,10 @@ CSRC_STANDARD_60_PDF = (
     "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSRC/"
     "csrc-disclosure-standard-no-60.pdf"
 )
+LIANHE_2025_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/"
+    "lianhe-cb-risk-reconstruction-2025.pdf"
+)
 SUBCORPUS_06_PRIMARIES = frozenset({
     CFA_COMBINED_PDF, HULL_PDF, LANDO_PDF, BRIGO_MERCURIO_PDF, CREPEY_PDF,
 })
@@ -281,6 +286,7 @@ SUBCORPUS_08_PRIMARIES = frozenset({
     HULL_PDF, LANDO_PDF, GLASSERMAN_PDF,
     CALAMOS_PDF, DESPIEGELEER_PDF, ANDUQUAN_PDF,
     ANDUQUAN_3ED_PDF, CSRC_STANDARD_60_PDF,
+    LIANHE_2025_PDF,
 })
 PENMAN_PDF = (
     "03_Financial_Reporting_Analysis/"
@@ -758,6 +764,13 @@ def _validate_rows(rows: list[dict]) -> list[str]:
                         f"`Primary raw source` to cite `{CSRC_STANDARD_60_PDF}`; got "
                         f"`{primary_for_role.strip()}`"
                     )
+            elif stance == "primary-lianhe-research":
+                if LIANHE_2025_PDF not in primary_for_role:
+                    errors.append(
+                        f"{r['path']}: `Source Stance: primary-lianhe-research` requires "
+                        f"`Primary raw source` to cite `{LIANHE_2025_PDF}`; got "
+                        f"`{primary_for_role.strip()}`"
+                    )
             elif stance == "supporting-only":
                 # `supporting-only` semantics are subcorpus-aware.
                 # 09 retains the existing CFA-combined-PDF-required semantics
@@ -1167,7 +1180,7 @@ def _validate_rows(rows: list[dict]) -> list[str]:
                 "primary-hull", "primary-lando",
                 "primary-glasserman", "primary-anduquan",
                 "primary-anduquan-3ed", "primary-csrc",
-                "supporting-only",
+                "primary-lianhe-research", "supporting-only",
             }
             if stance and stance not in allowed_08:
                 errors.append(
@@ -1175,7 +1188,8 @@ def _validate_rows(rows: list[dict]) -> list[str]:
                     f"∈ {{primary-calamos, primary-despiegeleer, "
                     f"primary-hull, primary-lando, primary-glasserman, "
                     f"primary-anduquan, primary-anduquan-3ed, "
-                    f"primary-csrc, supporting-only}} "
+                    f"primary-csrc, primary-lianhe-research, "
+                    f"supporting-only}} "
                     f"per the finalized 08 vocabulary in "
                     f"`_corpus_planning/07_subcorpus_08_stance_vocabulary.md`; "
                     f"got `Source Stance: {stance}`"

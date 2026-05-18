@@ -83,7 +83,8 @@ it as primary).
 | `primary-lando` | `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` |
 | `primary-glasserman` | `Convertible_Bonds/classic_pricing_books_english/Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf` |
 | `primary-csrc` (v13a Round 2) | `20_Chinese_Convertible_Bonds_Research/exchange_rules/CSRC/csrc-disclosure-standard-no-60.pdf` |
-| `supporting-only` | Any of the 8 admissible primaries above |
+| `primary-lianhe-research` (v13a Round 4) | `20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-risk-reconstruction-2025.pdf` |
+| `supporting-only` | Any of the 9 admissible primaries above |
 
 ## `supporting-only` semantics for subcorpus 08
 

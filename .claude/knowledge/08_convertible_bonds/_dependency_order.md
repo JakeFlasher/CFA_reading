@@ -109,6 +109,10 @@ this dependency-order section records each card as it lands on disk.
 - card: `cb-china-csrc-disclosure-timing.md`
   - prerequisite: `cb-conversion-feature-mechanics.md`
   - prerequisite: `cb-china-trading-mechanics.md`
+- card: `cb-china-distressed-workouts.md`
+  - prerequisite: `cb-default-and-recovery.md`
+  - prerequisite: `cb-china-call-redemption-rules.md`
+  - prerequisite: `cb-china-downward-conversion.md`
 
 ## Later batches (planned, not yet authored)
 
