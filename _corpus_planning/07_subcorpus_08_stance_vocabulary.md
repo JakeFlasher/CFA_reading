@@ -60,13 +60,13 @@ constraints further narrow the set:
 | `cb-relative-value-screens.md` | Calamos 2003 | `primary-calamos` |
 | `cb-volatility-surface.md` | Hull | `primary-hull` |
 
-Closed-baseline distribution (pre-v13a, 24 cards): 6 `primary-calamos` + 9 `primary-despiegeleer` + 3 `primary-anduquan` + 3 `primary-hull` + 2 `primary-lando` + 1 `primary-glasserman` = 24. Post-v13a distribution (32 cards = baseline 24 + 8 new v13a-authored cards: `cb-china-csrc-disclosure-timing` Round 2, `cb-china-distressed-workouts` Round 4, `cb-china-default-cohort-attribution` Round 5, `cb-china-no-call-commitments` Round 6, `cb-china-downward-reset-signaling` Round 8, `cb-china-strong-call-game-theory` Round 9, `cb-china-exchange-price-limit-suitability-rules` Round 12, `cb-china-csdc-settlement-mechanics` Round 12; see `_source_role_map.md` for the current per-card breakdown which records the Round-3 demotion of `cb-china-trading-mechanics` from `primary-anduquan` to `primary-anduquan-3ed` and the Round-6 + Round-8 + Round-9 admissions of `cb-china-no-call-commitments`, `cb-china-downward-reset-signaling`, and `cb-china-strong-call-game-theory` to `primary-anduquan-3ed`, plus the Round-12 admission of the 2 Batch-5 cards to the new `primary-sse-szse` stance).
+Closed-baseline distribution (pre-v13a, 24 cards): 6 `primary-calamos` + 9 `primary-despiegeleer` + 3 `primary-anduquan` + 3 `primary-hull` + 2 `primary-lando` + 1 `primary-glasserman` = 24. Post-v13a distribution (33 cards = baseline 24 + 9 new v13a-authored cards: `cb-china-csrc-disclosure-timing` Round 2, `cb-china-distressed-workouts` Round 4, `cb-china-default-cohort-attribution` Round 5, `cb-china-no-call-commitments` Round 6, `cb-china-downward-reset-signaling` Round 8, `cb-china-strong-call-game-theory` Round 9, `cb-china-exchange-price-limit-suitability-rules` Round 12, `cb-china-csdc-settlement-mechanics` Round 12, `cb-china-t-plus-zero-arbitrage` Round 13; see `_source_role_map.md` for the current per-card breakdown which records the Round-3 demotion of `cb-china-trading-mechanics` from `primary-anduquan` to `primary-anduquan-3ed` and the Round-6 + Round-8 + Round-9 admissions of `cb-china-no-call-commitments`, `cb-china-downward-reset-signaling`, and `cb-china-strong-call-game-theory` to `primary-anduquan-3ed`, plus the Round-12 admission of the 2 Batch-5 cards to the new `primary-sse-szse` stance).
 
 ## Finalized admissible 08 stance set
 
-The subcorpus 08 FM006 branch admits exactly the following twelve
-values (eleven primary anchors + `supporting-only`). Five new primary
-stances were added across v13a Rounds 2-12 per the inventory-exact rule
+The subcorpus 08 FM006 branch admits exactly the following thirteen
+values (twelve primary anchors + `supporting-only`). Six new primary
+stances were added across v13a Rounds 2-13 per the inventory-exact rule
 (stance admitted only when a card cites it as primary):
 `primary-csrc` (Round 2, anchoring `cb-china-csrc-disclosure-timing`
 on CSRC Standard No. 60), `primary-anduquan-3ed` (Round 3, anchoring
@@ -76,10 +76,13 @@ the UPGRADE_PRIMARY rewrite of `cb-china-trading-mechanics` on 安道全
 workouts` on the Lianhe 2025 distressed-CB workout taxonomy),
 `primary-nafmii-dajia` (Round 5, anchoring `cb-china-default-cohort-
 attribution` on the NAFMII Dajia 2024 life-cycle credit-risk taxonomy),
-and `primary-sse-szse` (Round 12, anchoring `cb-china-exchange-price-
+`primary-sse-szse` (Round 12, anchoring `cb-china-exchange-price-
 limit-suitability-rules` and `cb-china-csdc-settlement-mechanics` on
 the SSE compilation PDF + SZSE 2022 final rule PDF — the only
-multi-PDF stance, accepting EITHER PDF as Primary).
+multi-PDF stance, accepting EITHER PDF as Primary), and `primary-
+sjtu-antai` (Round 13, anchoring `cb-china-t-plus-zero-arbitrage`
+on the SJTU Antai Zhang+Feng 2014 working paper on CB investment
+strategy).
 
 | Stance | Required `Primary raw source:` substring |
 |--------|-------------------------------------------|
@@ -94,7 +97,8 @@ multi-PDF stance, accepting EITHER PDF as Primary).
 | `primary-lianhe-research` (v13a Round 4) | `20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-risk-reconstruction-2025.pdf` |
 | `primary-nafmii-dajia` (v13a Round 5) | `20_Chinese_Convertible_Bonds_Research/sell_side_research/NAFMII_Dajia/dajia-cb-credit-risk-immune-2024.pdf` |
 | `primary-sse-szse` (v13a Round 12) | `20_Chinese_Convertible_Bonds_Research/exchange_rules/SSE/sse-cb-rules-compilation.pdf` OR `20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/szse-cb-trading-rules-2022.pdf` (combined SSE-SZSE exchange-rule anchor; either PDF satisfies the per-08 FM006 path check) |
-| `supporting-only` | Any of the 11 admissible primaries above |
+| `primary-sjtu-antai` (v13a Round 13) | `20_Chinese_Convertible_Bonds_Research/academic_papers/SJTU_Antai/zhang-feng-cb-investment-strategy-2014.pdf` |
+| `supporting-only` | Any of the 12 admissible primaries above |
 
 ## `supporting-only` semantics for subcorpus 08
 

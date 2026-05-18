@@ -8,6 +8,7 @@ Supporting sources:
 Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-greeks-delta-gamma-vega.md
   - .claude/knowledge/08_convertible_bonds/cb-credit-vs-equity-decomposition.md
+  - .claude/knowledge/08_convertible_bonds/cb-china-t-plus-zero-arbitrage.md
 Out of scope: capital-structure arbitrage of equity-vs-bond, listed-fund replication, regulatory capital treatment for arb books
 Version family: Calamos 2003 1ed; DeSpiegeleer 2014 1ed; Thorp+Kassouf 1967 1ed
 CFA Relevance: extension
@@ -139,6 +140,7 @@ Asymptotic strategy regimes (cases below). **Source:** Calamos
 - [`cb-credit-vs-equity-decomposition.md`](cb-credit-vs-equity-decomposition.md) — the regime classifier the trader uses to size hedges
 - [`cb-bond-floor-investment-value.md`](cb-bond-floor-investment-value.md) — the credit-stress side of the P&L attribution
 - [`cb-payoff-decomposition-bond-plus-call.md`](cb-payoff-decomposition-bond-plus-call.md) — the underlying identity
+- [`cb-china-t-plus-zero-arbitrage.md`](cb-china-t-plus-zero-arbitrage.md) — Chinese-market specialization under T+0 turnover + 融资融券 short-borrow constraints, with two strategy regimes (shortable vs non-shortable underlying)
 
 ## Escalate to Raw When
 

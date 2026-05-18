@@ -131,24 +131,29 @@ this dependency-order section records each card as it lands on disk.
 - card: `cb-china-csdc-settlement-mechanics.md`
   - prerequisite: `cb-china-trading-mechanics.md`
   - prerequisite: `cb-china-exchange-price-limit-suitability-rules.md`
+- card: `cb-china-t-plus-zero-arbitrage.md`
+  - prerequisite: `cb-arbitrage-strategy.md`
+  - prerequisite: `cb-china-trading-mechanics.md`
+  - prerequisite: `cb-china-csdc-settlement-mechanics.md`
 
 ## Later batches (planned, not yet authored)
 
-Remaining Section-B cards from `_phase_0_delta_list.md` (post-Round 12):
-`cb-china-t-plus-zero-arbitrage`, and conditional
-`cb-china-hkex-offshore-cb-comparison`. Plus cross-vertical companions
-`rm-chinese-cb-default-cohort-attribution` (subcorpus 11; authored Round 10) and
-`fi-chinese-cb-recovery` (subcorpus 06; authored Round 10). Each Batch-8/9
-card lands in a future round with the appropriate dependency entry.
-v13a-authored cards now in the Fifth batch above the dashed line:
-`cb-china-csrc-disclosure-timing` (Round 2),
+Remaining Section-B cards from `_phase_0_delta_list.md` (post-Round 13):
+conditional `cb-china-hkex-offshore-cb-comparison`. Plus cross-vertical
+companions `rm-chinese-cb-default-cohort-attribution` (subcorpus 11;
+authored Round 10) and `fi-chinese-cb-recovery` (subcorpus 06; authored
+Round 10). The Batch-9 conditional card lands in a future round if HKEX
+PDF acquisition succeeds; otherwise it is `future-08-china` deferred
+with AC-5.3 rationale. v13a-authored cards now in the Fifth batch above
+the dashed line: `cb-china-csrc-disclosure-timing` (Round 2),
 `cb-china-distressed-workouts` (Round 4),
 `cb-china-default-cohort-attribution` (Round 5),
 `cb-china-no-call-commitments` (Round 6),
 `cb-china-downward-reset-signaling` (Round 8),
 `cb-china-strong-call-game-theory` (Round 9),
-`cb-china-exchange-price-limit-suitability-rules` (Round 12), and
-`cb-china-csdc-settlement-mechanics` (Round 12).
+`cb-china-exchange-price-limit-suitability-rules` (Round 12),
+`cb-china-csdc-settlement-mechanics` (Round 12), and
+`cb-china-t-plus-zero-arbitrage` (Round 13).
 
 ## Sequencing notes
 
