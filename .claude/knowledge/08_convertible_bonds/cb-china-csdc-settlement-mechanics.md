@@ -155,18 +155,15 @@ practitioners note when computing the day-2 price-limit band on
 interest-payment cycles. **Source:** SZSE rule §十 pp.5-6.
 
 The **public-vs-private settlement asymmetry** (SZSE §九 vs §四十)
-is the rule-level distinction that determines how counterparty
-risk and settlement-failure behaviour differs between the two
-CB classes: public-CB trades net across all clearing-day
-counterparties so a single member's settlement failure can be
-absorbed within the net pool; private-CB transfers settle each
-transaction independently so a single transaction's settlement
-failure is contained to that one trade. The cited rules specify
-the settlement-mode distinction but do NOT specify how CSDC
-operationally processes failures or how depository balances
-update; those CSDC-side details would require a separate quotable
-CSDC source which is not on disk. **Source:** SZSE rule §九 + §四十
-pp.5-6 + pp.12-13.
+is the rule-level distinction between two settlement methods:
+public-CB trades settle via multilateral net (`多边净额`); private-CB
+transfers settle via transaction-by-transaction gross (`逐笔全额`).
+The cited rules specify the settlement-method distinction only;
+operational settlement-failure processing, depository-balance
+update timing, and counterparty-risk allocation between the two
+methods are NOT specified in the cited PDFs and would require a
+separate quotable CSDC operational source which is not on disk.
+**Source:** SZSE rule §九 + §四十 pp.5-6 + pp.12-13.
 
 Asymptotic / regime behaviour of the exchange-rule-side
 conventions follows three patterns. Normal-trading regime: all

@@ -140,7 +140,7 @@ Asymptotic strategy regimes (cases below). **Source:** Calamos
 - [`cb-credit-vs-equity-decomposition.md`](cb-credit-vs-equity-decomposition.md) — the regime classifier the trader uses to size hedges
 - [`cb-bond-floor-investment-value.md`](cb-bond-floor-investment-value.md) — the credit-stress side of the P&L attribution
 - [`cb-payoff-decomposition-bond-plus-call.md`](cb-payoff-decomposition-bond-plus-call.md) — the underlying identity
-- [`cb-china-t-plus-zero-arbitrage.md`](cb-china-t-plus-zero-arbitrage.md) — Chinese-market specialization under T+0 turnover + 融资融券 short-borrow constraints, with two strategy regimes (shortable vs non-shortable underlying)
+- [`cb-china-t-plus-zero-arbitrage.md`](cb-china-t-plus-zero-arbitrage.md) — Chinese-market Zhang+Feng (2014) T/T+1 conversion-arbitrage strategy regimes under 融资融券 short-borrow availability, anchored on mean-reverting pricing deviations rather than continuous delta hedging (the SSE/SZSE T+0 rule-layer turnover permits the CB-side same-day entry; the stock-side action is structurally T+1)
 
 ## Escalate to Raw When
 

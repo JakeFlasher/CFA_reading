@@ -1,5 +1,5 @@
 ---
-Use when: explaining China onshore convertible-bond T+0 arbitrage strategy regimes — how the same-day round-trip trading convention combines with the strategy-design framework on shortable versus non-shortable underlying-stock regimes, the mean-reversion arbitrage premise, and the gamma-scalping mechanics that the T+0 turnover enables in the Chinese-CB context; symbolic-only treatment of strategy structure without worked back-testing numerics
+Use when: explaining China onshore convertible-bond conversion-arbitrage strategy regimes — Zhang+Feng's (2014) two T/T+1 cases differentiated by whether the underlying stock is shortable via the 融资融券 framework, the mean-reverting-pricing-deviation entry premise, the 股性价值 (equity-value indicator) signal, and the clause-structure preconditions for reliable mean reversion; intentionally NOT a T+0 intraday gamma-scalping card (Zhang+Feng's actual mechanic is T-day CB buy + same-day conversion + T+1 stock-side action)
 Primary raw source: 20_Chinese_Convertible_Bonds_Research/academic_papers/SJTU_Antai/zhang-feng-cb-investment-strategy-2014.pdf pp.1-16
 Supporting sources:
   - Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf pp.4-92
@@ -11,7 +11,7 @@ Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-china-trading-mechanics.md
   - .claude/knowledge/08_convertible_bonds/cb-china-csdc-settlement-mechanics.md
   - .claude/knowledge/08_convertible_bonds/cb-greeks-delta-gamma-vega.md
-Out of scope: worked numerical back-testing tables of strategy returns (per Critical Rule 1; the C-14 paper itself includes sample-bond back-testing tables that this card does not import); per-name short-borrow rate quotations; intra-day micro-tick analysis; cross-border arbitrage (Bond Connect); pure-equity arbitrage strategies that do not involve a CB leg
+Out of scope: worked numerical back-testing tables of strategy returns (per Critical Rule 1; the C-14 paper itself includes sample-bond back-testing tables that this card does not import); per-name short-borrow rate quotations beyond the C-14 illustrative figure; intra-day micro-tick analysis; international delta-neutral gamma-scalping arbitrage (the DeSpiegeleer/Calamos Supporting citations are restricted to a single comparison-context paragraph; Zhang+Feng does NOT use that framework); cross-border arbitrage (Bond Connect); pure-equity arbitrage strategies that do not involve a CB leg
 Version family: SJTU Antai Zhang+Feng 2014 working paper (current primary); 安道全 2023 3ed; 攻守 1ed PDF; DeSpiegeleer 2014 1ed; Calamos 2003 1ed
 CFA Relevance: extension
 Source Stance: primary-sjtu-antai
@@ -19,226 +19,212 @@ topic_area: convertible_bonds
 deliverable-ready: true
 ---
 
-# China Convertible-Bond T+0 Arbitrage and Strategy Regimes
+# Chinese CB Conversion-Arbitrage Strategy Regimes
 
 ## Intuition
 
-China onshore convertible bonds are notable in the Chinese
-secondary market because they trade under a **same-day round-
-trip turnover convention** (`实行当日回转交易或者转让`,
-practitioner-called T+0; see [cb-china-csdc-settlement-mechanics](./cb-china-csdc-settlement-mechanics.md)
-for the rule-level codification). Equities on the same exchanges
-trade T+1, so the CB market is the chief intraday-tradable
-equity-linked instrument in China for retail and quantitative
-participants. The combination of T+0 turnover + the embedded
-equity option + the mean-reverting-with-arbitrage-bands structure
-of Chinese CB prices creates a strategy surface that Zhang+Feng
-(2014) decompose into two regime cases according to whether the
+Zhang+Feng (2014) decompose Chinese onshore convertible-bond
+investment strategies into two regime cases by whether the
 underlying stock is shortable via the 融资融券 (margin financing
-and short-borrow) framework. The shortable-underlying regime
-admits a delta-neutral arbitrage construction familiar from
-international practice (see [cb-arbitrage-strategy](./cb-arbitrage-strategy.md));
-the non-shortable-underlying regime restricts the strategy to
-long-CB positions with directional or mean-reversion entries.
-**Source:** Zhang+Feng (2014) §一-§四 pp.1-12 (T+0 + shortable-vs-
-non-shortable strategy regimes + mean-reversion framework).
+and short-borrow) framework, anchored on a mean-reverting-pricing-
+deviation entry premise. The shortable case is a T-day-buy +
+same-day-convert + 融券-short-stock structure with the short leg
+repaid by the converted shares on T+1; the non-shortable case is
+a T-day-buy + same-day-convert + T+1-stock-sale directional
+structure with a threshold-`λ` gating signal. The China-onshore
+SSE/SZSE rule-layer T+0 turnover convention (codified in
+[cb-china-csdc-settlement-mechanics](./cb-china-csdc-settlement-mechanics.md)
+per SZSE §五) permits the CB-side same-day entry; the stock-side
+action is structurally T+1 in both cases because A-share equity
+settlement is T+1 even when the CB side trades T+0. **Source:**
+Zhang+Feng (2014) §三 pp.6-12 (two strategy cases + 融资融券 +
+T+1 timing).
 
 ```
-   China-onshore CB T+0 arbitrage strategy surface
+   Chinese CB conversion-arbitrage strategy regimes (Zhang+Feng 2014)
 
-   +------------------------------------------------+
-   |  Same-day round-trip trading + transfer (T+0)  |
-   |  (codified in cb-china-csdc-settlement-        |
-   |   mechanics; equities are T+1 on same exchange)|
-   +------------------------------------------------+
-                       |
-        +--------------+--------------+
-        |                             |
-        v                             v
-   shortable-underlying regime    non-shortable-underlying regime
-   (融资融券 标的)                 (融资融券 标的 excluded)
-        |                             |
-        v                             v
-   Strategy A: delta-neutral      Strategy B: long-only
-   long-CB + short-stock          mean-reversion entries
-   gamma-scalping (intraday       on 股性价值 / mean-reversion
-   T+0 turnover allows P&L        signal; no short-stock
-   capture from intraday          leg available
-   volatility under positive
-   gamma)
+   Mean-reversion entry premise: large spread between observed CB
+   price P_B and a fundamental-value proxy (股性价值 indicator)
+   triggers a candidate arbitrage entry, gated by clause-structure
+   filter (no-put-back AND no-mandatory-下修 AND no-dividend-
+   conversion-adjustment) which is the empirical filter Zhang+Feng
+   apply for reliable mean reversion.
+                                |
+                                v
+        +-----------------------+-----------------------+
+        |                                               |
+        v                                               v
+   Strategy A (可以卖空 / shortable case)         Strategy B (不可以卖空 / non-shortable case)
+   - T-day close: buy CB at P_B                  - T-day close (spread > λ): buy CB at P_B
+   - same day: convert at strike P               - same day: convert at strike P
+   - same day: 融券 short stock at P_s           - T+1 open: sell converted stock at P_s
+   - T+1 open: repay 融券 with                   - directional P&L: q * P_s - P_B
+     converted shares                             - risk: T+1 overnight gap on P_s
+   - P&L: q * P_s - P_B - 融券 cost              - 融券 leg unavailable (underlying
+   - 融券 daily rate (paper example): 0.024%       outside 融资融券 standard list)
+   - risk: T+1 overnight gap on P_s
 ```
 
-**Source:** Zhang+Feng (2014) §三 pp.6-9 (two regime cases);
-Calamos (2003) §11 pp.260-300 (gamma-scalping framework);
-DeSpiegeleer et al. (2014) §3.1-§3.3 pp.95-130 (delta-neutral
-arbitrage on convertibles).
+**Source:** Zhang+Feng (2014) §三 pp.6-12 (Strategy A 可以卖空 +
+Strategy B 不可以卖空 + clause-structure filter).
 
 ## Definition
 
-The **T+0 arbitrage strategy regime** for Chinese onshore CBs
-is defined by three structurally-distinct components.
-**Source:** Zhang+Feng (2014) §三 pp.6-12; 安道全 (2023 3ed) §1.2-
-§1.10 pp.4-92.
+Zhang+Feng (2014) define the strategy framework through four
+analytical components. **Source:** Zhang+Feng (2014) §一-§三
+pp.1-12.
 
-- **T+0 turnover dimension**: the same-day round-trip trading
-  convention (codified in SZSE §五 / SSE compilation §三(一); see
-  [cb-china-csdc-settlement-mechanics](./cb-china-csdc-settlement-mechanics.md))
-  enables a CB position to be opened and closed within a single
-  trading day. This is the structural feature that makes
-  intraday gamma-scalping operational for CB strategies in
-  China — the long-CB + short-stock leg can be unwound on the
-  same day if the intraday price move is favourable. **Source:**
-  Zhang+Feng (2014) §一 pp.1-3 (Chinese-market T+0 framing);
-  安道全 (2023 3ed) §1.2-§1.4 pp.4-30 (T+0 turnover practitioner
-  treatment).
-- **Short-borrow dimension**: the 融资融券 framework restricts
-  short-selling to a fixed set of qualifying underlying stocks.
-  Zhang+Feng (2014) §三 pp.6-9 decomposes the strategy regime by
-  this dimension: if the underlying stock is in the 融资融券
-  pool, the holder can short it via the margin-broker channel
-  and run a delta-neutral CB long + stock-short structure; if
-  the underlying is excluded from the pool, short-borrow is
-  unavailable and the strategy must be long-CB-only with a
-  directional or mean-reversion entry. **Source:** Zhang+Feng
-  (2014) §三 pp.6-12.
-- **Mean-reversion dimension**: Zhang+Feng (2014) §二-§三 develop
-  a mean-reverting framework for the CB-vs-fundamental-value
-  spread, with a CB-specific 股性价值 (equity-value indicator)
-  that quantifies how equity-like the CB currently trades. The
-  arbitrage entry premise is that periods of large spread between
-  CB price and the equity-value indicator tend to mean-revert in
-  Chinese-CB cohorts that meet certain clause-structure conditions
-  (no-put-back, no-dividend-protection, no-mandatory-下修).
-  **Source:** Zhang+Feng (2014) §二-§三 pp.4-12.
-
-The **strategy regimes** as defined by Zhang+Feng (2014) §三
-pp.6-12 decompose into two cases by the short-borrow
-availability dimension. Strategy A (shortable-underlying regime)
-is a long-CB plus short-stock delta-neutral construction: the
-position pays the intraday gamma-scalping P&L under positive
-embedded-option gamma, plus the CB's coupon accrual minus the
-short-stock carry cost, minus the CB's option theta; the T+0
-turnover allows the entire structure to be opened and closed
-within a single day, so liquidity-overnight risk is contained.
-Strategy B (non-shortable-underlying regime) is long-CB only,
-with entry triggered by a large spread between the current CB
-price and the 股性价值 indicator; the exit is a directional
-move back toward mean-reverting equilibrium or, alternatively,
-a re-evaluation if the spread persists beyond the
-practitioner-set holding horizon; the T+0 turnover supports
-intraday entries and exits, but the strategy's P&L is
-directional rather than delta-neutral.
-**Source:** Zhang+Feng (2014) §三-§四 pp.6-12.
+- **Pricing-deviation indicator**: the spread between the observed
+  CB price `P_B` and the paper's theoretical Monte-Carlo-based
+  CB value is the entry-trigger statistic. Large positive
+  deviations identify under-priced CBs relative to the
+  theoretical model. **Source:** Zhang+Feng (2014) §二 pp.4-6
+  (Monte Carlo pricing model + pricing-deviation indicator).
+- **Mean-reverting framework**: Zhang+Feng adapt the mean-reverting
+  framework to the CB-spread context, with the 股性价值
+  (equity-value indicator) as the fundamental-value proxy. The
+  arbitrage entry premise is that CB price tends to mean-revert
+  toward the 股性价值 indicator for cohorts that pass the
+  clause-structure filter. **Source:** Zhang+Feng (2014) §二-§三
+  pp.4-9.
+- **融资融券 / shortable-vs-non-shortable dimension**: the strategy
+  decomposes by whether the underlying stock is in the 融资融券
+  standard list. Zhang+Feng's empirical regression on the cohort
+  observes a positive association between 融资融券 membership and
+  mean-reversion appearance, with the regression coefficient
+  `B_1 = 0.2471` at 90% significance per the paper's text — this
+  is the paper's empirical claim, NOT a model implication.
+  **Source:** Zhang+Feng (2014) §三 pp.6-9 (融资融券 regression).
+- **Clause-structure filter**: Zhang+Feng filter the cohort to
+  CBs that simultaneously satisfy (a) no-put-back-clause AND
+  (b) no-mandatory-special-downward-revision-clause AND (c) no-
+  dividend-triggered-conversion-price-adjustment. Cohorts outside
+  this filter exhibit weaker mean reversion. **Source:**
+  Zhang+Feng (2014) §三 pp.9-12.
 
 ## Mathematical Reasoning
 
-The Strategy A delta-neutral construction follows the standard
-CB-arbitrage decomposition adapted to the Chinese-market T+0
-context. **Source:** Zhang+Feng (2014) §三 pp.6-9; DeSpiegeleer
-et al. (2014) §3.1-§3.3 pp.95-130.
+The Strategy A (`可以卖空`) construction follows the paper's
+T-day-buy + same-day-convert + 融券-short-stock + T+1-repay
+mechanic. **Source:** Zhang+Feng (2014) §三 pp.7-9.
 
 ```
-   Strategy A delta-neutral P&L (schematic):
+   Strategy A (可以卖空 / shortable case) — Zhang+Feng (2014) §三:
 
-   Position:  +1 CB(F) at price P_CB
-              −delta_CB * S shares of underlying stock
-   where delta_CB = partial P_CB / partial S
+   T-day close:   buy 1 unit CB at P_B
+                  convert into q = F/P shares
+                  same day: 融券 short q shares of underlying at P_s
+                  net cash flow: q * P_s - P_B   (long the spread)
+   T+1 open:      repay 融券 with the q converted shares
+                  no further cash flow (融券 cost already accrued)
 
-   Intraday P&L = +(half * gamma_CB * (delta S)^2)     (gamma P&L from intraday move)
-                  + accrual(CB coupon, theta_CB)         (carry net)
-                  − carry(short stock, dividends)        (short-leg cost)
+   Arbitrage P&L per unit face:
+     P&L_A = (q * P_s - P_B) - 融券_cost
+     where 融券_cost = q * P_s * r_securities * dt
+     r_securities (paper example): 0.024% per day
 
-   T+0 allows: open AND close the whole structure within one trading day
-                (no overnight short-stock funding cost if unwound intraday)
+   Risk:  overnight gap on P_s between T-day close and T+1 open
+          (the strategy locks the CB-vs-stock spread at T-day close
+           but the stock leg is exposed to overnight move)
 ```
 
-The intraday-gamma-scalping mechanic is the practitioner core
-of Strategy A: under positive embedded-option gamma, any intraday
-move in the underlying generates a half-gamma-squared P&L term
-that compounds over multiple intraday entries. The T+0 turnover
-is the structural feature that makes this compounding
-operationally feasible — equity-only intraday strategies on the
-same exchange are limited by the T+1 settlement convention.
-**Source:** DeSpiegeleer et al. (2014) §3.1-§3.2 pp.95-115;
-Calamos (2003) §11 pp.260-300 (gamma-scalping practitioner
-description); Zhang+Feng (2014) §三 pp.6-9.
-
-The Strategy B mean-reversion construction relies on the
-**股性价值** (equity-value indicator) as the fundamental-value
-proxy. **Source:** Zhang+Feng (2014) §二-§三 pp.4-12.
+The Strategy B (`不可以卖空`) construction follows the paper's
+T-day-buy + same-day-convert + T+1-stock-sale mechanic with a
+threshold-gating signal. **Source:** Zhang+Feng (2014) §三
+pp.9-12.
 
 ```
-   Strategy B mean-reversion entry / exit (schematic):
+   Strategy B (不可以卖空 / non-shortable case) — Zhang+Feng (2014) §三:
 
-   Entry signal:   P_CB << EQ_value_indicator(K_c, S, q, ...)
-                     for a CB that meets clause conditions:
-                       no-put-back AND no-mandatory-下修
-                       AND no-dividend-conversion-adjustment
+   Entry signal:  T-day close: arbitrage spread (q * P_s - P_B) > threshold λ
+                  AND CB clause-structure filter passes
+   T-day close:   if signal: buy 1 unit CB at P_B
+                  same day: convert into q = F/P shares
+   T+1 open:      sell q converted shares at P_s_new
+                  P&L_B = q * P_s_new - P_B
 
-   Position:       +1 CB(F) at price P_CB
-                   (no short leg; non-shortable underlying)
-
-   Exit signal:    P_CB returns to EQ_value_indicator equilibrium
-                   OR mean-reversion fails by holding-horizon
+   Risk:  T+1 overnight gap on P_s (no 融券 leg to lock the spread);
+          if P_s_new < P_s by more than the entry-spread cushion, the
+          strategy loses; the threshold λ is set to make this
+          expected-positive across cohort.
 ```
 
-The clause-structure preconditions (no-put-back, no-dividend-
-protection, no-mandatory-下修) are Zhang+Feng's empirical filter
-for which Chinese-CB cohorts exhibit reliable mean-reversion
-behaviour. Cohorts outside this filter exhibit weaker
-mean-reversion and the strategy's entry premise breaks down.
-**Source:** Zhang+Feng (2014) §三 pp.9-12.
+The key analytical content of the C-14 paper is the
+**clause-structure filter** (no-put-back AND no-mandatory-下修
+AND no-dividend-conversion-adjustment) — CBs outside this filter
+exhibit weaker mean-reversion and the arbitrage entry premise
+breaks down. Cohorts inside the filter, the paper argues, are
+the candidates where the pricing-deviation indicator reliably
+mean-reverts. **Source:** Zhang+Feng (2014) §三 pp.9-12.
 
-The **short-borrow availability** constraint determines which
-strategy applies. Strategy A applies when the underlying stock
-is in the 融资融券 short-borrow pool — typically the largest-cap
-A-shares with active broker-side inventory. Strategy B applies
-when the underlying is excluded — typically smaller-cap A-shares
-without short-borrow inventory; the strategy reduces to a
-directional long-CB position with mean-reversion entry timing.
-**Source:** Zhang+Feng (2014) §三 pp.6-12.
+The **enabling rule-layer context** is the SSE/SZSE T+0 turnover
+convention (codified per SZSE §五 / SSE compilation §三(一); see
+[cb-china-csdc-settlement-mechanics](./cb-china-csdc-settlement-mechanics.md)).
+T+0 permits the CB-side same-day buy + convert flow; it does NOT
+extend to the stock-side which is T+1 under standard A-share
+settlement. Both Strategy A and Strategy B inherit this T+1
+stock-side timing structurally. **Source:** SZSE rule (2022 final)
+§五 pp.2-3 (T+0 turnover on CB side); Zhang+Feng (2014) §三
+pp.6-12 (T+1 stock-side timing in both strategy cases).
+
+The **international CB-arbitrage comparison context** (NOT a
+Zhang+Feng claim, separately cited for educational completeness):
+international CB arbitrage as treated by DeSpiegeleer et al.
+(2014) §3.1-§3.3 + Calamos (2003) §11 emphasizes intraday
+delta-neutral hedging + gamma-scalping P&L capture under
+positive embedded-option gamma. The Chinese-onshore Zhang+Feng
+strategies do NOT use this framework — they are static T/T+1
+conversion-arbitrage cases anchored on the pricing-deviation +
+mean-reversion premise rather than continuous delta-rehedging.
+The two frameworks share the abstract long-CB + short-stock
+structure (Strategy A) but differ in timing horizon (international
+intraday-continuous vs Chinese T/T+1) and in entry premise
+(international model-implied delta vs Chinese pricing-deviation
+mean-reversion). **Source:** DeSpiegeleer et al. (2014) §3.1-§3.3
+pp.95-130 (international delta-neutral CB arbitrage); Calamos
+(2003) §11 pp.260-300 (gamma-scalping practitioner description).
 
 Asymptotic / regime behaviour of the strategy surface follows
-three patterns. High-volatility regime: Strategy A's intraday
-gamma-scalping P&L term dominates; the delta-neutral
-construction's expected return per turn rises with realized
-intraday volatility. Low-volatility regime: Strategy A's gamma
-P&L shrinks; the carry-net term (coupon minus
-short-stock-financing) dominates and the strategy may turn
-negative if short-borrow financing exceeds CB coupon accrual.
-Mean-reversion-failure regime: in Strategy B, if the CB-vs-EQ-
-value spread persists beyond the holding horizon, the strategy
-exits at unrealized loss (or holds through maturity into the
-embedded-option payoff). The strategy surface itself stays
-defined; only the realized P&L behaviour shifts across regimes.
-**Source:** Zhang+Feng (2014) §四 pp.12-15; DeSpiegeleer et al.
-(2014) §3.1-§3.3 pp.95-130.
+three patterns per Zhang+Feng (2014) §三-§四 pp.6-15.
+Mean-reversion-success regime: the pricing-deviation
+mean-reverts within the holding horizon; Strategy A captures
+the spread minus 融券 cost; Strategy B captures the directional
+spread net of overnight-gap realization. T+1 gap-adverse regime:
+P_s moves adversely overnight; Strategy A's locked-CB-side P&L
+absorbs some loss but the 融券 leg also moves; Strategy B is
+fully exposed to the overnight move. Clause-filter-violating
+regime: CBs outside the clause-structure filter exhibit weaker
+mean-reversion empirically and the strategy's entry premise
+breaks down; this is the empirical cohort Zhang+Feng exclude
+from their candidate-investment list.
+**Source:** Zhang+Feng (2014) §三-§四 pp.6-15.
 
 ## See Also
 
-- [`cb-arbitrage-strategy.md`](cb-arbitrage-strategy.md) — generic CB arbitrage framework (delta-hedge construction + gamma-scalping mechanics) that Strategy A specializes to the Chinese-market T+0 + 融资融券 constraints
-- [`cb-china-trading-mechanics.md`](cb-china-trading-mechanics.md) — base China-onshore CB trading mechanics that this card's strategy regimes operate within
-- [`cb-china-csdc-settlement-mechanics.md`](cb-china-csdc-settlement-mechanics.md) — rule-layer codification of the T+0 same-day round-trip turnover convention that makes intraday gamma-scalping operational
-- [`cb-greeks-delta-gamma-vega.md`](cb-greeks-delta-gamma-vega.md) — delta + gamma + vega definitions that the Strategy A delta-neutral construction uses
+- [`cb-arbitrage-strategy.md`](cb-arbitrage-strategy.md) — generic international CB arbitrage framework (delta-hedge construction + gamma-scalping mechanics) which is conceptually adjacent to but mechanically distinct from the Chinese-onshore T/T+1 Zhang+Feng strategies
+- [`cb-china-trading-mechanics.md`](cb-china-trading-mechanics.md) — base China-onshore CB trading mechanics that these strategy regimes operate within
+- [`cb-china-csdc-settlement-mechanics.md`](cb-china-csdc-settlement-mechanics.md) — rule-layer codification of the T+0 same-day round-trip CB turnover that permits the CB-side same-day entry in both Zhang+Feng strategies (the stock-side action remains structurally T+1 in both cases)
+- [`cb-greeks-delta-gamma-vega.md`](cb-greeks-delta-gamma-vega.md) — delta + gamma + vega definitions for the international-context comparison paragraph
 
 ## Escalate to Raw When
 
 Open Zhang+Feng (2014) directly for the China-specific academic
-treatment of CB investment strategy under T+0 turnover + 融资融券
-short-borrow constraints: §一 introduction + clause framework
-(pp.1-3); §二 simulation modeling + theoretical pricing (pp.4-6);
-§三 strategy-design under shortable-vs-non-shortable regimes +
-mean-reversion framework + clause-structure filter (pp.6-12);
-§四 sample-bond strategy-return back-testing (pp.12-15; this
-card does NOT import the worked numeric back-testing tables per
-Critical Rule 1). Open 安道全 (2023 3ed) §1.2-§1.10 pp.4-92 for
-the Chinese-market practitioner treatment of T+0 turnover and
-CB-specific arbitrage plays. Open 攻守 §2-§3 pp.17-48 for an
-additional practitioner-handbook cross-check on T+0 arbitrage
-strategies. Open DeSpiegeleer §3.1-§3.3 pp.95-130 for the
-international-market delta-neutral CB arbitrage framework that
-Strategy A specializes. Open Calamos §11 pp.260-300 for the
-gamma-scalping practitioner description in the US-market context.
-**Source:** Zhang+Feng (2014) §一-§四 pp.1-15; 安道全 (2023 3ed)
-§1.2-§1.10 pp.4-92; 攻守 §2-§3 pp.17-48; DeSpiegeleer et al.
-(2014) §3.1-§3.3 pp.95-130; Calamos (2003) §11 pp.260-300.
+treatment of CB investment strategy under 融资融券 short-borrow
+constraints + mean-reversion + clause-structure filter: §一
+introduction + clause framework (pp.1-3); §二 Monte Carlo
+simulation modeling + theoretical pricing + pricing-deviation
+indicator (pp.4-6); §三 strategy-design under 可以卖空 vs
+不可以卖空 cases + 融资融券 regression + clause-structure filter
++ T/T+1 mechanics (pp.6-12); §四 sample-bond strategy-return
+back-testing (pp.12-15; this card does NOT import the worked
+numeric back-testing tables per Critical Rule 1). Open 安道全
+(2023 3ed) §1.2-§1.10 pp.4-92 for the Chinese-market practitioner
+treatment of CB turnover conventions and arbitrage-strategy
+context. Open 攻守 §2-§3 pp.17-48 for an additional
+practitioner-handbook cross-check. Open DeSpiegeleer §3.1-§3.3
+pp.95-130 + Calamos §11 pp.260-300 ONLY for the international
+delta-neutral / gamma-scalping framework that is a comparison
+context — NOT Zhang+Feng's framework. **Source:** Zhang+Feng
+(2014) §一-§四 pp.1-15; 安道全 (2023 3ed) §1.2-§1.10 pp.4-92;
+攻守 §2-§3 pp.17-48; DeSpiegeleer et al. (2014) §3.1-§3.3
+pp.95-130; Calamos (2003) §11 pp.260-300.
