@@ -1311,6 +1311,52 @@ def _check_subcorpus_multivertical_authorization_passes() -> bool:
         return canonical_db.exists()
 
 
+def _check_cjk_punctuation_path_extracted_by_manifest() -> bool:
+    """Round-20 [P2] (build_manifest.py:478): `_SOURCE_PATH_RE` character
+    class lacked curly quotes, em dash, CJK punctuation, and halfwidth/
+    fullwidth forms. As a result `_extract_cited_source_paths` silently
+    dropped citations to paths like the 安道全 2023 3ed PDF (curly quotes
+    + em dash) and the 攻守 PDF (full-width punctuation), leaving the
+    manifest's `cited_source_paths` / `source_sha256` incomplete and
+    bypassing manifest-side source-eligibility checks for those rows.
+    The fix mirrors the expanded CITE-001 regex from `lint_cards.py`.
+
+    This regression fixture exercises both forms: a curly-quote + em-dash
+    path and a full-width-punctuation path."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "build_manifest",
+        REPO_ROOT / "scripts" / "kb" / "build_manifest.py",
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)  # type: ignore[union-attr]
+
+    # 安道全 2023 3ed PDF: curly quotes + em dash + parens
+    anduquan_3ed = (
+        "Convertible_Bonds/targeted_books_Chinese/"
+        "可转债投资魔法书“三线—复式”策略(第3版) "
+        "(安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf pp.4-92"
+    )
+    extracted = module._extract_cited_source_paths(anduquan_3ed)
+    if not extracted:
+        return False
+    # 攻守 PDF: full-width colon, ampersand
+    gongshou = (
+        "Convertible_Bonds/targeted_books_Chinese/"
+        "饕餮海 & 优美 & 定风波 - 攻守：可转债投资实用手册.pdf pp.17-48"
+    )
+    extracted_gs = module._extract_cited_source_paths(gongshou)
+    if not extracted_gs:
+        return False
+    # Both extractions must return the full path including the CJK
+    # punctuation characters.
+    if "“" not in extracted[0] or "—" not in extracted[0]:
+        return False
+    if "：" not in extracted_gs[0]:
+        return False
+    return True
+
+
 def _check_atomic_publish_preserves_bak_when_restore_fails() -> bool:
     """When the new-publish step fails AND the restore step also raises, the
     `.bak` files must be preserved so the operator has a recovery path. The
@@ -1428,6 +1474,8 @@ def main() -> int:
          _check_fm006_primary_pedersen_with_wrong_primary_rejected_by_manifest),
         ("atomic publish preserves .bak when restore also fails (Round-24 [P2])",
          _check_atomic_publish_preserves_bak_when_restore_fails),
+        ("CJK-punctuation path extracted by manifest (Round-20 [P2])",
+         _check_cjk_punctuation_path_extracted_by_manifest),
     ]
     failures = 0
     for name, fn in tests:

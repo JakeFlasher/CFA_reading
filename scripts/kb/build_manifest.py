@@ -475,7 +475,14 @@ def _scan_cards(knowledge_root: Path, src_matrix: dict) -> list[dict]:
     return rows
 
 
-_SOURCE_PATH_RE = re.compile(r"([\w./_\-一-鿿（）()\s&,]+\.(?:pdf|epub))", re.UNICODE)
+_SOURCE_PATH_RE = re.compile(
+    r"([\w./_\-一-鿿（）()\s&,"
+    r"—“”"  # em dash, curly double quotes
+    r"　-〿"  # CJK symbols & punctuation (、 etc.)
+    r"＀-￯"  # halfwidth/fullwidth forms (： ， etc.)
+    r"]+\.(?:pdf|epub))",
+    re.UNICODE,
+)
 _SUBCORPUS_DIR_RE = re.compile(r"^(\d{2})_[a-z][a-z0-9_]*$")
 
 
