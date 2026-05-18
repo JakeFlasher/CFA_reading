@@ -58,5 +58,11 @@ notes/convertible_bond_basics/
 # anchored as a citation source via matrix activation.
 06_Fixed_Income_and_Credit/*.pdf
 
+# Financial-reporting / analysis textbook PDFs kept on-disk for
+# reference (Schilit Financial Shenanigans, Kieso IFRS, IFSA, etc.).
+# Same policy as 01 / 06: promote with `git add -f <path>` once anchored
+# as a citation source via matrix activation.
+03_Financial_Reporting_Analysis/*.pdf
+
 # Partial browser downloads (e.g., *.crdownload from Chrome)
 *.crdownload
