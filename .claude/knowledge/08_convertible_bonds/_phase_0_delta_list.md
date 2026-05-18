@@ -78,7 +78,7 @@ Stance enum values prefixed with `primary-*` for new sources are **forward decla
 
 | Card basename | Topic | Primary PDF | Primary pp range | Proposed source stance | Target subcorpus | Justification |
 |---------------|-------|-------------|------------------|------------------------|------------------|---------------|
-| `cb-china-strong-call-game-theory` | 强赎博弈 — issuer / holder strategic interaction on forced-redemption timing | Codex Nom 6 (Tan+Cai CFRN game-equilibrium model, Section C) | pp.8-13 call/put/downward-reset game sections | `primary-cnki-dissertation` (forward; or `primary-cfrn-paper`) | 08 | Closes Gap 8. Supporting: Opus Nom 2 (NEFU 2023 强赎 event study — 242 A-share CBs 2013-2022). Cross-link to `cb-mandatory-and-exotic-structures`. |
+| `cb-china-strong-call-game-theory` | 强赎博弈 — issuer / holder strategic interaction on forced-redemption timing | 安道全 2023 3ed (matrix row 210; on-disk `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf`) | pp.27-71 (强赎 + 130% trigger + 15-of-30 cluster + 1.10 不强赎 strategic-decision sub-chapter + 英科 case study) | `primary-anduquan-3ed` (admitted v13a Round 3; reused Round 6 + Round 8 + Round 9) | 08 | **STATUS: AUTHORED Round 9** (`cb-china-strong-call-game-theory.md`). Carries the strategic / game-theoretic content of the call-vs-no-call-vs-silent decision (the empirical 2021 57% no-call statistic, 缺钱时拿现金/不缺钱时拿股权 framework, 英科 case study). Originally planned to anchor on C-6 (Tan+Cai CFRN game-equilibrium) + C-10 (Kong+Yu NEFU 2023 event study); both academic acquisitions deferred — on-disk 安道全 3ed practitioner anchor proved sufficient (mirroring Round-6 + Round-8 strategic-layer-on-on-disk-practitioner pattern). Future Section-C acquisitions C-6 + C-10 can be added to Supporting in a future round if acquired. Supporting on disk: 安道全 2014 + 攻守 PDF pp.17-48 + Koziol 2004 pp.20-50 + DeSpiegeleer pp.50-78. Section-A CROSS_LINK_ADD `cb-mandatory-and-exotic-structures` ← `[[cb-china-strong-call-game-theory]]` applied in Round 9 (Round-7 partial; only `[[cb-china-no-call-commitments]]` half applied earlier, awaiting this card's existence). Closes Gap 8. |
 | `cb-china-no-call-commitments` | 不赎回承诺 — issuer non-call commitments and credible-commitment problem | 安道全 2023 3ed PDF (matrix row 210; on-disk `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf`) | pp.41-45 (不赎回承诺 cluster located via pdftotext Round 3) | `primary-anduquan-3ed` (admitted v13a Round 3; reused Round 6) | 08 | **STATUS: AUTHORED Round 6** (`cb-china-no-call-commitments.md`). Closes Gap 8 second leg. Supporting on disk: 安道全 2014 + 攻守 PDF + DeSpiegeleer. Cross-link from `cb-mandatory-and-exotic-structures` applied in Round 7. Full game-theoretic depth deferred to planned `cb-china-strong-call-game-theory` (Round 8+). |
 | `cb-china-downward-reset-signaling` | 下修博弈 — issuer / holder strategic interaction on downward-conversion price reset; asymmetric-information signaling | 安道全 2023 3ed (matrix row 210; on-disk `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf`) | pp.25-83 (向下修正 strategic + signaling cluster) | `primary-anduquan-3ed` (admitted v13a Round 3; reused Round 8) | 08 | **STATUS: AUTHORED Round 8** (`cb-china-downward-reset-signaling.md`). Carries the strategic / signaling material scope-trimmed out of `cb-china-downward-conversion` in Round 4. Koziol pp.50-100 migrated here as Supporting per Round-4 scope-trim note. Section-A note in `cb-china-downward-conversion` "planned card" reference replaced with live cross-link bullet in Round 8. Closes Gap 9. Future Section-C acquisitions C-5 (Martin/Qiu/Zhang 2015) + C-6 (Tan+Cai CFRN) can be added to Supporting in a future round if acquired. |
 
@@ -192,11 +192,11 @@ Per AC-5.3, Section-C rows whose `acquisition_status` is `pending-fetch` will be
 - **Per-08 FM006 stance vocabulary extended:** `primary-anduquan-3ed` admitted inventory-exactly across `scripts/kb/lint_cards.py` (global `ALLOWED_SOURCE_STANCE` + per-08 `allowed_08` + path-stitching `elif v == "primary-anduquan-3ed":` branch + `ANDUQUAN_3ED_PDF` constant in `SUBCORPUS_08_PRIMARIES`), `scripts/kb/build_manifest.py` (mirror), and `_corpus_planning/07_subcorpus_08_stance_vocabulary.md` ("Finalized admissible 08 stance set" updated from 8 to 9 admitted values).
 - **`cb-china-csrc-disclosure-timing.md`** gains `topic_area: convertible_bonds` frontmatter field (AC-1 topology compliance per Round-2 contract success criterion 6 + Codex Round-2 review).
 
-## Section E — Forward instructions for downstream rounds (rewritten Round 4 from current state)
+## Section E — Forward instructions for downstream rounds (rewritten Round 9 from current state)
 
-The instructions below reflect the CURRENT state after Rounds 0-4. Past rounds' work is in the per-round Section-D audit log. Round numbering below begins at 5 because Rounds 0-4 are now history.
+The instructions below reflect the CURRENT state after Rounds 0-8. Past rounds' work is in the per-round Section-D audit log. Round numbering below begins at 9 because Rounds 0-8 are now history.
 
-### Completed through Round 4 (do NOT re-do)
+### Completed through Round 8 (do NOT re-do)
 
 - **Round 0 (M0):** PDF Stage-A + Stage-B audits for 安道全 2023 3ed + 攻守 PDFs; Codex + Opus Round-0 Discovery (16 Section-C nominations); archival preflight.
 - **Round 1 (M1+M2-partial):** delta-list authored; matrix rows for 安道全 2023 3ed + 攻守 PDF (rows 210, 211); user-approved AC-5.1 amendment groundwork.
@@ -204,60 +204,59 @@ The instructions below reflect the CURRENT state after Rounds 0-4. Past rounds' 
 - **Round 3 (Codex-Round-2-review remediation):** AC-9 enum compliance (`08+11+06`); C-3 acquisition_status → on-disk; `topic_area: convertible_bonds` admitted; Section-A ADD_SUPPORTING applied to 2 cards; UPGRADE_PRIMARY rewrite of `cb-china-trading-mechanics`; per-08 FM006 admitted `primary-anduquan-3ed`; parser extensions (topic_area key, underscore in field-name regex, CJK punctuation in CITE-001 path regex).
 - **Round 4 (delta-list-final-repair + Batch-6-start):** Section-A page ranges substituted with actual values (no `pp.TBD`); C-15 row malformation repaired; Section E rewritten; cb-china-downward-conversion scope-trimmed; C-1, C-9, C-11 acquired + matrix rows added; `cb-china-distressed-workouts` (Batch-6 first card) authored.
 - **Round 5 (governance drift + Batch-6 second card):** Lianhe page-span 3-way reconciliation pp.1-15; Section B distressed-workouts forward-marker removal + STATUS annotation; dependency-order cleanup; source-role-map header + stance-distribution + 5-row refresh; matrix rows 213/214/215 subcorpora extension (08, 11 / 08, 11 / 08, 11, 06); `cb-china-default-cohort-attribution` (Batch-6 second card) authored anchored on NAFMII Dajia 2024 with 4-stage life-cycle taxonomy; `primary-nafmii-dajia` admitted in lockstep.
+- **Round 6 (Batch-7 first card + Section-A CROSS_LINK_ADD batch 1):** `cb-china-no-call-commitments.md` authored (Batch-7 first card) anchored on 安道全 2023 3ed pp.41-45 (不赎回承诺 cluster) reusing `primary-anduquan-3ed`; citation-density normalization on `cb-china-default-cohort-attribution.md` (23 markers → 11); Section-A frontmatter CROSS_LINK_ADD applied to `cb-conversion-feature-mechanics` (`cb-china-csrc-disclosure-timing`), `cb-default-and-recovery` (`cb-china-distressed-workouts` + `cb-china-default-cohort-attribution`), and `cb-credit-spread-machinery` (`cb-china-default-cohort-attribution`); source-role-map prose 26→27 cards; vocab-doc prose 24→27 cards.
+- **Round 7 (Section-A See-Also body bullets + cb-mandatory-and-exotic-structures partial cross-link):** body `## See Also` bullets added on the 3 cards whose Repo touchpoints gained Round-6 cross-links (mirroring the frontmatter changes into the prose surface); `cb-mandatory-and-exotic-structures` received the previously-gated `[[cb-china-no-call-commitments]]` cross-link (the `[[cb-china-strong-call-game-theory]]` half stayed gated pending the target card's existence).
+- **Round 8 (Batch-7 second card — downward-reset-signaling):** `cb-china-downward-reset-signaling.md` authored anchored on 安道全 2023 3ed pp.25-83 (向下修正 strategic + signaling cluster); Koziol 2004 pp.50-100 migrated here from `cb-china-downward-conversion` as Supporting per Round-4 scope-trim plan (originally planned to anchor on C-5 Martin/Qiu/Zhang 2015, but that paper was deferred — the on-disk 安道全 3ed practitioner anchor proved sufficient and avoided blocking on academic-paper acquisition); the planned-card-marker in `cb-china-downward-conversion` body replaced with the live cross-link; `primary-anduquan-3ed` stance count incremented to 3; source-role-map prose 27→29 cards (the +2 is from R6 no-call-commitments newly listed in the 5-card-authored-in-v13a tally plus R8 downward-reset-signaling); vocab-doc prose 27→29 cards.
 
-### Round 6 (THIS ROUND — governance drift + Section-A CROSS_LINK_ADD + Batch-7 first card)
+### Round 9 (THIS ROUND — Section E + role-map line 80 governance-drift repair + Batch-7 third card)
 
-1. Verify task19-R6 preflight; emit log.
-2. **Governance-drift repairs** per Codex Round-5 review (Section B Round-5 card STATUS: planned → AUTHORED; Section E reshape — Round 5 history, Round 6 current; `_source_role_map.md` header + prose 26→27 cards; `_corpus_planning/07_subcorpus_08_stance_vocabulary.md` prose 9→10 admitted-value count + 24-card→27-card distribution annotations).
-3. **Section-A CROSS_LINK_ADD amendments** (apply to 3 existing cards now that their Section-B targets exist; EDGE-002 target-existence gated):
-   - `cb-conversion-feature-mechanics` ← `[[cb-china-csrc-disclosure-timing]]` (Round 2 target).
-   - `cb-default-and-recovery` ← `[[cb-china-distressed-workouts]]` + `[[cb-china-default-cohort-attribution]]` (Round 4 + Round 5 targets).
-   - `cb-credit-spread-machinery` ← `[[cb-china-default-cohort-attribution]]` (Round 5 target).
-4. **Citation-density normalization** on `cb-china-default-cohort-attribution.md` (23 `**Source:**` markers → ≤12 per AC-12 norm).
-5. **Batch-7 first card:** author `cb-china-no-call-commitments.md` anchored on 安道全 2023 3ed pp.41-45 (不赎回承诺 cluster). No new acquisition or stance admission (uses already-admitted `primary-anduquan-3ed`).
+1. R9 preflight (already emitted at `.humanize/discovery_rounds/chinese-cb-books-round-9-archival-preflight-2026-05-19.md`).
+2. **Section E rewrite from post-Round-8 state** (THIS sub-task; Section E previously still labelled Round 6 as "THIS ROUND" and instructed Claude to author `cb-china-downward-reset-signaling` in Round 7, which is stale because that card was authored in Round 8 from 安道全 2023 3ed instead of from the originally-planned C-5/C-6).
+3. **Role-map line 80 fix:** the `cb-china-downward-conversion` row in `_source_role_map.md` still references Koziol "migrates to planned `cb-china-downward-reset-signaling`" — the target card exists since Round 8, so the phrasing is replaced with "migrated to `cb-china-downward-reset-signaling.md` in v13a Round 8".
+4. **Batch-7 third card:** author `cb-china-strong-call-game-theory.md` covering 强赎博弈 (strong-call game theory) — the strategic / game-theoretic layer complementing the mechanical `cb-china-call-redemption-rules` and the commitment-side `cb-china-no-call-commitments`. Anchor on 安道全 2023 3ed pp.27-71 (the same range as the Round-3 ADD_SUPPORTING on `cb-china-call-redemption-rules`, but cited here for the strategic 不强赎 decision and the issuer's choice between immediate call, no-call commitment, and forced conversion). Source Stance `primary-anduquan-3ed` (already admitted Round 3; this is the 4th card using it). Supporting: 安道全 2014 + 攻守 PDF pp.17-48 + Koziol 2004 + DeSpiegeleer 2014. The originally-planned C-5 (Martin/Qiu/Zhang 2015) + C-6 (Tan+Cai CFRN game-equilibrium) + C-10 (Kong+Yu NEFU 2023 强赎 event study) academic acquisitions are deferred — they would augment Supporting in a future round if acquired.
+5. **Section-A CROSS_LINK_ADD completion on `cb-mandatory-and-exotic-structures`:** the Round-7 partial cross-link only added `cb-china-no-call-commitments`; now that the strong-call-game-theory card exists on disk, apply the previously-gated `[[cb-china-strong-call-game-theory]]` half on both Repo touchpoints (frontmatter) and `## See Also` (body).
+6. Governance artifacts:
+   a. Section B Batch-7 row for `cb-china-strong-call-game-theory` updated: `STATUS: AUTHORED Round 9` + exact path + page span + admitted-stance annotation; C-5/C-6/C-10 marked as deferred to a future round.
+   b. `_dependency_order.md` Fifth-batch entry added for `cb-china-strong-call-game-theory` (prerequisites: `cb-china-call-redemption-rules`, `cb-china-no-call-commitments`); "Later batches (planned)" prose updated to remove this card from the planned-list and increment v13a-authored tally to 6.
+   c. `_source_role_map.md`: new row for `cb-china-strong-call-game-theory`; stance-distribution `primary-anduquan-3ed` count 3→4; header prose 29→30 cards / 5→6 v13a-authored.
+   d. `_corpus_planning/07_subcorpus_08_stance_vocabulary.md`: prose 29→30 cards / 5→6 v13a-authored.
+7. Validators (`lint_cards.py`, `--check-deps`, `check_source_matrix.py`, `build_manifest.py --retraction-check`) exit 0; commit; `round-9-summary.md`.
 
-### Round 7 (Batch-5 remainder + Batch-7 remainder)
+### Round 10 (Batch-5 remainder + Batch-8 + conditional Batch-9 + cross-vertical companions)
 
-1. R7 preflight.
-2. **Batch-5 remainder** (deferred from Round 6 because specific SSE/SZSE/CSDC document URLs need manual web search beyond the generic site URLs in `_candidate_anchors.md:47`):
+1. R10 preflight.
+2. **Batch-5 remainder** (deferred from Round 6+; specific SSE/SZSE/CSDC document URLs need manual web search beyond the generic site URLs in `_candidate_anchors.md:47`):
    a. Locate official SSE / SZSE / CSDC CB-trading-rule PDF URLs via web search on `www.sse.com.cn`, `www.szse.cn`, and `www.chinaclear.cn`.
    b. Acquire each PDF via curl + Stage-A audit.
    c. Add matrix rows.
    d. Admit `primary-sse-szse` and `primary-csdc` inventory-exactly ONLY after the cards cite them.
    e. Author `cb-china-exchange-price-limit-suitability-rules.md` anchored on SSE/SZSE 《可转换公司债券交易实施细则》.
    f. Author `cb-china-csdc-settlement-mechanics.md` anchored on CSDC 《可转换公司债券登记结算业务实施细则》.
-3. **Batch-7 remainder (2 cards; first card cb-china-no-call-commitments authored Round 6):**
-   a. Acquire + Stage-A audit C-6 (Tan+Cai CFRN game-equilibrium) + C-10 (Kong+Yu NEFU 2023 强赎 event study). Add matrix rows.
-   b. Author `cb-china-strong-call-game-theory.md` anchored on C-6 + C-10.
-   c. Acquire + audit C-5 (Martin/Qiu/Zhang 2015). Author `cb-china-downward-reset-signaling.md` anchored on C-5 + C-6 with the game-theory/signaling material that was scope-trimmed out of `cb-china-downward-conversion` in Round 4.
-4. Section-A CROSS_LINK_ADD amendments applied to existing cards whose target Section-B cards landed by Round 7 (extending the 3 amendments applied in Round 6).
+3. **Batch-8 card:** acquire + audit C-14 (SJTU Antai 张宁+冯芸 2014); verify C-7 SSRN ID. Author `cb-china-t-plus-zero-arbitrage.md`.
+4. **Conditional Batch-9:** attempt HKEX Listing Rules Ch.13 + Ch.15 acquisition. If both pass Stage-A audit, author `cb-china-hkex-offshore-cb-comparison.md`. If acquisition fails, mark Section-B row `future-08-china` with one-line rationale per AC-5.3 negative test.
+5. **AC-9 cross-vertical companions:** author `rm-chinese-cb-default-cohort-attribution.md` under `.claude/knowledge/11_risk_management/` and `fi-chinese-cb-recovery.md` under `.claude/knowledge/06_fixed_income_and_credit/`. Both back-link to their 08 pair cards.
+6. **Section-A CROSS_LINK_ADD batch:** `cb-arbitrage-strategy` ← `[[cb-china-t-plus-zero-arbitrage]]` (Batch-8 target landed this round); any further newly-unblocked Section-A entries.
+7. **Optional Section-C augmentation:** if C-5 (Martin/Qiu/Zhang 2015) or C-6 (Tan+Cai CFRN) or C-10 (Kong+Yu NEFU 2023) is acquired this round, ADD_SUPPORTING to `cb-china-downward-reset-signaling` (C-5/C-6) and/or `cb-china-strong-call-game-theory` (C-6/C-10) on the Supporting sources line.
 
-### Round 8 (Batch-8 + conditional Batch-9 + cross-vertical companions)
+### Round 11 (M5 — Volume + HTML + manifest scaling)
 
-1. R7 preflight.
-2. **Batch-8 card:** acquire + audit C-14 (SJTU Antai 张宁+冯芸 2014); verify C-7 SSRN ID. Author `cb-china-t-plus-zero-arbitrage.md`.
-3. **Conditional Batch-9:** attempt HKEX Listing Rules Ch.13 + Ch.15 acquisition. If both pass Stage-A audit, author `cb-china-hkex-offshore-cb-comparison.md`. If acquisition fails, mark Section-B row `future-08-china` with one-line rationale per AC-5.3 negative test.
-4. **AC-9 cross-vertical companions:** author `rm-chinese-cb-default-cohort-attribution.md` under `.claude/knowledge/11_risk_management/` and `fi-chinese-cb-recovery.md` under `.claude/knowledge/06_fixed_income_and_credit/`. Both back-link to their 08 pair cards.
-
-### Round 9 (M5 — Volume + HTML + manifest scaling)
-
-1. R7 preflight.
+1. R11 preflight.
 2. Expand `volumes/cb-volume-draft.md` Chapter 6 with sub-sections 6.4-6.9 covering Batches 5-9 new content. Activate the previously-out-of-scope Section 6.4 (distressed CB practice).
 3. Update `.claude/knowledge/08_convertible_bonds/_chapter_overviews.md` `CHAPTER_OVERVIEW_MAP_V1` JSON block to list every new card in its topical chapter; preserve `allow_duplicate_card_coverage: true`.
 4. Rebuild `.claude/dist_volumes/cb-book.html` via `scripts/kb/build_html_volumes.py --strict` and verify byte-identical SHA256 on two successive builds.
 5. Bump `MIN_CARDS` in `scripts/kb/smoke_manifest_scaling.py` to `214 + |new-card-count|` AFTER all card-authoring batches land. Add the Chinese-CB required-predicate bundle (8-10 FTS5 predicates per AC-11).
 
-### Round 10 (M6 — v13a interim closure AC-13.1)
+### Round 12 (M6 — v13a interim closure AC-13.1)
 
-1. R8 preflight.
+1. R12 preflight.
 2. Run full v13a closure gate: `lint_cards.py`, `--check-deps`, `--check-skills`, `--check-style-guide`, `--check-primitives`, `check_source_matrix.py`, `build_manifest.py --retraction-check`, `pytest scripts/kb/tests/ tools/tests/`.
 3. Issue GT-AC-7-a (v13a interim) Codex review via `/humanize:ask-codex` per AC-13.1 positive test.
 4. Update `STATUS.md` with v13a interim entry.
 5. RETAIN `_phase_0_delta_list.md` for v13b carry-over (do NOT delete yet).
 
-### Round 11 (M6 — v13b final closure AC-13.2 + delta-list deletion)
+### Round 13 (M6 — v13b final closure AC-13.2 + delta-list deletion)
 
-1. R9 preflight.
+1. R13 preflight.
 2. Final volume + HTML + cross-vertical gates including `check_volume_citations.py` and `lint_cards.py --check-document volumes/cb-volume-draft.md`.
 3. Issue GT-AC-7-b (v13b final) Codex cross-vertical review using v11 Round 9 AC-20 Phase A/B template.
 4. On `AGREE` / `AGREE_WITH_CHANGES_APPLIED`: delete `_phase_0_delta_list.md`; update `STATUS.md` with v13b final closure section (matches the v11 Round 9 closure pattern).

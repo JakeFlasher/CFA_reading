@@ -123,13 +123,15 @@ this dependency-order section records each card as it lands on disk.
 - card: `cb-china-downward-reset-signaling.md`
   - prerequisite: `cb-china-downward-conversion.md`
   - prerequisite: `cb-call-and-put-protection.md`
+- card: `cb-china-strong-call-game-theory.md`
+  - prerequisite: `cb-china-call-redemption-rules.md`
+  - prerequisite: `cb-china-no-call-commitments.md`
 
 ## Later batches (planned, not yet authored)
 
-Remaining Section-B cards from `_phase_0_delta_list.md` (post-Round 8):
+Remaining Section-B cards from `_phase_0_delta_list.md` (post-Round 9):
 `cb-china-exchange-price-limit-suitability-rules`,
 `cb-china-csdc-settlement-mechanics`,
-`cb-china-strong-call-game-theory`,
 `cb-china-t-plus-zero-arbitrage`, and conditional
 `cb-china-hkex-offshore-cb-comparison`. Plus cross-vertical companions
 `rm-chinese-cb-default-cohort-attribution` (subcorpus 11) and
@@ -138,8 +140,9 @@ with the appropriate dependency entry. v13a-authored cards now in the
 Fifth batch above the dashed line: `cb-china-csrc-disclosure-timing`
 (Round 2), `cb-china-distressed-workouts` (Round 4),
 `cb-china-default-cohort-attribution` (Round 5),
-`cb-china-no-call-commitments` (Round 6), and
-`cb-china-downward-reset-signaling` (Round 8).
+`cb-china-no-call-commitments` (Round 6),
+`cb-china-downward-reset-signaling` (Round 8), and
+`cb-china-strong-call-game-theory` (Round 9).
 
 ## Sequencing notes
 

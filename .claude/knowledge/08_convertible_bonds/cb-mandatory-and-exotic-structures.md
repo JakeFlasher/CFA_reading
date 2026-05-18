@@ -9,6 +9,7 @@ Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-mandatory-vs-optional-conversion.md
   - .claude/knowledge/08_convertible_bonds/cb-call-and-put-protection.md
   - .claude/knowledge/08_convertible_bonds/cb-china-no-call-commitments.md
+  - .claude/knowledge/08_convertible_bonds/cb-china-strong-call-game-theory.md
 Out of scope: detailed prospectus-level taxonomy of every issued mandatory variant, regulatory-capital treatment for contingent capital, jurisdiction-specific issuance documentation
 Version family: DeSpiegeleer 2014 1ed; Zubulake 1ed; Calamos 2003 1ed; Philips 1997 1ed
 CFA Relevance: extension
@@ -194,6 +195,7 @@ Asymptotic regimes (cases below). **Source:** DeSpiegeleer et al.
 - [`cb-china-downward-conversion.md`](cb-china-downward-conversion.md) — analogous vote-based reset
 - [`cb-default-and-recovery.md`](cb-default-and-recovery.md) — structural Merton mapping that CoCo pricing extends
 - [`cb-china-no-call-commitments.md`](cb-china-no-call-commitments.md) — Chinese-market 不赎回承诺 mechanism layering a discretionary issuer commitment on top of the soft-call clause structure
+- [`cb-china-strong-call-game-theory.md`](cb-china-strong-call-game-theory.md) — Chinese-market 强赎博弈 strategic-decision layer (call vs. no-call vs. silent) sitting on top of the soft-call clause's mechanical trigger
 
 ## Escalate to Raw When
 
