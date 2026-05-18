@@ -1,5 +1,5 @@
 ---
-Use when: explaining the HKEX offshore listing regime for convertible securities issued by Chinese (PRC) and Hong Kong issuers — the Ch.28 Convertible Debt Securities chapter (where most offshore Chinese-issuer USD CBs are listed) and the Ch.16 Convertible Equity Securities chapter (the equity-securities convertible-securities chapter), the Exchange-approval gate, the underlying-shares-must-be-listed-or-recognised constraint, and the alteration-of-terms approval requirement; contrasted against the China-onshore CSRC/SSE/SZSE regime treated by the other cb-china-* cards
+Use when: explaining the HKEX Main Board Listing Rules convertible-securities chapters — Ch.28 Convertible Debt Securities (governs convertible debt securities listings) and Ch.16 Convertible Equity Securities (governs convertible equity securities listings); the Exchange-approval gate, the underlying-shares-must-be-listed-or-recognised constraint, and the alteration-of-terms approval requirement; contrasted against the China-onshore CSRC/SSE/SZSE regime treated by the other cb-china-* cards
 Primary raw source: 20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch28-convertible-debt.pdf pp.1-2
 Supporting sources:
   - 20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch16-convertible-equity.pdf pp.1-1
@@ -22,15 +22,13 @@ deliverable-ready: true
 ## Intuition
 
 The HKEX Main Board Listing Rules carry two convertible-securities
-chapters that govern offshore CB listings: **Chapter 28 Convertible
-Debt Securities** and **Chapter 16 Convertible Equity Securities**.
-Chinese (PRC) issuers raising offshore USD CB capital typically list
-under Ch.28 (the convertible-debt-securities chapter) because the
-instrument is structurally a debt security with an embedded equity
-conversion option; Ch.16 covers convertible securities classified
-under the equity-securities listing regime (a narrower category where
-the convertible is treated as a class of equity securities rather
-than a debt instrument). Both chapters share a common structural
+chapters: **Chapter 28 Convertible Debt Securities** (governs the
+listing of convertible debt securities) and **Chapter 16 Convertible
+Equity Securities** (governs the listing of convertible equity
+securities). The two chapters apply by the classification of the
+instrument: Ch.28 covers convertible debt securities (debt-form
+convertibles); Ch.16 covers convertible equity securities (equity-
+form convertibles). Both chapters share a common structural
 template: (a) **Exchange approval gate** — all convertible securities
 must be approved by the HKEX before issue, and the Exchange should
 be consulted at the earliest opportunity; (b) **underlying-shares-
@@ -40,7 +38,7 @@ time) a listed class or are listed/dealt on another regulated stock
 market recognised by the Exchange; (c) **alteration-of-terms
 approval** — any alterations after issue must be approved by the
 Exchange except where the alterations take effect automatically
-under the existing terms. **Source:** HKEX Ch.28 §28.01-§28.05 pp.1-2;
+under the existing terms. **Source:** HKEX Ch.28 §28.01-§28.06 pp.1-2;
 HKEX Ch.16 §16.01-§16.04 pp.1-1.
 
 ```
@@ -70,45 +68,35 @@ HKEX Ch.16 §16.01-§16.04 pp.1-1.
    +---------------------------------------+   +---------------------------------------+
 ```
 
-**Source:** HKEX Ch.28 §28.01-§28.05 pp.1-2; HKEX Ch.16 §16.01-§16.04
+**Source:** HKEX Ch.28 §28.01-§28.06 pp.1-2; HKEX Ch.16 §16.01-§16.04
 pp.1-1.
 
 ## Definition
 
 The HKEX offshore-CB listing regime decomposes into three
-rule-layer components shared between Ch.28 and Ch.16. **Source:**
-HKEX Ch.28 §28.01-§28.05 pp.1-2; HKEX Ch.16 §16.01-§16.04 pp.1-1.
-
-- **Exchange-approval gate**: every convertible-securities issue
-  must be approved by the HKEX prior to issue. Ch.28 §28.01
-  carves out an exception for "convertible debt issues to
-  professional investors only" — those issues are not subject
-  to this chapter. Ch.16 §16.01 has no such carve-out. The
-  Exchange should be consulted at the earliest opportunity as
-  to the listing-requirements that will apply.
-  **Source:** HKEX Ch.28 §28.01 pp.1; HKEX Ch.16 §16.01 pp.1.
-- **Underlying-shares-listed-or-recognised constraint**:
-  convertible securities may be listed only if the underlying
-  shares are (or will become at the same time) (1) a class of
-  listed shares or (2) a class of shares listed or dealt in on
-  another regulated, regularly operating, open stock market
-  recognised by the Exchange. The Exchange retains discretion
-  to list convertibles in other circumstances if it is satisfied
-  that holders have the necessary information available to form
-  an opinion concerning the value of the underlying shares.
-  Ch.28 §28.03 adds a Hong-Kong-specific carve-out for "State"
-  or "Supranational" issuers (the discretion rule does not apply
-  to their convertible-debt issues).
-  **Source:** HKEX Ch.28 §28.03 pp.1; HKEX Ch.16 §16.02 pp.1.
-- **Alteration-of-terms approval requirement**: any alterations
-  in the terms of convertible securities after issue must be
-  approved by the Exchange, except where the alterations take
-  effect automatically under the existing terms of the
-  convertible securities. This contrasts with the China-onshore
-  下修 mechanism (see [cb-china-downward-conversion](./cb-china-downward-conversion.md))
-  which is governed by shareholder vote per the prospectus
-  rather than by exchange approval. **Source:** HKEX Ch.28
-  §28.05 pp.2; HKEX Ch.16 §16.03 pp.1.
+rule-layer components shared between Ch.28 and Ch.16. First, the
+**Exchange-approval gate**: every convertible-securities issue
+must be approved by the HKEX prior to issue, with Ch.28 §28.01
+carving out an exception for "convertible debt issues to
+professional investors only" (those issues are not subject to
+Ch.28) and Ch.16 §16.01 carrying no such carve-out; the Exchange
+should be consulted at the earliest opportunity. Second, the
+**underlying-shares-listed-or-recognised constraint**: convertible
+securities may be listed only if the underlying shares are (or
+will become at the same time) (1) a class of listed shares or
+(2) a class of shares listed or dealt in on another regulated,
+regularly operating, open stock market recognised by the Exchange;
+the Exchange retains discretion in other circumstances; Ch.28 §28.03
+adds a Hong-Kong-specific carve-out for "State" or "Supranational"
+issuers. Third, the **alteration-of-terms approval requirement**:
+any alterations in the terms after issue must be approved by the
+Exchange except where the alterations take effect automatically
+under the existing terms (this contrasts with the China-onshore
+下修 mechanism in [cb-china-downward-conversion](./cb-china-downward-conversion.md)
+which is governed by shareholder vote per the prospectus rather
+than by exchange approval).
+**Source:** HKEX Ch.28 §28.01 + §28.03 + §28.05 pp.1-2; HKEX Ch.16
+§16.01 + §16.02 + §16.03 pp.1.
 
 The Ch.28-specific **debt-vs-equity conflict rule** is the
 structural feature that distinguishes convertible-debt-securities
@@ -121,14 +109,14 @@ requirements prevail. This conflict-resolution rule does NOT
 appear in Ch.16 (which treats convertibles uniformly within the
 equity-securities regime). **Source:** HKEX Ch.28 §28.02 pp.1.
 
-Ch.16 §16.04 + Ch.28's equivalent listing-document requirements
-also reference additional listing-document content rules in
-Appendices D1A and D1B (Ch.16 §16.04 explicitly names "paragraph
-19 of Appendix D1A and paragraph 21 of Appendix D1B"). These
-appendices are NOT cited by this card directly because they live
+Each chapter references additional listing-document content rules
+in separate appendices: Ch.16 §16.04 names "paragraph 19 of
+Appendix D1A and paragraph 21 of Appendix D1B"; Ch.28 §28.06 names
+"Paragraphs 19 to 31 of Appendix D1C". The appendix content itself
+is NOT cited by this card directly because the appendices live
 in separate HKEX rulebook PDFs; the listing-document content
 rules are an Out-of-Scope item for this card. **Source:** HKEX
-Ch.16 §16.04 pp.1.
+Ch.16 §16.04 pp.1; HKEX Ch.28 §28.06 pp.2.
 
 ## Mathematical Reasoning
 
@@ -139,7 +127,7 @@ process. The structural distinction between Ch.16 (convertible
 equity securities) and Ch.28 (convertible debt securities) maps to
 the cross-jurisdictional convertible-securities classification
 treated in the international literature. **Source:** HKEX Ch.28
-§28.01-§28.05 pp.1-2; HKEX Ch.16 §16.01-§16.04 pp.1-1;
+§28.01-§28.06 pp.1-2; HKEX Ch.16 §16.01-§16.04 pp.1-1;
 DeSpiegeleer et al. (2014) §1 pp.21-30 (international
 convertible-securities classification framework).
 
@@ -160,7 +148,7 @@ convertible-securities classification framework).
         v                             v
    Ch.16 Convertible                Ch.28 Convertible
    Equity Securities                Debt Securities
-   §16.01-§16.04                    §28.01-§28.05
+   §16.01-§16.04                    §28.01-§28.06
         |                             |
         v                             v
    Equity-securities                Comply with BOTH debt-securities
@@ -183,22 +171,22 @@ plus the shareholder-vote-supermajority requirement for prospectus
 clause alterations (see [cb-china-downward-conversion](./cb-china-downward-conversion.md));
 the HKEX regime relies on Exchange-approval at issuance and for
 alterations, with no equivalent shareholder-vote-supermajority
-requirement at the rule-layer level. The offshore-Chinese-issuer
-USD CB market therefore typically lists under HKEX Ch.28 with the
-Exchange-approval mechanism as the governing alteration-control
-device. **Source:** HKEX Ch.28 §28.01 + §28.05 pp.1-2; HKEX Ch.16
+requirement at the rule-layer level. Under HKEX Ch.28, the
+Exchange-approval mechanism serves as the alteration-control
+device for any convertible-debt securities listed under that
+chapter. **Source:** HKEX Ch.28 §28.01 + §28.05 pp.1-2; HKEX Ch.16
 §16.01 + §16.03 pp.1.
 
 The **international convertible-securities classification context**
 (Supporting only — NOT an HKEX-specific claim): DeSpiegeleer et al.
 (2014) §1 pp.21-30 treats convertible securities as a single
 asset class with two structural subclassifications by issuance
-form — debt-form convertibles (the dominant form internationally)
-and equity-form convertibles (a smaller share). Zubulake (worldwide
-overview) confirms this cross-jurisdictional pattern: most
-sovereign and corporate convertible issuance uses the debt-form
-treatment which HKEX Ch.28 implements. **Source:** DeSpiegeleer et
-al. (2014) §1 pp.21-30; Zubulake §1-§3 pp.5-50.
+form — debt-form convertibles and equity-form convertibles.
+Zubulake §1-§3 pp.5-50 surveys cross-jurisdictional issuance
+patterns at a worldwide level. The HKEX classification gate
+between Ch.28 (debt-form) and Ch.16 (equity-form) mirrors this
+debt-vs-equity structural split. **Source:** DeSpiegeleer et al.
+(2014) §1 pp.21-30; Zubulake §1-§3 pp.5-50.
 
 Asymptotic / regime behaviour of the HKEX listing framework
 follows four patterns. Standard-listing regime: the convertible-
@@ -215,7 +203,7 @@ convertibles on the basis that holders have sufficient information
 to value the underlying. State / Supranational regime (Ch.28
 §28.03 + §28.04 carve-outs): sovereign or supranational issuers
 are exempted from the underlying-listed-or-recognised constraint.
-**Source:** HKEX Ch.28 §28.01-§28.05 pp.1-2; HKEX Ch.16
+**Source:** HKEX Ch.28 §28.01-§28.06 pp.1-2; HKEX Ch.16
 §16.01-§16.04 pp.1-1.
 
 ## See Also

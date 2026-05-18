@@ -42,14 +42,22 @@
     {"n": 6, "title": "Chinese-Market Practice", "cards": [
       "cb-china-trading-mechanics",
       "cb-china-call-redemption-rules",
-      "cb-china-downward-conversion"
+      "cb-china-downward-conversion",
+      "cb-china-csrc-disclosure-timing",
+      "cb-china-exchange-price-limit-suitability-rules",
+      "cb-china-csdc-settlement-mechanics",
+      "cb-china-distressed-workouts",
+      "cb-china-default-cohort-attribution",
+      "cb-china-no-call-commitments",
+      "cb-china-strong-call-game-theory",
+      "cb-china-downward-reset-signaling",
+      "cb-china-t-plus-zero-arbitrage",
+      "cb-china-hkex-offshore-cb-comparison"
     ]}
   ],
   "preface_cards": ["cb-bond-anatomy-and-cashflows"],
   "closing_cards": ["cb-bond-anatomy-and-cashflows"],
-  "out_of_scope": [
-    {"section": "6.4", "title": "Onshore Distressed-CB Practice", "rationale": "covered obliquely under stressed credit; out-of-scope for this volume"}
-  ],
+  "out_of_scope": [],
   "allow_duplicate_card_coverage": true
 }
 -->
@@ -347,15 +355,18 @@ position. **Source:** DeSpiegeleer et al. (2014) §2 pp.40-58; Calamos
 ## Chapter 6 Overview
 
 The Chinese-Market-Practice chapter develops the China-onshore
-(可转债) convertible market's distinctive mechanics, which diverge
-from US-market norms in face/lot conventions and settlement, in the
-strong-call (强赎) parity-trigger rule that lets issuers force
-conversion mid-life, and in the issuer downward-conversion (下修)
-strike-lowering mechanism that prevents forced put. Section 6.4 on
-onshore distressed-CB practice is declared out-of-scope for this
-volume in the explicit map's `out_of_scope` array; the conceptual
-underpinning is covered obliquely under the stressed-credit material
-in Chapter 3.
+(可转债) convertible market's distinctive mechanics. Post-v13a
+expansion: the 3 baseline cards (trading mechanics + strong-call
+rules + downward conversion) are now joined by 10 v13a-authored
+cards covering CSRC disclosure timing, SSE/SZSE exchange-rulebook
+price-limit + suitability rules, exchange-rule-side trading and
+settlement conventions, distressed-CB workout taxonomy, post-2014
+default-cohort attribution, 不赎回承诺 no-call commitments,
+强赎博弈 strong-call game theory, 下修 downward-reset signaling,
+Zhang+Feng's T/T+1 conversion-arbitrage strategy regimes under
+融资融券 short-borrow availability, and the HKEX offshore listing
+regime (Ch.16 + Ch.28 convertible-securities chapters) contrasted
+against the China-onshore CSRC/SSE/SZSE regime.
 
 The china-trading-mechanics material describes the Shanghai and
 Shenzhen onshore exchanges' face/lot trading conventions (one lot is
@@ -383,3 +394,95 @@ versus-cash tradeoff that drives the issuer's decision to propose
 downward conversion (typically to prevent a holder-put exercise that
 would force a large cash outflow). **Source:** 安道全 (2014) §5-§7
 pp.100-200; Koziol (2004) §2-§3 pp.50-100.
+
+The china-csrc-disclosure-timing material covers CSRC Disclosure
+Standard No. 60 (《公开发行证券的公司信息披露内容与格式准则第60号》)
+prospectus disclosure cadence, the disclosure-content standards for
+CB clause adjustments (向下修正 / 强赎 / 回售), the shareholder
+pledge disclosure requirement, and the regulatory-filing timing that
+constrains issuer behavior across the CB lifecycle. **Source:** CSRC
+Disclosure Standard No. 60 pp.2-7 + pp.9-10.
+
+The china-exchange-price-limit-suitability-rules material covers
+the SSE / SZSE exchange-rulebook layer that sits on top of generic
+trading mechanics: intraday price-limit and temporary-suspension
+triggers, the investor-suitability gate restricting CB trading to
+qualified participants, the risk-disclosure prerequisite mandating
+signed disclosure documents prior to first CB trade, and the
+algorithmic-trading reporting requirement. **Source:** SSE compilation
+§三 pp.450-498; SZSE rule (2022 final) pp.1-14.
+
+The china-csdc-settlement-mechanics material covers the exchange-
+rule-side trading and settlement conventions codified in the SSE /
+SZSE rulebooks: full-price quotation, same-day round-trip trading
+and transfer, public-CB multilateral net settlement, private-CB
+transaction-by-transaction gross settlement, ex-interest treatment
+on interest-payment days, and the three public-CB trading methods
+(matching / negotiated / after-hours-fixed-price). **Source:** SZSE
+rule (2022 final) §五-§十 + §三十九-§四十 pp.1-14.
+
+The china-distressed-workouts material covers the post-2014 Chinese-
+CB distressed-workout taxonomy: the 6-rung escalation chain
+(条款博弈 → 提前赎回 → 引入战投 → 债务重组 → 破产清算 → 退市联动),
+the relationship between case-specific workout paths and the broader
+退市新规 regime, and the 2024-2025 default-cluster cohort analysis
+that feeds the v13a default-cohort-attribution paired card.
+**Source:** Lianhe Ratings (2025) pp.1-15; SPC (2020) pp.1-10.
+
+The china-default-cohort-attribution material covers the 4-stage
+life-cycle credit-risk taxonomy for the post-2014 Chinese-CB default
+cohort: pre-issuance qualification + issuance + early-life monitoring
++ event-of-default; the named 2024-2025 events (搜特转债 / 鸿达转债 /
+蓝盾转债 / 岭南转债 / 中装2) as the substantive public-default
+window; and the 2027 maturity-cliff projection of the
+early-2024 issuance vintage. **Source:** NAFMII Dajia AM (2024)
+pp.1-9; Lianhe Ratings (2025) pp.1-15.
+
+The china-no-call-commitments material covers the 不赎回承诺
+mechanism: when the strong-call trigger (15-of-30 at 130%) arms,
+the issuer's discretionary choice to publicly commit not to exercise
+the call for a stated window (typically 3-6 months), the disclosure
+mechanics for the commitment via SSE / SZSE channels, and the
+credible-commitment rationale rooted in securities-disclosure-law
+enforceability. **Source:** 安道全 (2023 3ed) §3 pp.41-45.
+
+The china-strong-call-game-theory material covers the strategic
+(强赎博弈) decision layer on top of the mechanical strong-call clause:
+the issuer's 3-option choice (pull strong-call / post no-call
+commitment / silent let-trigger-pass), the funding-need vs retained-
+optionality vs signaling-cost decomposition, the empirical post-2018
+57% no-call practitioner statistic, and the asymmetric-information
+separating-equilibrium framework that distinguishes high-quality
+issuers (post commitments) from cash-distressed issuers (call).
+**Source:** 安道全 (2023 3ed) §1.10 pp.32-34; Koziol (2004) §1-§2
+pp.20-50.
+
+The china-downward-reset-signaling material covers the strategic /
+signaling layer of the 下修 mechanism on top of the mechanical
+strike-lowering clause: the issuer's optimization over the
+dilution-PV vs coupon-savings-PV vs put-avoidance-PV tradeoff, the
+holder's response and abstention-vote dynamics, the asymmetric-
+information signaling channel, and the empirical pre-put-eligible-
+date timing pattern. **Source:** 安道全 (2023 3ed) §3-§5 pp.25-83;
+Koziol (2004) §3 pp.50-100.
+
+The china-t-plus-zero-arbitrage material covers Zhang+Feng's
+T/T+1 conversion-arbitrage strategy regimes for Chinese CBs:
+Strategy A (可以卖空) buy CB at T-day close + same-day convert +
+same-day 融券 short stock + T+1 repay with converted shares (locks
+the stock sale price at T-day P_s; no overnight risk); Strategy B
+(不可以卖空) buy CB if spread > λ threshold + same-day convert +
+T+1 sell at open (no 融券 leg; T+1 overnight gap risk). The card
+intentionally separates the international gamma-scalping framework
+(DeSpiegeleer / Calamos) from Zhang+Feng's Chinese-onshore T/T+1
+mechanic. **Source:** Zhang+Feng (2014) §三 pp.6-12.
+
+The china-hkex-offshore-cb-comparison material covers the HKEX
+Main Board Listing Rules convertible-securities chapters Ch.16
+(Convertible Equity Securities) and Ch.28 (Convertible Debt
+Securities): the Exchange-approval gate for all CB issues, the
+underlying-shares-listed-or-recognised constraint, the alteration-of-
+terms approval requirement, and the Ch.28-specific debt-vs-equity
+conflict rule. Contrasted against the China-onshore CSRC/SSE/SZSE
+regime. **Source:** HKEX Ch.28 §28.01-§28.06 pp.1-2; HKEX Ch.16
+§16.01-§16.04 pp.1-1.

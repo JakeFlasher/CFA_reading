@@ -109,22 +109,24 @@ accepting EITHER PDF as Primary).
 
 A card declaring `Source Stance: supporting-only` on subcorpus 08
 satisfies the 08 FM006 branch if and only if its `Primary raw source:`
-substring-matches one of the eleven admissible 08 primary-anchor paths
-listed above (six original anchors from the closed 24-card baseline
-plus five v13a Round 2-12 additions: `primary-csrc`, `primary-anduquan-
-3ed`, `primary-lianhe-research`, `primary-nafmii-dajia`, `primary-sse-
-szse`). This differs from subcorpus 09's `supporting-only` semantic,
-which requires the CFA L1 combined PDF specifically. The divergence
-is intentional: 08 has eleven legitimate primary anchors (none of
-which is the CFA combined PDF), so the "primary is the anchor of last
-resort" framing maps to the per-subcorpus admissible set rather than
-to one canonical CFA anchor.
+substring-matches one of the thirteen admissible 08 primary-anchor
+paths listed above (six original anchors from the closed 24-card
+baseline plus seven v13a Round 2-15 additions: `primary-csrc`
+(Round 2), `primary-anduquan-3ed` (Round 3), `primary-lianhe-research`
+(Round 4), `primary-nafmii-dajia` (Round 5), `primary-sse-szse`
+(Round 12), `primary-sjtu-antai` (Round 13), `primary-hkex`
+(Round 15)). This differs from subcorpus 09's `supporting-only`
+semantic, which requires the CFA L1 combined PDF specifically. The
+divergence is intentional: 08 has thirteen legitimate primary anchors
+(none of which is the CFA combined PDF), so the "primary is the anchor
+of last resort" framing maps to the per-subcorpus admissible set
+rather than to one canonical CFA anchor.
 
 ## Rejected stances on subcorpus 08
 
 The per-08 FM006 branch rejects, with explicit error messages, every
-stance value outside the eleven admitted above (ten primary anchors +
-`supporting-only`). Notably rejected:
+stance value outside the fourteen admitted above (thirteen primary
+anchors + `supporting-only`). Notably rejected:
 
 - `primary-cfa` — admissible globally for verticals 03 / 09 / 17, not 08
   (no current `cb-*.md` card anchors on Vol.5 derivatives readings).

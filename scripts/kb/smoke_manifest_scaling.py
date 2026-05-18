@@ -1,8 +1,8 @@
 """v11 AC-16 (post v10 AC-10 / v8 AC-10 / v7 AC-10 / AC-83 / AC-66 / AC-33 / AC-49 carry-forward) manifest scaling smoke test.
 
-Verifies the FTS5 manifest at the post-v11 vertical-closure card count
-(>=214 cards after the 23-card 11_risk_management vertical landed on
-top of the post-v10 192-card baseline) and exercises the query-kind
+Verifies the FTS5 manifest at the post-v13a vertical-closure card count
+(>=231 cards after the 10 v13a-authored cards landed in 08 / 11 / 06
+on top of the post-v11 214-card baseline) and exercises the query-kind
 contracts:
 
   - shared (legacy AC-33 / AC-49 carry-forward): any of the expected
@@ -70,7 +70,7 @@ AC-83 cross-vertical bridge terms (must include 03; other subcorpora allowed):
 
 Each query runs 5 times; the median latency is reported. Multi-word terms
 use phrase queries. The script exits 0 on success and 1 on any failure
-(manifest missing, fewer than 214 cards, missing expected-subcorpus hit,
+(manifest missing, fewer than 231 cards, missing expected-subcorpus hit,
 or median latency >= 200 ms).
 
 Usage:
@@ -94,7 +94,7 @@ MANIFEST_PATH = REPO_ROOT / ".claude" / "kb_manifest.sqlite"
 
 LATENCY_TARGET_MS = 50
 LATENCY_HARD_MS = 200
-MIN_CARDS = 214
+MIN_CARDS = 231
 
 EQUITY_SUBCORPUS = "05_equity"
 PM_SUBCORPUS = "09_portfolio_management_and_asset_pricing"
@@ -102,6 +102,7 @@ FRA_SUBCORPUS = "03_financial_reporting_analysis"
 QM_SUBCORPUS = "01_quantitative_methods"
 ETHICS_SUBCORPUS = "17_cross_cutting"
 ECONOMICS_SUBCORPUS = "02_economics"
+CB_SUBCORPUS = "08_convertible_bonds"
 RISK_SUBCORPUS = "11_risk_management"
 
 # QUERY_SPEC entries are (label, fts_query, kind, expected_subcorpora).
@@ -394,6 +395,21 @@ QUERY_SPEC = [
         "risk_required",
         {RISK_SUBCORPUS},
     ),
+    # v13a-CB Chinese-CB required terms (Convertible Bonds vertical
+    # post-v13a coverage). All 8 predicates are FTS5-tokenization-
+    # validated and return at least one `08_convertible_bonds` hit
+    # against the indexed metadata fields. These cover the 10 v13a-
+    # authored Chinese-CB cards across regulatory mechanics, distressed
+    # workouts, default cohort attribution, game-theoretic clauses,
+    # exchange trading rules, and HKEX offshore comparison.
+    ("convertible bonds", '"convertible bonds"', "cb_required", {CB_SUBCORPUS}),
+    ("CSRC", "CSRC", "cb_required", {CB_SUBCORPUS}),
+    ("HKEX", "HKEX", "cb_required", {CB_SUBCORPUS}),
+    ("Lianhe", "Lianhe", "cb_required", {CB_SUBCORPUS}),
+    ("NAFMII", "NAFMII", "cb_required", {CB_SUBCORPUS}),
+    ("Zhang", "Zhang", "cb_required", {CB_SUBCORPUS}),
+    ("SZSE", "SZSE", "cb_required", {CB_SUBCORPUS}),
+    ("offshore", "offshore", "cb_required", {CB_SUBCORPUS}),
 ]
 
 
@@ -425,6 +441,8 @@ def _expected_hit(kind: str, hit_subcorpora: set[str], expected_subcorpora: set[
         return ECONOMICS_SUBCORPUS in hit_subcorpora
     if kind == "risk_required":
         return RISK_SUBCORPUS in hit_subcorpora
+    if kind == "cb_required":
+        return CB_SUBCORPUS in hit_subcorpora
     raise ValueError(f"Unknown query kind: {kind!r}")
 
 
