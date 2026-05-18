@@ -127,8 +127,7 @@ here — the strategic-interaction analysis lives in the planned
 - [`cb-china-trading-mechanics.md`](cb-china-trading-mechanics.md) — base China-onshore mechanics
 - [`cb-call-and-put-protection.md`](cb-call-and-put-protection.md) — holder put as a separate prospectus clause (not the 下修 mechanism itself)
 - [`cb-china-call-redemption-rules.md`](cb-china-call-redemption-rules.md) — strong-call mechanics (issuer-side counterpart in the prospectus clause set)
-
-Note: the planned `cb-china-downward-reset-signaling` card (Round 5+, not yet on disk) will carry the signaling / game-theoretic depth that was scope-trimmed out of this mechanics card in v13a Round 4. A `See Also` bullet linking to it will be added then under EDGE-002 target-existence validation. **Source:** 安道全 (2014) §6-§7 pp.130-200 (scope-trim rationale: 下修 mechanics vs. 下修 strategy are separable concerns).
+- [`cb-china-downward-reset-signaling.md`](cb-china-downward-reset-signaling.md) — signaling / game-theoretic depth scope-trimmed out of this mechanics card in v13a Round 4 (authored v13a Round 8 with the strategic-investor optimization, holder-response framework, and pre-put-eligible-date empirical pattern that this mechanics card intentionally omits).
 
 ## Escalate to Raw When
 
@@ -143,5 +142,4 @@ decomposition that adapts to the post-下修 strike-shift case.
 
 For the strategic / signaling analysis of 下修 (issuer's optimization,
 holder's response, empirical pre-put-eligible-date pattern, Stackelberg
-game), open the planned `cb-china-downward-reset-signaling` card once
-authored (Round 5+). **Source:** 安道全 (2014) §6-§7 pp.130-200 (mechanics-vs-strategy separation rationale).
+game), see the authored [cb-china-downward-reset-signaling](./cb-china-downward-reset-signaling.md) card (authored v13a Round 8). **Source:** 安道全 (2014) §6-§7 pp.130-200 (mechanics-vs-strategy separation rationale).
