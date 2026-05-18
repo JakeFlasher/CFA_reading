@@ -7,6 +7,8 @@ Supporting sources:
 Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-credit-spread-machinery.md
   - .claude/knowledge/08_convertible_bonds/cb-bond-floor-investment-value.md
+  - .claude/knowledge/08_convertible_bonds/cb-china-distressed-workouts.md
+  - .claude/knowledge/08_convertible_bonds/cb-china-default-cohort-attribution.md
   - .claude/knowledge/06_fixed_income_and_credit/fi-default-models-and-recovery.md
   - .claude/knowledge/06_fixed_income_and_credit/fi-credit-spread-machinery.md
 Out of scope: empirical recovery-rate distributions, regulatory loss-given-default (LGD) frameworks, sovereign-default modeling

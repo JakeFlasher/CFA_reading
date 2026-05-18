@@ -7,6 +7,7 @@ Supporting sources:
 Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-credit-vs-equity-decomposition.md
   - .claude/knowledge/08_convertible_bonds/cb-binomial-tree-valuation.md
+  - .claude/knowledge/08_convertible_bonds/cb-china-default-cohort-attribution.md
   - .claude/knowledge/06_fixed_income_and_credit/fi-credit-spread-machinery.md
   - .claude/knowledge/06_fixed_income_and_credit/fi-default-models-and-recovery.md
 Out of scope: structural-vs-reduced-form modeling debate, calibration to CDS quotes, doubly-stochastic intensity calibration

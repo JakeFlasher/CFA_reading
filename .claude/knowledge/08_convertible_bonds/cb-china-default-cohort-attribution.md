@@ -88,40 +88,11 @@ default rate. **Source:** Dajia AM (2024) §II pp.3-5.
 The four stages are inventoried below in order of credit-risk-binding
 intensity. **Source:** Dajia AM (2024) §I-§III pp.1-7.
 
-- **Stage 1 — 上市初期**: from issuance through the +6-month no-
-  conversion lockout. CB behaves as ordinary debt; investors face
-  standard corporate-bond credit risk. Default is structurally feasible
-  but rare because issuers do not actively distress in this window.
-  **Source:** Dajia AM (2024) §I pp.1-2.
-- **Stage 2 — 转股期**: post-lockout, investors may convert on any
-  trading day. The issuer's optimal lever set includes the contractual
-  下修 + 强赎 mechanisms (covered in
-  [cb-china-downward-conversion](./cb-china-downward-conversion.md) and
-  [cb-china-call-redemption-rules](./cb-china-call-redemption-rules.md)).
-  Conversion promotes if S/K_c improves; otherwise the CB drifts toward
-  Stage 4. **Source:** Dajia AM (2024) §I pp.2-3.
-- **Stage 3 — 强赎促进**: the issuer pulls clause-game-play to force
-  conversion (Lianhe Rung 1 in
-  [cb-china-distressed-workouts](./cb-china-distressed-workouts.md)).
-  Success exits the CB via equity route; failure escalates to Stages 4-6
-  of the workout ladder. **Source:** Dajia AM (2024) §III pp.5-7.
-- **Stage 4 — 最后两个计息年度**: in the final two interest-payment
-  years, 回售 and 到期赎回 obligations bind: investors holding the
-  non-converted residual can put the bond back; the issuer must honour
-  the put or face explicit interest / principal default. The cohort
-  defaults concentrate here. **Source:** Dajia AM (2024) §III pp.5-9.
+**Stage 1 — 上市初期**: from issuance through the +6-month no-conversion lockout, the CB behaves as ordinary debt; investors face standard corporate-bond credit risk; default is structurally feasible but rare in this window. **Stage 2 — 转股期**: post-lockout, investors may convert on any trading day, and the issuer's optimal lever set includes the contractual 下修 + 强赎 mechanisms (covered in [cb-china-downward-conversion](./cb-china-downward-conversion.md) and [cb-china-call-redemption-rules](./cb-china-call-redemption-rules.md)); conversion promotes if S/K_c improves, otherwise the CB drifts toward Stage 4. **Stage 3 — 强赎促进**: the issuer pulls clause-game-play to force conversion (Lianhe Rung 1 in [cb-china-distressed-workouts](./cb-china-distressed-workouts.md)); success exits the CB via the equity route, failure escalates to Stages 4-6 of the workout ladder. **Stage 4 — 最后两个计息年度**: in the final two interest-payment years, 回售 and 到期赎回 obligations bind — investors holding the non-converted residual can put the bond back, and the issuer must honour the put or face explicit interest / principal default. The cohort defaults concentrate here. **Source:** Dajia AM (2024) §I-§III pp.1-9.
 
 ### Cohort attribution rule
 
-For each defaulted issuer in the post-2014 cohort, attribution maps to a
-(stage, rung) pair: which life-cycle stage the issuer reached at the
-default event, and which workout-ladder rung was the operative exit
-path. Examples documented by Lianhe + Dajia + SPC. **Source:** Lianhe (2025) §1 pp.5-15; Dajia AM (2024) §III pp.5-9.
-
-- **蓝盾退债**: bankruptcy with synchronized equity delisting — the final-interest-year stage along the bankruptcy-plus-delisting rung. **Source:** Lianhe (2025) §1 pp.10-15.
-- **搜特退债**: explicit interest default in early 2024 — the final-interest-year stage along the bankruptcy-plus-delisting rung with timed default-event linkage. **Source:** Lianhe (2025) §1 pp.10-15.
-- **鸿达转债**: debt restructuring — the final-interest-year stage along the restructuring rung. **Source:** Lianhe (2025) §1 pp.7-12.
-- **全筑转债**: bankruptcy-restructuring delivering a mixed cash-plus-equity-in-kind-plus-trust-receipt claim — the final-interest-year stage along the restructuring rung with bankruptcy-rung fall-through. **Source:** Lianhe (2025) §1 pp.7-9.
+For each defaulted issuer in the post-2014 cohort, attribution maps to a (stage, rung) pair: which life-cycle stage the issuer reached at the default event, and which workout-ladder rung was the operative exit path. The flagship examples documented by Lianhe + Dajia + SPC all sit at the final-interest-year stage along distinct workout rungs: **蓝盾退债** exited via bankruptcy with synchronized equity delisting (bankruptcy-plus-delisting rung); **搜特退债** experienced explicit interest default in early 2024 followed by the bankruptcy-plus-delisting rung with timed default-event linkage; **鸿达转债** exited via debt restructuring along the restructuring rung; **全筑转债** exited via bankruptcy-restructuring delivering a mixed cash-plus-equity-in-kind-plus-trust-receipt claim along the restructuring rung with bankruptcy-rung fall-through. **Source:** Lianhe (2025) §1 pp.5-15; Dajia AM (2024) §III pp.5-9.
 
 ## Mathematical Reasoning
 
@@ -157,17 +128,15 @@ in Stages 2-3 (post-lockout with active issuer promotion), and decays
 toward 0 in Stage 4 as the maturity-truncation effect dominates. The
 default hazard `λ_default(t)` is roughly stage-monotone — issuers
 defaulting in Stage 1 are uncommon, and Stage 4 captures the bulk of
-the cohort. **Source:** Dajia AM (2024) §III pp.5-9; Lando (2004) Ch.3
-pp.150-200 (hazard-rate piecewise structure).
-
-The **cross-cohort homogeneity** of Stage-4 default concentration
-suggests that the conversion-route exit pattern is structurally biased
-toward Stage 2-3 success cases; the failures that drive the realised
-default cohort are systematically those where the issuer reaches Stage
-4 without successful prior promotion. This is the empirical observation
-that the Dajia AM credit desk frames as "CBs are not immune to credit
-risk" (the paper's title question). **Source:** Dajia AM (2024) §I + §IV
-pp.1-9.
+the cohort. The **cross-cohort homogeneity** of Stage-4 default
+concentration suggests that the conversion-route exit pattern is
+structurally biased toward Stage 2-3 success cases; the failures that
+drive the realised default cohort are systematically those where the
+issuer reaches Stage 4 without successful prior promotion. This is the
+empirical observation that the Dajia AM credit desk frames as "CBs are
+not immune to credit risk" (the paper's title question). **Source:**
+Dajia AM (2024) §I, §III, §IV pp.1-9; Lando (2004) Ch.3 pp.150-200
+(hazard-rate piecewise structure).
 
 ## See Also
 
@@ -182,23 +151,18 @@ Note: the planned `rm-chinese-cb-default-cohort-attribution` card (Round 7+, sub
 Open Dajia AM (2024) NAFMII Vol.142 pp.1-9 directly for the
 practitioner-credit-analyst framing of why CBs are not "immune" to
 credit risk: 4-stage life-cycle taxonomy + 2-3 sub-grade rating
-downshift + comparison with mature-market default rates. **Source:**
-Dajia AM (2024) §I-§IV pp.1-9.
-
-Open Lianhe (2025) pp.1-15 for the case-by-case Rung-selection
-mapping: which post-2014 default issuer ended on which workout-ladder
-rung + 2024-2025 default cohort + 退市新规 impact + 2027 maturity-cliff
-projection. **Source:** Lianhe (2025) §1 pp.1-15.
-
-Open SPC (2020) pp.1-10 for the judicial-framework backbone of bond-
-dispute litigation when a Chinese-CB issuer enters Rung 5 (bankruptcy
-liquidation). **Source:** Supreme People's Court (2020) §I-§V pp.1-10.
-
-Open Lando (2004) Ch.2-3 pp.100-200 for the reduced-form default-
-intensity machinery (hazard rate, default intensity, defaultable term
-structure) that the cohort decomposition uses. **Source:** Lando (2004)
-Ch.2-3 pp.100-200.
-
-Open Calamos (2003) §6 pp.130-170 for the general practitioner framing
-of distressed-CB credit dynamics that transfers to the Chinese-market
-cohort. **Source:** Calamos (2003) §6 pp.130-170.
+downshift + comparison with mature-market default rates. Open
+Lianhe (2025) pp.1-15 for the case-by-case Rung-selection mapping
+(which post-2014 default issuer ended on which workout-ladder rung +
+2024-2025 default cohort + 退市新规 impact + 2027 maturity-cliff
+projection). Open Supreme People's Court (2020) pp.1-10 for the
+judicial-framework backbone of bond-dispute litigation when a Chinese-
+CB issuer enters Rung 5 (bankruptcy liquidation). Open Lando (2004)
+Ch.2-3 pp.100-200 for the reduced-form default-intensity machinery
+(hazard rate, default intensity, defaultable term structure) that the
+cohort decomposition uses; and Calamos (2003) §6 pp.130-170 for the
+general practitioner framing of distressed-CB credit dynamics that
+transfers to the Chinese-market cohort. **Source:** Dajia AM (2024)
+§I-§IV pp.1-9; Lianhe (2025) §1 pp.1-15; Supreme People's Court
+(2020) §I-§V pp.1-10; Lando (2004) Ch.2-3 pp.100-200; Calamos (2003)
+§6 pp.130-170.

@@ -60,18 +60,22 @@ constraints further narrow the set:
 | `cb-relative-value-screens.md` | Calamos 2003 | `primary-calamos` |
 | `cb-volatility-surface.md` | Hull | `primary-hull` |
 
-Distribution: 6 `primary-calamos` + 9 `primary-despiegeleer` + 3 `primary-anduquan` + 3 `primary-hull` + 2 `primary-lando` + 1 `primary-glasserman` = 24.
+Closed-baseline distribution (pre-v13a, 24 cards): 6 `primary-calamos` + 9 `primary-despiegeleer` + 3 `primary-anduquan` + 3 `primary-hull` + 2 `primary-lando` + 1 `primary-glasserman` = 24. Post-v13a distribution (27 cards = baseline 24 + 3 new v13a cards; see `_source_role_map.md` for the current per-card breakdown which records the Round-3 demotion of `cb-china-trading-mechanics` from `primary-anduquan` to `primary-anduquan-3ed`).
 
 ## Finalized admissible 08 stance set
 
-The subcorpus 08 FM006 branch admits exactly the following nine values
-(eight primary anchors + `supporting-only`). `primary-csrc` was added in
-v13a Round 2 to anchor `cb-china-csrc-disclosure-timing` on CSRC Standard
-No. 60. `primary-anduquan-3ed` was added in v13a Round 3 to anchor the
-UPGRADE_PRIMARY rewrite of `cb-china-trading-mechanics` on 安道全 2023 3ed
-(post-2022 SSE/SZSE CB rule regime). Both admissions follow the
-inventory-exact rule (the stance is admitted only because a card cites
-it as primary).
+The subcorpus 08 FM006 branch admits exactly the following eleven
+values (ten primary anchors + `supporting-only`). Four new primary
+stances were added across v13a Rounds 2-5 per the inventory-exact rule
+(stance admitted only when a card cites it as primary):
+`primary-csrc` (Round 2, anchoring `cb-china-csrc-disclosure-timing`
+on CSRC Standard No. 60), `primary-anduquan-3ed` (Round 3, anchoring
+the UPGRADE_PRIMARY rewrite of `cb-china-trading-mechanics` on 安道全
+2023 3ed under the post-2022 SSE/SZSE CB rule regime),
+`primary-lianhe-research` (Round 4, anchoring `cb-china-distressed-
+workouts` on the Lianhe 2025 distressed-CB workout taxonomy), and
+`primary-nafmii-dajia` (Round 5, anchoring `cb-china-default-cohort-
+attribution` on the NAFMII Dajia 2024 life-cycle credit-risk taxonomy).
 
 | Stance | Required `Primary raw source:` substring |
 |--------|-------------------------------------------|
@@ -91,18 +95,21 @@ it as primary).
 
 A card declaring `Source Stance: supporting-only` on subcorpus 08
 satisfies the 08 FM006 branch if and only if its `Primary raw source:`
-substring-matches one of the six admissible 08 primary-anchor paths
-listed above. This differs from subcorpus 09's `supporting-only`
-semantic, which requires the CFA L1 combined PDF specifically. The
-divergence is intentional: 08 has six legitimate primary anchors
-(none of which is the CFA combined PDF), so the "primary is the
-anchor of last resort" framing maps to the per-subcorpus admissible
-set rather than to one canonical CFA anchor.
+substring-matches one of the ten admissible 08 primary-anchor paths
+listed above (six original anchors from the closed 24-card baseline
+plus four v13a Round 2-5 additions: `primary-csrc`, `primary-anduquan-
+3ed`, `primary-lianhe-research`, `primary-nafmii-dajia`). This differs
+from subcorpus 09's `supporting-only` semantic, which requires the CFA
+L1 combined PDF specifically. The divergence is intentional: 08 has ten
+legitimate primary anchors (none of which is the CFA combined PDF), so
+the "primary is the anchor of last resort" framing maps to the per-
+subcorpus admissible set rather than to one canonical CFA anchor.
 
 ## Rejected stances on subcorpus 08
 
 The per-08 FM006 branch rejects, with explicit error messages, every
-stance value outside the seven admitted above. Notably rejected:
+stance value outside the eleven admitted above (ten primary anchors +
+`supporting-only`). Notably rejected:
 
 - `primary-cfa` — admissible globally for verticals 03 / 09 / 17, not 08
   (no current `cb-*.md` card anchors on Vol.5 derivatives readings).

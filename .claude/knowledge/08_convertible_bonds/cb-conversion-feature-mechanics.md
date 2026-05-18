@@ -8,6 +8,7 @@ Supporting sources:
 Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-bond-anatomy-and-cashflows.md
   - .claude/knowledge/08_convertible_bonds/cb-parity-and-conversion-value.md
+  - .claude/knowledge/08_convertible_bonds/cb-china-csrc-disclosure-timing.md
 Out of scope: numerical pricing, calibration of vol/credit models, mandatory-conversion variants
 Version family: DeSpiegeleer 2014 1ed; Calamos 2003 1ed; Hull (recent ed.)
 CFA Relevance: adjacent

@@ -117,6 +117,9 @@ this dependency-order section records each card as it lands on disk.
   - prerequisite: `cb-china-distressed-workouts.md`
   - prerequisite: `cb-default-and-recovery.md`
   - prerequisite: `cb-credit-spread-machinery.md`
+- card: `cb-china-no-call-commitments.md`
+  - prerequisite: `cb-china-call-redemption-rules.md`
+  - prerequisite: `cb-call-and-put-protection.md`
 
 ## Later batches (planned, not yet authored)
 

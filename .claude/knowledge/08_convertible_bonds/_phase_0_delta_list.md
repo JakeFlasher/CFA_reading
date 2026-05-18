@@ -72,7 +72,7 @@ Stance enum values prefixed with `primary-*` for new sources are **forward decla
 | Card basename | Topic | Primary PDF | Primary pp range | Proposed source stance | Target subcorpus | Justification |
 |---------------|-------|-------------|------------------|------------------------|------------------|---------------|
 | `cb-china-distressed-workouts` | Distressed-CB workout taxonomy: 条款博弈 → 提前赎回 → 引入战投 → 债务重组 → 破产清算 → 退市联动 | Lianhe 2025 Yang+Wang 《可转债风险重构与应对》 (Section C row C-11; on-disk `20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-risk-reconstruction-2025.pdf`) | pp.1-15 (Lianhe full-paper span covering 2024-2025 default cohort + 6-rung workout taxonomy + 退市新规 impact + 2027 maturity-cliff projection) | `primary-lianhe-research` (admitted v13a Round 4) | 08+06 | **STATUS: AUTHORED Round 4** (`cb-china-distressed-workouts.md`). **Per Round-2 Codex arbitration:** target_subcorpus broadened from 08 to 08+06. Closes Gap 1. Supporting on disk: Codex C-1 (SPC bond-disputes 2020) + Opus C-9 (NAFMII Dajia 2024) + Lando + Calamos. Cross-link to `cb-default-and-recovery`. |
-| `cb-china-default-cohort-attribution` | Post-2014 default-cohort risk-attribution: 蓝盾 / 鸿达 / 搜特 / 蓝盾退债 / 搜特退债 case taxonomy + 2027 maturity cliff projection | NAFMII Dajia AM 2024 life-cycle credit-risk taxonomy (Section C row C-9; on-disk `20_Chinese_Convertible_Bonds_Research/sell_side_research/NAFMII_Dajia/dajia-cb-credit-risk-immune-2024.pdf`) | pp.1-9 (NAFMII Vol.142 full-paper span covering 4 life-cycle stages + 信用风险 taxonomy + mature-market comparison) | `primary-nafmii-dajia` (Round 5 inventory-exact admission) | 08+11+06 | **STATUS: planned for Round 5 authoring.** Closes Gap 7. Cross-vertical to subcorpora 11 (risk management) + 06 (FI credit). Triggers paired `rm-chinese-cb-default-cohort-attribution` (11) + `fi-chinese-cb-recovery` (06) per AC-9. |
+| `cb-china-default-cohort-attribution` | Post-2014 default-cohort risk-attribution: 蓝盾 / 鸿达 / 搜特 / 蓝盾退债 / 搜特退债 case taxonomy + 2027 maturity cliff projection | NAFMII Dajia AM 2024 life-cycle credit-risk taxonomy (Section C row C-9; on-disk `20_Chinese_Convertible_Bonds_Research/sell_side_research/NAFMII_Dajia/dajia-cb-credit-risk-immune-2024.pdf`) | pp.1-9 (NAFMII Vol.142 full-paper span covering 4 life-cycle stages + 信用风险 taxonomy + mature-market comparison) | `primary-nafmii-dajia` (admitted v13a Round 5) | 08+11+06 | **STATUS: AUTHORED Round 5** (`cb-china-default-cohort-attribution.md`). Closes Gap 7. Cross-vertical to subcorpora 11 (risk management) + 06 (FI credit). Triggers paired `rm-chinese-cb-default-cohort-attribution` (11) + `fi-chinese-cb-recovery` (06) per AC-9 (deferred to Round 8+). |
 
 ### Batch 7 — Game theory of 强赎 / 不赎回承诺 / 下修
 
@@ -202,40 +202,44 @@ The instructions below reflect the CURRENT state after Rounds 0-4. Past rounds' 
 - **Round 1 (M1+M2-partial):** delta-list authored; matrix rows for 安道全 2023 3ed + 攻守 PDF (rows 210, 211); user-approved AC-5.1 amendment groundwork.
 - **Round 2 (M2-continued + M3-start):** AC-5.1 amendment formalized; C-3 (CSRC Standard No. 60) acquired + matrix row 212; first Batch-5 card `cb-china-csrc-disclosure-timing` authored; per-08 FM006 admitted `primary-csrc`; Codex task6 arbitration applied to Sections A/B/C.
 - **Round 3 (Codex-Round-2-review remediation):** AC-9 enum compliance (`08+11+06`); C-3 acquisition_status → on-disk; `topic_area: convertible_bonds` admitted; Section-A ADD_SUPPORTING applied to 2 cards; UPGRADE_PRIMARY rewrite of `cb-china-trading-mechanics`; per-08 FM006 admitted `primary-anduquan-3ed`; parser extensions (topic_area key, underscore in field-name regex, CJK punctuation in CITE-001 path regex).
-- **Round 4 (delta-list-final-repair + Batch-6-start):** Section-A page ranges substituted with actual values (no `pp.TBD`); C-15 row malformation repaired; Section E rewritten (this section); cb-china-downward-conversion scope-trimmed; C-1, C-9, C-11 acquired + matrix rows added; `cb-china-distressed-workouts` (Batch-6 first card) authored.
+- **Round 4 (delta-list-final-repair + Batch-6-start):** Section-A page ranges substituted with actual values (no `pp.TBD`); C-15 row malformation repaired; Section E rewritten; cb-china-downward-conversion scope-trimmed; C-1, C-9, C-11 acquired + matrix rows added; `cb-china-distressed-workouts` (Batch-6 first card) authored.
+- **Round 5 (governance drift + Batch-6 second card):** Lianhe page-span 3-way reconciliation pp.1-15; Section B distressed-workouts forward-marker removal + STATUS annotation; dependency-order cleanup; source-role-map header + stance-distribution + 5-row refresh; matrix rows 213/214/215 subcorpora extension (08, 11 / 08, 11 / 08, 11, 06); `cb-china-default-cohort-attribution` (Batch-6 second card) authored anchored on NAFMII Dajia 2024 with 4-stage life-cycle taxonomy; `primary-nafmii-dajia` admitted in lockstep.
 
-### Round 5 (THIS ROUND — governance drift + Batch 6 second card)
+### Round 6 (THIS ROUND — governance drift + Section-A CROSS_LINK_ADD + Batch-7 first card)
 
-1. Verify task19-R5 preflight; emit log.
-2. **Governance-drift repairs** per Codex Round-4 review (Lianhe page-span 3-way reconciliation pp.1-15; Section B distressed-workouts forward-marker removal + STATUS annotation; dependency-order cleanup; source-role-map header + stance-distribution + 5-row refresh; matrix rows 213/214/215 subcorpora extension to `08, 11` / `08, 11` / `08, 11, 06`).
-3. **Batch-6 second card:** author `cb-china-default-cohort-attribution.md` anchored on C-9 (NAFMII Dajia 2024 life-cycle credit-risk taxonomy) + Supporting from C-1 / C-11 / `cb-china-distressed-workouts` / `cb-default-and-recovery`. target_subcorpus `08+11+06`.
-4. Admit `primary-nafmii-dajia` inventory-exactly across `lint_cards.py` + `build_manifest.py` + `07_subcorpus_08_stance_vocabulary.md` (lockstep).
+1. Verify task19-R6 preflight; emit log.
+2. **Governance-drift repairs** per Codex Round-5 review (Section B Round-5 card STATUS: planned → AUTHORED; Section E reshape — Round 5 history, Round 6 current; `_source_role_map.md` header + prose 26→27 cards; `_corpus_planning/07_subcorpus_08_stance_vocabulary.md` prose 9→10 admitted-value count + 24-card→27-card distribution annotations).
+3. **Section-A CROSS_LINK_ADD amendments** (apply to 3 existing cards now that their Section-B targets exist; EDGE-002 target-existence gated):
+   - `cb-conversion-feature-mechanics` ← `[[cb-china-csrc-disclosure-timing]]` (Round 2 target).
+   - `cb-default-and-recovery` ← `[[cb-china-distressed-workouts]]` + `[[cb-china-default-cohort-attribution]]` (Round 4 + Round 5 targets).
+   - `cb-credit-spread-machinery` ← `[[cb-china-default-cohort-attribution]]` (Round 5 target).
+4. **Citation-density normalization** on `cb-china-default-cohort-attribution.md` (23 `**Source:**` markers → ≤12 per AC-12 norm).
+5. **Batch-7 first card:** author `cb-china-no-call-commitments.md` anchored on 安道全 2023 3ed pp.41-45 (不赎回承诺 cluster). No new acquisition or stance admission (uses already-admitted `primary-anduquan-3ed`).
 
-### Round 6 (Batch-5 remainder + Batch-7)
+### Round 7 (Batch-5 remainder + Batch-7 remainder)
 
-1. R6 preflight.
-2. **Batch-5 remainder** (re-added per Codex Round-4 review note that this work was dropped from earlier Round-4 Section-E rewrite):
-   a. Locate official SSE / SZSE / CSDC CB-trading-rule PDF URLs via web search on `www.sse.com.cn`, `www.szse.cn`, and `www.chinaclear.cn` (per `_candidate_anchors.md:47`).
+1. R7 preflight.
+2. **Batch-5 remainder** (deferred from Round 6 because specific SSE/SZSE/CSDC document URLs need manual web search beyond the generic site URLs in `_candidate_anchors.md:47`):
+   a. Locate official SSE / SZSE / CSDC CB-trading-rule PDF URLs via web search on `www.sse.com.cn`, `www.szse.cn`, and `www.chinaclear.cn`.
    b. Acquire each PDF via curl + Stage-A audit.
    c. Add matrix rows.
    d. Admit `primary-sse-szse` and `primary-csdc` inventory-exactly ONLY after the cards cite them.
    e. Author `cb-china-exchange-price-limit-suitability-rules.md` anchored on SSE/SZSE 《可转换公司债券交易实施细则》.
    f. Author `cb-china-csdc-settlement-mechanics.md` anchored on CSDC 《可转换公司债券登记结算业务实施细则》.
-3. **Batch-7 cards (3):**
+3. **Batch-7 remainder (2 cards; first card cb-china-no-call-commitments authored Round 6):**
    a. Acquire + Stage-A audit C-6 (Tan+Cai CFRN game-equilibrium) + C-10 (Kong+Yu NEFU 2023 强赎 event study). Add matrix rows.
    b. Author `cb-china-strong-call-game-theory.md` anchored on C-6 + C-10.
-   c. Author `cb-china-no-call-commitments.md` anchored on 安道全 2023 3ed pp.41-45 (不赎回承诺 cluster located via pdftotext).
-   d. Acquire + audit C-5 (Martin/Qiu/Zhang 2015). Author `cb-china-downward-reset-signaling.md` anchored on C-5 + C-6 with the game-theory/signaling material that was scope-trimmed out of `cb-china-downward-conversion` in Round 4.
-4. Section-A CROSS_LINK_ADD amendments applied to existing cards whose target Section-B cards landed by Round 6 (e.g., `cb-default-and-recovery` gets `[[cb-china-distressed-workouts]]` and `[[cb-china-default-cohort-attribution]]` cross-links).
+   c. Acquire + audit C-5 (Martin/Qiu/Zhang 2015). Author `cb-china-downward-reset-signaling.md` anchored on C-5 + C-6 with the game-theory/signaling material that was scope-trimmed out of `cb-china-downward-conversion` in Round 4.
+4. Section-A CROSS_LINK_ADD amendments applied to existing cards whose target Section-B cards landed by Round 7 (extending the 3 amendments applied in Round 6).
 
-### Round 7 (Batch-8 + conditional Batch-9 + cross-vertical companions)
+### Round 8 (Batch-8 + conditional Batch-9 + cross-vertical companions)
 
 1. R7 preflight.
 2. **Batch-8 card:** acquire + audit C-14 (SJTU Antai 张宁+冯芸 2014); verify C-7 SSRN ID. Author `cb-china-t-plus-zero-arbitrage.md`.
 3. **Conditional Batch-9:** attempt HKEX Listing Rules Ch.13 + Ch.15 acquisition. If both pass Stage-A audit, author `cb-china-hkex-offshore-cb-comparison.md`. If acquisition fails, mark Section-B row `future-08-china` with one-line rationale per AC-5.3 negative test.
 4. **AC-9 cross-vertical companions:** author `rm-chinese-cb-default-cohort-attribution.md` under `.claude/knowledge/11_risk_management/` and `fi-chinese-cb-recovery.md` under `.claude/knowledge/06_fixed_income_and_credit/`. Both back-link to their 08 pair cards.
 
-### Round 8 (M5 — Volume + HTML + manifest scaling)
+### Round 9 (M5 — Volume + HTML + manifest scaling)
 
 1. R7 preflight.
 2. Expand `volumes/cb-volume-draft.md` Chapter 6 with sub-sections 6.4-6.9 covering Batches 5-9 new content. Activate the previously-out-of-scope Section 6.4 (distressed CB practice).
@@ -243,7 +247,7 @@ The instructions below reflect the CURRENT state after Rounds 0-4. Past rounds' 
 4. Rebuild `.claude/dist_volumes/cb-book.html` via `scripts/kb/build_html_volumes.py --strict` and verify byte-identical SHA256 on two successive builds.
 5. Bump `MIN_CARDS` in `scripts/kb/smoke_manifest_scaling.py` to `214 + |new-card-count|` AFTER all card-authoring batches land. Add the Chinese-CB required-predicate bundle (8-10 FTS5 predicates per AC-11).
 
-### Round 9 (M6 — v13a interim closure AC-13.1)
+### Round 10 (M6 — v13a interim closure AC-13.1)
 
 1. R8 preflight.
 2. Run full v13a closure gate: `lint_cards.py`, `--check-deps`, `--check-skills`, `--check-style-guide`, `--check-primitives`, `check_source_matrix.py`, `build_manifest.py --retraction-check`, `pytest scripts/kb/tests/ tools/tests/`.
@@ -251,7 +255,7 @@ The instructions below reflect the CURRENT state after Rounds 0-4. Past rounds' 
 4. Update `STATUS.md` with v13a interim entry.
 5. RETAIN `_phase_0_delta_list.md` for v13b carry-over (do NOT delete yet).
 
-### Round 10 (M6 — v13b final closure AC-13.2 + delta-list deletion)
+### Round 11 (M6 — v13b final closure AC-13.2 + delta-list deletion)
 
 1. R9 preflight.
 2. Final volume + HTML + cross-vertical gates including `check_volume_citations.py` and `lint_cards.py --check-document volumes/cb-volume-draft.md`.
