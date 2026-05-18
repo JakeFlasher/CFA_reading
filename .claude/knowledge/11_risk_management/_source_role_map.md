@@ -60,7 +60,7 @@ Out-of-scope McNeil chapters (NOT used as primary anchor for any 11 card, but ma
 
 ## Per-card Source-Role Table
 
-The v11 Risk Management vertical lands 23 cards across the 4 dependency-clean batches declared in `_dependency_order.md`. Every card row below carries: stance (per the 3-element vocabulary above) | CFA Relevance (`core` if grounded in CFA L1 risk readings; `extension` if anchored on McNeil depth) | Primary anchor + span | Supporting anchors + spans | Coverage verdict (`sufficient` if the primary span covers the card's topic at the per-batch depth; `thin-defer` if expanded coverage is queued; `collapse-into:` if the card should merge with an existing card) | Reason | Cross-vertical boundary note.
+The v11 Risk Management vertical lands 24 cards across the 4 dependency-clean batches declared in `_dependency_order.md` (23 baseline + 1 v13a Round-10 cross-vertical Chinese-CB companion `rm-chinese-cb-default-cohort-attribution` extending Batch 3 with `primary-mcneil` stance). Every card row below carries: stance (per the 3-element vocabulary above) | CFA Relevance (`core` if grounded in CFA L1 risk readings; `extension` if anchored on McNeil depth) | Primary anchor + span | Supporting anchors + spans | Coverage verdict (`sufficient` if the primary span covers the card's topic at the per-batch depth; `thin-defer` if expanded coverage is queued; `collapse-into:` if the card should merge with an existing card) | Reason | Cross-vertical boundary note.
 
 ### Batch 0 — Foundations
 

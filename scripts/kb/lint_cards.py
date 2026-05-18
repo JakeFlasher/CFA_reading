@@ -266,6 +266,7 @@ ALLOWED_SOURCE_STANCE = {
     "primary-csrc",           # 08 (CSRC regulatory anchor — Standard No. 60)
     "primary-lianhe-research", # 08 (Lianhe Ratings 2025 distressed-CB thematic research anchor)
     "primary-nafmii-dajia",   # 08 (NAFMII journal Dajia AM 2024 life-cycle credit-risk taxonomy anchor)
+    "primary-sse-szse",       # 08 (SSE compilation + SZSE 2022 final exchange-rule anchor)
 }
 CFA_NOTES_PDF = "notes/CFA_note_2.ocr.pdf"
 
@@ -422,6 +423,14 @@ NAFMII_DAJIA_2024_PDF = (
     "20_Chinese_Convertible_Bonds_Research/sell_side_research/NAFMII_Dajia/"
     "dajia-cb-credit-risk-immune-2024.pdf"
 )
+SSE_COMPILATION_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/exchange_rules/SSE/"
+    "sse-cb-rules-compilation.pdf"
+)
+SZSE_RULE_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/"
+    "szse-cb-trading-rules-2022.pdf"
+)
 # Admissible Primary raw source paths for subcorpus 06.
 # Used by the per-06 FM006 branch to enforce stance↔primary-source coupling.
 SUBCORPUS_06_PRIMARIES = frozenset({
@@ -439,6 +448,7 @@ SUBCORPUS_08_PRIMARIES = frozenset({
     CALAMOS_PDF, DESPIEGELEER_PDF, ANDUQUAN_PDF,
     ANDUQUAN_3ED_PDF, CSRC_STANDARD_60_PDF,
     LIANHE_2025_PDF, NAFMII_DAJIA_2024_PDF,
+    SSE_COMPILATION_PDF, SZSE_RULE_PDF,
 })
 BANNED_FENCE_LANGS = frozenset({
     "mermaid", "plantuml", "graphviz", "dot", "d2", "kroki", "vega", "vegalite",
@@ -855,6 +865,15 @@ def _check_frontmatter(
                                             f"`Source Stance: primary-nafmii-dajia` requires "
                                             f"`Primary raw source` to cite "
                                             f"`{NAFMII_DAJIA_2024_PDF}`; got "
+                                            f"`{primary_for_role.strip()}`"))
+            elif v == "primary-sse-szse":
+                if (SSE_COMPILATION_PDF not in primary_for_role
+                        and SZSE_RULE_PDF not in primary_for_role):
+                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
+                                            f"`Source Stance: primary-sse-szse` requires "
+                                            f"`Primary raw source` to cite either "
+                                            f"`{SSE_COMPILATION_PDF}` or "
+                                            f"`{SZSE_RULE_PDF}`; got "
                                             f"`{primary_for_role.strip()}`"))
             elif v == "supporting-only":
                 # `supporting-only` semantics are subcorpus-aware. 09
@@ -1364,6 +1383,7 @@ def _check_frontmatter(
             "primary-glasserman", "primary-anduquan",
             "primary-anduquan-3ed", "primary-csrc",
             "primary-lianhe-research", "primary-nafmii-dajia",
+            "primary-sse-szse",
             "supporting-only",
         }
         if stance_for_sub and stance_for_sub not in allowed_08:
@@ -1374,7 +1394,8 @@ def _check_frontmatter(
                                     f"primary-lando, primary-glasserman, "
                                     f"primary-anduquan, primary-anduquan-3ed, "
                                     f"primary-csrc, primary-lianhe-research, "
-                                    f"primary-nafmii-dajia, supporting-only}} "
+                                    f"primary-nafmii-dajia, primary-sse-szse, "
+                                    f"supporting-only}} "
                                     f"per the finalized 08 vocabulary in "
                                     f"`_corpus_planning/07_subcorpus_08_stance_vocabulary.md`; "
                                     f"got `Source Stance: {stance_for_sub}`"))

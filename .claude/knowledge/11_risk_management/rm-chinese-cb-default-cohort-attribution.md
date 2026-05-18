@@ -78,17 +78,21 @@ PD_i drift across the cohort window), (b) **default dependence**
 (joint-default tail behaviour under copula / mixture models), and
 (c) **exposure concentration** (sector / industry / issuer-size
 weighting that determines which cohort outcomes drive aggregate
-losses). The cohort's empirical loss realization, as compiled by
-NAFMII Dajia (2024) and Lianhe (2025), maps onto this decomposition:
-the 2014-2022 cohort is dominated by component (a) (idiosyncratic
-issuer-distress events); the 2023+ cohort introduces component (b)
-clustering (multiple defaults within narrow time windows suggest
-shared default-correlation drivers); the 2027 maturity-cliff
-projection is dominated by component (c) (exposure-concentration in
-the early-2024 issuance vintage). **Source:** McNeil et al. (2015)
-Ch.10 §10.4 pp.425-456 (threshold + mixture models for portfolio
-credit risk); NAFMII Dajia (2024) pp.1-9 (cohort empirical evidence
-2014-2024); Lianhe (2025) pp.1-15 (2027 maturity-cliff projection).
+losses). The cohort's empirical loss realization, as compiled
+qualitatively by NAFMII Dajia (2024) and Lianhe (2025), maps onto
+this decomposition: the 2024-2025 event cluster — the substantive
+public CB default window — exhibits both component (a) per-issuer
+PD drift in the single-name distress events and component (b)
+candidate clustering across sector-aligned issuers within a narrow
+calendar window, with component (b) read through this card's
+McNeil-side inference rather than as a calibrated source claim;
+the 2027 maturity-cliff projection introduces component (c)
+(exposure-concentration in the early-2024 issuance vintage with
+shared maturity-2027). **Source:** McNeil et al. (2015) Ch.10
+§10.4 pp.425-456 (threshold + mixture models for portfolio credit
+risk); NAFMII Dajia (2024) pp.1-9 (qualitative life-cycle taxonomy);
+Lianhe (2025) pp.1-15 (2024-2025 case ledger + 2027 maturity-cliff
+projection).
 
 ## Mathematical Reasoning
 
@@ -188,8 +192,10 @@ loss approaches a sum of independent Bernoulli * exposure variables;
 the VaR scales sub-linearly in the cohort size by CLT-like arguments.
 Clustered-default regime: under a t-copula with positive tail
 dependence, the VaR grows super-linearly in the cohort size for the
-alpha-tail (alpha >= 95%); this is the regime in which the 2023+
-Chinese-CB cohort lives. Concentration-dominated regime: when a small
+alpha-tail (alpha >= 95%); this card's McNeil-side reading is that
+the 2024-2025 Chinese-CB cohort lives in this regime (the t-copula
+language is the McNeil-side interpretation, not a Lianhe source
+fact). Concentration-dominated regime: when a small
 subset of issuers carries disproportionate EAD_i weight (as in the
 2024 issuance vintage), the cohort's tail loss converges to that
 subset's joint-default scenario, and diversification benefits vanish;

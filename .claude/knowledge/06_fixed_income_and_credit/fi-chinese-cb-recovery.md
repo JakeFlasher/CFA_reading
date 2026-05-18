@@ -171,19 +171,22 @@ name calibration + recovery model); Calamos (2003) §5 pp.130-170
 (CB credit-equity decomposition with recovery treatment).
 
 Asymptotic behaviour of the recovery process under the three
-structural-seniority regimes follows three patterns. Senior-unsecured-
-dominated regime: when the issuer's asset value at default
-substantially exceeds the secured-claim aggregate, the CB recovery
-approaches face value minus a haircut; this is the upper branch of
-the bimodal cohort distribution. Asset-deficiency regime: when asset
+structural-seniority regimes follows three patterns from Lando's
+theoretical framework. Senior-unsecured-dominated regime: when the
+issuer's asset value at default substantially exceeds the
+secured-claim aggregate, the CB recovery approaches face value
+minus a haircut; this is the higher-recovery theoretical branch
+of Lando's two-branch mixture. Asset-deficiency regime: when asset
 value falls below the secured-claim aggregate but above the
-senior-unsecured aggregate, the CB recovery scales linearly with the
-asset surplus over secured claims; this is the middle branch typical
-of debt-restructuring workouts. Equity-dominated regime: when asset
-value falls below the senior-unsecured aggregate, the CB recovery
-approaches zero and the loss distribution behaves like an equity
-position; this is the lower branch typical of delisting + bankruptcy
-liquidation cases in the 2023+ Chinese-CB cohort.
+senior-unsecured aggregate, the CB recovery scales linearly with
+the asset surplus over secured claims; this is the middle-branch
+theoretical case typical of debt-restructuring workouts in the
+qualitative Chinese-CB workout taxonomy. Equity-dominated regime:
+when asset value falls below the senior-unsecured aggregate, the
+CB recovery approaches zero and the loss distribution behaves like
+an equity position; this is the lower-recovery theoretical branch
+typical of delisting + bankruptcy liquidation cases qualitatively
+described in Lianhe / NAFMII Dajia's case-by-case workout outcomes.
 **Source:** Lando (2004) Ch.6 pp.130-200; SPC (2020) pp.1-10.
 
 ## See Also
@@ -201,10 +204,12 @@ formal reduced-form recovery framework: recovery-process mixture
 decomposition, recovery-of-market-value convention, recovery-cash-
 flow PV mechanics. Open Lando Ch.3 pp.60-130 for the single-name
 PD + R(tau) calibration that this card specializes. Open Lianhe
-(2025) pp.1-15 for the Chinese-market empirical bimodal recovery
-distribution in the post-2014 cohort, with 2027 maturity-cliff
-projection. Open NAFMII Dajia (2024) pp.1-9 for the 4-stage life-
-cycle taxonomy + recovery-delay empirics. Open SPC (2020) pp.1-10
+(2025) pp.1-15 for the Chinese-market post-2014 cohort case-by-case
+workout outcomes (qualitative case ledger of recovery pathways
+across debt-restructuring vs delisting + bankruptcy rungs) and the
+2027 maturity-cliff projection. Open NAFMII Dajia (2024) pp.1-9 for
+the 4-stage life-cycle taxonomy and qualitative workout-stage
+description across the Chinese-CB cohort. Open SPC (2020) pp.1-10
 for the Chinese-market legal-recovery framework (acceleration on
 default, structured negotiation window, distribution sequencing).
 Open Calamos (2003) §5 pp.130-170 for the cross-jurisdictional
