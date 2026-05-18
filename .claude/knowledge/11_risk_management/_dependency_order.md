@@ -1,6 +1,6 @@
 # Subcorpus 11 — Risk Management Dependency Order
 
-Subcorpus 11 (Risk Management) targets 23 authored cards across 4 dependency-clean batches: Foundations (6 cards under `primary-mcneil` + `primary-cfa`), Notes-anchored Mechanics (5 cards under `primary-cfa-notes`, ledger-pre-mapped basenames), Market-Risk Depth (6 cards under `primary-mcneil`), and Credit + Operational Extension (6 cards under `primary-mcneil`, including 3 operational-risk cards per the resolved per-11 operational-risk-depth default). The DAG below lists every planned card and its prerequisite edges; every basename declared in `.claude/knowledge/11_risk_management/_source_role_map.md` per-card table appears here.
+Subcorpus 11 (Risk Management) targets 24 authored cards across 4 dependency-clean batches: Foundations (6 cards under `primary-mcneil` + `primary-cfa`), Notes-anchored Mechanics (5 cards under `primary-cfa-notes`, ledger-pre-mapped basenames), Market-Risk Depth (6 cards under `primary-mcneil`), and Credit + Operational Extension (7 cards under `primary-mcneil`, including 3 operational-risk cards per the resolved per-11 operational-risk-depth default plus 1 v13a Round-10 cross-vertical Chinese-CB companion). The DAG below lists every planned card and its prerequisite edges; every basename declared in `.claude/knowledge/11_risk_management/_source_role_map.md` per-card table appears here.
 
 The linter's `--check-deps` mode reads `- card: <name>.md` lines to build the prerequisite DAG and `- prerequisite: <name>.md` lines to record edges. The graph is acyclic (DEP-001); every declared node must exist on disk (DEP-004) and every on-disk card must be declared (DEP-005). All Batch 0 cards declare `prerequisite: none` to satisfy DEP-003. Cross-batch prerequisite edges are unidirectional (later batches may depend on earlier batches; never reverse).
 
@@ -77,11 +77,11 @@ Six market-risk cards anchored on McNeil Ch.2 / Ch.8 / Ch.9 covering parametric 
   - prerequisite: rm-scenario-analysis.md
   - prerequisite: rm-expected-shortfall-mechanics.md
 
-### Batch 3 — Credit + Operational Extension (6 cards, `primary-mcneil`)
+### Batch 3 — Credit + Operational Extension (7 cards, `primary-mcneil`)
 
-Six credit + operational cards anchored on McNeil Ch.10 / Ch.11 / Ch.12 / Ch.13 / Ch.17, including three operational-risk cards (`rm-operational-risk-basics`, `rm-integrated-firm-wide-risk-aggregation`, `rm-operational-risk-quantification`). Crepey-Bielecki-Brigo appears as a Supporting source on `rm-portfolio-xva-aggregation.md` only (matrix authorizes `Crepey: 06, 11`; per-11 stance vocabulary excludes `primary-crepey`).
+Seven credit + operational cards anchored on McNeil Ch.10 / Ch.11 / Ch.12 / Ch.13 / Ch.17, including three operational-risk cards (`rm-operational-risk-basics`, `rm-integrated-firm-wide-risk-aggregation`, `rm-operational-risk-quantification`) and one v13a Round-10 cross-vertical Chinese-CB companion (`rm-chinese-cb-default-cohort-attribution`). Crepey-Bielecki-Brigo appears as a Supporting source on `rm-portfolio-xva-aggregation.md` only (matrix authorizes `Crepey: 06, 11`; per-11 stance vocabulary excludes `primary-crepey`).
 
-The v13a Round-10 cross-vertical companion `rm-chinese-cb-default-cohort-attribution.md` extends Batch 3 with a Chinese-CB-specific portfolio-credit-risk-attribution card anchored on McNeil Ch.10 §10.4-§10.6 pp.425-470. NAFMII Dajia 2024 + Lianhe 2025 + SPC 2020 appear in `Supporting sources:` only (matrix authorizes those Chinese-CB-research PDFs as `primary` for `08, 11` and `08, 11, 06` respectively; per-11 stance vocabulary excludes `primary-nafmii-dajia` and `primary-lianhe-research`, mirroring the Crepey precedent — Chinese-CB practitioner sources are Supporting on 11, not Primary).
+The v13a Round-10 cross-vertical companion `rm-chinese-cb-default-cohort-attribution.md` extends Batch 3 with a Chinese-CB-specific portfolio-credit-risk-attribution card anchored on McNeil Ch.10 §10.4-§10.6 pp.425-470. NAFMII Dajia 2024 + Lianhe 2025 + SPC 2020 appear in `Supporting sources:` only (matrix authorizes those Chinese-CB-research PDFs as `primary` for `08, 11, 06` per Round-10 matrix subcorpora extension; per-11 stance vocabulary excludes `primary-nafmii-dajia` and `primary-lianhe-research`, mirroring the Crepey precedent — Chinese-CB practitioner sources are Supporting on 11, not Primary).
 
 - card: `rm-credit-risk-metrics-restatement.md`
   - prerequisite: rm-loss-distribution-anatomy.md

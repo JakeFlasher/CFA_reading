@@ -1,5 +1,5 @@
 ---
-Use when: applying the Lando reduced-form recovery framework to subordinated-convertible-bond recovery in the post-2014 Chinese-CB default cohort — the structural-subordination treatment of CB claims, the post-default recovery cash-flow timing, and the legal-recovery framework that governs the LGD realization in Chinese bankruptcy procedure
+Use when: applying the Lando reduced-form recovery framework to senior-unsecured convertible-bond recovery in the post-2014 Chinese-CB default cohort — the structural-seniority position of CB claims (between secured / preferred and equity), the post-default recovery cash-flow timing, and the legal-recovery framework that governs the LGD realization in Chinese bankruptcy procedure
 Primary raw source: Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf pp.130-200
 Supporting sources:
   - 20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-risk-reconstruction-2025.pdf pp.1-15
@@ -20,7 +20,7 @@ Source Stance: primary-lando
 deliverable-ready: true
 ---
 
-# Subordinated Convertible-Bond Recovery in the Chinese Post-2014 Default Cohort
+# Senior-Unsecured Convertible-Bond Recovery in the Chinese Post-2014 Default Cohort
 
 ## Intuition
 
@@ -120,34 +120,41 @@ into a process discounted to the default event. **Source:** Lando
 The **Chinese-market structural-seniority position** of CBs is
 between secured / preferred claims (higher recovery) and equity
 (zero recovery). Lando's framework predicts the cohort's R_CB(tau)
-distribution as a mixture: a high-recovery branch when the issuer's
-asset value at default exceeds the senior-unsecured claim aggregate
-(in which case the CB recovery approaches face value minus haircut),
-and a low-recovery branch when the asset value falls below that
-threshold (in which case the CB recovery scales linearly with the
-asset shortfall). The post-2014 Chinese-CB cohort, as documented by
-Lianhe (2025) and NAFMII Dajia (2024), exhibits a bimodal recovery
-distribution that matches this two-branch mixture: most pre-2023
-defaults realize moderate-to-high recovery via debt-restructuring
-workouts; the 2023+ cohort exhibits a lower-recovery branch
-associated with delisting and bankruptcy liquidation.
+distribution as a two-branch mixture: a high-recovery branch when
+the issuer's asset value at default exceeds the senior-unsecured
+claim aggregate (in which case the CB recovery approaches face
+value minus haircut), and a low-recovery branch when the asset
+value falls below that threshold (in which case the CB recovery
+scales linearly with the asset shortfall). The post-2014 Chinese-CB
+cohort, as documented qualitatively by Lianhe (2025) and NAFMII
+Dajia (2024), maps onto this two-branch mixture in the workout-
+taxonomy sense: defaults resolved via debt-restructuring workouts
+fall in the higher-recovery branch (continued-issuer scenario);
+defaults associated with delisting and bankruptcy liquidation fall
+in the lower-recovery branch. Lianhe and NAFMII Dajia report
+qualitative case-by-case workout outcomes rather than a calibrated
+recovery-rate distribution; the two-branch mixture is Lando's
+theoretical framework that this card uses to interpret the
+qualitative cohort empirics.
 **Source:** Lando (2004) Ch.6 §6.2 pp.140-170 (recovery-process
-mixture decomposition); Lianhe (2025) pp.1-15 (empirical bimodal
-recovery in the post-2014 cohort).
+mixture decomposition); Lianhe (2025) pp.1-15 (qualitative cohort
+workout-outcome cases).
 
 The **recovery-cash-flow timing** is a Chinese-market-specific
 refinement of the standard Lando framework: the SPC (2020) ruling
 formalizes a multi-stage recovery sequence in which CB principal
-is accelerated on event-of-default, then a structured negotiation
-window (typically 6-18 months) precedes any distribution. This
-recovery delay delta appears in the recovery-PV discount factor
-and reduces the present value of recovery relative to face value.
-The cohort empirics in NAFMII Dajia (2024) show typical recovery
-delays of 9-24 months across the 2014-2024 cohort, with the longer
-delays concentrated in the bankruptcy-liquidation rung of the 08-
-vertical workout taxonomy. **Source:** SPC (2020) pp.1-10 (multi-
-stage recovery sequence); NAFMII Dajia (2024) pp.1-9 (empirical
-recovery-delay distribution).
+is accelerated on event-of-default, then a structured negotiation /
+restructuring window precedes any distribution to bondholders. This
+recovery delay delta appears in the recovery-PV discount factor and
+reduces the present value of recovery relative to face value. The
+SPC framework provides the legal-recovery anchor for Chinese-market
+LGD calibration; the cohort case-by-case timing varies, with longer
+delays observed qualitatively in the bankruptcy-liquidation rung of
+the 08-vertical workout taxonomy and shorter delays in the
+debt-restructuring rung. **Source:** SPC (2020) pp.1-10 (multi-
+stage recovery sequence + acceleration on event-of-default);
+NAFMII Dajia (2024) pp.1-9 (qualitative cohort workout-stage
+description).
 
 The **credit-spread implications** of the cohort recovery
 distribution feed back into the [fi-credit-spread-machinery](./fi-credit-spread-machinery.md)

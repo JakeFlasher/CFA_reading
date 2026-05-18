@@ -122,33 +122,45 @@ Ch.10 §10.4 pp.425-456; McNeil et al. (2015) Ch.10 §10.1 pp.367-374
 (PD/LGD/EAD restatement for the portfolio context).
 
 The **empirical Chinese-CB cohort** as documented by NAFMII Dajia
-(2024) exhibits three risk-attribution regularities mapped to the
-portfolio framework. First, the per-issuer PD_i drift across the
-cohort window is concentrated in the 2014-2022 single-name distress
-events (鸿达, 神武 EB, 辉丰), each of which behaves under
-component (a) marginal-PD-drift framing without strong cross-name
-dependence. Second, the 2023 cohort (蓝盾, 搜特) introduces
-component (b) clustering: the proximity of these defaults within a
-narrow time window and the shared sector exposures (cyclically-
-exposed manufacturing and consumer-discretionary) point to a
-Gaussian-or-t-copula dependence structure rather than independent
-events. Third, the 2024+ cohort and the 2027 maturity-cliff projection
-introduce component (c) exposure-concentration risk: the early-2024
-issuance vintage (a particular bond-vintage cohort with shared
-maturity-2027) creates a concentrated EAD_i pool whose aggregate
-LGD_i * 1_{default} realization, even under modest per-issuer PD_i,
-drives a substantial tail-loss for the cohort.
+(2024) and Lianhe (2025) places substantive public CB defaults
+predominantly in the calendar-year window spanning 2024 through
+2025, with isolated pre-2024 case-study events. Lianhe's case
+ledger names 搜特转债 (event in early 2024), 鸿达转债 and 蓝盾转债
+(both in mid-2024), 岭南转债 (also mid-2024), and 中装2 (in
+2025). Mapped to the portfolio framework, the cohort exhibits
+three risk-attribution regularities. First, the per-issuer
+PD_i drift across the cohort window is concentrated in the 2024-2025
+event cluster, with each named issuer carrying a single-name distress
+trajectory that the NAFMII Dajia 4-stage life-cycle taxonomy describes
+at the issuer level. Second, the proximity of these 2024 defaults
+within roughly a 5-month window (March-August 2024) and the shared
+sector exposures (cyclically-exposed manufacturing and consumer-
+discretionary names) suggest cross-name dependence rather than purely
+independent events; this card interprets that empirical clustering
+through the McNeil component (b) lens. Third, the post-2025 cohort
+and the 2027 maturity-cliff projection introduce component (c)
+exposure-concentration risk: the early-2024 issuance vintage
+(a particular bond-vintage cohort with shared maturity-2027) creates
+a concentrated EAD_i pool whose aggregate LGD_i * 1_{default}
+realization, even under modest per-issuer PD_i, drives a substantial
+tail-loss for the cohort.
 **Source:** NAFMII Dajia (2024) pp.1-9 (4-stage life-cycle taxonomy
-+ cohort empirical evidence); Lianhe (2025) pp.1-15 (2027 maturity-
-cliff projection + sector concentration analysis).
++ issuer-level empirical evidence); Lianhe (2025) pp.1-15 (2024-2025
+event-date ledger + 2027 maturity-cliff projection + sector
+concentration analysis).
 
 The **default-dependence layer** (component b) is the most actively
 researched portion of the McNeil portfolio-credit framework as
-applied to the Chinese-CB cohort: the joint-default distribution
-in a t-copula calibrated to sector + macro factors produces fatter
-tails than the Gaussian-copula benchmark, which matches the Lianhe
-(2025) empirical observation that the 2023+ cohort exhibits stronger
-clustering than the pre-2022 cohort under a Gaussian-only model.
+applied to the Chinese-CB cohort. THIS CARD'S MCNEIL-BASED INFERENCE
+on the cited Lianhe (2025) empirical evidence is that the 2024-2025
+clustering admits a t-copula-with-positive-tail-dependence
+interpretation (joint-default distribution with fatter tails than
+the Gaussian-copula benchmark), under which the observed proximity
+of defaults within sector-aligned issuers is more probable than
+under the independent-Bernoulli null. Lianhe itself reports
+empirical event dates and qualitative sector exposures, not a
+calibrated copula model; the t-copula reading is the McNeil-side
+inference, not Lianhe's modeling claim.
 The [rm-credit-risk-metrics-restatement](./rm-credit-risk-metrics-restatement.md)
 card carries the PD/LGD/EAD per-issuer restatement layer that this
 card aggregates over. **Source:** McNeil et al. (2015) Ch.10 §10.5

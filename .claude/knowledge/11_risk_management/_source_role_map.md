@@ -100,7 +100,7 @@ All 6 cards declare `Source Stance: primary-mcneil` and cite McNeil Ch.2 / Ch.8 
 
 ### Batch 3 — Credit + Operational Extension
 
-All 6 cards declare `Source Stance: primary-mcneil` and cite McNeil Ch.10 / Ch.11 / Ch.12 / Ch.13 / Ch.17 page spans. Three cards (`rm-operational-risk-basics`, `rm-integrated-firm-wide-risk-aggregation`, `rm-operational-risk-quantification`) constitute the operational-risk subset (≥2 ops cards per the resolved DEC-NEW-A default; 3 actual exceeds the lower bound). The v13a Round-10 cross-vertical companion `rm-chinese-cb-default-cohort-attribution` extends Batch 3 with `Source Stance: primary-mcneil` anchored on McNeil Ch.10 §10.4-§10.6 (pp.425-470) and Chinese-CB practitioner sources as Supporting only.
+All 7 cards declare `Source Stance: primary-mcneil` and cite McNeil Ch.10 / Ch.11 / Ch.12 / Ch.13 / Ch.17 page spans. Three cards (`rm-operational-risk-basics`, `rm-integrated-firm-wide-risk-aggregation`, `rm-operational-risk-quantification`) constitute the operational-risk subset (≥2 ops cards per the resolved DEC-NEW-A default; 3 actual exceeds the lower bound). The seventh card (`rm-chinese-cb-default-cohort-attribution`) is the v13a Round-10 cross-vertical Chinese-CB companion anchored on McNeil Ch.10 §10.4-§10.6 (pp.425-470) with NAFMII Dajia 2024 + Lianhe 2025 + SPC 2020 cited as Supporting only (Crepey-precedent for cross-vertical citation).
 
 | Card | Stance | CFA Relevance | Primary anchor + span | Supporting anchors + spans | Coverage verdict | Reason | Cross-vertical boundary note |
 |------|--------|----------------|------------------------|----------------------------|-------------------|--------|------------------------------|

@@ -82,7 +82,7 @@ subcorpus stance values.
 | `fi-yield-curve-construction.md` | primary-brigo | extension | `06_Fixed_Income_and_Credit/Brigo_Mercurio_Interest_Rate_Models_Theory_and_Practice.pdf` pp.1-30 | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.84-110 | sufficient |
 | `fi-chinese-cb-recovery.md` | primary-lando | extension | `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` pp.130-200 | `20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-risk-reconstruction-2025.pdf` pp.1-15; `20_Chinese_Convertible_Bonds_Research/sell_side_research/NAFMII_Dajia/dajia-cb-credit-risk-immune-2024.pdf` pp.1-9; `20_Chinese_Convertible_Bonds_Research/court_judicial/spc-bond-disputes-symposium-2020.pdf` pp.1-10; `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` pp.60-130; `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.130-170 | sufficient |
 
-Stance distribution: 13 `primary-cfa` + 1 `primary-hull` + 2 `primary-lando` + 3 `primary-brigo` + 3 `primary-crepey` + 0 `supporting-only` = 22 cards.
+Stance distribution: 13 `primary-cfa` + 1 `primary-hull` + 3 `primary-lando` + 3 `primary-brigo` + 3 `primary-crepey` + 0 `supporting-only` = 23 cards (v13a Round 10 added `fi-chinese-cb-recovery.md` as the third `primary-lando` card; Chinese-CB practitioner sources cited as Supporting only per Crepey-precedent).
 
 ## Boundary deferrals
 
