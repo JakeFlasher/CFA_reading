@@ -4,11 +4,13 @@ Primary raw source: Convertible_Bonds/targeted_books_Chinese/安道全 - 可转�
 Supporting sources:
   - Convertible_Bonds/classic_pricing_books_english/Koziol_2004_Valuation_of_Convertible_Bonds_Strategic_Investors.pdf pp.50-100
   - Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf pp.110-145
+  - Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf pp.25-83
+  - Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.pdf pp.16-26
 Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-conversion-feature-mechanics.md
   - .claude/knowledge/08_convertible_bonds/cb-china-trading-mechanics.md
 Out of scope: legal-disclosure timing of board resolutions, share-class-specific voting weights, voting-trustee abstention rules
-Version family: 安道全 2014 2ed; Koziol 2004 1ed; DeSpiegeleer 2014 1ed
+Version family: 安道全 2014 2ed; Koziol 2004 1ed; DeSpiegeleer 2014 1ed; 安道全 2023 3ed (added v13a Round 3 ADD_SUPPORTING); 攻守 1ed PDF (added v13a Round 3 ADD_SUPPORTING)
 CFA Relevance: extension
 Source Stance: primary-anduquan
 deliverable-ready: true

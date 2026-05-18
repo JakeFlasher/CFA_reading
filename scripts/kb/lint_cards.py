@@ -159,6 +159,7 @@ OPTIONAL_FRONTMATTER = [
     "deliverable-ready",
     "Node type",
     "edges",
+    "topic_area",
 ]
 ALLOWED_CFA_RELEVANCE = {"core", "adjacent", "extension"}
 # Legacy stance vocabulary admissible in 06/07/08 only; rejected for
@@ -260,7 +261,8 @@ ALLOWED_SOURCE_STANCE = {
     "primary-glasserman",     # 07/08 (Glasserman Monte Carlo anchor)
     "primary-calamos",        # 08 (Calamos convertible-arbitrage anchor)
     "primary-despiegeleer",   # 08 (DeSpiegeleer+Schoutens+Van Hulle anchor)
-    "primary-anduquan",       # 08 (安道全 Chinese-market anchor)
+    "primary-anduquan",       # 08 (安道全 2014 2ed Chinese-market anchor)
+    "primary-anduquan-3ed",   # 08 (安道全 2023 3ed Chinese-market anchor; post-2022 rule regime)
     "primary-csrc",           # 08 (CSRC regulatory anchor — Standard No. 60)
 }
 CFA_NOTES_PDF = "notes/CFA_note_2.ocr.pdf"
@@ -402,6 +404,10 @@ ANDUQUAN_PDF = (
     "Convertible_Bonds/targeted_books_Chinese/"
     "安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf"
 )
+ANDUQUAN_3ED_PDF = (
+    "Convertible_Bonds/targeted_books_Chinese/"
+    "可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
 CSRC_STANDARD_60_PDF = (
     "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSRC/"
     "csrc-disclosure-standard-no-60.pdf"
@@ -421,7 +427,7 @@ SUBCORPUS_07_PRIMARIES = frozenset({
 SUBCORPUS_08_PRIMARIES = frozenset({
     HULL_PDF, LANDO_PDF, GLASSERMAN_PDF,
     CALAMOS_PDF, DESPIEGELEER_PDF, ANDUQUAN_PDF,
-    CSRC_STANDARD_60_PDF,
+    ANDUQUAN_3ED_PDF, CSRC_STANDARD_60_PDF,
 })
 BANNED_FENCE_LANGS = frozenset({
     "mermaid", "plantuml", "graphviz", "dot", "d2", "kroki", "vega", "vegalite",
@@ -500,7 +506,7 @@ def _split_frontmatter(text: str) -> tuple[Optional[dict], int, str]:
     current_key: Optional[str] = None
     accumulator: list[str] = []
     for line in raw.splitlines():
-        m = re.match(r"^([A-Za-z][A-Za-z\- ]+):\s*(.*)$", line)
+        m = re.match(r"^([A-Za-z][A-Za-z_\- ]+):\s*(.*)$", line)
         if m and m.group(1).strip() in REQUIRED_FRONTMATTER + OPTIONAL_FRONTMATTER:
             if current_key is not None:
                 fields[current_key] = "; ".join(s for s in accumulator if s).strip()
@@ -810,6 +816,13 @@ def _check_frontmatter(
                                             f"`Source Stance: primary-anduquan` requires "
                                             f"`Primary raw source` to cite "
                                             f"`{ANDUQUAN_PDF}`; got "
+                                            f"`{primary_for_role.strip()}`"))
+            elif v == "primary-anduquan-3ed":
+                if ANDUQUAN_3ED_PDF not in primary_for_role:
+                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
+                                            f"`Source Stance: primary-anduquan-3ed` requires "
+                                            f"`Primary raw source` to cite "
+                                            f"`{ANDUQUAN_3ED_PDF}`; got "
                                             f"`{primary_for_role.strip()}`"))
             elif v == "primary-csrc":
                 if CSRC_STANDARD_60_PDF not in primary_for_role:
@@ -1324,7 +1337,8 @@ def _check_frontmatter(
             "primary-calamos", "primary-despiegeleer",
             "primary-hull", "primary-lando",
             "primary-glasserman", "primary-anduquan",
-            "primary-csrc", "supporting-only",
+            "primary-anduquan-3ed", "primary-csrc",
+            "supporting-only",
         }
         if stance_for_sub and stance_for_sub not in allowed_08:
             diags.append(Diagnostic("ERROR", card, 1, "FM006",
@@ -1332,8 +1346,8 @@ def _check_frontmatter(
                                     f"`Source Stance` ∈ {{primary-calamos, "
                                     f"primary-despiegeleer, primary-hull, "
                                     f"primary-lando, primary-glasserman, "
-                                    f"primary-anduquan, primary-csrc, "
-                                    f"supporting-only}} "
+                                    f"primary-anduquan, primary-anduquan-3ed, "
+                                    f"primary-csrc, supporting-only}} "
                                     f"per the finalized 08 vocabulary in "
                                     f"`_corpus_planning/07_subcorpus_08_stance_vocabulary.md`; "
                                     f"got `Source Stance: {stance_for_sub}`"))
@@ -1369,7 +1383,14 @@ def _check_citation(
                                 f"`{label}` cites an EPUB ({citation.strip()}); "
                                 f"EPUBs are non-quotable per DEC-2 (CLAUDE.md Critical Rule 4)"))
         return diags
-    cited_path = re.match(r"([\w./_\-一-鿿（）()\s&,]+\.pdf)", citation.strip())
+    cited_path = re.match(
+        r"([\w./_\-一-鿿（）()\s&,"
+        r"—“”"  # em dash, curly double quotes
+        r"　-〿"        # CJK symbols & punctuation (、 etc.)
+        r"＀-￯"        # halfwidth/fullwidth forms (： ， etc.)
+        r"]+\.pdf)",
+        citation.strip(),
+    )
     if not cited_path:
         diags.append(Diagnostic("ERROR", card, 1, "CITE-001",
                                 f"`{label}: {citation.strip()}` does not start with a recognizable PDF path"))
@@ -1667,7 +1688,7 @@ def _check_edges_raw(card: Path, text: str) -> list[Diagnostic]:
     in_edges = False
     edges_start_line = -1
     for offset, line in enumerate(raw_fm.splitlines(), start=2):
-        m = re.match(r"^([A-Za-z][A-Za-z\- ]+):\s*(.*)$", line)
+        m = re.match(r"^([A-Za-z][A-Za-z_\- ]+):\s*(.*)$", line)
         if m and m.group(1).strip() in REQUIRED_FRONTMATTER + OPTIONAL_FRONTMATTER:
             key = m.group(1).strip()
             if key == "edges":

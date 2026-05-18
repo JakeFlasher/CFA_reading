@@ -65,6 +65,7 @@ FRONTMATTER_FIELDS = [
     "deliverable-ready",
     "Node type",
     "edges",
+    "topic_area",
 ]
 
 NODE_TYPE_REGISTRY = {
@@ -195,6 +196,7 @@ ALLOWED_SOURCE_STANCE = {
     "primary-calamos",
     "primary-despiegeleer",
     "primary-anduquan",
+    "primary-anduquan-3ed",
     "primary-csrc",
 }
 
@@ -261,6 +263,10 @@ ANDUQUAN_PDF = (
     "Convertible_Bonds/targeted_books_Chinese/"
     "安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf"
 )
+ANDUQUAN_3ED_PDF = (
+    "Convertible_Bonds/targeted_books_Chinese/"
+    "可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
 CSRC_STANDARD_60_PDF = (
     "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSRC/"
     "csrc-disclosure-standard-no-60.pdf"
@@ -274,7 +280,7 @@ SUBCORPUS_07_PRIMARIES = frozenset({
 SUBCORPUS_08_PRIMARIES = frozenset({
     HULL_PDF, LANDO_PDF, GLASSERMAN_PDF,
     CALAMOS_PDF, DESPIEGELEER_PDF, ANDUQUAN_PDF,
-    CSRC_STANDARD_60_PDF,
+    ANDUQUAN_3ED_PDF, CSRC_STANDARD_60_PDF,
 })
 PENMAN_PDF = (
     "03_Financial_Reporting_Analysis/"
@@ -313,7 +319,7 @@ def _split_frontmatter(text: str) -> tuple[Optional[dict], str]:
     current_key: Optional[str] = None
     accumulator: list[str] = []
     for line in raw.splitlines():
-        m = re.match(r"^([A-Za-z][A-Za-z\- ]+):\s*(.*)$", line)
+        m = re.match(r"^([A-Za-z][A-Za-z_\- ]+):\s*(.*)$", line)
         if m and m.group(1).strip() in FRONTMATTER_FIELDS:
             if current_key is not None:
                 fields[current_key] = "; ".join(s for s in accumulator if s).strip()
@@ -738,6 +744,13 @@ def _validate_rows(rows: list[dict]) -> list[str]:
                         f"`Primary raw source` to cite `{ANDUQUAN_PDF}`; got "
                         f"`{primary_for_role.strip()}`"
                     )
+            elif stance == "primary-anduquan-3ed":
+                if ANDUQUAN_3ED_PDF not in primary_for_role:
+                    errors.append(
+                        f"{r['path']}: `Source Stance: primary-anduquan-3ed` requires "
+                        f"`Primary raw source` to cite `{ANDUQUAN_3ED_PDF}`; got "
+                        f"`{primary_for_role.strip()}`"
+                    )
             elif stance == "primary-csrc":
                 if CSRC_STANDARD_60_PDF not in primary_for_role:
                     errors.append(
@@ -1153,14 +1166,16 @@ def _validate_rows(rows: list[dict]) -> list[str]:
                 "primary-calamos", "primary-despiegeleer",
                 "primary-hull", "primary-lando",
                 "primary-glasserman", "primary-anduquan",
-                "primary-csrc", "supporting-only",
+                "primary-anduquan-3ed", "primary-csrc",
+                "supporting-only",
             }
             if stance and stance not in allowed_08:
                 errors.append(
                     f"{r['path']}: subcorpus 08 requires `Source Stance` "
                     f"∈ {{primary-calamos, primary-despiegeleer, "
                     f"primary-hull, primary-lando, primary-glasserman, "
-                    f"primary-anduquan, primary-csrc, supporting-only}} "
+                    f"primary-anduquan, primary-anduquan-3ed, "
+                    f"primary-csrc, supporting-only}} "
                     f"per the finalized 08 vocabulary in "
                     f"`_corpus_planning/07_subcorpus_08_stance_vocabulary.md`; "
                     f"got `Source Stance: {stance}`"

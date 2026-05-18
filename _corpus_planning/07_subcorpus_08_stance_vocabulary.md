@@ -64,23 +64,26 @@ Distribution: 6 `primary-calamos` + 9 `primary-despiegeleer` + 3 `primary-anduqu
 
 ## Finalized admissible 08 stance set
 
-The subcorpus 08 FM006 branch admits exactly the following eight values
-(seven primary anchors + `supporting-only`). The eighth admission
-(`primary-csrc`) was added in v13a Round 2 to anchor the
-`cb-china-csrc-disclosure-timing` card on CSRC Standard No. 60 per the
-inventory-exact rule (the stance is admitted only because a Round-2 card
-cites it).
+The subcorpus 08 FM006 branch admits exactly the following nine values
+(eight primary anchors + `supporting-only`). `primary-csrc` was added in
+v13a Round 2 to anchor `cb-china-csrc-disclosure-timing` on CSRC Standard
+No. 60. `primary-anduquan-3ed` was added in v13a Round 3 to anchor the
+UPGRADE_PRIMARY rewrite of `cb-china-trading-mechanics` on 安道全 2023 3ed
+(post-2022 SSE/SZSE CB rule regime). Both admissions follow the
+inventory-exact rule (the stance is admitted only because a card cites
+it as primary).
 
 | Stance | Required `Primary raw source:` substring |
 |--------|-------------------------------------------|
 | `primary-calamos` | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` |
 | `primary-despiegeleer` | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` |
 | `primary-anduquan` | `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` |
+| `primary-anduquan-3ed` (v13a Round 3) | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书"三线—复式"策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` |
 | `primary-hull` | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` |
 | `primary-lando` | `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` |
 | `primary-glasserman` | `Convertible_Bonds/classic_pricing_books_english/Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf` |
 | `primary-csrc` (v13a Round 2) | `20_Chinese_Convertible_Bonds_Research/exchange_rules/CSRC/csrc-disclosure-standard-no-60.pdf` |
-| `supporting-only` | Any of the 7 admissible primaries above |
+| `supporting-only` | Any of the 8 admissible primaries above |
 
 ## `supporting-only` semantics for subcorpus 08
 

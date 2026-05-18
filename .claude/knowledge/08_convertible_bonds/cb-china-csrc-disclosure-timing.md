@@ -13,6 +13,7 @@ Out of scope: ongoing disclosure timing for board resolutions or 强赎 trigger 
 Version family: CSRC Standard No. 60 (registration-system current form); 安道全 2014 2ed; DeSpiegeleer 2014 1ed
 CFA Relevance: extension
 Source Stance: primary-csrc
+topic_area: convertible_bonds
 deliverable-ready: true
 ---
 
