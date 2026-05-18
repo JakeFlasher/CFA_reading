@@ -76,42 +76,35 @@ that the cited SZSE 2022 final rule and SSE compilation actually
 specify. **Source:** SZSE rule (2022 final) §五-§十 + §三十九-§四十
 pp.1-14; SSE compilation §三(一) pp.450-466.
 
-- **Full-price quotation + minimum-increment convention**: SZSE
-  rule §五 specifies CB trading or transfer adopts full-price
-  (`全价价格`) quotation. SZSE §六 specifies the price-quotation
-  unit is "每百元面额债券的价格" (price per 100-yuan face value)
-  with a minimum increment of 0.001 yuan. The SSE compilation
-  carries the parallel SSE conventions. **Source:** SZSE rule §五-§六
-  pp.2-3; SSE compilation §三(一) pp.450-466.
-- **Same-day round-trip trading and transfer (T+0 trading
-  convention)**: SZSE §五 specifies trades and transfers are
-  executed with same-day round-trip turnover (`实行当日回转交易
-  或者转让`). This is the rule-layer codification of what
-  practitioners call the T+0 trading convention. The cited rules
-  bound the codification to the trading / transfer execution
-  side; they do NOT codify CSDC-side cash-settlement-completion
-  timing or depository retirement. **Source:** SZSE rule §五 pp.2-3;
-  SSE compilation §三(一) pp.450-466.
-- **Public-CB multilateral net settlement (`多边净额方式结算`)**:
-  SZSE §九 specifies that public-CB trades settle through the
-  multilateral net method. The SSE compilation adopts a parallel
-  public-CB rule. **Source:** SZSE rule §九 pp.5-6; SSE compilation
-  §三(一) pp.450-466.
-- **Private-CB transaction-by-transaction gross settlement
-  (`逐笔全额方式`)**: SZSE §四十 specifies that private-CB transfers
-  settle in transaction-by-transaction gross-settlement mode (the
-  counterpart to public-CB net settlement). SZSE §三十九 specifies
-  that once the exchange's trading system confirms a private-CB
-  transfer, the parties must accept the result and fulfill the
-  settlement obligation (`履行交收义务`). **Source:** SZSE rule §三十九-
-  §四十 pp.12-13.
-- **Ex-interest treatment on interest-payment days**: SZSE §十
-  specifies that on the trading day following the record date for
-  a CB interest payment, the exchange processes the bond as
-  ex-interest (`除息处理`). The ex-interest reference price for
-  the next-day price-limit calculation is the prior close minus
-  the paid interest (`除息参考价 = 前收盘价 − 本次支付的利息`).
-  **Source:** SZSE rule §十 pp.5-6.
+**Full-price quotation + minimum-increment convention**: SZSE rule
+§五 specifies CB trading or transfer adopts full-price (`全价价格`)
+quotation. SZSE §六 specifies the price-quotation unit is "每百元面
+额债券的价格" (price per 100-yuan face value) with a minimum
+increment of 0.001 yuan. The SSE compilation carries the parallel
+SSE conventions. **Same-day round-trip trading and transfer (T+0
+trading convention)**: SZSE §五 specifies trades and transfers are
+executed with same-day round-trip turnover (`实行当日回转交易或者
+转让`). This is the rule-layer codification of what practitioners
+call the T+0 trading convention. The cited rules bound the
+codification to the trading / transfer execution side; they do NOT
+codify CSDC-side cash-settlement-completion timing or depository
+retirement. **Public-CB multilateral net settlement (`多边净额方式
+结算`)**: SZSE §九 specifies that public-CB trades settle through
+the multilateral net method; the SSE compilation adopts a parallel
+public-CB rule. **Private-CB transaction-by-transaction gross
+settlement (`逐笔全额方式`)**: SZSE §四十 specifies that private-CB
+transfers settle in transaction-by-transaction gross-settlement mode
+(the counterpart to public-CB net settlement); SZSE §三十九
+specifies that once the exchange's trading system confirms a
+private-CB transfer, the parties must accept the result and fulfill
+the settlement obligation (`履行交收义务`). **Ex-interest treatment
+on interest-payment days**: SZSE §十 specifies that on the trading
+day following the record date for a CB interest payment, the
+exchange processes the bond as ex-interest (`除息处理`). The
+ex-interest reference price for the next-day price-limit calculation
+is the prior close minus the paid interest (`除息参考价 = 前收盘价
+− 本次支付的利息`).
+**Source:** SZSE rule §五-§十 + §三十九-§四十 pp.2-13; SSE compilation §三(一) pp.450-466.
 
 The **three public-CB trading methods** specified by SZSE §七 are
 matching (`匹配成交`), negotiated (`协商成交`), and after-hours-

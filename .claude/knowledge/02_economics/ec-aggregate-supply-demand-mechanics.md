@@ -20,7 +20,6 @@ deliverable-ready: true
 The **AS-AD framework** is the standard CFA L1 lens for short-run macroeconomic equilibrium: the **aggregate-demand (AD) curve** is downward-sloping in `(P, Y)` space (higher price level reduces real wealth, real money balances, and net exports, each lowering demand); the **short-run aggregate-supply (SRAS) curve** is upward-sloping (firms expand output as prices rise faster than nominal wages, raising real margins); the **long-run aggregate-supply (LRAS) curve** is vertical at potential output `Y*` (in the long run all nominal variables are flexible, so the price level adjusts to whatever level clears the labor market at full employment). Short-run equilibrium is the AD-SRAS intersection; long-run equilibrium adds the constraint that the equilibrium output equals `Y*`. **Source:** CFA Institute (2022) Vol.2 pp.143-197.
 
 ```
-<!-- primitive: aggregate-supply-aggregate-demand source: _diagram_primitives.md -->
    price level P
    ^                      LRAS
    |                       |
@@ -51,7 +50,7 @@ The two inflation taxonomies the L1 exam tests are: **demand-pull inflation** (A
 The **aggregate-demand (AD) curve** in symbolic CFA L1 form. **Source:** CFA Institute (2022) Vol.2 pp.143-197.
 
 ```
-Y^d  =  C(Y − T, ...) + I(r, ...) + G + NX(P, Y_foreign, ...)        (open-economy AD)
+Y^d  =  C(Y − T, ...) + I(r, ...) + G + NX(P, Y_foreign, ...)   (open AD)
 ```
 
 where `C` is consumption (function of disposable income), `I` is investment (function of real interest rate `r`), `G` is government spending (exogenous), and `NX` is net exports (function of relative prices and foreign output). Holding monetary policy fixed, AD is downward-sloping in `P` because: (a) **wealth effect** — higher `P` reduces real money balances and real wealth, lowering consumption; (b) **interest-rate effect** — higher `P` raises money demand at given nominal money supply, raising `r` and lowering investment; (c) **exchange-rate effect** — higher domestic `P` makes domestic goods relatively expensive, lowering net exports. **Source:** CFA Institute (2022) Vol.2 pp.143-197.

@@ -27,15 +27,15 @@ The CFA L1 R13 reading re-teaches the canonical international-trade arguments an
    with unit-labor requirements a_LX, a_LY            discrepancy)
    country B produces with b_LX, b_LY
                                                       CA = current account
-   A has comparative advantage in X iff               (trade balance + net factor
+   A has comparative advantage in X iff              (trade balance + factor
        (opp_cost of X in A) < (opp_cost in B)         income + net transfers)
        a_LX / a_LY  <  b_LX / b_LY
                                                       KA = capital account
-   This holds independent of absolute advantage:      (net financial flows + reserve
-   A can have a_LX > b_LX (worse in X absolutely)     changes; under the new IMF
-   yet still have a comparative advantage in X        taxonomy KA splits into
-   if A's RELATIVE cost in X is lower.                financial-account and small-K
-                                                      capital-account components)
+   This holds independent of absolute advantage:      (net financial flows +
+   A can have a_LX > b_LX (worse in X absolutely)     reserve changes; under
+   yet still have a comparative advantage in X        new IMF taxonomy KA
+   if A's RELATIVE cost in X is lower.                splits into financial-
+                                                      account and small-K)
    A specializes in X; B specializes in Y;
    both gain from trade vs autarky.
 
@@ -67,7 +67,7 @@ The **trade-policy welfare-cost taxonomy** in symbolic form. **Source:** CFA Ins
 ```
 tariff:               domestic price ↑ by tariff amount
                       producer surplus ↑, consumer surplus ↓, gov revenue ↑
-                      deadweight loss = production distortion + consumption distortion
+                      deadweight loss = production + consumption distortion
 quota:                same as tariff in price/quantity, BUT quota rent goes
                       to license holders (importers) instead of government
                       (deadweight loss is the same; the rectangle of revenue

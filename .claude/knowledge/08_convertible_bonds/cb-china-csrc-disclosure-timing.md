@@ -62,14 +62,13 @@ newspaper-affiliated websites. The issuer must additionally publish a
 prompt-notification announcement (提示性公告) on the same channels
 listing the security type, issuance size, face value (面值), issuance
 method, planned issuance date, and contact information of the issuer
-and underwriters. **Source:** CSRC Standard No. 60 §7 pp.2-3.
-
-Article 8 is the **ordering invariant**: if the issuer chooses to
-disclose the prospectus on additional channels beyond the two mandatory
-venues, the content must be identical AND the additional-channel
-disclosure must not precede the exchange / approved-newspaper
-disclosure. This anti-arbitrage rule prevents selective pre-release
-to favored channels. **Source:** CSRC Standard No. 60 §8 pp.3.
+and underwriters. Article 8 layers the **ordering invariant**: if the
+issuer chooses to disclose the prospectus on additional channels
+beyond the two mandatory venues, the content must be identical AND
+the additional-channel disclosure must not precede the exchange /
+approved-newspaper disclosure. This anti-arbitrage rule prevents
+selective pre-release to favored channels. **Source:** CSRC Standard
+No. 60 §7-§8 pp.2-3.
 
 ```
 forbidden ordering (Article 8 negative test):
@@ -88,9 +87,9 @@ Let `T_ex` denote the timestamp of prospectus disclosure on the
 exchange website (or CSRC-approved newspaper-affiliated website), and
 `T_other` the timestamp of disclosure on any optional additional
 channel chosen by the issuer. Let `C_ex` and `C_other` denote the
-respective disclosed contents. **Source:** CSRC Standard No. 60 §7-§8 pp.2-3.
-
-Standard No. 60 Article 8 imposes the joint invariant on `(T_ex, T_other, C_ex, C_other)`. **Source:** CSRC Standard No. 60 §8 pp.3.
+respective disclosed contents. Standard No. 60 Article 8 imposes the
+joint invariant on `(T_ex, T_other, C_ex, C_other)`.
+**Source:** CSRC Standard No. 60 §7-§8 pp.2-3.
 
 ```
 (C_other ≡ C_ex)   ∧   (T_other ≥ T_ex)
@@ -101,13 +100,14 @@ disclosure-completeness requirement; the second conjunct
 (`T_other ≥ T_ex`) is the no-prior-disclosure ordering rule. The
 contrapositive — `T_other < T_ex` — yields a Standard-No.-60
 violation regardless of intent, since the rule is structural rather
-than mens-rea-based. **Source:** CSRC Standard No. 60 §8 pp.3.
+than mens-rea-based. **Source:** CSRC Standard No. 60 §7-§8 pp.2-3.
 
 ### Clause-set composition for Article 17 CB-specific items
 
 Let `P` denote the prospectus clause-set required by Article 17 for a
 CB issuance. Standard No. 60 partitions `P` into a general-prospectus
-core (clauses 一–六) and a CB-specific extension (clauses 七–九). **Source:** CSRC Standard No. 60 §17 pp.6-7.
+core (clauses 一–六) and a CB-specific extension (clauses 七–九).
+**Source:** CSRC Standard No. 60 §17 pp.6-7.
 
 ```
 P = P_core  ∪  P_CB
@@ -129,7 +129,8 @@ No. 60 §17 pp.6-7.
 ### Voting-rule constraint on 下修 (clause 七)
 
 The 下修 sub-clause of Article 17(七) layers a discrete voting-rule
-constraint on top of the strike-adjustment formula. **Source:** CSRC Standard No. 60 §17(七) pp.7.
+constraint on top of the strike-adjustment formula.
+**Source:** CSRC Standard No. 60 §17(七) pp.7.
 
 ```
 Let V_total = total voting shares present at the meeting
@@ -155,10 +156,8 @@ pure issuer right. **Source:** CSRC Standard No. 60 §17(七) pp.7.
 Article 17 lists the CB-specific items that the prospectus of a
 向不特定对象-issued convertible bond MUST disclose. The salient items
 for the embedded-option valuation perspective are clauses (七), (八),
-and (九). **Source:** CSRC Standard No. 60 §17 pp.6-7.
-
-**Clause (七) — 转股价格调整原则 (conversion-price adjustment).** Two
-mechanisms apply. First, when the issuer undertakes corporate actions
+and (九). **Clause (七) — 转股价格调整原则 (conversion-price adjustment)**:
+Two mechanisms apply. First, when the issuer undertakes corporate actions
 that mechanically dilute the underlying — e.g., 配股 (rights issue), 派
 息 (dividends), 送股 (bonus shares), 资本公积金转增 (capitalization),
 拆股 (splits) — the conversion price `K_c` must be adjusted in lockstep
@@ -167,24 +166,20 @@ under a pre-disclosed formula. Second, the prospectus may include a
 must specify that any 下修 proposal goes to a shareholder meeting
 requiring a ≥ 2/3 majority of voting shareholders, with the convertible
 holders themselves abstaining (回避表决). The modified `K_c` cannot
-fall below the meeting-time benchmark. **Source:** CSRC Standard No. 60
-§17(七) pp.7.
-
-**Clause (八) — 赎回条款 (call provision).** The prospectus must spell
+fall below the meeting-time benchmark.
+**Clause (八) — 赎回条款 (call provision)**: The prospectus must spell
 out the conditions and price at which the issuer can call un-converted
 convertible bonds. The condition + price combination determines the
 issuer's **strong-call** (强赎) lever, and downstream practitioner
 mechanics — the typical 130% × `K_c` trigger and the 15-of-30
 consecutive-trading-day window — are anchored in this clause without
-being mandated by Standard No. 60 itself. **Source:** CSRC Standard
-No. 60 §17(八) pp.7.
-
-**Clause (九) — 回售条款 (put provision).** The prospectus must
+being mandated by Standard No. 60 itself.
+**Clause (九) — 回售条款 (put provision)**: The prospectus must
 disclose the conditions and price at which the convertible holder can
 put the bond back to the issuer. A special **auto-triggered** put right
 applies whenever the issuer changes the announced use-of-proceeds — the
 prospectus must grant CB holders one additional 回售 opportunity in
-that scenario. **Source:** CSRC Standard No. 60 §17(九) pp.7.
+that scenario. **Source:** CSRC Standard No. 60 §17(七)-(九) pp.6-7.
 
 ## Why these three clauses bind the entire CB lifecycle
 
@@ -234,11 +229,11 @@ high-level CB-clause content of Article 17. For investigations that
 require the **post-issuance** ongoing disclosure cadence (e.g., the
 exact timing of a 强赎公告 within the 15-of-30 trigger window, the
 prospectus-supplement timing for a 下修 board resolution, or the
-disclosure timing of a 回售 trigger event), refer to the SSE / SZSE
-《可转换公司债券交易实施细则》 (still pending acquisition; tracked in
-`_phase_0_delta_list.md` Section B as `cb-china-exchange-price-limit-suitability-rules`).
-For industry-specific information-disclosure overrides — banks,
-insurance, certain state-owned enterprises — Standard No. 60 Article 11
-defers to industry-specific CSRC rules; consult those before relying on
-this card for industry-specific issuers. **Source:** CSRC Standard
-No. 60 §11 pp.3.
+disclosure timing of a 回售 trigger event), refer to the sibling card
+[`cb-china-exchange-price-limit-suitability-rules`](./cb-china-exchange-price-limit-suitability-rules.md)
+which covers the SSE/SZSE rulebook layer. For industry-specific
+information-disclosure overrides — banks, insurance, certain state-
+owned enterprises — Standard No. 60 Article 11 defers to industry-
+specific CSRC rules; consult those before relying on this card for
+industry-specific issuers. **Source:** CSRC Standard No. 60 §11 pp.3;
+§7-§8 pp.2-3.

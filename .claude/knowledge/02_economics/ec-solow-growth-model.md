@@ -23,7 +23,7 @@ deliverable-ready: true
 The Solow model is the simplest dynamic macro framework with capital accumulation. The economy saves a constant fraction `s` of output each period and invests it as new capital; the existing capital stock depreciates at rate `δ`; the labor force grows at rate `n`. Per worker, capital `k = K/L` evolves toward the steady state `k*` where saving (`s · f(k)`) just covers the break-even investment needed to replenish depreciation and equip new workers (`(n + δ) · k`). Below `k*`, capital accumulates net (`k̇ > 0`) and pushes the economy toward `k*`; above `k*`, capital depletes (`k̇ < 0`). The steady state is globally stable. **Source:** Romer (2019) Ch.1 pp.6-30.
 
 ```
-<!-- primitive: solow-accumulation-steady-state source: _diagram_primitives.md -->
+<!-- primitive: solow-accumulation-steady-state source: _diag.md -->
    investment
    per worker
    ^

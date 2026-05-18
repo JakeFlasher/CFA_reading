@@ -36,7 +36,8 @@
       "cards": [
         "fi-credit-risk-fundamentals",
         "fi-credit-spread-machinery",
-        "fi-default-models-and-recovery"
+        "fi-default-models-and-recovery",
+        "fi-chinese-cb-recovery"
       ]
     },
     {
@@ -132,6 +133,8 @@ The `fi-credit-risk-fundamentals` material is the chapter-4 contribution; see th
 The `fi-credit-spread-machinery` material is the chapter-4 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Lando et al. (Applications) pp.20-60.
 
 The `fi-default-models-and-recovery` material is the chapter-4 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Lando et al. (Applications) pp.60-130.
+
+The `fi-chinese-cb-recovery` material applies the Lando reduced-form recovery framework to senior-unsecured Chinese convertible bonds in the post-2014 default cohort, with structural-seniority treatment + recovery-process two-branch theoretical mixture + recovery cash-flow PV `R(τ) = E[recovery / face value | default at τ]`. Chinese-CB practitioner sources (Lianhe 2025, NAFMII Dajia 2024, SPC 2020) appear as Supporting only per the Crepey precedent. Back-links to `[[cb-china-distressed-workouts]]` per AC-9 cross-vertical co-authoring. **Source:** Lando (2004) Ch.6 pp.130-200.
 
 ## Chapter 5 Overview
 

@@ -45,27 +45,29 @@ HKEX Ch.16 §16.01-§16.04 pp.1-1.
    HKEX offshore-CB listing regime vs China-onshore CSRC regime
    ------------------------------------------------------------
 
-   +---------------------------------------+   +---------------------------------------+
-   |  HKEX Main Board (THIS CARD)          |   |  China onshore (SSE / SZSE / CSRC)    |
-   |                                       |   |                                       |
-   |  - Exchange-approval gate per issue   |   |  - CSRC approval + SSE/SZSE listing   |
-   |    (Ch.28 §28.01 / Ch.16 §16.01)      |   |    (see cb-china-csrc-disclosure-     |
-   |                                       |   |     timing.md for disclosure cadence) |
-   |  - Underlying-shares must be listed   |   |  - Underlying-shares must be listed   |
-   |    or recognised foreign-market-      |   |    on SSE/SZSE (no foreign-market     |
-   |    listed (Ch.28 §28.03 / Ch.16 §16.02|   |    recognition path for onshore CB)   |
-   |    open Exchange-discretion clause)   |   |                                       |
-   |                                       |   |                                       |
-   |  - Alteration-of-terms requires       |   |  - Alteration-of-terms requires       |
-   |    Exchange approval (Ch.28 §28.05    |   |    shareholder + CSRC approval per    |
-   |    / Ch.16 §16.03)                    |   |    prospectus + 下修 voting rules     |
-   |                                       |   |                                       |
-   |  - Convertible-debt requirements      |   |  - Trading rules + suitability /      |
-   |    comply with both debt-securities   |   |    risk-disclosure / algo-trading     |
-   |    AND underlying-equity rules        |   |    framework (see cb-china-exchange-  |
-   |    (Ch.28 §28.02 conflict rule:       |   |    price-limit-suitability-rules.md)  |
-   |    equity rules prevail)              |   |                                       |
-   +---------------------------------------+   +---------------------------------------+
+   +-----------------------------------+  +-----------------------------------+
+   |  HKEX Main Board (THIS CARD)      |  |  China onshore (SSE/SZSE/CSRC)    |
+   |                                   |  |                                   |
+   |  - Exchange-approval gate per     |  |  - CSRC approval + SSE/SZSE       |
+   |    issue (Ch.28 §28.01 /          |  |    listing (see cb-china-csrc-    |
+   |    Ch.16 §16.01)                  |  |    disclosure-timing.md)          |
+   |                                   |  |                                   |
+   |  - Underlying-shares must be      |  |  - Underlying-shares must be      |
+   |    listed or recognised foreign-  |  |    listed on SSE/SZSE (no         |
+   |    market-listed (Ch.28 §28.03 /  |  |    foreign-market recognition     |
+   |    Ch.16 §16.02 open Exchange-    |  |    path for onshore CB)           |
+   |    discretion clause)             |  |                                   |
+   |                                   |  |                                   |
+   |  - Alteration-of-terms requires   |  |  - Alteration-of-terms requires   |
+   |    Exchange approval (Ch.28       |  |    shareholder + CSRC approval    |
+   |    §28.05 / Ch.16 §16.03)         |  |    per prospectus + 下修 voting   |
+   |                                   |  |                                   |
+   |  - Convertible-debt requirements  |  |  - Trading rules + suitability /  |
+   |    comply with both debt and      |  |    risk-disclosure / algo-trading |
+   |    underlying-equity rules        |  |    framework (see cb-china-       |
+   |    (Ch.28 §28.02 conflict rule:   |  |    exchange-price-limit-          |
+   |    equity rules prevail)          |  |    suitability-rules.md)          |
+   +-----------------------------------+  +-----------------------------------+
 ```
 
 **Source:** HKEX Ch.28 §28.01-§28.06 pp.1-2; HKEX Ch.16 §16.01-§16.04
@@ -229,7 +231,7 @@ document content cross-references (Appendix D1A paragraph 19 +
 Appendix D1B paragraph 21). Open DeSpiegeleer et al. (2014) §1
 pp.21-30 for the international convertible-securities
 classification framework (debt-form vs equity-form). Open
-Zubulake §1-§3 pp.5-50 for cross-jurisdictional convertible-
-securities issuance patterns including the dominant debt-form
-treatment. **Source:** HKEX Ch.28 pp.1-2; HKEX Ch.16 pp.1-1;
-DeSpiegeleer et al. (2014) §1 pp.21-30; Zubulake §1-§3 pp.5-50.
+Zubulake §1-§3 pp.5-50 for the broader cross-jurisdictional
+convertible-securities issuance survey. **Source:** HKEX Ch.28
+pp.1-2; HKEX Ch.16 pp.1-1; DeSpiegeleer et al. (2014) §1
+pp.21-30; Zubulake §1-§3 pp.5-50.

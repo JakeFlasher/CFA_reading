@@ -118,10 +118,10 @@ engine. **Source:** SSE compilation §三 pp.450-498; SZSE rule
 
    client_order(CB_i, qty, price) admitted iff:
      suitability_gate(client_i)          == TRUE    (Component 2)
-     AND risk_disclosure_signed(client_i) == TRUE    (Component 3)
-     AND price in [P_low(t), P_high(t)]              (Component 1: intraday band)
+     AND risk_disclosure_signed(client_i) == TRUE   (Component 3)
+     AND price in [P_low(t), P_high(t)]             (Comp.1: intraday band)
      AND temporary_suspension_active(CB_i, t) == FALSE
-     AND algo_trading_reported(client_i, qty, ...) == TRUE if threshold met (Component 4)
+     AND algo_trading_reported(client_i, qty,...) == TRUE if threshold (Comp.4)
 ```
 
 Each gate is a discrete pre-trade check at the broker / member-

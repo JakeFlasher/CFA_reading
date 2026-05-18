@@ -47,7 +47,7 @@ The classic **total-revenue test** is the standard L1 exam check: if demand is e
 The **own-price elasticity of demand**, in symbolic form. **Source:** CFA Institute (2022) Vol.2 pp.3-61.
 
 ```
-ε_p  =  (% ΔQ) / (% ΔP)  =  (dQ/Q) / (dP/P)  =  (P/Q) · (dQ/dP)        (point elasticity)
+ε_p  =  (% ΔQ) / (% ΔP)  =  (dQ/Q) / (dP/P)  =  (P/Q) · (dQ/dP)   (point)
 ```
 
 For linear demand `Q = a − b · P`, the slope is constant `dQ/dP = −b`, and the point elasticity at `(P, Q)` is `ε_p = −b · P / Q`. Because `P/Q` varies along the demand curve, the elasticity varies even when the slope is constant — high at high prices (top of the curve), low at low prices (bottom of the curve), and exactly `−1` at the midpoint where total revenue is maximized. **Source:** CFA Institute (2022) Vol.2 pp.3-61.

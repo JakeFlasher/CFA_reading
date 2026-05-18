@@ -71,7 +71,7 @@ The **fiscal multiplier** is the impulse-response coefficient `dY_t / dG_t`: **S
 ```
 multiplier  =  dY / dG                              [fiscal multiplier]
             ≈ 1 / (1 − MPC)        (textbook Keynesian; no Ricardian offset)
-            ≈ 0                    (full Ricardian equivalence; lump-sum funding)
+            ≈ 0                    (full Ricardian equivalence; lump-sum)
             > 1                    (ZLB + sticky prices; Eggertsson-Krugman)
 ```
 

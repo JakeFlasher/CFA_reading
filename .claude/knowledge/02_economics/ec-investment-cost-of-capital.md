@@ -61,7 +61,7 @@ where `π(K, ·)` is the operating profit per unit time, `I` is gross investment
 The **first-order condition for investment** (the Hamiltonian costate condition) gives: **Source:** Romer (2019) pp.420-459.
 
 ```
-1  +  ∂C/∂I  =  q                                  [marginal benefit = marginal cost]
+1  +  ∂C/∂I  =  q                                  [MB = MC]
 q̇  =  (r + δ) · q  −  ∂π/∂K  −  ∂C/∂K              [Bellman dynamic for q]
 ```
 

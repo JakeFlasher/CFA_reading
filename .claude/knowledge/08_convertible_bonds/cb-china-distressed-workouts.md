@@ -10,7 +10,7 @@ Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-default-and-recovery.md
   - .claude/knowledge/08_convertible_bonds/cb-china-call-redemption-rules.md
   - .claude/knowledge/08_convertible_bonds/cb-china-downward-conversion.md
-Out of scope: per-issuer credit-rating-agency methodology beyond the case-narrative inventory; quantitative recovery-rate estimation (deferred to the planned `fi-chinese-cb-recovery` card under subcorpus 06); cross-cohort default-risk attribution (deferred to the planned `cb-china-default-cohort-attribution` card)
+Out of scope: per-issuer credit-rating-agency methodology beyond the case-narrative inventory; quantitative recovery-rate estimation (covered by sibling [`fi-chinese-cb-recovery`](../06_fixed_income_and_credit/fi-chinese-cb-recovery.md) under subcorpus 06); cross-cohort default-risk attribution (covered by sibling [`cb-china-default-cohort-attribution`](./cb-china-default-cohort-attribution.md))
 Version family: Lianhe Ratings 2025 (杨学慧, 王阳); Supreme People's Court 2020 minutes; NAFMII Dajia 2024 (李苍慧 et al.); Lando 2004 1ed; Calamos 2003 1ed
 CFA Relevance: extension
 Source Stance: primary-lianhe-research
@@ -69,75 +69,31 @@ pp.1-5; Dajia AM (2024) §1 pp.1-3 (NAFMII Vol.142).
 A **distressed Chinese convertible bond** is a CB whose issuer has
 encountered material credit deterioration AND for which the conversion
 option has lost value (typically S << K_c) such that the equity-route
-exit is no longer credible. The workout space then becomes the
-contractual + restructuring + judicial space rather than the conversion
-market. **Source:** Lianhe (2025) §1 pp.1-5.
-
-The six workout rungs in order of increasing severity are documented
-below. **Source:** Lianhe (2025) §1 pp.5-15.
-
-### Rung 1 — 条款博弈 (clause game-play)
-
-The mildest distressed manoeuvre: the issuer pulls the contractual
-levers in the prospectus to keep the CB in equity-route mode without
-recourse to the credit-route. Two main tools: (a) **downward conversion**
-(下修, see [cb-china-downward-conversion](./cb-china-downward-conversion.md))
-to drop `K_c` close to the depressed share price so that conversion
-becomes mechanically possible; (b) **strong call** (强赎, see
-[cb-china-call-redemption-rules](./cb-china-call-redemption-rules.md))
-after a brief share-price recovery, forcing investors to convert
-before the next leg down. Success depends on the depth of the downward
-revision, regulatory compliance, and the market's belief in the
-subsequent recovery story. **Source:** Lianhe (2025) §1 pp.5-6.
-
-### Rung 2 — 提前赎回 (early issuer call to wash out CB)
-
-When clause game-play is insufficient, the issuer may call the CB
-outright using residual cash. This requires the issuer to have liquidity
-above what the put-eligible holders would demand, and effectively
-converts the CB into a one-shot cash payout. **Source:** Lianhe (2025)
-§1 pp.5-7.
-
-### Rung 3 — 引入战投 (introduce strategic investor)
-
-A third party injects equity or subordinated debt to either underwrite
-the conversion or settle the put-back. Often combined with a 下修 vote
-so the strategic investor's eventual conversion is at a low enough
-strike. Requires a willing strategic investor — typically dependent
-on industry recovery prospects + regulator approval. **Source:** Lianhe
-(2025) §1 pp.7-8.
-
-### Rung 4 — 债务重组 (debt restructuring)
-
-Out-of-court or court-supervised restructuring of the CB along with
-other liabilities. Typical structure: a haircut on principal + extended
-maturity + sometimes equity-for-debt conversion in unusual ratios. The
-**全筑转债** case (2023) is representative: bankruptcy-restructuring
-treatment delivered an explicit non-standard mix of cash + share
-conversion + trust-receipt-in-kind that departs from the prospectus's
-vanilla conversion. **Source:** Lianhe (2025) §1 pp.7-9.
-
-### Rung 5 — 破产清算 (bankruptcy liquidation)
-
-When restructuring fails, the bond enters bankruptcy liquidation under
-the standard sequence in the Supreme People's Court 2020 bond-disputes
-symposium minutes: bondholders are treated as ordinary unsecured
-creditors unless the prospectus or the relevant secured-creditor
-classification governs. The exit cash-flow profile is then determined
-by the recovery realised on the issuer's residual assets net of higher-
-priority claims. **Source:** Supreme People's Court (2020) §I-§V pp.1-6;
-Lianhe (2025) §1 pp.9-11.
-
-### Rung 6 — 退市联动 (delisting linkage post-退市新规)
-
-The 2024 delisting-rule revision (`退市新规`) introduced a tighter coupling
-between equity-side delisting triggers and CB exit paths. When the
-underlying equity is delisted, the CB is typically delisted alongside.
-Holders then face an OTC / interbank settlement venue with materially
-worse liquidity, and the bond's residual value is constrained by the
-issuer's post-delisting cash position. **Source:** Lianhe (2025) §1
-pp.1-5; Lianhe (2025) §1 pp.11-15 (退市新规 + post-delisting cash-flow
-analysis).
+exit is no longer credible. The workout space becomes the contractual
++ restructuring + judicial space rather than the conversion market.
+The **six workout rungs** in increasing severity span: (1) **条款博弈
+(clause game-play)** — the issuer pulls contractual levers (下修 to
+drop `K_c` close to depressed share price; 强赎 after brief recovery
+to force conversion); (2) **提前赎回 (early call)** — when clause
+game-play is insufficient, the issuer calls the CB outright using
+residual cash, requiring liquidity above what put-eligible holders
+demand; (3) **引入战投 (strategic investor)** — a third party injects
+equity or subordinated debt to underwrite conversion or settle put-
+back, often combined with a 下修 vote; (4) **债务重组 (debt
+restructuring)** — out-of-court or court-supervised restructuring
+with principal haircut + extended maturity + occasional equity-for-
+debt conversion in unusual ratios (the 全筑转债 2023 case delivered a
+non-standard cash + equity + trust-receipt-in-kind mix departing
+from prospectus vanilla); (5) **破产清算 (bankruptcy liquidation)** —
+the bond enters bankruptcy under the SPC 2020 bond-disputes minutes
+where bondholders are ordinary unsecured creditors unless prospectus
+or secured-creditor classification governs; (6) **退市联动 (delisting
+linkage post-退市新规)** — the 2024 delisting-rule revision tightly
+couples equity-side delisting triggers to CB exit paths; when the
+underlying equity is delisted, the CB is typically delisted alongside
+to OTC / interbank settlement with materially worse liquidity.
+**Source:** Lianhe (2025) §1 pp.1-15; Supreme People's Court (2020)
+§I-§V pp.1-6.
 
 ## Mathematical Reasoning
 
@@ -163,63 +119,48 @@ The **workout-rung selection** maps to which of the six contractual
 or judicial mechanisms is feasible given the residual cash, regulator
 acceptance, and bondholder coordination. The mapping is empirical
 (Lianhe's case taxonomy) rather than analytical; no closed-form
-selection rule exists across the rungs. **Source:** Lianhe (2025) §1
-pp.5-15.
-
-The **recovery fraction** `H` for Chinese-CB defaults observed in 2024-
-2025 has been small in restructuring outcomes (mixed cash + equity-in-
-kind + trust-receipt-in-kind for the 全筑转债 bankruptcy-restructuring
-case; broadly comparable across the 蓝盾退债 / 搜特退债 cohort with
-explicit interest default events). Quantitative recovery-rate
-estimation across the default cohort is the natural domain of a paired
-card under subcorpus 06 (planned: `fi-chinese-cb-recovery`). **Source:**
-Lianhe (2025) §1 pp.7-12; Dajia AM (2024) §2 pp.3-7 (life-cycle credit-
-risk taxonomy arguing CBs are not "immune" to credit risk).
-
-The **rung-1 → rung-6 ladder** is monotonic in severity (lower rungs
-strictly dominate higher rungs in terms of value preservation), so a
-rational issuer pulls the lowest-rung lever first. The empirical
-observation is that **the gentle-rung tools** (下修 + 提前赎回) succeed
-only when the underlying credit is **transient-distressed** rather than
-**structurally-distressed**; the post-2024 cohort consists chiefly of
-the latter. **Source:** Lianhe (2025) §1 pp.1-15; Dajia AM (2024) §2
-pp.4-9.
+selection rule exists across the rungs. The **recovery fraction** `H`
+for Chinese-CB defaults observed in 2024-2025 has been small in
+restructuring outcomes (mixed cash + equity-in-kind + trust-receipt-
+in-kind for the 全筑转债 bankruptcy-restructuring case; broadly
+comparable across the 蓝盾退债 / 搜特退债 cohort with explicit interest
+default events). Quantitative recovery-rate estimation across the
+default cohort is the natural domain of the paired sibling card
+[`fi-chinese-cb-recovery`](../06_fixed_income_and_credit/fi-chinese-cb-recovery.md)
+under subcorpus 06. The **rung-1 → rung-6 ladder** is monotonic in
+severity (lower rungs strictly dominate higher rungs in terms of value
+preservation), so a rational issuer pulls the lowest-rung lever first.
+The empirical observation is that **the gentle-rung tools** (下修 +
+提前赎回) succeed only when the underlying credit is **transient-
+distressed** rather than **structurally-distressed**; the post-2024
+cohort consists chiefly of the latter. **Source:** Lianhe (2025) §1
+pp.1-15; Dajia AM (2024) §2 pp.3-9.
 
 ## See Also
 
 - [`cb-default-and-recovery.md`](cb-default-and-recovery.md) — general Lando-anchored default + recovery machinery that distressed-CB workouts instantiate in the Chinese market
 - [`cb-china-call-redemption-rules.md`](cb-china-call-redemption-rules.md) — strong-call mechanics that drive Rung 1 (clause game-play)
 - [`cb-china-downward-conversion.md`](cb-china-downward-conversion.md) — 下修 mechanics that drive Rung 1 (clause game-play)
-
-Note: the planned `cb-china-default-cohort-attribution` card (Round 5+, target_subcorpus `08+11+06`) will carry the cross-cohort attribution of which Rung-1-through-Rung-6 paths each post-2014 default issuer took; the planned `fi-chinese-cb-recovery` card (Round 5+, subcorpus 06) will carry the quantitative recovery-rate estimation across the cohort. **Source:** Lianhe (2025) §1 pp.5-15 (cohort + workout taxonomy basis for both deferred cards).
+- [`cb-china-default-cohort-attribution.md`](cb-china-default-cohort-attribution.md) — sibling card (authored Round 5) carrying cross-cohort attribution of which Rung-1-through-Rung-6 paths each post-2014 default issuer took
+- [`fi-chinese-cb-recovery.md`](../06_fixed_income_and_credit/fi-chinese-cb-recovery.md) — sibling card (authored Round 10) under subcorpus 06 carrying the Lando reduced-form recovery analysis for the same default cohort
 
 ## Escalate to Raw When
 
 Open Lianhe (2025) pp.5-15 directly for the case-by-case workout-path
 taxonomy + 2024-2025 default cohort + 退市新规 impact analysis +
-forward-looking 2027 maturity-cliff projection. The Lianhe paper is the
-freshest distressed-CB workout reference in the corpus; consult it for
-issuer-specific case narratives (花王 / 冠中 / 全筑 / 帝欧 / 搜特 / 蓝盾,
-etc.). **Source:** Lianhe (2025) §1 pp.1-15.
-
-Open Supreme People's Court (2020) pp.1-10 for the judicial-framework
-backbone of bond-dispute litigation, bondholder-rights protection, and
-issuer-bankruptcy administrator duties; this is the operative legal text
-referenced when a Chinese CB enters Rung 5 (bankruptcy liquidation). **Source:**
-Supreme People's Court (2020) §I-§V pp.1-10.
-
+forward-looking 2027 maturity-cliff projection. Open Supreme People's
+Court (2020) pp.1-10 for the judicial-framework backbone of bond-
+dispute litigation, bondholder-rights protection, and issuer-
+bankruptcy administrator duties; this is the operative legal text
+referenced when a Chinese CB enters Rung 5 (bankruptcy liquidation).
 Open Dajia AM (2024) NAFMII journal Vol.142 pp.1-9 for the
 practitioner-credit-analyst framing of why "CBs are not immune to
-credit risk": life-cycle credit-risk taxonomy by stage (initial debt-
-only window → conversion window with 下修 / 强赎 promotion → final two-
-interest-year window where 回售 + 到期赎回 bite). **Source:** Dajia AM
-(2024) §1-§2 pp.1-9.
-
-Open Lando (2004) Ch.2-3 pp.100-200 for the reduced-form credit
-modelling machinery (hazard rate, default intensity, defaultable term
-structure) that the Chinese-CB distressed regime can be evaluated
-against. **Source:** Lando (2004) Ch.2-3 pp.100-200.
-
-Open Calamos (2003) §6 pp.130-170 for the general practitioner framing
-of distressed-CB trading dynamics that transfers to the Chinese-market
-case. **Source:** Calamos (2003) §6 pp.130-170.
+credit risk": life-cycle credit-risk taxonomy by stage. Open Lando
+(2004) Ch.2-3 pp.100-200 for the reduced-form credit modelling
+machinery (hazard rate, default intensity, defaultable term structure)
+that the Chinese-CB distressed regime can be evaluated against. Open
+Calamos (2003) §6 pp.130-170 for the general practitioner framing of
+distressed-CB trading dynamics that transfers to the Chinese-market
+case. **Source:** Lianhe (2025) §1 pp.1-15; Supreme People's Court
+(2020) §I-§V pp.1-10; Dajia AM (2024) §1-§2 pp.1-9; Lando (2004) Ch.2-3
+pp.100-200; Calamos (2003) §6 pp.130-170.

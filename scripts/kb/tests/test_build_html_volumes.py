@@ -354,7 +354,7 @@ def test_all_24_dependency_order_cards_inlined() -> None:
             REPO_ROOT / ".claude" / "knowledge" / "08_convertible_bonds"
             / "_dependency_order.md"
         ).read_text(encoding="utf-8")
-        dep_cards = sorted(set(_re.findall(r"\b(cb-[a-z0-9-]+)\.md\b", dep_text)))
+        dep_cards = sorted(set(_re.findall(r"`(cb-[a-z0-9-]+)\.md`", dep_text)))
         assert len(dep_cards) >= 20, f"unexpected dep card count: {len(dep_cards)}"
         # Each card must appear as a namespaced id in the rendered HTML
         ids = set(_re.findall(r'\sid="([^"]+)"', html))
@@ -1676,8 +1676,8 @@ def test_explicit_map_card_missing_from_disk_fails_strict(tmp_path) -> None:
                 / "08_convertible_bonds" / "_chapter_overviews.md")
     text = overview.read_text(encoding="utf-8")
     new_text = text.replace(
-        '"cb-china-downward-conversion"\n    ]}',
-        '"cb-china-downward-conversion",\n      "cb-does-not-exist"\n    ]}',
+        '"cb-china-hkex-offshore-cb-comparison"\n    ]}',
+        '"cb-china-hkex-offshore-cb-comparison",\n      "cb-does-not-exist"\n    ]}',
         1,
     )
     assert new_text != text, "mutator failed to inject fake card"

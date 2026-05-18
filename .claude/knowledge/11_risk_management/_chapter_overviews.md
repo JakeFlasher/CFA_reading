@@ -27,7 +27,8 @@
     {"n": 3, "title": "Credit Risk: PD/LGD/EAD, Portfolio Credit-VaR, XVA", "cards": [
       "rm-credit-risk-metrics-restatement",
       "rm-credit-var-portfolio",
-      "rm-portfolio-xva-aggregation"
+      "rm-portfolio-xva-aggregation",
+      "rm-chinese-cb-default-cohort-attribution"
     ]},
     {"n": 4, "title": "Operational Risk: Basics, Quantification, and Firm-Wide Aggregation", "cards": [
       "rm-operational-risk-basics",
@@ -101,6 +102,8 @@ The `rm-credit-risk-metrics-restatement` material restates PD / LGD / EAD at por
 The `rm-credit-var-portfolio` material develops portfolio credit-VaR via the threshold-model decomposition `X_i = √ρ · Z + √(1−ρ) · ε_i` (one-factor Gaussian) and the Bernoulli mixture alternative. The Basel IRB asymptotic formula gives the closed-form conditional default probability `p_i(z) = Φ((Φ^{-1}(PD_i) − √ρ · z) / √(1−ρ))`; finite-portfolio corrections (granularity adjustment) restore concentration risk. **Source:** McNeil et al. (2015) Ch.11 pp.425-475.
 
 The `rm-portfolio-xva-aggregation` material develops portfolio XVA aggregation across netting sets: CVA (counterparty default on positive exposure), DVA (own default on negative exposure), FVA (funding cost), KVA (capital cost). The Euler-principle allocation distributes portfolio-level XVA back to per-trade contributions: `allocation_k = (∂XVA_portfolio / ∂q_k) · q_k`. Crepey-Bielecki-Brigo provides the joint funding-and-default modelling framework as Supporting source (matrix `Crepey: 06, 11`). **Source:** McNeil et al. (2015) Ch.17 pp.603-624 + Crepey-Bielecki-Brigo (2014) Ch.1-2 pp.1-50.
+
+The `rm-chinese-cb-default-cohort-attribution` material applies the McNeil portfolio-threshold + mixture-model framework to the post-2014 Chinese convertible-bond default cohort, treating per-issuer default indicators `1_{default_i} = 1{X_i ≤ d_i}` with latent ability-to-pay variables `(X_1, ..., X_N)` driven by Gaussian / t-copula dependence calibrated to sector and macro factors. Chinese-CB practitioner sources (Lianhe 2025, NAFMII Dajia 2024, SPC 2020) appear as Supporting only per the Crepey precedent that decouples cross-vertical citation from per-subcorpus stance churn; back-links to `[[cb-china-default-cohort-attribution]]` per AC-9 cross-vertical co-authoring. **Source:** McNeil et al. (2015) Ch.10 pp.425-470.
 
 ## Chapter 4 Overview
 

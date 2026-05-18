@@ -58,8 +58,8 @@ The RBC model embeds a stochastic productivity process in the Ramsey-Cass-Koopma
 ```
 max  E_0  ∑_{t ≥ 0}  β^t · [ u(c_t) − v(L_t) ]                [expected utility]
 s.t.  k_{t+1}  =  A_t · F(k_t, L_t) − c_t + (1−δ) · k_t        [accumulation]
-      log A_t  =  ρ · log A_{t-1} + ε_t                         [AR(1) productivity]
-      ε_t ~ N(0, σ_ε^2)                                         [white-noise shock]
+      log A_t  =  ρ · log A_{t-1} + ε_t                        [AR(1) shock]
+      ε_t ~ N(0, σ_ε^2)                                        [white noise]
 ```
 
 where `β ∈ (0, 1)` is the discount factor, `u(c)` is consumption utility, `v(L)` is labor disutility (so the planner trades off consumption against leisure `1 − L`), `δ` is depreciation, and the productivity `A_t` follows a first-order autoregressive process with persistence `ρ ∈ (0, 1)`. **Source:** Romer (2019) Ch.5 pp.190-205.
@@ -67,7 +67,7 @@ where `β ∈ (0, 1)` is the discount factor, `u(c)` is consumption utility, `v(
 The **two first-order conditions** are the stochastic Euler equation (intertemporal consumption smoothing under uncertainty) and the intratemporal labor-leisure tradeoff: **Source:** Romer (2019) pp.188-237.
 
 ```
-u'(c_t)  =  β · E_t [ u'(c_{t+1}) · ( A_{t+1} · F_k(k_{t+1}, L_{t+1}) + 1 − δ ) ]
+u'(c_t)  =  β · E_t[u'(c_{t+1}) · (A_{t+1} · F_k(k_{t+1}, L_{t+1}) + 1 − δ)]
 v'(L_t)  =  u'(c_t) · A_t · F_L(k_t, L_t)
 ```
 
@@ -76,7 +76,7 @@ The Euler equation says marginal utility of current consumption equals discounte
 The **intertemporal-substitution elasticity** is the key parameter that governs RBC propagation. Define the labor-supply elasticity to a temporary wage change as: **Source:** Romer (2019) pp.188-237.
 
 ```
-η  =  d log L / d log w        (Frisch elasticity, at constant marginal utility of consumption)
+η  =  d log L / d log w        (Frisch elasticity, const. MU of consumption)
 ```
 
 For RBC to generate substantial cyclical labor variation, `η` must be large — workers must be willing to substantially shift their labor effort across time in response to wage changes. Empirical micro estimates of `η` are systematically smaller than what RBC requires, which is the main empirical challenge to the RBC framework. **Source:** Romer (2019) Ch.5 pp.220-237.

@@ -71,7 +71,7 @@ MR(Q*) = MC(Q*)        (FOC of monopoly profit maximization)
 The **Lerner index** (markup as a fraction of price) equals the reciprocal of the absolute elasticity of demand at the equilibrium: **Source:** Mas-Colell et al. (1995) pp.383-410.
 
 ```
-L = (P − MC) / P = 1 / ε          where ε = −(P/Q) · dQ/dP > 0  (positive convention)
+L = (P − MC) / P = 1 / ε          where ε = −(P/Q) · dQ/dP > 0  (positive)
 ```
 
 For linear demand `P(Q) = a − bQ`, marginal revenue is `MR(Q) = a − 2bQ` — the same intercept `a` and twice the slope. For constant-elasticity demand `Q(P) = A · P^(-ε)` with elasticity `ε > 1`, the Lerner index is constant and equal to `1/ε`. **Source:** Mas-Colell et al. (1995) Ch.12 pp.383-415.

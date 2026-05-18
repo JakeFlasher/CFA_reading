@@ -9,7 +9,7 @@ Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-china-call-redemption-rules.md
   - .claude/knowledge/08_convertible_bonds/cb-call-and-put-protection.md
   - .claude/knowledge/08_convertible_bonds/cb-mandatory-and-exotic-structures.md
-Out of scope: full strategic / game-theoretic analysis of when an issuer chooses to commit (deferred to the planned `cb-china-strong-call-game-theory` card); per-issuer empirical commitment-duration distribution; legal-enforceability disputes
+Out of scope: full strategic / game-theoretic analysis of when an issuer chooses to commit (covered by sibling [`cb-china-strong-call-game-theory`](./cb-china-strong-call-game-theory.md)); per-issuer empirical commitment-duration distribution; legal-enforceability disputes
 Version family: 安道全 2023 3ed (current primary); 安道全 2014 2ed; 攻守 1ed PDF; DeSpiegeleer 2014 1ed
 CFA Relevance: extension
 Source Stance: primary-anduquan-3ed
@@ -107,8 +107,9 @@ The decision-mechanic comparison with the **强赎 (immediate call)**
 path is covered in [cb-china-call-redemption-rules](./cb-china-call-redemption-rules.md);
 the full **strategic-interaction game theory** (issuer optimization over
 the commit-vs-call choice, holder belief-formation, equilibrium
-selection) is deferred to the planned `cb-china-strong-call-game-theory`
-card. This card stays at the mechanics + valuation-impact layer.
+selection) is carried by the sibling card
+[cb-china-strong-call-game-theory](./cb-china-strong-call-game-theory.md).
+This card stays at the mechanics + valuation-impact layer.
 **Source:** DeSpiegeleer (2014) §3 pp.50-78.
 
 ## See Also
@@ -116,8 +117,7 @@ card. This card stays at the mechanics + valuation-impact layer.
 - [`cb-china-call-redemption-rules.md`](cb-china-call-redemption-rules.md) — strong-call trigger mechanics (130% × K_c, 15-of-30 window) that the 不赎回承诺 conditionally waives
 - [`cb-call-and-put-protection.md`](cb-call-and-put-protection.md) — general call-protection-window framework that the discretionary commitment instantiates
 - [`cb-mandatory-and-exotic-structures.md`](cb-mandatory-and-exotic-structures.md) — exotic-structure context for prospectus-level vs. discretionary call protections
-
-Note: the planned `cb-china-strong-call-game-theory` card (Round 7+, not yet on disk) will carry the strategic-interaction analysis of when the issuer chooses Option A (pull call) vs. Option B (commit not to call). **Source:** 安道全 (2023 3ed) §3 pp.41-45 (mechanics-vs-strategy separation rationale, mirroring the cb-china-downward-conversion mechanics / cb-china-downward-reset-signaling split).
+- [`cb-china-strong-call-game-theory.md`](cb-china-strong-call-game-theory.md) — sibling card (authored Round 9) carrying the strategic-interaction analysis of when the issuer chooses Option A (pull call) vs. Option B (commit not to call), mirroring the mechanics-vs-strategy split between `cb-china-downward-conversion` and `cb-china-downward-reset-signaling`
 
 ## Escalate to Raw When
 

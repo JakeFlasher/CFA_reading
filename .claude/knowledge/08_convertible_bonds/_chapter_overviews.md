@@ -57,7 +57,9 @@
   ],
   "preface_cards": ["cb-bond-anatomy-and-cashflows"],
   "closing_cards": ["cb-bond-anatomy-and-cashflows"],
-  "out_of_scope": [],
+  "out_of_scope": [
+    {"section": "6.9", "title": "Behavioral CB Anomalies and Cross-Border Investor Access", "rationale": "behavioral-finance treatments deferred to subcorpus 10 future-10; Bond Connect Southbound / Stock Connect / QFII channels deferred to a future cross-vertical extension"}
+  ],
   "allow_duplicate_card_coverage": true
 }
 -->

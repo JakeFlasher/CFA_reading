@@ -75,7 +75,7 @@ The **modified golden rule** characterizes the steady state where consumption gr
 
 ```
 r*  =  ρ + θ · g
-f'(k̃*) − δ  =  ρ + θ · g        (steady-state capital chosen so MPK − δ matches)
+f'(k̃*) − δ  =  ρ + θ · g        (steady-state k chosen so MPK − δ matches)
 ```
 
 **Source:** Romer (2019) Ch.2 pp.65-75.

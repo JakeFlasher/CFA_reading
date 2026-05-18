@@ -646,6 +646,22 @@ contrasts with the China-onshore CSRC + SSE/SZSE + shareholder-
 vote framework.
 [Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-hkex-offshore-cb-comparison.md#definition).
 
+### 6.9 Topics Reserved for Future Expansions
+
+Two Chinese-CB-adjacent topics are explicitly **out-of-scope** for
+this volume and are flagged here so future expansions have a clear
+referent. **Behavioral CB anomalies** — issuance-timing,
+clientele-flow, and signaling treatments that draw on behavioral-
+finance models — are deferred to subcorpus 10's future-10
+behavioral-finance expansion. **Cross-border investor-access
+mechanisms** (Bond Connect Southbound, Stock Connect cross-listings,
+QFII / RQFII channels) span market-microstructure and regulatory
+machinery beyond the listing-rule comparison treated in Section 6.8
+and are deferred to a future cross-vertical extension; both items
+remain out-of-scope at the v13a/v13b closure boundary per the
+out-of-scope frontmatter on the cited HKEX card.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-hkex-offshore-cb-comparison.md#intuition)
+
 ## Closing Note
 
 The convertible's analytic richness comes from its hybrid nature:

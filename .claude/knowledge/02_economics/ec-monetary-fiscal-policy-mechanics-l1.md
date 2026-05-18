@@ -59,9 +59,9 @@ Each channel operates with its own lag structure and magnitude. The L1 exam test
 The **fiscal multiplier** in closed-form L1 form. **Source:** CFA Institute (2022) Vol.2 pp.243-341.
 
 ```
-ΔY / ΔG  =  1 / (1 − MPC · (1 − t))         [simple closed-economy multiplier]
-                                              MPC = marginal propensity to consume
-                                              t   = tax rate on income
+ΔY / ΔG  =  1 / (1 − MPC · (1 − t))         [closed-economy multiplier]
+                                            MPC = marginal propensity to consume
+                                            t   = tax rate on income
 ```
 
 The simple-multiplier formula assumes (a) closed economy (no leakage to imports), (b) constant interest rates (no monetary-policy offset), (c) no Ricardian-equivalence offset, and (d) idle resources at constant prices. Each relaxation reduces the multiplier — open-economy import leakage reduces it (substitute `(1 − t) → (1 − t) · (1 − m)` with `m` the marginal propensity to import); monetary tightening to offset can reduce it toward zero; Ricardian equivalence can reduce it to zero in the pure case (sibling [`ec-fiscal-policy-and-budget-deficits`](./ec-fiscal-policy-and-budget-deficits.md)). **Source:** CFA Institute (2022) Vol.2 pp.243-341.
@@ -69,8 +69,8 @@ The simple-multiplier formula assumes (a) closed economy (no leakage to imports)
 The **policy-mix taxonomy** that L1 tests. **Source:** CFA Institute (2022) Vol.2 pp.243-341.
 
 ```
-recession + low inflation:   fiscal stimulus + monetary easing       (both expansionary)
-overheating + high inflation: fiscal contraction + monetary tightening (both contractionary)
+recession + low inflation:   fiscal stimulus + monetary easing (expansionary)
+overheating + high π:        fiscal contraction + monetary tightening
 stagflation:                 ambiguous — tradeoff between Y and π
 liquidity trap (ZLB):        fiscal dominates; monetary at ZLB constrained
 ```

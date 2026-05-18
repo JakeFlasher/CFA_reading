@@ -106,14 +106,14 @@ pp.425-456.
    portfolio loss across cohort:    L_cohort = Sum_{i in cohort} L_i
 
    threshold model:                  1_{default_i} = 1{ X_i <= d_i }
-                                     where X_i is a latent ability-to-pay variable
-                                     and d_i is the (issuer-specific) default threshold
+                                     X_i: latent ability-to-pay variable
+                                     d_i: issuer-specific default threshold
 
    dependence layer:                 (X_1, ..., X_N) ~ Gaussian / t-copula
                                      calibrated to sector + macro factors
 
-   cohort-level VaR:                 VaR_alpha(L_cohort) tracks the alpha-quantile
-                                     of the portfolio loss distribution
+   cohort-level VaR:                 VaR_alpha(L_cohort) tracks α-quantile
+                                     of portfolio loss distribution
 ```
 
 The portfolio-level VaR is the natural risk measure for the

@@ -53,6 +53,21 @@ below the dashed line in `_dependency_order.md` extend the vertical further.
 23. [`.claude/knowledge/08_convertible_bonds/cb-relative-value-screens.md`](../../knowledge/08_convertible_bonds/cb-relative-value-screens.md) — adjusted conversion premium, credit/equity ratio, IV-RV gap, parity-spread; peer-group z-score ranking
 24. [`.claude/knowledge/08_convertible_bonds/cb-mandatory-and-exotic-structures.md`](../../knowledge/08_convertible_bonds/cb-mandatory-and-exotic-structures.md) — PEPS/DECS/ACES/ELKS variants, contingent capital (CoCo), refix/reset, cap-and-floor
 
+### Fifth batch (v13a Rounds 2-15 — Chinese-CB sub-vertical)
+
+10 v13a-authored cards extend the 08 vertical with deep Chinese-market practice: regulatory mechanics, distressed workouts + default-cohort attribution, game-theoretic clauses, conversion-arbitrage strategy regimes, and HKEX offshore comparison.
+
+25. [`.claude/knowledge/08_convertible_bonds/cb-china-csrc-disclosure-timing.md`](../../knowledge/08_convertible_bonds/cb-china-csrc-disclosure-timing.md) — CSRC Disclosure Standard No.60 prospectus disclosure cadence, CB-clause adjustment principles, shareholder-pledge disclosure
+26. [`.claude/knowledge/08_convertible_bonds/cb-china-exchange-price-limit-suitability-rules.md`](../../knowledge/08_convertible_bonds/cb-china-exchange-price-limit-suitability-rules.md) — SSE/SZSE rulebook layer: price limits, suitability management, risk-disclosure, algo-trading reporting
+27. [`.claude/knowledge/08_convertible_bonds/cb-china-csdc-settlement-mechanics.md`](../../knowledge/08_convertible_bonds/cb-china-csdc-settlement-mechanics.md) — Exchange-rule-side trading and settlement conventions: full-price quotation, same-day round-trip, multilateral net vs gross settlement
+28. [`.claude/knowledge/08_convertible_bonds/cb-china-distressed-workouts.md`](../../knowledge/08_convertible_bonds/cb-china-distressed-workouts.md) — Distressed-CB workout taxonomy: 条款博弈 → 提前赎回 → 引入战投 → 债务重组 → 破产清算 → 退市联动
+29. [`.claude/knowledge/08_convertible_bonds/cb-china-default-cohort-attribution.md`](../../knowledge/08_convertible_bonds/cb-china-default-cohort-attribution.md) — Post-2014 default-cohort risk-attribution: 搜特/鸿达/蓝盾/岭南/中装2 case taxonomy + 2027 maturity-cliff projection
+30. [`.claude/knowledge/08_convertible_bonds/cb-china-no-call-commitments.md`](../../knowledge/08_convertible_bonds/cb-china-no-call-commitments.md) — 不赎回承诺 issuer non-call commitments and credible-commitment problem
+31. [`.claude/knowledge/08_convertible_bonds/cb-china-downward-reset-signaling.md`](../../knowledge/08_convertible_bonds/cb-china-downward-reset-signaling.md) — 下修博弈 issuer/holder strategic interaction on downward-conversion price reset; asymmetric-information signaling
+32. [`.claude/knowledge/08_convertible_bonds/cb-china-strong-call-game-theory.md`](../../knowledge/08_convertible_bonds/cb-china-strong-call-game-theory.md) — 强赎博弈 issuer/holder strategic interaction on forced-redemption timing; call vs no-call vs silent decision
+33. [`.claude/knowledge/08_convertible_bonds/cb-china-t-plus-zero-arbitrage.md`](../../knowledge/08_convertible_bonds/cb-china-t-plus-zero-arbitrage.md) — Chinese CB conversion-arbitrage strategy regimes (Zhang+Feng T/T+1 cases under 融资融券 short-borrow availability)
+34. [`.claude/knowledge/08_convertible_bonds/cb-china-hkex-offshore-cb-comparison.md`](../../knowledge/08_convertible_bonds/cb-china-hkex-offshore-cb-comparison.md) — HKEX Main Board Listing Rules Ch.28 + Ch.16 offshore convertible-securities listing regime contrasted against China-onshore CSRC/SSE/SZSE
+
 ## Style and rule references
 
 - [`.claude/knowledge/08_convertible_bonds/_style_guide.md`](../../knowledge/08_convertible_bonds/_style_guide.md) — calibrated authoring standard

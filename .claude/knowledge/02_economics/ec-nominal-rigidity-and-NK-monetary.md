@@ -50,8 +50,8 @@ The **three-equation NK model** is the modern macro workhorse: (i) a dynamic IS 
 The **Calvo pricing model** (the canonical micro-foundation for the NK Phillips curve) assumes each firm has a constant probability `1 − θ` of being able to reset its price in any period; otherwise the price stays nominal-fixed. The optimal reset price `P_t*` is the markup over a weighted-average of current and expected future nominal marginal costs: **Source:** Romer (2019) pp.238-367.
 
 ```
-P_t*  =  μ · ( (1 − β θ) ·  ∑_{j=0}^∞  (β θ)^j · E_t [ MC_{t+j} ] )    (log-linear)
-P_t   =  θ · P_{t-1}  +  (1 − θ) · P_t*                                  (aggregate)
+P_t*  =  μ · ( (1 − β θ) ·  ∑_{j=0}^∞  (β θ)^j · E_t [ MC_{t+j} ] )  (log-lin)
+P_t   =  θ · P_{t-1}  +  (1 − θ) · P_t*                              (aggregate)
 ```
 
 where `μ` is the desired markup (>1 under monopolistic competition), `β` is the household's discount factor, and `θ ∈ (0, 1)` is the Calvo non-reset probability per period (a higher `θ` means stickier prices). **Source:** Romer (2019) Ch.7 pp.290-330.
@@ -69,7 +69,7 @@ The slope `κ` is increasing in `(1 − θ)` (less sticky → steeper Phillips c
 The **dynamic IS curve** is the linearized Euler equation in log-deviation form: **Source:** Romer (2019) pp.238-367.
 
 ```
-ỹ_t  =  E_t[ỹ_{t+1}]  −  (1/σ) · ( i_t − E_t[π_{t+1}] − r_t^n )      [dynamic IS]
+ỹ_t  =  E_t[ỹ_{t+1}]  −  (1/σ) · ( i_t − E_t[π_{t+1}] − r_t^n )    [IS]
         where σ = inverse intertemporal elasticity of substitution
               r_t^n = natural real rate
 ```

@@ -105,13 +105,13 @@ three components above, schematically. **Source:** Koziol (2004)
 ```
 maximize over action in {A: call, B: commit-no-call, C: silent}:
 
-   if A (call):   + E_Q[ q * S(t_call) * D_rf(0, t_call) ]    (forced-conversion equity PV)
-                  - F * D_rf(0, t_call)                       (debt extinguishment offset)
-                  - cost_dilution(q * F)                      (existing-shareholder dilution)
+   if A (call):   + E_Q[ q * S(t_call) * D_rf(0, t_call) ]  (forced-conv PV)
+                  - F * D_rf(0, t_call)                      (debt offset)
+                  - cost_dilution(q * F)                     (dilution)
 
-   if B (commit): + E_Q[ Sum c * F * D_rf * 1{t > t_k} ]      (low-coupon retained PV over W)
-                  + E_Q[ option_value(S, t_now + W) ]         (retained-call optionality PV)
-                  - signaling_cost(public-announcement)       (information-disclosure cost)
+   if B (commit): + E_Q[ Sum c * F * D_rf * 1{t > t_k} ]     (low-coupon PV)
+                  + E_Q[ option_value(S, t_now + W) ]        (retained-call PV)
+                  - signaling_cost(public-announcement)      (disclosure cost)
 
    if C (silent): same as B but with weaker signaling weight
                   and unenforceable de-facto commitment

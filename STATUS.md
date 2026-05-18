@@ -1,7 +1,44 @@
 # Project Status — CFA_reading
 
-**Last refreshed:** 2026-05-18 (post-v11 closure; Round 9 GT-AC-7 final cross-vertical Codex review verdict AGREE_WITH_CHANGES_APPLIED).
-**Active milestone:** **ten Codex-verified-complete verticals** (subcorpora 08, 06, 07, 09, 05, 03, 01, 17, 02, 11 = 219 cards) following v11 Risk Management vertical closure (Round 8) on top of v10 Economics-vertical closure per resolved DEC-1. The v10 build added 29 economics cards under the tri-anchor FRA-mirror hybrid design (per-02 FM006 stance branch admits `{primary-cfa, primary-mwg, primary-romer, primary-cfa-notes}`), 6 economics diagram primitives, per-02 source-role map + dependency-order + style guide, `.claude/skills/understanding-economics/SKILL.md`, `volumes/cfa-quick-read-economics-volume-outline.md` + `volumes/economics-volume-draft.md` + `.claude/knowledge/02_economics/_chapter_overviews.md`, smoke_manifest_scaling.py extended to `MIN_CARDS = 192` with 10 econ-required FTS5 predicates (elasticity, aggregate demand, aggregate supply, monetary policy, fiscal policy, exchange rate, Solow, Phillips, business cycle, comparative advantage), and AC-7.1/AC-11 cross-vertical closure rewriting the 05 equity `future-02 Economics` deferral as a cross-link to `ec-commodity-price-forecasting.md`. The v11 build added 23 risk-management cards across 4 topical chapters (6 Foundations + 11 Market Risk + 5 notes + 6 market-depth + 3 Credit Risk + 3 Operational Risk), 5 risk diagram primitives, per-11 source-role map + dependency-order + style guide, `.claude/skills/understanding-risk-management/SKILL.md`, `volumes/cfa-quick-read-risk-management-volume-outline.md` + `volumes/rm-volume-draft.md` + `.claude/knowledge/11_risk_management/_chapter_overviews.md`, smoke_manifest_scaling.py bumped to `MIN_CARDS = 214` with 10 risk-required FTS5 predicates (VaR, expected shortfall, backtesting, coherent risk, stress test, scenario analysis, hazard rate, default probability, value-added, active return), 4 Track C1 `_chapter_overviews.md` backfill for 05/06/07/09, and AC-20 Phase A/B cross-vertical closure rewriting 5 substantive content-card `future-11` deferrals + ~30 infrastructure `future-11` references as concrete cross-links to authored `rm-*` cards. Named follow-on plans queued: v12 Behavioral Finance vertical (subcorpus 10; Shleifer 2000 + Gennaioli-Shleifer registered); Aggregate-HTML-Book-Bundle infrastructure (multi-volume orchestrator generalizing the 08 cb-book.html pattern to all 10 closed verticals).
+**Last refreshed:** 2026-05-19 (v13a Round 17 interim closure AC-13.1 verdict pending Codex re-review; v13a card-authoring complete with 10 v13a-authored 08 cards + 2 cross-vertical companions on disk).
+**Active milestone:** **ten Codex-verified-complete verticals + v13a interim closure pending Codex re-review**. v13a extends the 08 vertical with a 10-card Chinese-CB sub-vertical (Batches 5-9 closed) plus 2 cross-vertical companions in 11 + 06 per AC-9. Total inventory now 231 cards across 11 active verticals.
+
+## v13a Interim Closure (Round 17 — pending Codex re-review)
+
+The v13a (Chinese Convertible Bonds Deep Research) plan extends the closed 24-card 08 vertical with a Chinese-market sub-vertical. v13a interim closure (AC-13.1) scope is card-authoring discipline only; volume/cross-vertical/HTML closure is AC-13.2 (Round 18).
+
+**v13a-authored 08 cards (10)**:
+1. `cb-china-csrc-disclosure-timing` (R2; primary-csrc anchor CSRC Disclosure Standard No. 60)
+2. `cb-china-distressed-workouts` (R4; primary-lianhe-research anchor Lianhe 2025 pp.1-15)
+3. `cb-china-default-cohort-attribution` (R5; primary-nafmii-dajia anchor NAFMII Dajia 2024 pp.1-9)
+4. `cb-china-no-call-commitments` (R6; primary-anduquan-3ed anchor 安道全 2023 3ed pp.41-45)
+5. `cb-china-downward-reset-signaling` (R8; primary-anduquan-3ed)
+6. `cb-china-strong-call-game-theory` (R9; primary-anduquan-3ed)
+7. `cb-china-exchange-price-limit-suitability-rules` (R12; primary-sse-szse anchor SSE compilation pp.450-498)
+8. `cb-china-csdc-settlement-mechanics` (R12; primary-sse-szse anchor SZSE 2022 rule pp.1-14)
+9. `cb-china-t-plus-zero-arbitrage` (R13; primary-sjtu-antai anchor C-14 SJTU Antai 2014)
+10. `cb-china-hkex-offshore-cb-comparison` (R15; primary-hkex anchor HKEX Main Board Ch.28)
+
+**v13a cross-vertical companions (2)**:
+- `rm-chinese-cb-default-cohort-attribution` (R10; subcorpus 11; primary-mcneil anchor McNeil-Frey-Embrechts pp.425-470)
+- `fi-chinese-cb-recovery` (R10; subcorpus 06; primary-lando anchor Lando pp.130-200)
+
+**Per-08 FM006 stance vocabulary** extended from 6 (v1) to 13 admitted primary stances + supporting-only (14 total). 7 v13a stance additions: primary-csrc, primary-anduquan-3ed, primary-lianhe-research, primary-nafmii-dajia, primary-sse-szse (first multi-PDF EITHER-OR), primary-sjtu-antai, primary-hkex (second multi-PDF). Lockstep across `scripts/kb/lint_cards.py`, `scripts/kb/build_manifest.py`, `_corpus_planning/07_subcorpus_08_stance_vocabulary.md`.
+
+**RLCR-discovered books** (16 Section-C nominations; 7 acquired): C-1 SPC bond-disputes 2020 + C-3 CSRC Standard No. 60 + C-9 NAFMII Dajia 2024 + C-11 Lianhe 2025 + C-14 SJTU Antai Zhang+Feng 2014 + HKEX Ch.16 + HKEX Ch.28. Remaining 9 stay pending-fetch or deferred to `future-08-china` per AC-5.3.
+
+**Resolved plan-local DECs** (v13a/v13b plan):
+- DEC-1: HKEX offshore Chinese-issuer CB scope — RESOLVED include as conditional Batch 9 (acquired R15).
+- DEC-2: One-large-plan vs split-plans cadence — RESOLVED split into v13a (M0-M3) + v13b (M4-M6) with AC-13.1 interim + AC-13.2 final.
+- DEC-3: Cross-agent re-revision policy on `deferred_books/` snapshot finality — RESOLVED add pre-RLCR preflight (task0).
+
+**Status of `_phase_0_delta_list.md`**: RETAINED through v13a interim (v13b carry-over per AC-13.1 positive test). Deletion is Round 18 / AC-13.2 work.
+
+**v13a closure work pending Codex re-review**: Round 17 closed Codex Round-16 blockers (HKEX Escalate-to-Raw prevalence wording removed; Section E refreshed) + Codex Round-17 first-review blockers (AC-12 citation-count consolidation on 4 cards; 08-side reciprocal links updated from planned/deferred to live sibling links; STATUS.md v13a interim entry added; `_phase_0_delta_list.md` Section E self-contradiction repaired). All deterministic gates pass (lint, deps, skills, style-guide, primitives, source-matrix, manifest-retraction, check_volume_citations, check-document, smoke_manifest_scaling, pytest 137-passed).
+
+---
+
+ The v10 build added 29 economics cards under the tri-anchor FRA-mirror hybrid design (per-02 FM006 stance branch admits `{primary-cfa, primary-mwg, primary-romer, primary-cfa-notes}`), 6 economics diagram primitives, per-02 source-role map + dependency-order + style guide, `.claude/skills/understanding-economics/SKILL.md`, `volumes/cfa-quick-read-economics-volume-outline.md` + `volumes/economics-volume-draft.md` + `.claude/knowledge/02_economics/_chapter_overviews.md`, smoke_manifest_scaling.py extended to `MIN_CARDS = 192` with 10 econ-required FTS5 predicates (elasticity, aggregate demand, aggregate supply, monetary policy, fiscal policy, exchange rate, Solow, Phillips, business cycle, comparative advantage), and AC-7.1/AC-11 cross-vertical closure rewriting the 05 equity `future-02 Economics` deferral as a cross-link to `ec-commodity-price-forecasting.md`. The v11 build added 23 risk-management cards across 4 topical chapters (6 Foundations + 11 Market Risk + 5 notes + 6 market-depth + 3 Credit Risk + 3 Operational Risk), 5 risk diagram primitives, per-11 source-role map + dependency-order + style guide, `.claude/skills/understanding-risk-management/SKILL.md`, `volumes/cfa-quick-read-risk-management-volume-outline.md` + `volumes/rm-volume-draft.md` + `.claude/knowledge/11_risk_management/_chapter_overviews.md`, smoke_manifest_scaling.py bumped to `MIN_CARDS = 214` with 10 risk-required FTS5 predicates (VaR, expected shortfall, backtesting, coherent risk, stress test, scenario analysis, hazard rate, default probability, value-added, active return), 4 Track C1 `_chapter_overviews.md` backfill for 05/06/07/09, and AC-20 Phase A/B cross-vertical closure rewriting 5 substantive content-card `future-11` deferrals + ~30 infrastructure `future-11` references as concrete cross-links to authored `rm-*` cards. Named follow-on plans queued: v12 Behavioral Finance vertical (subcorpus 10; Shleifer 2000 + Gennaioli-Shleifer registered); Aggregate-HTML-Book-Bundle infrastructure (multi-volume orchestrator generalizing the 08 cb-book.html pattern to all 10 closed verticals).
 **Active branch:** `main`.
 **Git head:** see `git log --oneline -1`.
 

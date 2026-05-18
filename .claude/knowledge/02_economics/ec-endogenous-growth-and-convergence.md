@@ -71,8 +71,8 @@ where `L_A` is R&D labor and `L_Y` is goods-production labor; the parameter `θ`
 The **convergence equation** loglinearized around the steady state: **Source:** Romer (2019) pp.99-187.
 
 ```
-d log(y_t) / dt  ≈  λ · (log y* − log y_t)        [convergence to own steady state]
-                                                    convergence speed λ = (1−α)(n+g+δ)
+d log(y_t) / dt  ≈  λ · (log y* − log y_t)        [convergence to s.s.]
+                                                  λ = (1−α)(n+g+δ)
 ```
 
 **Absolute convergence**: across countries `i`, `d log(y_i) / dt = a + b · log(y_i) + ε_i` with `b < 0`. Empirically `b` is statistically indistinguishable from zero in broad samples — no absolute convergence. **Conditional convergence**: same regression with controls for fundamentals `X_i`: `d log(y_i) / dt = a + b · log(y_i) + c · X_i + ε_i`. Empirically `b` becomes significantly negative after controls — conditional convergence at the often-cited "two-percent-per-year" rate. **Source:** Romer (2019) Ch.4 pp.150-187.

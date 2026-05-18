@@ -54,12 +54,12 @@ T+1 timing).
         +-----------------------+-----------------------+
         |                                               |
         v                                               v
-   Strategy A (可以卖空 / shortable case)         Strategy B (不可以卖空 / non-shortable case)
-   - T-day close: buy CB at P_B                  - T-day close (spread > λ): buy CB at P_B
+   Strategy A (可以卖空 / shortable)        Strategy B (不可以卖空 / non-shortable)
+   - T-day close: buy CB at P_B                  - T-day (spread > λ): buy CB
    - same day: convert at strike P               - same day: convert at strike P
-   - same day: 融券 short stock at P_s           - T+1 open: sell converted stock at P_s
-     (LOCKS the stock sale price at              - directional P&L: q * P_s_new - P_B
-      T-day P_s; no overnight risk)              - risk: T+1 overnight gap on P_s
+   - same day: 融券 short stock at P_s           - T+1 open: sell stock at P_s
+     (LOCKS stock sale at T-day P_s;           - directional P&L: q*P_s_new-P_B
+      no overnight risk)                       - risk: T+1 overnight gap on P_s
    - T+1 open: repay 融券 with                     (no 融券 leg available;
      converted shares                              underlying outside 融资融券 list)
    - P&L: (q * P_s - P_B) - 融券 cost
@@ -75,36 +75,28 @@ Strategy B 不可以卖空 + clause-structure filter).
 ## Definition
 
 Zhang+Feng (2014) define the strategy framework through four
-analytical components. **Source:** Zhang+Feng (2014) §一-§三
-pp.1-12.
-
-- **Pricing-deviation indicator**: the spread between the observed
-  CB price `P_B` and the paper's theoretical Monte-Carlo-based
-  CB value is the entry-trigger statistic. Large positive
-  deviations identify under-priced CBs relative to the
-  theoretical model. **Source:** Zhang+Feng (2014) §二 pp.4-6
-  (Monte Carlo pricing model + pricing-deviation indicator).
-- **Mean-reverting framework**: Zhang+Feng adapt the mean-reverting
-  framework to the CB-spread context, with the 股性价值
-  (equity-value indicator) as the fundamental-value proxy. The
-  arbitrage entry premise is that CB price tends to mean-revert
-  toward the 股性价值 indicator for cohorts that pass the
-  clause-structure filter. **Source:** Zhang+Feng (2014) §二-§三
-  pp.4-9.
-- **融资融券 / shortable-vs-non-shortable dimension**: the strategy
-  decomposes by whether the underlying stock is in the 融资融券
-  standard list. Zhang+Feng's empirical regression on the cohort
-  observes a positive association between 融资融券 membership and
-  mean-reversion appearance, with the regression coefficient
-  `B_1 = 0.2471` at 90% significance per the paper's text — this
-  is the paper's empirical claim, NOT a model implication.
-  **Source:** Zhang+Feng (2014) §三 pp.6-9 (融资融券 regression).
-- **Clause-structure filter**: Zhang+Feng filter the cohort to
-  CBs that simultaneously satisfy (a) no-put-back-clause AND
-  (b) no-mandatory-special-downward-revision-clause AND (c) no-
-  dividend-triggered-conversion-price-adjustment. Cohorts outside
-  this filter exhibit weaker mean reversion. **Source:**
-  Zhang+Feng (2014) §三 pp.9-12.
+analytical components. **Pricing-deviation indicator**: the spread
+between the observed CB price `P_B` and the paper's theoretical
+Monte-Carlo-based CB value is the entry-trigger statistic. Large
+positive deviations identify under-priced CBs relative to the
+theoretical model. **Mean-reverting framework**: Zhang+Feng adapt
+the mean-reverting framework to the CB-spread context, with the
+股性价值 (equity-value indicator) as the fundamental-value proxy.
+The arbitrage entry premise is that CB price tends to mean-revert
+toward the 股性价值 indicator for cohorts that pass the clause-
+structure filter. **融资融券 / shortable-vs-non-shortable
+dimension**: the strategy decomposes by whether the underlying
+stock is in the 融资融券 standard list. Zhang+Feng's empirical
+regression on the cohort observes a positive association between
+融资融券 membership and mean-reversion appearance, with the
+regression coefficient `B_1 = 0.2471` at 90% significance per the
+paper's text — this is the paper's empirical claim, NOT a model
+implication. **Clause-structure filter**: Zhang+Feng filter the
+cohort to CBs that simultaneously satisfy (a) no-put-back-clause
+AND (b) no-mandatory-special-downward-revision-clause AND (c) no-
+dividend-triggered-conversion-price-adjustment. Cohorts outside
+this filter exhibit weaker mean reversion.
+**Source:** Zhang+Feng (2014) §二-§三 pp.4-12.
 
 ## Mathematical Reasoning
 

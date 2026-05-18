@@ -10,7 +10,7 @@ Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-china-distressed-workouts.md
   - .claude/knowledge/08_convertible_bonds/cb-default-and-recovery.md
   - .claude/knowledge/08_convertible_bonds/cb-credit-spread-machinery.md
-Out of scope: quantitative recovery-rate estimation across the default cohort (deferred to the planned `fi-chinese-cb-recovery` card under subcorpus 06); cross-vertical operational-risk attribution from a risk-management perspective (deferred to the planned `rm-chinese-cb-default-cohort-attribution` card under subcorpus 11); per-issuer prospectus-level term-sheet analysis
+Out of scope: quantitative recovery-rate estimation across the default cohort (covered by sibling [`fi-chinese-cb-recovery`](../06_fixed_income_and_credit/fi-chinese-cb-recovery.md) under subcorpus 06); cross-vertical operational-risk attribution from a risk-management perspective (covered by sibling [`rm-chinese-cb-default-cohort-attribution`](../11_risk_management/rm-chinese-cb-default-cohort-attribution.md) under subcorpus 11); per-issuer prospectus-level term-sheet analysis
 Version family: NAFMII Dajia 2024 (李苍慧, 李志博, 刘德元, 张承刚); Lianhe Ratings 2025 (杨学慧, 王阳); Supreme People's Court 2020 minutes; Lando 2004 1ed; Calamos 2003 1ed
 CFA Relevance: extension
 Source Stance: primary-nafmii-dajia
@@ -112,14 +112,14 @@ cohort default-time decomposition:
   P(τ_default < T) ≈ ∫_0^T  λ(t) · S(t)_survival · dt
                        │
                        └── λ(t) reflects issuer credit profile
-                            (CB issuer mean credit ≈ ordinary-bond AAA - 2~3 sub-grades)
+                            (CB issuer credit ≈ AAA - 2~3 sub-grades)
 
   But realised default rate:
   P(τ_default < min(τ_conv, T))
                        │
                        └── conversion competes with default
-                            → if (S/K_c) high → τ_conv ≪ τ_default → realised default ≈ 0
-                            → if (S/K_c) low → τ_default ≪ τ_conv → realised default high
+                            → (S/K_c) high → τ_conv ≪ τ_default → default ≈ 0
+                            → (S/K_c) low → τ_default ≪ τ_conv → default high
 ```
 
 The **stage-binding asymmetry** is structural: the conversion option's
@@ -143,8 +143,8 @@ Dajia AM (2024) §I, §III, §IV pp.1-9; Lando (2004) Ch.3 pp.150-200
 - [`cb-china-distressed-workouts.md`](cb-china-distressed-workouts.md) — the 6-rung workout-ladder taxonomy that each defaulted issuer in this cohort traversed (Rung selection complements the life-cycle stage attribution here)
 - [`cb-default-and-recovery.md`](cb-default-and-recovery.md) — general Lando-anchored default + recovery machinery that the Chinese-CB cohort instantiates
 - [`cb-credit-spread-machinery.md`](cb-credit-spread-machinery.md) — hazard-rate framework for the unconditional default intensity used in the cohort decomposition
-
-Note: the planned `rm-chinese-cb-default-cohort-attribution` card (Round 7+, subcorpus 11) will carry the cross-vertical operational-risk + risk-attribution framing; the planned `fi-chinese-cb-recovery` card (Round 7+, subcorpus 06) will carry quantitative recovery-rate estimation across this cohort. Both back-link to this card. **Source:** Lianhe (2025) §1 pp.5-15 (cohort + workout taxonomy basis for both deferred cards).
+- [`rm-chinese-cb-default-cohort-attribution.md`](../11_risk_management/rm-chinese-cb-default-cohort-attribution.md) — sibling card (authored Round 10) under subcorpus 11 carrying the cross-vertical operational-risk + portfolio-threshold framing via McNeil portfolio-credit-risk machinery
+- [`fi-chinese-cb-recovery.md`](../06_fixed_income_and_credit/fi-chinese-cb-recovery.md) — sibling card (authored Round 10) under subcorpus 06 carrying Lando reduced-form recovery analysis for the same default cohort
 
 ## Escalate to Raw When
 

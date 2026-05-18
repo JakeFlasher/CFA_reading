@@ -58,6 +58,10 @@ dependency order; the prerequisite DAG lives in
 21. [`.claude/knowledge/06_fixed_income_and_credit/fi-relative-value-screens.md`](../../knowledge/06_fixed_income_and_credit/fi-relative-value-screens.md) — peer-group z-score; OAS-vs-Z-spread decomposition; CDS-bond basis check
 22. [`.claude/knowledge/06_fixed_income_and_credit/fi-collateralization-and-csa.md`](../../knowledge/06_fixed_income_and_credit/fi-collateralization-and-csa.md) — CSA terms; threshold / MTA; collateral-currency choice and multi-curve discounting
 
+### Fifth batch (v13a Round 10 — Chinese-CB cross-vertical companion)
+
+23. [`.claude/knowledge/06_fixed_income_and_credit/fi-chinese-cb-recovery.md`](../../knowledge/06_fixed_income_and_credit/fi-chinese-cb-recovery.md) — Senior-unsecured Chinese-CB recovery in the post-2014 default cohort via Lando reduced-form recovery framework + structural-seniority treatment; back-links to `[[cb-china-distressed-workouts]]` per AC-9 cross-vertical co-authoring precedent
+
 ## Style and rule references
 
 - [`.claude/knowledge/06_fixed_income_and_credit/_style_guide.md`](../../knowledge/06_fixed_income_and_credit/_style_guide.md) — per-topic authoring standard (extends shared)

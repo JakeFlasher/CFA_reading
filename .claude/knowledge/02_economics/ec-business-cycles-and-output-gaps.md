@@ -36,9 +36,9 @@ The **business cycle** is the recurring pattern of expansions and contractions i
    |    /
    +-----------------------------------------> t
 
-   leading indicators turn   coincident indicators turn   lagging indicators turn
-   BEFORE the cycle peak/    WITH the peak/trough         AFTER the peak/trough
-   trough (predictive)       (real-time diagnostic)       (confirmatory)
+   leading indicators turn  coincident indicators turn   lagging indicators turn
+   BEFORE the cycle peak/   WITH the peak/trough         AFTER the peak/trough
+   trough (predictive)      (real-time diagnostic)       (confirmatory)
 
    examples (CFA L1):
    leading:    new orders, building permits, stock returns, term spread

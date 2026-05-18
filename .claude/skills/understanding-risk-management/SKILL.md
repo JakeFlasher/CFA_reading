@@ -146,6 +146,17 @@ the prerequisite DAG lives in
     — Compound frequency-severity model + Panjer recursion + one-large-
     loss tail asymptotic. McNeil Ch.13 §13.2.
 
+### Batch 4 — Chinese-CB cross-vertical companion (v13a Round 10)
+
+24. [`.claude/knowledge/11_risk_management/rm-chinese-cb-default-cohort-attribution.md`](../../knowledge/11_risk_management/rm-chinese-cb-default-cohort-attribution.md)
+    — Operational + credit-risk attribution of post-2014 Chinese-CB
+    defaults via McNeil portfolio-threshold + mixture-model framework
+    (Ch.10 §10.4-§10.6). Back-links to `[[cb-china-default-cohort-attribution]]`
+    per AC-9 cross-vertical co-authoring precedent. Chinese-CB
+    practitioner sources (Lianhe 2025, NAFMII Dajia 2024, SPC 2020)
+    appear as Supporting only per Crepey precedent — per-11 stance
+    vocabulary excludes `primary-nafmii-dajia` / `primary-lianhe-research`.
+
 ## Cross-references to other skills
 
 Risk-management cards naturally cross-reference adjacent verticals where

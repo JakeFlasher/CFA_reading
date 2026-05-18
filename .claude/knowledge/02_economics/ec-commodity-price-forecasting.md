@@ -22,9 +22,9 @@ Commodity prices are driven by the interplay of cyclical demand (global growth, 
 ```
    commodity-price forecasting framework (CFA L1, DEC-6)
 
-   global macro cycle phase    +    AS-AD shifts       +    commodity-specific
-   (expansion/peak/             (demand-pull vs            (capacity / inventory /
-    contraction/trough)          cost-push inflation)       geopolitical / weather)
+   global macro cycle phase  +  AS-AD shifts           +  commodity-specific
+   (expansion/peak/             (demand-pull vs           (capacity/inventory/
+    contraction/trough)          cost-push inflation)      geopolitical/weather)
 
          |                              |                          |
          v                              v                          v

@@ -20,7 +20,6 @@ deliverable-ready: true
 A **currency exchange rate** is the relative price of one currency in terms of another, conventionally quoted as `S(A/B)` = units of currency A per one unit of currency B. The spot market has a **bid-offer spread**: the dealer bids (buys B at low price) and offers (sells B at higher price), with the spread covering inventory risk, processing cost, and dealer markup. The forward market trades currency at a future date with a price set today; the no-arbitrage relation linking the spot rate, the forward rate, and the two countries' interest rates is **covered interest-rate parity (CIRP)** — the cornerstone parity condition that holds essentially exactly because any deviation creates a riskless arbitrage. The other two parity conditions — **absolute PPP** (the same basket should cost the same in different currencies after FX conversion) and **relative PPP** (FX changes should equal inflation differentials) — hold only as long-run statistical regularities, not as no-arbitrage conditions. **Source:** CFA Notes Ch.9 pp.90-94.
 
 ```
-<!-- primitive: exchange-rate-parity-framework source: _diagram_primitives.md -->
    the three parity conditions (CFA notes Ch.9)
 
    spot S(A/B)  ←→  forward F(A/B)
@@ -49,7 +48,7 @@ The **Mundell-Fleming framework** characterizes how monetary and fiscal policy w
 The **spot exchange-rate quote** conventions. **Source:** CFA Notes Ch.9 pp.90-91.
 
 ```
-S(USD/EUR)  =  exchange rate, USD per one EUR              (price-quote convention)
+S(USD/EUR)  =  exchange rate, USD per one EUR              (price-quote)
 S(EUR/USD)  =  1 / S(USD/EUR)                              (inverse quote)
 bid:        rate at which dealer BUYS the base currency
 offer:      rate at which dealer SELLS the base currency
@@ -75,8 +74,8 @@ CIRP holds essentially exactly in deep liquid markets because any deviation crea
 The **absolute and relative PPP** in symbolic form. **Source:** CFA Notes Ch.9 pp.92-93.
 
 ```
-absolute PPP:   S(A/B)  =  P_A / P_B                            [basket-equality]
-relative PPP:   (S_t − S_{t-1}) / S_{t-1}  ≈  π_A − π_B          [inflation-differential]
+absolute PPP:   S(A/B)  =  P_A / P_B                       [basket-equality]
+relative PPP:   (S_t − S_{t-1}) / S_{t-1}  ≈  π_A − π_B     [inflation diff]
 ```
 
 where `P_A`, `P_B` are the basket prices in each currency. Both forms hold only as long-run statistical regularities; period-to-period deviations are large and persistent because non-tradeable goods, transportation costs, tariff barriers, and market segmentation prevent immediate arbitrage. **Source:** CFA Notes Ch.9 pp.92-93.
@@ -84,13 +83,13 @@ where `P_A`, `P_B` are the basket prices in each currency. Both forms hold only 
 The **capital-flow-FX relationship** (notes pp.93-94). **Source:** CFA Notes Ch.9 pp.93-94.
 
 ```
-↑ Capital inflows (foreign investors buying domestic assets) → ↑ demand for domestic currency
-                                                                → ↑ S(foreign/domestic)
-                                                                  (domestic currency appreciates)
+↑ Capital inflows (foreigners buy domestic assets) → ↑ demand for domestic
+                                                     → ↑ S(foreign/domestic)
+                                                       (domestic appreciates)
 
-↓ Capital outflows (domestic investors buying foreign assets) → ↑ demand for foreign currency
-                                                                → ↑ S(domestic/foreign)
-                                                                  (foreign currency appreciates)
+↓ Capital outflows (domestic buyers buy foreign assets) → ↑ demand for foreign
+                                                        → ↑ S(domestic/foreign)
+                                                          (foreign appreciates)
 ```
 
 The L1 framing emphasizes the directional reasoning: a country with attractive yields draws capital → currency appreciates → export competitiveness suffers; conversely, a country with poor yields loses capital → currency depreciates → exports become more competitive. **Source:** CFA Notes Ch.9 pp.93-94.

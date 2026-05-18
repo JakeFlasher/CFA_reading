@@ -228,10 +228,10 @@ def test_non_string_out_of_scope_section_emits_malformed_diagnostic_no_crash() -
 
     def mutator(overview: Path, volume: Path) -> None:
         text = overview.read_text(encoding="utf-8")
-        # Change "section": "6.4" (string) to "section": 6.4 (float).
+        # Change "section": "6.9" (string) to "section": 6.9 (float).
         broken = _re.sub(
-            r'"section":\s*"6\.4"',
-            '"section": 6.4',
+            r'"section":\s*"6\.9"',
+            '"section": 6.9',
             text, count=1,
         )
         overview.write_text(broken, encoding="utf-8")
@@ -483,17 +483,17 @@ def test_out_of_scope_marker_missing_emitted_once_per_target() -> None:
     (target, section_id) emits the warning at most once.
 
     This test mutates the CB volume body to remove the out-of-scope
-    marker from §6.4 (without otherwise editing the explicit map's
+    marker from §6.9 (without otherwise editing the explicit map's
     `out_of_scope` declaration) and asserts the linter emits exactly
     one warning, not six."""
     def mutator(overview: Path, volume: Path) -> None:
         text = volume.read_text(encoding="utf-8")
         # Strip the out-of-scope marker line + any "out of scope"
-        # phrases from §6.4 body so the OOS marker check fails.
+        # phrases from §6.9 body so the OOS marker check fails.
         # Heuristic: replace the "out-of-scope" substring with a
         # neutral placeholder so the marker scan finds nothing within
-        # ~500 chars of the `### 6.4` heading.
-        # The CB §6.4 body is short (~6 lines), so a wholesale
+        # ~500 chars of the `### 6.9` heading.
+        # The CB §6.9 body is short (~8 lines), so a wholesale
         # substring substitution is safe and surgical.
         broken = text.replace("out-of-scope", "deferred").replace(
             "out of scope", "deferred"
@@ -510,7 +510,7 @@ def test_out_of_scope_marker_missing_emitted_once_per_target() -> None:
         oos_warnings = out.count("OUT_OF_SCOPE_MARKER_MISSING")
         assert oos_warnings == 1, (
             f"expected exactly 1 OUT_OF_SCOPE_MARKER_MISSING warning "
-            f"for the single missing §6.4 marker; got {oos_warnings} "
+            f"for the single missing §6.9 marker; got {oos_warnings} "
             f"(noise from the per-chapter-link loop). Full output:\n{out}"
         )
 
