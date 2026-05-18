@@ -28,8 +28,8 @@ Action enum: `{NO_CHANGE, CROSS_LINK_ADD, UPGRADE_PRIMARY, ADD_SUPPORTING}`.
 | `cb-bond-floor-investment-value` | NO_CHANGE | — | — | 08 | DeSpiegeleer Ch.2; not affected. |
 | `cb-call-and-put-protection` | NO_CHANGE | — | — | 08 | DeSpiegeleer Ch.3; not affected. |
 | `cb-china-call-redemption-rules` | ADD_SUPPORTING | — | 安道全 2023 3ed pp.TBD-acquisition (forced-redemption rules chapter); 攻守 PDF pp.TBD (强赎 mechanism) | 08 | New 2023 3ed update covers post-2014 强赎博弈 nuances; 攻守 PDF provides Chinese-market practitioner cross-check. Primary anchor 安道全 2014 2ed unchanged (row 208). |
-| `cb-china-downward-conversion` | ADD_SUPPORTING | — | 安道全 2023 3ed pp.TBD; 攻守 PDF pp.TBD | 08 | New 2023 3ed update covers post-2018 下修 rule refinements; 攻守 PDF cross-checks 下修 conditions. Primary anchor 安道全 2014 2ed unchanged. |
-| `cb-china-trading-mechanics` | ADD_SUPPORTING | — | 安道全 2023 3ed pp.TBD; 攻守 PDF pp.TBD | 08 | New 2023 3ed updates T+0 settlement + 资管新规 era; 攻守 PDF Ch.2 covers 交易规则与流程. Primary anchor 安道全 2014 2ed unchanged. |
+| `cb-china-downward-conversion` | ADD_SUPPORTING | — | 安道全 2023 3ed pp.TBD; 攻守 PDF pp.TBD | 08 | New 2023 3ed update covers post-2018 下修 rule refinements; 攻守 PDF cross-checks 下修 conditions. Primary anchor 安道全 2014 2ed unchanged. **Codex Round-2 arbitration scope-trim note:** existing card has game-theory language that should move into the new `cb-china-downward-reset-signaling` (renamed from `cb-china-downward-conversion-game-theory`) card; body trim deferred to Round 3. |
+| `cb-china-trading-mechanics` | UPGRADE_PRIMARY | 安道全 2023 3ed (matrix row 210); 攻守 PDF (matrix row 211) as additional Supporting | 安道全 2023 3ed pp.TBD-locate (T+0 + 资管新规 chapter); 攻守 PDF pp.TBD | 08 | **Per Round-2 Codex arbitration (REQUIRES_CHANGES):** mechanics are most vulnerable to post-2014 drift, especially the 2022 SSE/SZSE CB rule regime. UPGRADE_PRIMARY to 安道全 2023 3ed. Body rewrite deferred to Round 3 to keep Round-2 scope tight; matrix activation in row 210 already complete. |
 | `cb-conversion-feature-mechanics` | CROSS_LINK_ADD | — | — | 08 | Predicted to receive `[[cb-china-csrc-disclosure-timing]]` cross-link when Section-B card lands (Batch 5). Body unchanged. |
 | `cb-conversion-premium` | NO_CHANGE | — | — | 08 | Calamos §3 anchor; not affected. |
 | `cb-credit-spread-machinery` | CROSS_LINK_ADD | — | — | 08 | Predicted to receive `[[cb-china-default-cohort-attribution]]` cross-link when Section-B card lands (Batch 6). Body unchanged. |
@@ -64,14 +64,14 @@ Stance enum values prefixed with `primary-*` for new sources are **forward decla
 | Card basename | Topic | Primary PDF | Primary pp range | Proposed source stance | Target subcorpus | Justification |
 |---------------|-------|-------------|------------------|------------------------|------------------|---------------|
 | `cb-china-csrc-disclosure-timing` | CSRC prospectus disclosure cadence + disclosure-content standards | CSRC 《公开发行证券的公司信息披露内容与格式准则第60号》 (Codex Nom 3, Section C) | pp.2-3 disclosure timing/channels; pp.5-7 CB-clause adjustment principles; pp.9-10 shareholder pledge disclosure | `primary-csrc` (forward) | 08 | Closes Gap 4 (CSRC disclosure timing). Cross-link to `cb-conversion-feature-mechanics`. |
-| `cb-china-sse-szse-cb-trading-rules` | SSE/SZSE CB trading-rule mechanics: daily limits, suitability, ex-trading-band, T+0 vs T+1 | SSE 《可转换公司债券交易实施细则》 + SZSE 《可转换公司债券交易实施细则》 (already in `_candidate_anchors.md`; pending acquisition) | TBD-acquire-Round-2 | `primary-sse-szse` (forward) | 08 | Closes Gap 4 / Gap 6 prerequisites. Pending PDF acquisition. |
+| `cb-china-exchange-price-limit-suitability-rules` | Official SSE/SZSE rulebook items: price limits, temporary suspension, investor suitability, listing/trading controls (NOT general T+0 / lot / conversion mechanics — those stay in `cb-china-trading-mechanics`) | SSE 《可转换公司债券交易实施细则》 + SZSE 《可转换公司债券交易实施细则》 (already in `_candidate_anchors.md`; pending acquisition) | TBD-acquire-Round-2+ | `primary-sse-szse` (forward) | 08 | **Renamed per Round-2 Codex arbitration (REQUIRES_CHANGES):** original `cb-china-sse-szse-cb-trading-rules` was too close to existing `cb-china-trading-mechanics`. Narrowed scope to exchange-rulebook items only. Pending PDF acquisition. |
 | `cb-china-csdc-settlement-mechanics` | Registration, transfer, T+0 settlement, CSDC mechanics | CSDC 《可转换公司债券登记结算业务实施细则》 (already in `_candidate_anchors.md`; pending acquisition) | TBD-acquire-Round-2 | `primary-csdc` (forward) | 08 | Settlement-mechanics anchor for Gap 6. Pending PDF acquisition. |
 
 ### Batch 6 — Distressed CB workouts + post-2014 default-cohort case studies
 
 | Card basename | Topic | Primary PDF | Primary pp range | Proposed source stance | Target subcorpus | Justification |
 |---------------|-------|-------------|------------------|------------------------|------------------|---------------|
-| `cb-china-distressed-workouts` | Distressed-CB workout taxonomy: 条款博弈 → 提前赎回 → 引入战投 → 债务重组 → 破产清算 → 退市联动 | Opus Nom 3 (Lianhe 2025 Yang+Wang 《可转债风险重构与应对》, Section C) | pp.5-10 case-by-case workout-path taxonomy | `primary-lianhe-research` (forward) | 08 | Closes Gap 1. Supporting: Codex Nom 1 (Supreme People's Court bond-disputes 2020), Codex Nom 2 (bankruptcy 2018), Opus Nom 7 (CSPY thematic). Cross-link to `cb-default-and-recovery`. |
+| `cb-china-distressed-workouts` | Distressed-CB workout taxonomy: 条款博弈 → 提前赎回 → 引入战投 → 债务重组 → 破产清算 → 退市联动 | Opus Nom 3 (Lianhe 2025 Yang+Wang 《可转债风险重构与应对》, Section C) | pp.5-10 case-by-case workout-path taxonomy | `primary-lianhe-research` (forward) | 08+06 | **Per Round-2 Codex arbitration:** target_subcorpus broadened from 08 to 08+06 because workout taxonomy crosses into fixed-income credit once it discusses restructuring, bankruptcy, recovery, seniority, and bondholder outcomes. The paired `fi-chinese-cb-recovery` companion in 06 is the right pattern. Closes Gap 1. Supporting: Codex Nom 1 (Supreme People's Court bond-disputes 2020), Codex Nom 2 (bankruptcy 2018), Opus Nom 7 (CSPY thematic). Cross-link to `cb-default-and-recovery`. |
 | `cb-china-default-cohort-attribution` | Post-2014 default-cohort risk-attribution: 蓝盾 / 鸿达 / 搜特 / 蓝盾退债 / 搜特退债 case taxonomy + 2027 maturity cliff projection | Opus Nom 1 (NAFMII Dajia AM 2024 life-cycle credit-risk taxonomy, Section C) | pp.112-118 (NAFMII Vol.142 pagination) | `primary-nafmii-dajia` (forward; or `primary-lianhe-research` if Lianhe 2025 chosen as primary) | 08+11 | Closes Gap 7. Cross-vertical to subcorpus 11 (risk management). Triggers paired `rm-chinese-cb-default-cohort-attribution` per AC-9. |
 
 ### Batch 7 — Game theory of 强赎 / 不赎回承诺 / 下修
@@ -80,7 +80,7 @@ Stance enum values prefixed with `primary-*` for new sources are **forward decla
 |---------------|-------|-------------|------------------|------------------------|------------------|---------------|
 | `cb-china-strong-call-game-theory` | 强赎博弈 — issuer / holder strategic interaction on forced-redemption timing | Codex Nom 6 (Tan+Cai CFRN game-equilibrium model, Section C) | pp.8-13 call/put/downward-reset game sections | `primary-cnki-dissertation` (forward; or `primary-cfrn-paper`) | 08 | Closes Gap 8. Supporting: Opus Nom 2 (NEFU 2023 强赎 event study — 242 A-share CBs 2013-2022). Cross-link to `cb-mandatory-and-exotic-structures`. |
 | `cb-china-no-call-commitments` | 不赎回承诺 — issuer non-call commitments and credible-commitment problem | 安道全 2023 3ed PDF (newly-audited; covers post-2018 不赎回承诺 norm-shift) | pp.TBD (locate 不赎回承诺 section) | `primary-anduquan-3ed` (forward) | 08 | Closes Gap 8 second leg. Supporting: Codex Nom 6 (game-equilibrium framework). Cross-link to `cb-mandatory-and-exotic-structures`. |
-| `cb-china-downward-conversion-game-theory` | 下修博弈 — issuer / holder strategic interaction on downward-conversion price reset | Codex Nom 5 (Martin/Qiu/Zhang 2015 Asymmetric Info Reset, Section C) | model + event-study sections | `primary-peer-reviewed` (forward) | 08 | Closes Gap 9. Supporting: Codex Nom 6 (game-equilibrium), Codex Nom 4 (Kang+Zheng 2005 conversion-price adjustment). Cross-link to `cb-china-downward-conversion`. |
+| `cb-china-downward-reset-signaling` | 下修博弈 — issuer / holder strategic interaction on downward-conversion price reset; asymmetric-information signaling | Codex Nom 5 (Martin/Qiu/Zhang 2015 Asymmetric Info Reset, Section C) | model + event-study sections | `primary-peer-reviewed` (forward) | 08 | **Renamed per Round-2 Codex arbitration:** the existing `cb-china-downward-conversion` already contains game-theory language; the new card carries the strategic/signaling material AFTER the existing card is scope-trimmed in Round 3. Closes Gap 9. Supporting: Codex Nom 6 (game-equilibrium), Codex Nom 4 (Kang+Zheng 2005 conversion-price adjustment). Cross-link to scope-trimmed `cb-china-downward-conversion`. |
 
 ### Batch 8 — T+0 settlement + short-borrow availability + CB-arbitrage gamma scalping
 
@@ -107,7 +107,7 @@ Stance enum values prefixed with `primary-*` for new sources are **forward decla
 
 ## Section C — `discovered_in_rlcr:` (Round-0 nominations)
 
-`nomination_source` enum admitted under this plan's AC-5.1 amendment: `{codex, opus-4.7-websearch}`. Per Plan Evolution Log (Round 0 + Round 1 entries), Opus 4.7 substitutes for Gemini CLI when Gemini is not installed locally.
+`nomination_source` enum admitted under the **user-approved AC-5.1 amendment (Round 2 formalization)**: `{codex, gemini, both, opus-4.7-websearch}`. The user explicitly selected the option labeled "Amend: admit opus-4.7-websearch" when asked at Round 2 entry whether to install Gemini CLI, accept Opus as substitute, or waive AC-5.1 permanently. The amended enum extends the original immutable AC-5.2 set `{codex, gemini, both}` with a fourth admissible value `opus-4.7-websearch`, marking outputs from an Opus 4.7 (1M context) sub-agent with WebSearch / WebFetch when Gemini CLI is not installed locally. Per Plan Evolution Log (Round 0 + Round 1 + Round 2 entries), this amendment is the standing authoritative interpretation of AC-5.1's `/humanize:ask-gemini` binding.
 
 `acquisition_status` enum: `{on-disk, pending-fetch, paywalled, ssrn-id-verify, future-08-china}`.
 
@@ -116,13 +116,13 @@ Stance enum values prefixed with `primary-*` for new sources are **forward decla
 | Nomination | Title | Author / Institution | Year | nomination_source | Gap addressed | acquisition_status | Target subcorpus | Notes |
 |-----------|-------|----------------------|------|--------------------|---------------|--------------------|------------------|-------|
 | C-1 | 《全国法院审理债券纠纷案件座谈会纪要》 | Supreme People's Court | 2020 | codex | gap-1, gap-7 | pending-fetch | 08+11 | Judicial framework for bondholder litigation + bankruptcy / trustee duties. URL: SSE-mirrored. |
-| C-2 | 《全国法院破产审判工作会议纪要》 (法〔2018〕53号) | Supreme People's Court | 2018 | codex | gap-1 | pending-fetch | 08 | Bankruptcy-procedure backbone for distressed-CB workouts. |
+| C-2 | 《全国法院破产审判工作会议纪要》 (法〔2018〕53号) | Supreme People's Court | 2018 | codex | gap-1 | pending-fetch | 08+06 | **Codex Round-2 arbitration:** broadened from 08 to 08+06 because bankruptcy procedure is credit/recovery infrastructure, not just CB mechanics. Bankruptcy-procedure backbone for distressed-CB workouts. |
 | C-3 | 《公开发行证券的公司信息披露内容与格式准则第60号》 (Disclosure Standard No. 60) | CSRC | registration-system current form | codex | gap-2, gap-3, gap-4 | pending-fetch | 08 | Prospectus disclosure + CB clause adjustment + controlling-shareholder pledge disclosure. SSE-hosted PDF. |
 | C-4 | 《我国可转债转股价调整条款设计存在的问题与修正建议》 | 康朝锋, 郑振龙 (Kang Chaofeng, Zheng Zhenlong); Xiamen University | 2005 | codex | gap-2 | paywalled (CNKI) | 08 | Conversion-price adjustment beyond 下修; dividend protection mechanics. |
 | C-5 | Asymmetric Information and Conversion Price Reset Policy: Chinese Convertible Debt | Martin / Qiu / Zhang | 2015 | codex | gap-9 | pending-fetch | 08 | AUB ScholarWorks PDF. 下修 as issuer signaling. |
 | C-6 | 《基于博弈均衡定价模型的中国可转债设计条款研究》 | 谭治国, 蔡乙萍 (Tan Zhiguo, Cai Yiping); SWUFE / Huatai | ~2007 | codex | gap-8, gap-9 | pending-fetch | 08 | CFRN PDF. Game-equilibrium model of call/put/下修. |
 | C-7 | Same Underlying, Different Markets: How Convertible Bond Trading Drives Risk Spillovers | Wei Ning, Zhihua Zhao, Qi Zhou | 2026 | codex | gap-6 | ssrn-id-verify | 08 | SSRN abstract_id=6543112; ID format requires verification before acquisition. |
-| C-8 | 《可转债信用风险分析与化解研究》 | 林青 et al.; Lianhe Ratings | 2025 | codex | gap-1, gap-7 | pending-fetch | 08+11 | Distressed-CB workout case studies + restructuring framework. |
+| C-8 | 《可转债信用风险分析与化解研究》 | 林青 et al.; Lianhe Ratings | 2025 | codex | gap-1, gap-7 | pending-fetch | 08+06+11 | **Codex Round-2 arbitration:** broadened from 08+11 to 08+06+11 because the paper supports CB mechanics, risk attribution, AND fixed-income recovery / workout treatment. Distressed-CB workout case studies + restructuring framework. |
 
 ### Opus-4.7-websearch Round-0 nominations (8)
 
@@ -130,11 +130,11 @@ Stance enum values prefixed with `primary-*` for new sources are **forward decla
 |-----------|-------|----------------------|------|--------------------|---------------|--------------------|------------------|-------|
 | C-9 | 《可转债对信用风险完全"免疫"么？》 | 李苍慧, 李志博, 刘德元, 张承刚; Dajia Asset Management Credit Evaluation | 2024 | opus-4.7-websearch | gap-1, gap-7 | pending-fetch | 08+11 | NAFMII journal (Vol.142). pp.112-118. Life-cycle credit-risk taxonomy. URL HEAD-verified application/pdf 2.32 MB. |
 | C-10 | 《可转债强赎股价效应的影响因素研究》 | 孔令怡, 于谦龙; 上海理工大学管理学院 (UoSST) | 2023-09 | opus-4.7-websearch | gap-8 | pending-fetch | 08 | NEFU CN-Forestry-Economics journal portal; 242 A-share CBs / 2013-2022 / event study. URL HEAD-verified application/pdf 1.28 MB. |
-| C-11 | 《可转债风险重构与应对——基于风险案例与退市新规视角》 | 杨学慧, 王阳; Lianhe Ratings 工商评级二部 | 2025 | opus-4.7-websearch | gap-1, gap-7 | pending-fetch | 08+11 | DISTINCT from Codex C-8 (different authors, 2025 vintage, 退市新规 + 2027 maturity-cliff). URL HEAD-verified application/pdf 1.46 MB. |
+| C-11 | 《可转债风险重构与应对——基于风险案例与退市新规视角》 | 杨学慧, 王阳; Lianhe Ratings 工商评级二部 | 2025 | opus-4.7-websearch | gap-1, gap-7 | pending-fetch | 08+06+11 | **Codex Round-2 arbitration:** broadened from 08+11 to 08+06+11 (same rationale as C-8). DISTINCT from Codex C-8 (different authors, 2025 vintage, 退市新规 + 2027 maturity-cliff). URL HEAD-verified application/pdf 1.46 MB. |
 | C-12 | 《控股股东股权质押与分类转移盈余管理》 | 张雪梅, 陈娇娇; Dongbei UFE + Shandong UFE | 2018 | opus-4.7-websearch | gap-3 (direct upstream) | pending-fetch | 08 | SZSE-hosted SZSE-portal-reviewed working paper. Closes Gap 3 (Codex's WEAKEST gap) from upstream — 控股股东 earnings-management chain. URL HEAD-verified application/pdf 632 KB. |
 | C-13 | 《媒体关注对大股东违规减持有监督作用吗？》 | 吴先聪, 郑国洪; SWUPL | 2021 | opus-4.7-websearch | gap-3 (supporting) | pending-fetch | 08 | 《外国经济与管理》 Vol.43 No.11. PSM + event study on 大股东 illegal stock reductions. Cross-domain relevance to CB 大股东 套利. URL HEAD-verified. |
 | C-14 | 《可转换债券投资策略研究分析》 | 张宁, 冯芸; SJTU Antai | 2014 | opus-4.7-websearch | gap-6 | pending-fetch | 08 | SJTU Antai uploaded working paper. 可卖空 vs. 不可卖空 strategy regime distinction + mean-reversion + 股性价值 framework. URL HEAD-verified application/pdf 624 KB. Critical Rule 1 caveat: cite only strategy-design + constraint-analysis, NOT back-testing tables. |
-| C-15 | 《可转债打破零违约记录，如何识别可转债市场信用风险？》 | China Chengxin Pengyuan (CSPY); 鹏元资信 | 2024-25 | opus-4.7-websearch | gap-1, gap-7 | pending-fetch | 08+11 | Fifth rating-agency channel beyond CCXI / Lianhe / 东方金诚 / 大公国际. Explicit 蓝盾 + 搜特 + 搜特退债 2024-03-12 利息违约 case coverage. URL HEAD-verified. |
+| C-15 | 《可转债打破零违约记录，如何识别可转债市场信用风险？》 | China Chengxin Pengyuan (CSPY); 鹏元资信 | 2024-25 | opus-4.7-websearch | gap-1, gap-7 | pending-fetch | 08+06+11 | **Codex Round-2 arbitration:** broadened from 08+11 to 08+06+11 because 搜特/蓝盾 default and recovery-cash-flow material is directly relevant to 06. Fifth rating-agency channel beyond CCXI / Lianhe / 东方金诚 / 大公国际. Explicit 蓝盾 + 搜特 + 搜特退债 2024-03-12 利息违约 case coverage. URL HEAD-verified. |
 | C-16 | 《可转债研究框架介绍及典型案例分析》 | 谢成; 中国证券投资者保护基金 投资者教育园地 | 2022-11-23 | opus-4.7-websearch | gap-1, gap-2, gap-7, gap-8, gap-9 (primer-level) | pending-fetch | 08 | Slide-deck primer; LOW-MEDIUM as primary; MEDIUM as supporting. URL HEAD-verified application/pdf 5.93 MB. Critical Rule 1 caveat: cite only conceptual framework slides, NOT worked numerical examples. |
 
 ### Coverage summary by gap
@@ -159,12 +159,28 @@ Per AC-5.3, Section-C rows whose `acquisition_status` is `pending-fetch` will be
 
 ---
 
-## Section D — Audit log (Round 1)
+## Section D — Audit log (Rounds 1 + 2)
 
+### Round 1
 - **Round 1 cross-agent archival preflight:** completed; no drift since Round 0. Log at `.humanize/discovery_rounds/chinese-cb-books-round-1-archival-preflight-2026-05-18.md`.
 - **Section A 24-row symmetry check:** verified by `ls .claude/knowledge/08_convertible_bonds/cb-*.md | wc -l = 24` matches Section A row count.
-- **Section B target_subcorpus values:** all in {08, 06, 11, 08+11}; no row 04, 12-16, 18, 19 (AC-9 negative test passes).
+- **Section B target_subcorpus values:** all in {08, 06, 11, 08+06, 08+11}; no row 04, 12-16, 18, 19 (AC-9 negative test passes).
 - **Section C nomination_source values:** all in {codex, opus-4.7-websearch}; AC-5.1 amendment applies (see Plan Evolution Log entries Round 0 + Round 1).
+
+### Round 2
+- **Round 2 cross-agent archival preflight:** completed; no drift since Round 1. Log at `.humanize/discovery_rounds/chinese-cb-books-round-2-archival-preflight-2026-05-18.md`.
+- **AC-5.1 user-approved amendment formalized:** user explicitly selected "Amend: admit opus-4.7-websearch" at Round 2 entry. Amended enum `{codex, gemini, both, opus-4.7-websearch}` recorded at Section C header. No row edits required since Round 1 rows already used `opus-4.7-websearch`.
+- **C-3 (CSRC Disclosure Standard No. 60) acquired:** SSE-hosted URL fetched into `20_Chinese_Convertible_Bonds_Research/exchange_rules/CSRC/csrc-disclosure-standard-no-60.pdf`. Stage-A audit verdict OK 479.3 cpp / 29 pages. SHA256 `f07427fb1f9f6cb700dbda4f61b604fb882b4b919f41d808aa20c60a412b80f7`. Matrix row added at line 212 (`_corpus_planning/05_source_matrix.md`). `check_source_matrix.py` exits 0.
+- **task6 Codex pressure-test arbitration verdict: REQUIRES_CHANGES** (output saved at `.humanize/discovery_rounds/chinese-cb-books-round-2-codex-arbitration-2026-05-18.md`). Corrections applied directly to Sections A/B/C:
+  - Section A `cb-china-trading-mechanics`: action changed ADD_SUPPORTING → UPGRADE_PRIMARY (anchor on 安道全 2023 3ed; body rewrite deferred to Round 3).
+  - Section A `cb-china-downward-conversion`: ADD_SUPPORTING retained, scope-trim note added (game-theory language moves to new card in Round 3).
+  - Section B `cb-china-sse-szse-cb-trading-rules` renamed to `cb-china-exchange-price-limit-suitability-rules` and scope-narrowed (exchange-rulebook items only; not general T+0 / lot mechanics).
+  - Section B `cb-china-downward-conversion-game-theory` renamed to `cb-china-downward-reset-signaling`.
+  - Section B `cb-china-distressed-workouts` target_subcorpus broadened 08 → 08+06.
+  - Section C C-2 / C-8 / C-11 / C-15 target_subcorpora broadened to include 06 per arbitration verdict.
+- **First Batch-5 card authored:** `cb-china-csrc-disclosure-timing.md` with `Source Stance: primary-csrc` anchored on C-3. Dependency-order entry added to `_dependency_order.md`.
+- **Per-08 FM006 stance vocabulary extended inventory-exactly:** `primary-csrc` admitted to per-08 branch in `scripts/kb/lint_cards.py` + `scripts/kb/build_manifest.py` + `_corpus_planning/07_subcorpus_08_stance_vocabulary.md`. `CSRC_STANDARD_60_PDF` path constant added to both validator files; included in `SUBCORPUS_08_PRIMARIES` frozenset.
+- **Section-A ADD_SUPPORTING amendments (frontmatter-only):** applied to 2 cards (`cb-china-call-redemption-rules`, `cb-china-downward-conversion`); the 3rd card (`cb-china-trading-mechanics`) is now UPGRADE_PRIMARY pending Round-3 body rewrite, so its frontmatter Round-2 update is limited to noting the upgrade in `Version family:` if applicable (deferred).
 
 ## Section E — Forward instructions for downstream rounds
 

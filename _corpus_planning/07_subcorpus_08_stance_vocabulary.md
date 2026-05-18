@@ -64,7 +64,12 @@ Distribution: 6 `primary-calamos` + 9 `primary-despiegeleer` + 3 `primary-anduqu
 
 ## Finalized admissible 08 stance set
 
-The subcorpus 08 FM006 branch admits exactly the following seven values:
+The subcorpus 08 FM006 branch admits exactly the following eight values
+(seven primary anchors + `supporting-only`). The eighth admission
+(`primary-csrc`) was added in v13a Round 2 to anchor the
+`cb-china-csrc-disclosure-timing` card on CSRC Standard No. 60 per the
+inventory-exact rule (the stance is admitted only because a Round-2 card
+cites it).
 
 | Stance | Required `Primary raw source:` substring |
 |--------|-------------------------------------------|
@@ -74,7 +79,8 @@ The subcorpus 08 FM006 branch admits exactly the following seven values:
 | `primary-hull` | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` |
 | `primary-lando` | `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` |
 | `primary-glasserman` | `Convertible_Bonds/classic_pricing_books_english/Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf` |
-| `supporting-only` | Any of the 6 admissible primaries above |
+| `primary-csrc` (v13a Round 2) | `20_Chinese_Convertible_Bonds_Research/exchange_rules/CSRC/csrc-disclosure-standard-no-60.pdf` |
+| `supporting-only` | Any of the 7 admissible primaries above |
 
 ## `supporting-only` semantics for subcorpus 08
 

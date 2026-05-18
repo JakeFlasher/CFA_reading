@@ -261,6 +261,7 @@ ALLOWED_SOURCE_STANCE = {
     "primary-calamos",        # 08 (Calamos convertible-arbitrage anchor)
     "primary-despiegeleer",   # 08 (DeSpiegeleer+Schoutens+Van Hulle anchor)
     "primary-anduquan",       # 08 (安道全 Chinese-market anchor)
+    "primary-csrc",           # 08 (CSRC regulatory anchor — Standard No. 60)
 }
 CFA_NOTES_PDF = "notes/CFA_note_2.ocr.pdf"
 
@@ -401,6 +402,10 @@ ANDUQUAN_PDF = (
     "Convertible_Bonds/targeted_books_Chinese/"
     "安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf"
 )
+CSRC_STANDARD_60_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSRC/"
+    "csrc-disclosure-standard-no-60.pdf"
+)
 # Admissible Primary raw source paths for subcorpus 06.
 # Used by the per-06 FM006 branch to enforce stance↔primary-source coupling.
 SUBCORPUS_06_PRIMARIES = frozenset({
@@ -416,6 +421,7 @@ SUBCORPUS_07_PRIMARIES = frozenset({
 SUBCORPUS_08_PRIMARIES = frozenset({
     HULL_PDF, LANDO_PDF, GLASSERMAN_PDF,
     CALAMOS_PDF, DESPIEGELEER_PDF, ANDUQUAN_PDF,
+    CSRC_STANDARD_60_PDF,
 })
 BANNED_FENCE_LANGS = frozenset({
     "mermaid", "plantuml", "graphviz", "dot", "d2", "kroki", "vega", "vegalite",
@@ -804,6 +810,13 @@ def _check_frontmatter(
                                             f"`Source Stance: primary-anduquan` requires "
                                             f"`Primary raw source` to cite "
                                             f"`{ANDUQUAN_PDF}`; got "
+                                            f"`{primary_for_role.strip()}`"))
+            elif v == "primary-csrc":
+                if CSRC_STANDARD_60_PDF not in primary_for_role:
+                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
+                                            f"`Source Stance: primary-csrc` requires "
+                                            f"`Primary raw source` to cite "
+                                            f"`{CSRC_STANDARD_60_PDF}`; got "
                                             f"`{primary_for_role.strip()}`"))
             elif v == "supporting-only":
                 # `supporting-only` semantics are subcorpus-aware. 09
@@ -1310,7 +1323,8 @@ def _check_frontmatter(
         allowed_08 = {
             "primary-calamos", "primary-despiegeleer",
             "primary-hull", "primary-lando",
-            "primary-glasserman", "primary-anduquan", "supporting-only",
+            "primary-glasserman", "primary-anduquan",
+            "primary-csrc", "supporting-only",
         }
         if stance_for_sub and stance_for_sub not in allowed_08:
             diags.append(Diagnostic("ERROR", card, 1, "FM006",
@@ -1318,7 +1332,8 @@ def _check_frontmatter(
                                     f"`Source Stance` ∈ {{primary-calamos, "
                                     f"primary-despiegeleer, primary-hull, "
                                     f"primary-lando, primary-glasserman, "
-                                    f"primary-anduquan, supporting-only}} "
+                                    f"primary-anduquan, primary-csrc, "
+                                    f"supporting-only}} "
                                     f"per the finalized 08 vocabulary in "
                                     f"`_corpus_planning/07_subcorpus_08_stance_vocabulary.md`; "
                                     f"got `Source Stance: {stance_for_sub}`"))

@@ -97,9 +97,31 @@ volume vertical is complete.
 
 ---
 
+## Fifth batch (Round 5 — Chinese-CB regulatory mechanics, v13a extension)
+
+Per `plans/cfa-quick-read-kb-plan-v13-china-cb-deep-research.md` (v13a/v13b)
+this batch extends the 24-card vertical with Chinese-market regulatory
+disclosure and game-theoretic cards. Section B of
+`.claude/knowledge/08_convertible_bonds/_phase_0_delta_list.md` enumerates
+the full planned slate (9 new 08 cards + 2 cross-vertical companions);
+this dependency-order section records each card as it lands on disk.
+
+- card: `cb-china-csrc-disclosure-timing.md`
+  - prerequisite: `cb-conversion-feature-mechanics.md`
+  - prerequisite: `cb-china-trading-mechanics.md`
+
 ## Later batches (planned, not yet authored)
 
-(empty — the volume vertical is complete at 24 cards)
+Remaining Section-B cards from `_phase_0_delta_list.md`:
+`cb-china-exchange-price-limit-suitability-rules`,
+`cb-china-csdc-settlement-mechanics`, `cb-china-distressed-workouts`,
+`cb-china-default-cohort-attribution`, `cb-china-strong-call-game-theory`,
+`cb-china-no-call-commitments`, `cb-china-downward-reset-signaling`,
+`cb-china-t-plus-zero-arbitrage`, and conditional
+`cb-china-hkex-offshore-cb-comparison`. Plus cross-vertical companions
+`rm-chinese-cb-default-cohort-attribution` (subcorpus 11) and
+`fi-chinese-cb-recovery` (subcorpus 06). Each lands in a future round
+with the appropriate dependency entry.
 
 ## Sequencing notes
 
