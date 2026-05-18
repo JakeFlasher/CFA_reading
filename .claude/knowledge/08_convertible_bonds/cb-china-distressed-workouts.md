@@ -1,6 +1,6 @@
 ---
 Use when: explaining the workout taxonomy for distressed Chinese convertible bonds — the six-step gradient from contractual-clause manoeuvres (条款博弈) through restructuring (债务重组) to bankruptcy (破产清算) and delisting linkage (退市联动), and the post-2024 default-cohort lessons that broke the prior zero-default norm
-Primary raw source: 20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-risk-reconstruction-2025.pdf pp.5-15
+Primary raw source: 20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-risk-reconstruction-2025.pdf pp.1-15
 Supporting sources:
   - 20_Chinese_Convertible_Bonds_Research/court_judicial/spc-bond-disputes-symposium-2020.pdf pp.1-10
   - 20_Chinese_Convertible_Bonds_Research/sell_side_research/NAFMII_Dajia/dajia-cb-credit-risk-immune-2024.pdf pp.1-9

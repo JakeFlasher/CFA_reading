@@ -113,19 +113,25 @@ this dependency-order section records each card as it lands on disk.
   - prerequisite: `cb-default-and-recovery.md`
   - prerequisite: `cb-china-call-redemption-rules.md`
   - prerequisite: `cb-china-downward-conversion.md`
+- card: `cb-china-default-cohort-attribution.md`
+  - prerequisite: `cb-china-distressed-workouts.md`
+  - prerequisite: `cb-default-and-recovery.md`
+  - prerequisite: `cb-credit-spread-machinery.md`
 
 ## Later batches (planned, not yet authored)
 
-Remaining Section-B cards from `_phase_0_delta_list.md`:
+Remaining Section-B cards from `_phase_0_delta_list.md` (post-Round 5):
 `cb-china-exchange-price-limit-suitability-rules`,
-`cb-china-csdc-settlement-mechanics`, `cb-china-distressed-workouts`,
-`cb-china-default-cohort-attribution`, `cb-china-strong-call-game-theory`,
+`cb-china-csdc-settlement-mechanics`,
+`cb-china-strong-call-game-theory`,
 `cb-china-no-call-commitments`, `cb-china-downward-reset-signaling`,
 `cb-china-t-plus-zero-arbitrage`, and conditional
 `cb-china-hkex-offshore-cb-comparison`. Plus cross-vertical companions
 `rm-chinese-cb-default-cohort-attribution` (subcorpus 11) and
 `fi-chinese-cb-recovery` (subcorpus 06). Each lands in a future round
-with the appropriate dependency entry.
+with the appropriate dependency entry. (`cb-china-distressed-workouts`
+authored Round 4 and `cb-china-default-cohort-attribution` authored
+Round 5; both now appear above the dashed line in the Fifth batch.)
 
 ## Sequencing notes
 

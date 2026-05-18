@@ -84,7 +84,8 @@ it as primary).
 | `primary-glasserman` | `Convertible_Bonds/classic_pricing_books_english/Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf` |
 | `primary-csrc` (v13a Round 2) | `20_Chinese_Convertible_Bonds_Research/exchange_rules/CSRC/csrc-disclosure-standard-no-60.pdf` |
 | `primary-lianhe-research` (v13a Round 4) | `20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-risk-reconstruction-2025.pdf` |
-| `supporting-only` | Any of the 9 admissible primaries above |
+| `primary-nafmii-dajia` (v13a Round 5) | `20_Chinese_Convertible_Bonds_Research/sell_side_research/NAFMII_Dajia/dajia-cb-credit-risk-immune-2024.pdf` |
+| `supporting-only` | Any of the 10 admissible primaries above |
 
 ## `supporting-only` semantics for subcorpus 08
 
