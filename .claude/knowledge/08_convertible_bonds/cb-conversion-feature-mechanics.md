@@ -129,6 +129,7 @@ holder at conversion-eligible date t
 - [`cb-bond-anatomy-and-cashflows.md`](cb-bond-anatomy-and-cashflows.md) — the bond fields `(F, q, K_c)` come from
 - [`cb-parity-and-conversion-value.md`](cb-parity-and-conversion-value.md) — `P(t) = q · S(t)`
 - [`cb-payoff-decomposition-bond-plus-call.md`](cb-payoff-decomposition-bond-plus-call.md) — the embedded call view
+- [`cb-china-csrc-disclosure-timing.md`](cb-china-csrc-disclosure-timing.md) — China-onshore prospectus rule that mandates disclosure of these mechanics for CB issuers (CSRC Standard No. 60 Article 17)
 
 ## Escalate to Raw When
 

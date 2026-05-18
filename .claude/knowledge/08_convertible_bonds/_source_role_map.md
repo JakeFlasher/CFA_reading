@@ -11,20 +11,20 @@ vocabulary is recorded in
 ## Source-stance vocabulary
 
 The ten primary-anchor `Source Stance:` values plus `supporting-only`
-on subcorpus 08 cards (inventory-exact; matches the 27-card stance
+on subcorpus 08 cards (inventory-exact; matches the 28-card stance
 distribution; 4 new primary stances added across v13a Rounds 2-5) are:
 
 - `primary-calamos` — `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf`.
 - `primary-despiegeleer` — `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf`.
 - `primary-anduquan` — `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` (legacy primary; 2014 2ed). 2 cards still use this stance (cb-china-call-redemption-rules + cb-china-downward-conversion) where Round-3 ADD_SUPPORTING amendments kept the 2014 primary.
-- `primary-anduquan-3ed` — `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书"三线—复式"策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (v13a Round 3 admission; post-2022 SSE/SZSE rule regime). 1 card (cb-china-trading-mechanics) uses this stance after UPGRADE_PRIMARY rewrite.
+- `primary-anduquan-3ed` — `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (v13a Round 3 admission; post-2022 SSE/SZSE rule regime). 2 cards use this stance: `cb-china-trading-mechanics` (UPGRADE_PRIMARY Round 3) and `cb-china-no-call-commitments` (authored Round 6).
 - `primary-hull` — `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf`.
 - `primary-lando` — `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf`.
 - `primary-glasserman` — `Convertible_Bonds/classic_pricing_books_english/Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf`.
 - `primary-csrc` — `20_Chinese_Convertible_Bonds_Research/exchange_rules/CSRC/csrc-disclosure-standard-no-60.pdf` (v13a Round 2 admission; CSRC regulatory anchor).
 - `primary-lianhe-research` — `20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-risk-reconstruction-2025.pdf` (v13a Round 4 admission; distressed-CB workout taxonomy).
 - `primary-nafmii-dajia` — `20_Chinese_Convertible_Bonds_Research/sell_side_research/NAFMII_Dajia/dajia-cb-credit-risk-immune-2024.pdf` (v13a Round 5 admission; life-cycle credit-risk taxonomy).
-- `supporting-only` — `Primary raw source:` is any of the nine admissible
+- `supporting-only` — `Primary raw source:` is any of the ten admissible
   08 primaries above.
 
 Philips, Thorp+Kassouf, and Zubulake are matrix-registered as

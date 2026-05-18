@@ -160,6 +160,7 @@ pp.60-115; DeSpiegeleer et al. (2014) §3.6 pp.95-130.
 - [`cb-binomial-tree-valuation.md`](cb-binomial-tree-valuation.md) — the tree consumes `h` in its default branch
 - [`cb-bond-floor-investment-value.md`](cb-bond-floor-investment-value.md) — the survival/recovery split underlying `B(t)`
 - [`cb-default-and-recovery.md`](cb-default-and-recovery.md) — recovery models and `R` conventions
+- [`cb-china-default-cohort-attribution.md`](cb-china-default-cohort-attribution.md) — Chinese-CB life-cycle credit-risk taxonomy applying the hazard-rate framework to post-2014 default cohort attribution
 
 ## Escalate to Raw When
 

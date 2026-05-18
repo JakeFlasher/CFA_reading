@@ -60,7 +60,7 @@ constraints further narrow the set:
 | `cb-relative-value-screens.md` | Calamos 2003 | `primary-calamos` |
 | `cb-volatility-surface.md` | Hull | `primary-hull` |
 
-Closed-baseline distribution (pre-v13a, 24 cards): 6 `primary-calamos` + 9 `primary-despiegeleer` + 3 `primary-anduquan` + 3 `primary-hull` + 2 `primary-lando` + 1 `primary-glasserman` = 24. Post-v13a distribution (27 cards = baseline 24 + 3 new v13a cards; see `_source_role_map.md` for the current per-card breakdown which records the Round-3 demotion of `cb-china-trading-mechanics` from `primary-anduquan` to `primary-anduquan-3ed`).
+Closed-baseline distribution (pre-v13a, 24 cards): 6 `primary-calamos` + 9 `primary-despiegeleer` + 3 `primary-anduquan` + 3 `primary-hull` + 2 `primary-lando` + 1 `primary-glasserman` = 24. Post-v13a distribution (28 cards = baseline 24 + 4 new v13a-authored cards: `cb-china-csrc-disclosure-timing` Round 2, `cb-china-distressed-workouts` Round 4, `cb-china-default-cohort-attribution` Round 5, `cb-china-no-call-commitments` Round 6; see `_source_role_map.md` for the current per-card breakdown which records the Round-3 demotion of `cb-china-trading-mechanics` from `primary-anduquan` to `primary-anduquan-3ed` and the Round-6 admission of `cb-china-no-call-commitments` to `primary-anduquan-3ed`).
 
 ## Finalized admissible 08 stance set
 
@@ -82,7 +82,7 @@ attribution` on the NAFMII Dajia 2024 life-cycle credit-risk taxonomy).
 | `primary-calamos` | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` |
 | `primary-despiegeleer` | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` |
 | `primary-anduquan` | `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` |
-| `primary-anduquan-3ed` (v13a Round 3) | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书"三线—复式"策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` |
+| `primary-anduquan-3ed` (v13a Round 3) | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` |
 | `primary-hull` | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` |
 | `primary-lando` | `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` |
 | `primary-glasserman` | `Convertible_Bonds/classic_pricing_books_english/Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf` |

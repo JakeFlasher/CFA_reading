@@ -159,6 +159,8 @@ pp.100-130; DeSpiegeleer et al. (2014) §3.6 pp.95-130.
 - [`cb-bond-floor-investment-value.md`](cb-bond-floor-investment-value.md) — the survival/recovery split of `B(t)`
 - [`cb-binomial-tree-valuation.md`](cb-binomial-tree-valuation.md) — the tree's default-branch recovery
 - [`cb-credit-vs-equity-decomposition.md`](cb-credit-vs-equity-decomposition.md) — practitioner credit/equity ratios that shift across recovery models
+- [`cb-china-distressed-workouts.md`](cb-china-distressed-workouts.md) — Chinese-market 6-rung workout taxonomy applying these recovery mechanics to post-2024 defaults
+- [`cb-china-default-cohort-attribution.md`](cb-china-default-cohort-attribution.md) — Chinese-CB life-cycle credit-risk taxonomy + post-2014 default cohort attribution
 
 ## Escalate to Raw When
 
