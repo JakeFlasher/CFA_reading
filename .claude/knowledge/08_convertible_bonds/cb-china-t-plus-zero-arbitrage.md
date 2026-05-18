@@ -58,11 +58,15 @@ T+1 timing).
    - T-day close: buy CB at P_B                  - T-day close (spread > λ): buy CB at P_B
    - same day: convert at strike P               - same day: convert at strike P
    - same day: 融券 short stock at P_s           - T+1 open: sell converted stock at P_s
-   - T+1 open: repay 融券 with                   - directional P&L: q * P_s - P_B
-     converted shares                             - risk: T+1 overnight gap on P_s
-   - P&L: q * P_s - P_B - 融券 cost              - 融券 leg unavailable (underlying
-   - 融券 daily rate (paper example): 0.024%       outside 融资融券 standard list)
-   - risk: T+1 overnight gap on P_s
+     (LOCKS the stock sale price at              - directional P&L: q * P_s_new - P_B
+      T-day P_s; no overnight risk)              - risk: T+1 overnight gap on P_s
+   - T+1 open: repay 融券 with                     (no 融券 leg available;
+     converted shares                              underlying outside 融资融券 list)
+   - P&L: (q * P_s - P_B) - 融券 cost
+   - 融券 daily rate (paper example): 0.024%
+   - residual risks: 融券 cost +
+     transaction cost + liquidity/impact +
+     CB availability + trading-rule limits
 ```
 
 **Source:** Zhang+Feng (2014) §三 pp.6-12 (Strategy A 可以卖空 +
@@ -123,9 +127,26 @@ mechanic. **Source:** Zhang+Feng (2014) §三 pp.7-9.
      where 融券_cost = q * P_s * r_securities * dt
      r_securities (paper example): 0.024% per day
 
-   Risk:  overnight gap on P_s between T-day close and T+1 open
-          (the strategy locks the CB-vs-stock spread at T-day close
-           but the stock leg is exposed to overnight move)
+   Key risk-locking property (per C-14 §三):
+     Same-day 融券 shorting at T-day P_s LOCKS the effective
+     stock sale price at the T-day level. The paper states:
+     "由于卖空交易机制，可以将股票卖出价格锁定在当天的正股价格，
+      而不必承担股价隔夜的风险" — the short mechanism locks the
+     stock sale price at the same-day price and thereby relieves
+     the strategy from bearing overnight stock-price risk.
+     For shortable-CB arbitrage with available short-borrow, the
+     paper observes 套利空间 (arbitrage spread) AS the return,
+     net of 融券 cost and transaction cost.
+
+   Residual risks per C-14 §四 practical-risk warning:
+     - 融券 cost (the daily 融券 rate must be covered by the
+       arbitrage spread)
+     - transaction cost (brokerage, exchange fees)
+     - liquidity / market impact on the underlying stock leg
+     - CB availability (Zhang+Feng note difficulty buying CBs
+       in sufficient size on the secondary market)
+     - trading-rule constraint risk (regulatory / exchange-rule
+       gating that may restrict the strategy)
 ```
 
 The Strategy B (`不可以卖空`) construction follows the paper's
@@ -188,15 +209,25 @@ Asymptotic / regime behaviour of the strategy surface follows
 three patterns per Zhang+Feng (2014) §三-§四 pp.6-15.
 Mean-reversion-success regime: the pricing-deviation
 mean-reverts within the holding horizon; Strategy A captures
-the spread minus 融券 cost; Strategy B captures the directional
-spread net of overnight-gap realization. T+1 gap-adverse regime:
-P_s moves adversely overnight; Strategy A's locked-CB-side P&L
-absorbs some loss but the 融券 leg also moves; Strategy B is
-fully exposed to the overnight move. Clause-filter-violating
-regime: CBs outside the clause-structure filter exhibit weaker
-mean-reversion empirically and the strategy's entry premise
-breaks down; this is the empirical cohort Zhang+Feng exclude
-from their candidate-investment list.
+the locked spread `(q*P_s - P_B)` net of 融券 cost (the paper
+observes that the arbitrage spread IS the return when 融券 is
+available because shorting locks the stock sale price);
+Strategy B captures the directional spread net of any T+1
+overnight-gap realization on `P_s`. 融券-cost-dominated regime
+(Strategy A): if the arbitrage spread is small relative to the
+0.024%/day 融券 financing cost across the holding period, the
+strategy turns negative — this is the regime where 融券 cost
+exceeds the spread Strategy A is locking. T+1-overnight-gap
+regime (Strategy B): `P_s` moves adversely overnight between
+T-day close and T+1 open; Strategy B has no 融券 leg to
+neutralize the move and is fully exposed; if the gap exceeds
+the entry-spread cushion (the threshold-λ headroom), Strategy B
+turns negative — this is the regime Strategy B's λ threshold is
+designed to keep expected-positive across the cohort. Clause-
+filter-violating regime: CBs outside the clause-structure filter
+exhibit weaker mean-reversion empirically and the strategy's
+entry premise breaks down; this is the empirical cohort
+Zhang+Feng exclude from their candidate-investment list.
 **Source:** Zhang+Feng (2014) §三-§四 pp.6-15.
 
 ## See Also

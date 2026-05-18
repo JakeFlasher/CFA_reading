@@ -10,9 +10,9 @@ vocabulary is recorded in
 
 ## Source-stance vocabulary
 
-The twelve primary-anchor `Source Stance:` values plus `supporting-only`
-on subcorpus 08 cards (inventory-exact; matches the 33-card stance
-distribution; 6 new primary stances added across v13a Rounds 2-13) are:
+The thirteen primary-anchor `Source Stance:` values plus `supporting-only`
+on subcorpus 08 cards (inventory-exact; matches the 34-card stance
+distribution; 7 new primary stances added across v13a Rounds 2-15) are:
 
 - `primary-calamos` — `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf`.
 - `primary-despiegeleer` — `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf`.
@@ -25,8 +25,9 @@ distribution; 6 new primary stances added across v13a Rounds 2-13) are:
 - `primary-lianhe-research` — `20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-risk-reconstruction-2025.pdf` (v13a Round 4 admission; distressed-CB workout taxonomy).
 - `primary-nafmii-dajia` — `20_Chinese_Convertible_Bonds_Research/sell_side_research/NAFMII_Dajia/dajia-cb-credit-risk-immune-2024.pdf` (v13a Round 5 admission; life-cycle credit-risk taxonomy).
 - `primary-sse-szse` — `20_Chinese_Convertible_Bonds_Research/exchange_rules/SSE/sse-cb-rules-compilation.pdf` OR `20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/szse-cb-trading-rules-2022.pdf` (v13a Round 12 admission; combined SSE-SZSE exchange-rule anchor — the only multi-PDF stance, accepting either PDF as Primary). 2 cards use this stance: `cb-china-exchange-price-limit-suitability-rules` (anchor SSE compilation) and `cb-china-csdc-settlement-mechanics` (anchor SZSE 2022 rule).
-- `primary-sjtu-antai` — `20_Chinese_Convertible_Bonds_Research/academic_papers/SJTU_Antai/zhang-feng-cb-investment-strategy-2014.pdf` (v13a Round 13 admission; SJTU Antai Zhang+Feng 2014 working paper on CB investment strategy under T+0 + 融资融券). 1 card uses this stance: `cb-china-t-plus-zero-arbitrage` (authored Round 13).
-- `supporting-only` — `Primary raw source:` is any of the twelve admissible
+- `primary-sjtu-antai` — `20_Chinese_Convertible_Bonds_Research/academic_papers/SJTU_Antai/zhang-feng-cb-investment-strategy-2014.pdf` (v13a Round 13 admission; SJTU Antai Zhang+Feng 2014 working paper on Chinese CB T/T+1 conversion-arbitrage strategy regimes under 融资融券 short-borrow availability). 1 card uses this stance: `cb-china-t-plus-zero-arbitrage` (authored Round 13, source-tightened Rounds 14-15).
+- `primary-hkex` — `20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch16-convertible-equity.pdf` OR `20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch28-convertible-debt.pdf` (v13a Round 15 admission; HKEX Main Board Listing Rules Convertible Securities anchor — the second multi-PDF stance after `primary-sse-szse`, accepting either PDF as Primary). 1 card uses this stance: `cb-china-hkex-offshore-cb-comparison` (authored Round 15).
+- `supporting-only` — `Primary raw source:` is any of the thirteen admissible
   08 primaries above.
 
 Philips, Thorp+Kassouf, and Zubulake are matrix-registered as
@@ -36,14 +37,15 @@ Koziol is matrix-registered as `primary` but no current `cb-*.md` card
 declares it as primary; the inventory-exact rule excludes it. All four
 remain available as quotable `Supporting sources:` entries.
 
-Stance distribution across the 33 `cb-*.md` cards (24 closed + 9 v13a
+Stance distribution across the 34 `cb-*.md` cards (24 closed + 10 v13a
 authored: cb-china-csrc-disclosure-timing Round 2, cb-china-distressed-
 workouts Round 4, cb-china-default-cohort-attribution Round 5,
 cb-china-no-call-commitments Round 6, cb-china-downward-reset-signaling
 Round 8, cb-china-strong-call-game-theory Round 9,
 cb-china-exchange-price-limit-suitability-rules Round 12,
 cb-china-csdc-settlement-mechanics Round 12,
-cb-china-t-plus-zero-arbitrage Round 13):
+cb-china-t-plus-zero-arbitrage Round 13,
+cb-china-hkex-offshore-cb-comparison Round 15):
 
 | Stance | Count | Cards |
 |--------|------:|-------|
@@ -59,6 +61,7 @@ cb-china-t-plus-zero-arbitrage Round 13):
 | `primary-nafmii-dajia` | 1 | `cb-china-default-cohort-attribution` (authored Round 5) |
 | `primary-sse-szse` | 2 | `cb-china-exchange-price-limit-suitability-rules` (authored Round 12; anchor SSE compilation pp.450-498), `cb-china-csdc-settlement-mechanics` (authored Round 12; anchor SZSE 2022 rule pp.1-14) |
 | `primary-sjtu-antai` | 1 | `cb-china-t-plus-zero-arbitrage` (authored Round 13; anchor SJTU Antai Zhang+Feng 2014 pp.1-16) |
+| `primary-hkex` | 1 | `cb-china-hkex-offshore-cb-comparison` (authored Round 15; anchor HKEX Ch.28 Convertible Debt Securities pp.1-2 + Ch.16 Convertible Equity Securities pp.1-1 as Supporting) |
 
 ## Per-anchor chapter / page-span index
 
@@ -69,7 +72,7 @@ cb-china-t-plus-zero-arbitrage Round 13):
 - **Glasserman**: Ch.4-5 + Ch.7 `pp.300-450` (variance reduction + Greeks for CB Monte Carlo).
 - **安道全**: Ch.3-8 `pp.20-200` (Chinese-market mechanics).
 
-## Per-card source-role map (33 rows post-v13a-Round-13)
+## Per-card source-role map (34 rows post-v13a-Round-15)
 
 | Card | Stance | CFA Relevance | Primary anchor + span | Supporting anchors + spans | Coverage verdict |
 |------|--------|----------------|------------------------|------------------------------|-------------------|
@@ -89,7 +92,8 @@ cb-china-t-plus-zero-arbitrage Round 13):
 | `cb-china-trading-mechanics.md` | primary-anduquan-3ed | extension | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.4-92 | `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` pp.20-100 (demoted to Supporting in v13a Round 3); `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册...pdf` pp.26-96 (added v13a Round 3); `Convertible_Bonds/classic_books_CB_english/Zubulake_Complete_Guide_to_Convertible_Securities_Worldwide.pdf` pp.50-90; `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.95-130 | sufficient |
 | `cb-china-exchange-price-limit-suitability-rules.md` | primary-sse-szse | extension | `20_Chinese_Convertible_Bonds_Research/exchange_rules/SSE/sse-cb-rules-compilation.pdf` pp.450-498 | `20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/szse-cb-trading-rules-2022.pdf` pp.1-14; `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.27-71; `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册...pdf` pp.17-48 | sufficient |
 | `cb-china-csdc-settlement-mechanics.md` | primary-sse-szse | extension | `20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/szse-cb-trading-rules-2022.pdf` pp.1-14 (cited clauses §五-§十 + §三十九-§四十) | `20_Chinese_Convertible_Bonds_Research/exchange_rules/SSE/sse-cb-rules-compilation.pdf` pp.450-466; `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.4-92; `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` pp.20-100 | sufficient (Round-13 source-tightened to claim only SSE/SZSE-rule-supported conventions; CSDC depository-side operational details out of scope) |
-| `cb-china-t-plus-zero-arbitrage.md` | primary-sjtu-antai | extension | `20_Chinese_Convertible_Bonds_Research/academic_papers/SJTU_Antai/zhang-feng-cb-investment-strategy-2014.pdf` pp.1-16 | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.4-92; `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册...pdf` pp.17-48; `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.95-130 (international comparison context only); `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.260-300 (international comparison context only) | sufficient (Round-14 source-tightened to Zhang+Feng's actual T/T+1 conversion-arbitrage strategy regimes; Critical Rule 1: back-testing tables not imported; DeSpiegeleer/Calamos cited only as a single international-comparison paragraph, NOT as primary or supporting evidence for the China-onshore Zhang+Feng strategies) |
+| `cb-china-t-plus-zero-arbitrage.md` | primary-sjtu-antai | extension | `20_Chinese_Convertible_Bonds_Research/academic_papers/SJTU_Antai/zhang-feng-cb-investment-strategy-2014.pdf` pp.1-16 | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.4-92; `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册...pdf` pp.17-48; `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.95-130 (international comparison context only); `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.260-300 (international comparison context only) | sufficient (Round-14/Round-15 source-tightened to Zhang+Feng's actual T/T+1 conversion-arbitrage strategy regimes; Critical Rule 1: back-testing tables not imported; DeSpiegeleer/Calamos cited only as a single international-comparison paragraph, NOT as primary or supporting evidence for the China-onshore Zhang+Feng strategies; Round-15 Strategy A risk text aligned with C-14's "同当日卖空锁定" no-overnight-risk content) |
+| `cb-china-hkex-offshore-cb-comparison.md` | primary-hkex | extension | `20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch28-convertible-debt.pdf` pp.1-2 | `20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch16-convertible-equity.pdf` pp.1-1; `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.21-30 (international classification framework); `Convertible_Bonds/classic_books_CB_english/Zubulake_Complete_Guide_to_Convertible_Securities_Worldwide.pdf` pp.5-50 (cross-jurisdictional issuance patterns) | sufficient |
 | `cb-conversion-feature-mechanics.md` | primary-despiegeleer | adjacent | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.30-44 | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.13-30; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.241-242; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653 | sufficient |
 | `cb-conversion-premium.md` | primary-calamos | adjacent | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.50-80 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.55-80; `Convertible_Bonds/classic_books_CB_english/Philips_1997_Convertible_Bond_Markets.pdf` pp.30-55 | sufficient |
 | `cb-credit-spread-machinery.md` | primary-lando | extension | `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` pp.60-130 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.95-130; `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653 | sufficient |

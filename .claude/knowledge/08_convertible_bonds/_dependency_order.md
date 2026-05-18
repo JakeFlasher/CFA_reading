@@ -135,16 +135,17 @@ this dependency-order section records each card as it lands on disk.
   - prerequisite: `cb-arbitrage-strategy.md`
   - prerequisite: `cb-china-trading-mechanics.md`
   - prerequisite: `cb-china-csdc-settlement-mechanics.md`
+- card: `cb-china-hkex-offshore-cb-comparison.md`
+  - prerequisite: `cb-china-trading-mechanics.md`
+  - prerequisite: `cb-china-csrc-disclosure-timing.md`
+  - prerequisite: `cb-china-exchange-price-limit-suitability-rules.md`
 
 ## Later batches (planned, not yet authored)
 
-Remaining Section-B cards from `_phase_0_delta_list.md` (post-Round 13):
-conditional `cb-china-hkex-offshore-cb-comparison`. Plus cross-vertical
+All v13a Section-B cards are now authored (post-Round 15). Cross-vertical
 companions `rm-chinese-cb-default-cohort-attribution` (subcorpus 11;
 authored Round 10) and `fi-chinese-cb-recovery` (subcorpus 06; authored
-Round 10). The Batch-9 conditional card lands in a future round if HKEX
-PDF acquisition succeeds; otherwise it is `future-08-china` deferred
-with AC-5.3 rationale. v13a-authored cards now in the Fifth batch above
+Round 10) are also on disk. v13a-authored cards in the Fifth batch above
 the dashed line: `cb-china-csrc-disclosure-timing` (Round 2),
 `cb-china-distressed-workouts` (Round 4),
 `cb-china-default-cohort-attribution` (Round 5),
@@ -152,8 +153,9 @@ the dashed line: `cb-china-csrc-disclosure-timing` (Round 2),
 `cb-china-downward-reset-signaling` (Round 8),
 `cb-china-strong-call-game-theory` (Round 9),
 `cb-china-exchange-price-limit-suitability-rules` (Round 12),
-`cb-china-csdc-settlement-mechanics` (Round 12), and
-`cb-china-t-plus-zero-arbitrage` (Round 13).
+`cb-china-csdc-settlement-mechanics` (Round 12),
+`cb-china-t-plus-zero-arbitrage` (Round 13), and
+`cb-china-hkex-offshore-cb-comparison` (Round 15).
 
 ## Sequencing notes
 
