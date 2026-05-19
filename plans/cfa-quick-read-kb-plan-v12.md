@@ -128,7 +128,7 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
     - INDEX.md still containing "Vol.4 (anchor TBD)" for 04 fails the doc-consistency check.
 
 - AC-11: Track B (c) stale-219 doc sweep
-  - Stale "219 cards" references in active-status documents updated post-v12 closure to the actual final count (between 234 and 239 inclusive): `README.md:14`, `STATUS.md:4`, `STATUS.md:10`, `CLAUDE.md:25`, `.claude/knowledge/INDEX.md:31`, and any active-status references in the v11 plan file. Historical context in archived plan files (`plans/cfa-quick-read-kb-plan-v{1..10}.md`) and RLCR round summaries preserved unchanged (per Codex round-1 OPTIONAL_IMPROVEMENT).
+  - Stale active-status card-count references (originally targeting "219 cards" pre-v12; the actual pre-v12 baseline is now 248 post-v13a/v14/v15) are updated post-v12 closure to the actual final count (between 263 and 268 inclusive): `README.md`, `STATUS.md`, `CLAUDE.md`, `.claude/knowledge/INDEX.md`, and any active-status references in the v11 plan file. Historical context in archived plan files (`plans/cfa-quick-read-kb-plan-v{1..10}.md`) and RLCR round summaries preserved unchanged (per Codex round-1 OPTIONAL_IMPROVEMENT).
   - "Ten verticals closed" wording updated to "Eleven verticals closed" wherever it refers to current state.
   - Positive Tests:
     - `grep -n "219 cards" README.md STATUS.md CLAUDE.md .claude/knowledge/INDEX.md` returns no current-state matches (historical-context matches must be preserved with explicit "as of v11 baseline" markers).
@@ -457,7 +457,7 @@ Sequencing: M0 lands Track B matrix edits as preflight (zero dependency on cards
 - CFA L1 matrix row at `_corpus_planning/05_source_matrix.md:168` currently reads `subcorpora: 01, 02, 03, 05, 06, 07, 08, 09, 11, 17` — missing 04 and 12; extension pattern proven in v10 AC-0 (added 02) and v11 AC-1 (added 11).
 - CITE-012 enforcement logic at `scripts/kb/lint_cards.py:1230-1245` rejects any card whose `subcorpus` is not in the matrix-row's allowed list; v13/v14 will trip this without Track B (a).
 - Vol.3-vs-Vol.4 conflict located: `_corpus_planning/05_source_matrix.md:131` ("Vol.3 | Financial Reporting and Analysis (cont.); Corporate Finance") vs `.claude/knowledge/INDEX.md:16` ("CFA L1 Vol.4 (anchor TBD)"); FRA card frontmatter pattern confirms Vol.3 split.
-- All 6 stale "219" references located: `README.md:14`, `STATUS.md:4`, `STATUS.md:10`, `CLAUDE.md:25`, `.claude/knowledge/INDEX.md:31`, `plans/cfa-quick-read-kb-plan-v11.md:5,254-255`. Card-count baseline auto-updates to ~234 after v12 closure.
+- Original "6 stale 219 references" located at the v12-drafting baseline: `README.md:14`, `STATUS.md:4`, `STATUS.md:10`, `CLAUDE.md:25`, `.claude/knowledge/INDEX.md:31`, `plans/cfa-quick-read-kb-plan-v11.md:5,254-255`. Card-count baseline at v12 closure auto-updates to ~263 (post-v13a/v14/v15 baseline 248 + v12 lower-bound 15 cards); historical "219" references that were updated by intervening v13a/v14/v15 closures need re-checking before v12 closure ledger lands.
 - Behavioral Finance primary anchors on disk: `10_Behavioral_Finance/Shleifer_2000_Inefficient_Markets.pdf` (225pp, GOOD 1831.8 cpp) and `10_Behavioral_Finance/Gennaioli_Shleifer_A_Crisis_of_Beliefs.pdf` (265pp, GOOD 1499.0 cpp); matrix rows at `_corpus_planning/05_source_matrix.md:181-182`.
 - FM006 stance-branch pattern proven across 10 verticals at `scripts/kb/lint_cards.py:805-1093` (10 per-subcorpus branches) and `scripts/kb/build_manifest.py:742-1057` (mirror). Per-10 branch follows per-11 shape exactly: ~40-50 LOC per file.
 - 59-fixture test array at `scripts/kb/tests/test_fm006_per_vertical_stance.py:469-527` provides the regression harness pattern; per-11 added 13 fixtures, per-10 estimated 5-7 (smaller because only 2 primary stances).
@@ -502,7 +502,7 @@ Sequencing: M0 lands Track B matrix edits as preflight (zero dependency on cards
   - 7 of 10 closed verticals already carry CHAPTER_OVERVIEW_MAP_V1 (02, 05, 06, 07, 08, 09, 11); 3 need backfill (01, 03, 17).
   - Test suite at `scripts/kb/tests/test_build_html_volumes.py` (1939 LOC, 36 fixtures) is parametric — applies identically to all 10 verticals.
   - HTML aggregator prior art at `.claude/dist_summary/INDEX.html` demonstrates the single-output-orchestration pattern.
-- Why not primary: Subcorpus 10 is the named v12 vertical with PDFs already on disk and highest urgency; deferring it for infra-first work breaks the queued plan order and leaves 219 cards rather than ~234 at v12 close. The orchestrator is correctly slotted as a sidecar after v12 or v14 in Codex's verification, not a v12 substitute.
+- Why not primary: Subcorpus 10 is the named v12 vertical with PDFs already on disk and highest urgency; deferring it for infra-first work breaks the queued plan order and leaves 248 cards rather than ~263 at v12 close (post-v15 baseline 248 + v12 lower-bound 15 cards). The orchestrator is correctly slotted as a sidecar after v12 or v14 in Codex's verification, not a v12 substitute.
 
 ### Alt-4: Two-Vertical Parallel Batch
 
