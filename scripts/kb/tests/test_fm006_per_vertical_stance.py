@@ -17,6 +17,10 @@ FM006 branch admits or rejects the stance as required. The covered cases:
 Counts: 10 fixtures for 06, 7 for 07, 9 for 08, plus 4 cross-vertical
 sanity checks = 30 fixtures originally. v10 plan AC-1 adds 12 per-02
 fixtures (4 positive admission + 8 negative rejection) totaling 42.
+v11 adds 13 per-11 fixtures, v12 adds 16 per-10, v7+ CB-arb adds 18 per-01,
+and v15 FI-extension adds 12 paired per-06 fixtures (2 positive admit +
+6 coupling-mismatch + 4 cross-vertical rejection) for the new
+{primary-tuckman, primary-davidson-levin} stances.
 """
 
 from __future__ import annotations
@@ -72,6 +76,25 @@ GREENE_PATH = (
     "Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf"
 )
 ISLP_PATH = "01_Quantitative_Methods/ISLP_website.pdf"
+
+# v15 FI-extension per-06 stance fixtures: Tuckman 3e (practitioner anchor) and
+# Davidson-Levin 2014 (mortgage-valuation specialty anchor). Mirror the path
+# string used by `_lint_fm006_dispatch._STANCE_PDF_SINGLE` so byte-identical
+# coupling holds (this is the same invariant enforced by the source-matrix
+# cross-check elsewhere).
+TUCKMAN_PATH = (
+    "06_Fixed_Income_and_Credit/"
+    "Wiley Finance  Fixed Income Securities  Tools for Todays Markets "
+    "(University Edition) (3rd Edition) (Tuckman, Bruce(Author)) "
+    "(z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
+DAVIDSON_LEVIN_PATH = (
+    "06_Fixed_Income_and_Credit/"
+    "[Financial Management Association Survey and Synthesis] "
+    "Andrew Davidson, Alexander Levin - Mortgage Valuation Models_ "
+    "Embedded Options, Risk, and Uncertainty "
+    "(2014, Oxford University Press) - libgen.li.pdf"
+)
 
 
 def _run_linter(tmp_root: Path, card_relpath: str) -> tuple[int, str]:
@@ -228,6 +251,96 @@ def _check_06_stance_primary_hull_with_lando_mismatch_rejected() -> bool:
 
 def _check_06_supporting_only_with_outside_primary_rejected() -> bool:
     return _stance_rejection("06_fixed_income_and_credit", "fi", DAMODARAN_PATH, "supporting-only", cfa_rel="core")
+
+
+# --- Subcorpus 06 v15 FI-extension fixtures (12 paired): admit primary-tuckman
+# + primary-davidson-levin; reject all coupling mismatches and per-06-only
+# stance leakage onto other verticals. ---
+
+def _check_06_primary_tuckman_admitted() -> bool:
+    """06 admits primary-tuckman with Tuckman Fixed Income Securities 3e."""
+    return _stance_admission(
+        "06_fixed_income_and_credit", "fi", TUCKMAN_PATH, "primary-tuckman",
+        cfa_rel="extension",
+    )
+
+def _check_06_primary_davidson_levin_admitted() -> bool:
+    """06 admits primary-davidson-levin with Davidson-Levin Mortgage Valuation Models 2014."""
+    return _stance_admission(
+        "06_fixed_income_and_credit", "fi", DAVIDSON_LEVIN_PATH,
+        "primary-davidson-levin", cfa_rel="extension",
+    )
+
+def _check_06_stance_tuckman_with_davidson_levin_mismatch_rejected() -> bool:
+    """06 rejects primary-tuckman paired with Davidson-Levin PDF (FM006 coupling)."""
+    return _stance_rejection(
+        "06_fixed_income_and_credit", "fi", DAVIDSON_LEVIN_PATH,
+        "primary-tuckman", cfa_rel="extension",
+    )
+
+def _check_06_stance_davidson_levin_with_tuckman_mismatch_rejected() -> bool:
+    """06 rejects primary-davidson-levin paired with Tuckman PDF (FM006 coupling)."""
+    return _stance_rejection(
+        "06_fixed_income_and_credit", "fi", TUCKMAN_PATH,
+        "primary-davidson-levin", cfa_rel="extension",
+    )
+
+def _check_06_stance_tuckman_with_hull_mismatch_rejected() -> bool:
+    """06 rejects primary-tuckman paired with Hull (cross-extension coupling mismatch)."""
+    return _stance_rejection(
+        "06_fixed_income_and_credit", "fi", HULL_PATH,
+        "primary-tuckman", cfa_rel="extension",
+    )
+
+def _check_06_stance_davidson_levin_with_lando_mismatch_rejected() -> bool:
+    """06 rejects primary-davidson-levin paired with Lando (cross-extension coupling mismatch)."""
+    return _stance_rejection(
+        "06_fixed_income_and_credit", "fi", LANDO_PATH,
+        "primary-davidson-levin", cfa_rel="extension",
+    )
+
+def _check_06_stance_tuckman_with_cfa_combined_mismatch_rejected() -> bool:
+    """06 rejects primary-tuckman paired with CFA combined PDF (FM006 coupling)."""
+    return _stance_rejection(
+        "06_fixed_income_and_credit", "fi", CFA_COMBINED_PATH,
+        "primary-tuckman", cfa_rel="core", primary_span="Vol.5/pp.5-30",
+    )
+
+def _check_06_stance_davidson_levin_with_cfa_combined_mismatch_rejected() -> bool:
+    """06 rejects primary-davidson-levin paired with CFA combined PDF (FM006 coupling)."""
+    return _stance_rejection(
+        "06_fixed_income_and_credit", "fi", CFA_COMBINED_PATH,
+        "primary-davidson-levin", cfa_rel="core",
+        primary_span="Vol.5/pp.5-30",
+    )
+
+def _check_06_primary_tuckman_on_01_rejected() -> bool:
+    """01 rejects primary-tuckman (per-06 stance not admissible on 01)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", TUCKMAN_PATH, "primary-tuckman",
+        cfa_rel="extension",
+    )
+
+def _check_06_primary_tuckman_on_07_rejected() -> bool:
+    """07 rejects primary-tuckman (per-06 stance not admissible on 07)."""
+    return _stance_rejection(
+        "07_derivatives_and_volatility", "deriv", TUCKMAN_PATH,
+        "primary-tuckman", cfa_rel="extension",
+    )
+
+def _check_06_primary_davidson_levin_on_08_rejected() -> bool:
+    """08 rejects primary-davidson-levin (per-06 stance not admissible on 08)."""
+    return _stance_rejection(
+        "08_convertible_bonds", "cb", DAVIDSON_LEVIN_PATH,
+        "primary-davidson-levin", cfa_rel="extension",
+    )
+
+def _check_06_primary_davidson_levin_on_11_rejected() -> bool:
+    """11 rejects primary-davidson-levin (per-06 stance not admissible on 11)."""
+    return _stance_rejection(
+        "11_risk_management", "rm", DAVIDSON_LEVIN_PATH,
+        "primary-davidson-levin", cfa_rel="extension",
+    )
 
 
 # --- Subcorpus 07 fixtures (7) ---
@@ -801,6 +914,19 @@ _FM006_FIXTURES = [
     ("06 cross-vertical primary-damodaran rejected", _check_06_cross_primary_damodaran_rejected),
     ("06 stance primary-hull with Lando primary rejected", _check_06_stance_primary_hull_with_lando_mismatch_rejected),
     ("06 supporting-only with non-06 primary rejected", _check_06_supporting_only_with_outside_primary_rejected),
+    # v15 FI-extension per-06 fixtures (12 paired): admit + coupling-mismatch + cross-vertical
+    ("06 v15 primary-tuckman admitted", _check_06_primary_tuckman_admitted),
+    ("06 v15 primary-davidson-levin admitted", _check_06_primary_davidson_levin_admitted),
+    ("06 v15 stance primary-tuckman with Davidson-Levin primary rejected (FM006 coupling)", _check_06_stance_tuckman_with_davidson_levin_mismatch_rejected),
+    ("06 v15 stance primary-davidson-levin with Tuckman primary rejected (FM006 coupling)", _check_06_stance_davidson_levin_with_tuckman_mismatch_rejected),
+    ("06 v15 stance primary-tuckman with Hull primary rejected (FM006 cross-extension coupling)", _check_06_stance_tuckman_with_hull_mismatch_rejected),
+    ("06 v15 stance primary-davidson-levin with Lando primary rejected (FM006 cross-extension coupling)", _check_06_stance_davidson_levin_with_lando_mismatch_rejected),
+    ("06 v15 stance primary-tuckman with CFA combined primary rejected (FM006 coupling)", _check_06_stance_tuckman_with_cfa_combined_mismatch_rejected),
+    ("06 v15 stance primary-davidson-levin with CFA combined primary rejected (FM006 coupling)", _check_06_stance_davidson_levin_with_cfa_combined_mismatch_rejected),
+    ("06 v15 cross-vertical primary-tuckman on 01 rejected", _check_06_primary_tuckman_on_01_rejected),
+    ("06 v15 cross-vertical primary-tuckman on 07 rejected", _check_06_primary_tuckman_on_07_rejected),
+    ("06 v15 cross-vertical primary-davidson-levin on 08 rejected", _check_06_primary_davidson_levin_on_08_rejected),
+    ("06 v15 cross-vertical primary-davidson-levin on 11 rejected", _check_06_primary_davidson_levin_on_11_rejected),
     ("07 primary-cfa admitted", _check_07_primary_cfa_admitted),
     ("07 primary-hull admitted", _check_07_primary_hull_admitted),
     ("07 primary-glasserman admitted", _check_07_primary_glasserman_admitted),

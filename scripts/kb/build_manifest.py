@@ -48,6 +48,13 @@ import sys
 from pathlib import Path
 from typing import Optional
 
+# Ensure helper modules under scripts/kb/ are importable when this script is
+# invoked directly (mirrors the load pattern at the bottom of lint_cards.py).
+_THIS_DIR = Path(__file__).resolve().parent
+if str(_THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_THIS_DIR))
+import _lint_fm006_dispatch as _fm006_dispatch  # noqa: E402
+
 
 FRONTMATTER_FIELDS = [
     "Use when",
@@ -206,6 +213,8 @@ ALLOWED_SOURCE_STANCE = {
     "primary-lando",
     "primary-brigo",
     "primary-crepey",
+    "primary-tuckman",
+    "primary-davidson-levin",
     "primary-glasserman",
     "primary-calamos",
     "primary-despiegeleer",
@@ -318,8 +327,22 @@ HKEX_CH28_PDF = (
     "20_Chinese_Convertible_Bonds_Research/offshore_HKEX/"
     "hkex-mb-listing-rules-ch28-convertible-debt.pdf"
 )
+TUCKMAN_PDF = (
+    "06_Fixed_Income_and_Credit/"
+    "Wiley Finance  Fixed Income Securities  Tools for Todays Markets "
+    "(University Edition) (3rd Edition) (Tuckman, Bruce(Author)) "
+    "(z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
+DAVIDSON_LEVIN_PDF = (
+    "06_Fixed_Income_and_Credit/"
+    "[Financial Management Association Survey and Synthesis] "
+    "Andrew Davidson, Alexander Levin - Mortgage Valuation Models_ "
+    "Embedded Options, Risk, and Uncertainty "
+    "(2014, Oxford University Press) - libgen.li.pdf"
+)
 SUBCORPUS_06_PRIMARIES = frozenset({
     CFA_COMBINED_PDF, HULL_PDF, LANDO_PDF, BRIGO_MERCURIO_PDF, CREPEY_PDF,
+    TUCKMAN_PDF, DAVIDSON_LEVIN_PDF,
 })
 SUBCORPUS_07_PRIMARIES = frozenset({
     CFA_COMBINED_PDF, HULL_PDF, GLASSERMAN_PDF,
@@ -519,7 +542,7 @@ def _scan_cards(knowledge_root: Path, src_matrix: dict) -> list[dict]:
 
 
 _SOURCE_PATH_RE = re.compile(
-    r"([\w./_\-一-鿿（）()\s&,"
+    r"([\w./_\-\[\]一-鿿（）()\s&,"
     r"—“”"  # em dash, curly double quotes
     r"　-〿"  # CJK symbols & punctuation (、 etc.)
     r"＀-￯"  # halfwidth/fullwidth forms (： ， etc.)
@@ -719,213 +742,9 @@ def _validate_rows(rows: list[dict]) -> list[str]:
                         f"`Primary raw source` to cite `{PEDERSEN_PDF}`; got "
                         f"`{primary_for_role.strip()}`"
                     )
-            elif stance == "primary-damodaran":
-                if DAMODARAN_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-damodaran` requires "
-                        f"`Primary raw source` to cite `{DAMODARAN_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-penman":
-                if PENMAN_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-penman` requires "
-                        f"`Primary raw source` to cite `{PENMAN_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-mwg":
-                if MWG_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-mwg` requires "
-                        f"`Primary raw source` to cite `{MWG_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-romer":
-                if ROMER_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-romer` requires "
-                        f"`Primary raw source` to cite `{ROMER_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-mcneil":
-                if MCNEIL_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-mcneil` requires "
-                        f"`Primary raw source` to cite `{MCNEIL_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-shleifer":
-                if SHLEIFER_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-shleifer` requires "
-                        f"`Primary raw source` to cite `{SHLEIFER_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-gennaioli-shleifer":
-                if GENNAIOLI_SHLEIFER_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-gennaioli-shleifer` requires "
-                        f"`Primary raw source` to cite `{GENNAIOLI_SHLEIFER_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-cfa-notes":
-                if CFA_NOTES_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-cfa-notes` requires "
-                        f"`Primary raw source` to cite `{CFA_NOTES_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-esl":
-                if ESL_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-esl` requires "
-                        f"`Primary raw source` to cite `{ESL_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-tsay":
-                if TSAY_TSA_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-tsay` requires "
-                        f"`Primary raw source` to cite `{TSAY_TSA_PDF}` "
-                        f"(Tsay 3e Analysis of Financial Time Series; the "
-                        f"per-01 `primary-tsay` stance maps to Tsay TSA 3e "
-                        f"only — Tsay Multivariate is supporting-only under "
-                        f"the per-01 least-privilege stance policy); got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-wooldridge":
-                if WOOLDRIDGE_INTRO_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-wooldridge` requires "
-                        f"`Primary raw source` to cite `{WOOLDRIDGE_INTRO_PDF}` "
-                        f"(Wooldridge Intro Econometrics 8e; Wooldridge "
-                        f"Cross/Panel 2e is SCAN-row non-quotable per the SCAN "
-                        f"row policy); got `{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-greene":
-                if GREENE_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-greene` requires "
-                        f"`Primary raw source` to cite `{GREENE_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-isl":
-                if ISLP_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-isl` requires "
-                        f"`Primary raw source` to cite `{ISLP_PDF}` (ISLP 2e "
-                        f"Python edition; DEC-6 Python-canonical); got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-hull":
-                if HULL_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-hull` requires "
-                        f"`Primary raw source` to cite `{HULL_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-lando":
-                if LANDO_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-lando` requires "
-                        f"`Primary raw source` to cite `{LANDO_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-brigo":
-                if BRIGO_MERCURIO_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-brigo` requires "
-                        f"`Primary raw source` to cite `{BRIGO_MERCURIO_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-crepey":
-                if CREPEY_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-crepey` requires "
-                        f"`Primary raw source` to cite `{CREPEY_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-glasserman":
-                if GLASSERMAN_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-glasserman` requires "
-                        f"`Primary raw source` to cite `{GLASSERMAN_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-calamos":
-                if CALAMOS_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-calamos` requires "
-                        f"`Primary raw source` to cite `{CALAMOS_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-despiegeleer":
-                if DESPIEGELEER_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-despiegeleer` requires "
-                        f"`Primary raw source` to cite `{DESPIEGELEER_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-anduquan":
-                if ANDUQUAN_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-anduquan` requires "
-                        f"`Primary raw source` to cite `{ANDUQUAN_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-anduquan-3ed":
-                if ANDUQUAN_3ED_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-anduquan-3ed` requires "
-                        f"`Primary raw source` to cite `{ANDUQUAN_3ED_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-csrc":
-                if CSRC_STANDARD_60_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-csrc` requires "
-                        f"`Primary raw source` to cite `{CSRC_STANDARD_60_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-lianhe-research":
-                if LIANHE_2025_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-lianhe-research` requires "
-                        f"`Primary raw source` to cite `{LIANHE_2025_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-nafmii-dajia":
-                if NAFMII_DAJIA_2024_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-nafmii-dajia` requires "
-                        f"`Primary raw source` to cite `{NAFMII_DAJIA_2024_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-sse-szse":
-                if (SSE_COMPILATION_PDF not in primary_for_role
-                        and SZSE_RULE_PDF not in primary_for_role):
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-sse-szse` requires "
-                        f"`Primary raw source` to cite either `{SSE_COMPILATION_PDF}` "
-                        f"or `{SZSE_RULE_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-sjtu-antai":
-                if SJTU_ANTAI_2014_PDF not in primary_for_role:
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-sjtu-antai` requires "
-                        f"`Primary raw source` to cite `{SJTU_ANTAI_2014_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
-            elif stance == "primary-hkex":
-                if (HKEX_CH16_PDF not in primary_for_role
-                        and HKEX_CH28_PDF not in primary_for_role):
-                    errors.append(
-                        f"{r['path']}: `Source Stance: primary-hkex` requires "
-                        f"`Primary raw source` to cite either `{HKEX_CH16_PDF}` "
-                        f"or `{HKEX_CH28_PDF}`; got "
-                        f"`{primary_for_role.strip()}`"
-                    )
+            elif _fm006_dispatch.try_dispatch_for_manifest(
+                    stance, primary_for_role, r["path"], errors):
+                pass
             elif stance == "supporting-only":
                 # `supporting-only` semantics are subcorpus-aware.
                 # 09 retains the existing CFA-combined-PDF-required semantics
@@ -1278,18 +1097,23 @@ def _validate_rows(rows: list[dict]) -> list[str]:
         if sub_num == "06":
             # Per-06-subcorpus stance vocabulary enforcement (Fixed
             # Income & Credit; manifest defense-in-depth mirror of
-            # lint_cards.py per-06 branch).
+            # lint_cards.py per-06 branch). Admits 8 stances: 6
+            # v2-closed core/extension anchors plus 2 v15 practitioner /
+            # specialty anchors (Tuckman+Serrat + Davidson+Levin).
             allowed_06 = {
                 "primary-cfa", "primary-hull", "primary-lando",
-                "primary-brigo", "primary-crepey", "supporting-only",
+                "primary-brigo", "primary-crepey",
+                "primary-tuckman", "primary-davidson-levin",
+                "supporting-only",
             }
             if stance and stance not in allowed_06:
                 errors.append(
                     f"{r['path']}: subcorpus 06 requires `Source Stance` "
                     f"∈ {{primary-cfa, primary-hull, primary-lando, "
-                    f"primary-brigo, primary-crepey, supporting-only}} "
-                    f"per the enforced 06 vocabulary in "
-                    f"`_source_role_map.md`; got `Source Stance: {stance}`"
+                    f"primary-brigo, primary-crepey, primary-tuckman, "
+                    f"primary-davidson-levin, supporting-only}} per the "
+                    f"enforced 06 vocabulary in `_source_role_map.md`; "
+                    f"got `Source Stance: {stance}`"
                 )
             if stance == "supporting-only":
                 if not any(pdf in primary_for_role for pdf in SUBCORPUS_06_PRIMARIES):
@@ -1298,7 +1122,8 @@ def _validate_rows(rows: list[dict]) -> list[str]:
                         f"supporting-only` requires `Primary raw source` "
                         f"to cite one of the 06-admissible primary anchors "
                         f"(CFA L1 combined PDF / Hull / Lando / "
-                        f"Brigo+Mercurio / Crepey+Bielecki+Brigo); got "
+                        f"Brigo+Mercurio / Crepey+Bielecki+Brigo / "
+                        f"Tuckman+Serrat / Davidson+Levin); got "
                         f"`{primary_for_role.strip()}`"
                     )
         if sub_num == "07":

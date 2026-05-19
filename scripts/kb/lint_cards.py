@@ -266,6 +266,8 @@ ALLOWED_SOURCE_STANCE = {
     "primary-lando",          # 06/08 (Lando reduced-form credit anchor)
     "primary-brigo",          # 06 (Brigo+Mercurio rate-model anchor)
     "primary-crepey",         # 06 (Crepey+Bielecki+Brigo counterparty/CVA anchor)
+    "primary-tuckman",        # 06 (Tuckman+Serrat 3e cash-bond practitioner anchor)
+    "primary-davidson-levin", # 06 (Davidson+Levin MBS specialty anchor)
     "primary-glasserman",     # 07/08 (Glasserman Monte Carlo anchor)
     "primary-calamos",        # 08 (Calamos convertible-arbitrage anchor)
     "primary-despiegeleer",   # 08 (DeSpiegeleer+Schoutens+Van Hulle anchor)
@@ -470,10 +472,24 @@ HKEX_CH28_PDF = (
     "20_Chinese_Convertible_Bonds_Research/offshore_HKEX/"
     "hkex-mb-listing-rules-ch28-convertible-debt.pdf"
 )
+TUCKMAN_PDF = (
+    "06_Fixed_Income_and_Credit/"
+    "Wiley Finance  Fixed Income Securities  Tools for Todays Markets "
+    "(University Edition) (3rd Edition) (Tuckman, Bruce(Author)) "
+    "(z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
+DAVIDSON_LEVIN_PDF = (
+    "06_Fixed_Income_and_Credit/"
+    "[Financial Management Association Survey and Synthesis] "
+    "Andrew Davidson, Alexander Levin - Mortgage Valuation Models_ "
+    "Embedded Options, Risk, and Uncertainty "
+    "(2014, Oxford University Press) - libgen.li.pdf"
+)
 # Admissible Primary raw source paths for subcorpus 06.
 # Used by the per-06 FM006 branch to enforce stance↔primary-source coupling.
 SUBCORPUS_06_PRIMARIES = frozenset({
     CFA_COMBINED_PDF, HULL_PDF, LANDO_PDF, BRIGO_MERCURIO_PDF, CREPEY_PDF,
+    TUCKMAN_PDF, DAVIDSON_LEVIN_PDF,
 })
 # Admissible Primary raw source paths for subcorpus 07.
 SUBCORPUS_07_PRIMARIES = frozenset({
@@ -491,44 +507,10 @@ SUBCORPUS_08_PRIMARIES = frozenset({
     SJTU_ANTAI_2014_PDF,
     HKEX_CH16_PDF, HKEX_CH28_PDF,
 })
-# FM006 stance↔PDF coupling tables. Each entry maps a stance value to
-# (expected_pdf_path, optional_note_string). The note is appended verbatim
-# to the FM006 error message (prefixed by a space if non-empty).
-# Replaces the previously inline elif chain. Complex stances with
-# additional checks (primary-cfa / primary-cochrane / primary-pedersen /
-# supporting-only) remain inline in the elif chain above the dispatch.
-_STANCE_PDF_SINGLE: dict[str, tuple[str, str]] = {
-    "primary-damodaran": (DAMODARAN_PDF, ""),
-    "primary-penman": (PENMAN_PDF, ""),
-    "primary-mwg": (MWG_PDF, ""),
-    "primary-romer": (ROMER_PDF, ""),
-    "primary-mcneil": (MCNEIL_PDF, ""),
-    "primary-shleifer": (SHLEIFER_PDF, ""),
-    "primary-gennaioli-shleifer": (GENNAIOLI_SHLEIFER_PDF, ""),
-    "primary-cfa-notes": (CFA_NOTES_PDF, " (the OCR'd CFA notes PDF)"),
-    "primary-esl": (ESL_PDF, ""),
-    "primary-tsay": (TSAY_TSA_PDF, " (Tsay TSA 3e; Tsay Multivariate is supporting-only under the per-01 least-privilege stance policy)"),
-    "primary-wooldridge": (WOOLDRIDGE_INTRO_PDF, " (Wooldridge Intro 8e; Cross/Panel 2e SCAN-row non-quotable)"),
-    "primary-greene": (GREENE_PDF, ""),
-    "primary-isl": (ISLP_PDF, " (ISLP 2e Python edition, DEC-6 canonical)"),
-    "primary-hull": (HULL_PDF, ""),
-    "primary-lando": (LANDO_PDF, ""),
-    "primary-brigo": (BRIGO_MERCURIO_PDF, ""),
-    "primary-crepey": (CREPEY_PDF, ""),
-    "primary-glasserman": (GLASSERMAN_PDF, ""),
-    "primary-calamos": (CALAMOS_PDF, ""),
-    "primary-despiegeleer": (DESPIEGELEER_PDF, ""),
-    "primary-anduquan": (ANDUQUAN_PDF, ""),
-    "primary-anduquan-3ed": (ANDUQUAN_3ED_PDF, ""),
-    "primary-csrc": (CSRC_STANDARD_60_PDF, ""),
-    "primary-lianhe-research": (LIANHE_2025_PDF, ""),
-    "primary-nafmii-dajia": (NAFMII_DAJIA_2024_PDF, ""),
-    "primary-sjtu-antai": (SJTU_ANTAI_2014_PDF, ""),
-}
-_STANCE_PDF_DUAL: dict[str, tuple[tuple[str, str], str]] = {
-    "primary-sse-szse": ((SSE_COMPILATION_PDF, SZSE_RULE_PDF), ""),
-    "primary-hkex": ((HKEX_CH16_PDF, HKEX_CH28_PDF), ""),
-}
+# FM006 stance↔PDF coupling dispatch tables and verifier moved to
+# `_lint_fm006_dispatch.py`. Complex stances with extra conditional checks
+# (primary-cfa / primary-cochrane / primary-pedersen / supporting-only)
+# remain inline in the per-stance elif chain below.
 BANNED_FENCE_LANGS = frozenset({
     "mermaid", "plantuml", "graphviz", "dot", "d2", "kroki", "vega", "vegalite",
 })
@@ -805,18 +787,9 @@ def _check_frontmatter(
                                             f"`Primary raw source` to cite "
                                             f"`{PEDERSEN_PDF}`; got "
                                             f"`{primary_for_role.strip()}`"))
-            elif v in _STANCE_PDF_SINGLE:
-                pdf, note = _STANCE_PDF_SINGLE[v]
-                if pdf not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: {v}` requires `Primary raw source` to cite "
-                                            f"`{pdf}`{note}; got `{primary_for_role.strip()}`"))
-            elif v in _STANCE_PDF_DUAL:
-                (pdf1, pdf2), note = _STANCE_PDF_DUAL[v]
-                if pdf1 not in primary_for_role and pdf2 not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: {v}` requires `Primary raw source` to cite either "
-                                            f"`{pdf1}` or `{pdf2}`{note}; got `{primary_for_role.strip()}`"))
+            elif try_dispatch_simple_or_dual(
+                    v, primary_for_role, card, diags, Diagnostic):
+                pass
             elif v == "supporting-only":
                 # Subcorpus-aware: 09 requires CFA combined PDF; 06/07/08
                 # enforced via per-subcorpus FM006 branches below.
@@ -1174,15 +1147,17 @@ def _check_frontmatter(
                                     f"got `{primary_raw}`"))
     if card_sub == "06":
         # Per-subcorpus 06 stance vocabulary enforcement (Fixed Income &
-        # Credit). The 06 source-role map narrows admissible stances to
-        # `{primary-cfa, primary-hull, primary-lando, primary-brigo,
-        # primary-crepey, supporting-only}` per the enforced-vocabulary
-        # decision. `supporting-only` on 06 additionally requires the
-        # Primary raw source to be in `SUBCORPUS_06_PRIMARIES`.
+        # Credit). The 06 source-role-map admits 8 stances: 6 v2-closed
+        # core/extension anchors plus 2 v15 practitioner / specialty
+        # anchors (Tuckman+Serrat cash-bond + Davidson+Levin MBS).
+        # `supporting-only` on 06 additionally requires the Primary raw
+        # source to be in `SUBCORPUS_06_PRIMARIES`.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
         allowed_06 = {
             "primary-cfa", "primary-hull", "primary-lando",
-            "primary-brigo", "primary-crepey", "supporting-only",
+            "primary-brigo", "primary-crepey",
+            "primary-tuckman", "primary-davidson-levin",
+            "supporting-only",
         }
         if stance_for_sub and stance_for_sub not in allowed_06:
             diags.append(Diagnostic("ERROR", card, 1, "FM006",
@@ -1190,6 +1165,7 @@ def _check_frontmatter(
                                     f"`Source Stance` ∈ {{primary-cfa, "
                                     f"primary-hull, primary-lando, "
                                     f"primary-brigo, primary-crepey, "
+                                    f"primary-tuckman, primary-davidson-levin, "
                                     f"supporting-only}} per the "
                                     f"enforced stance vocabulary in "
                                     f"`_source_role_map.md`; got "
@@ -1304,7 +1280,7 @@ def _check_citation(
                                 f"EPUBs are non-quotable per DEC-2 (CLAUDE.md Critical Rule 4)"))
         return diags
     cited_path = re.match(
-        r"([\w./_\-一-鿿（）()\s&,"
+        r"([\w./_\-\[\]一-鿿（）()\s&,"
         r"—“”"  # em dash, curly double quotes
         r"　-〿"        # CJK symbols & punctuation (、 etc.)
         r"＀-￯"        # halfwidth/fullwidth forms (： ， etc.)
@@ -1852,6 +1828,9 @@ from _lint_doc_overview import (  # noqa: E402, F401
     _load_explicit_map_target,
     FRA_CARD_TOPIC_ALIASES,
     CB_CARD_TOPIC_ALIASES,
+)
+from _lint_fm006_dispatch import (  # noqa: E402, F401
+    try_dispatch_simple_or_dual,
 )
 
 
