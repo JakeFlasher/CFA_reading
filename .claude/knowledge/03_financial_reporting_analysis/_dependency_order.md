@@ -181,7 +181,7 @@ for cross-reference. Authored at AC-76.
 Batch 5 imports three Kieso-anchored cards on issuer-side
 convertible-bond compound-instrument accounting under IAS 32. Each
 card declares Stance `primary-kieso` and anchors on Kieso IFRS 4e
-Ch.16 (Convertible Debt sub-section pp.1255-1268); prerequisites
+Ch.16 (Convertible Debt sub-section pp.1253-1258); prerequisites
 are `fra-ifrs-vs-us-gaap-framework` (Batch 2; IFRS framework
 grounding) and `fra-non-current-liabilities` (Batch 2; bond-issuance
 plus effective-interest amortization general reference). Two

@@ -179,7 +179,7 @@ Kieso CB-cap Batch 5 cards:
   Cards in Batch 5 declare `Source Stance: primary-kieso` and cite
   `03_Financial_Reporting_Analysis/Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf`
   as the `Primary raw source:` with a page-span citation to Kieso
-  Ch.16's convertible-debt sub-section (PDF pp.1255-1268). CFA L1
+  Ch.16's convertible-debt sub-section (PDF pp.1253-1258). CFA L1
   and Penman may appear in `Supporting sources:` for context, but
   the Kieso Ch.16 page span is the controlling primary anchor. Two
   candidate cards (`fra-ifrs9-vs-ias32-compound-evolution`,

@@ -187,27 +187,6 @@ use the current `L_t`, not face value (overstates leverage)
 and not the original `L_0` (understates leverage mid-life).
 **Source:** Kieso (2020) Ch.16 pp.1253-1256.
 
-The fixed-for-fixed criterion is the implicit prerequisite
-for the equity-classification of the conversion right: the
-holder receives a FIXED number of ordinary shares for a
-FIXED cash amount. If either side is variable (variable
-conversion ratio, variable principal, contingent-adjusting
-features), the conversion feature is reclassified as an
-embedded derivative under IFRS 9 and must be bifurcated
-from the host bond and measured at fair value through
-profit or loss. The Kieso Ch.16 compound-instrument
-anchor recognises this boundary but does not develop the
-IFRS 9 reclassification mechanics; the IAS-32-vs-IFRS-9
-classification boundary, the diagnostic questions, and the
-income-statement-volatility consequences of the
-alternative classification are out of the current scope
-and remain deferred to a future repair round with a
-direct IFRS 9 source anchor. The detailed period-by-period
-fair-value-tracking arithmetic of the reclassified embedded
-derivative requires Black-Scholes / binomial-lattice
-machinery beyond the Kieso Ch.16 anchor.
-**Source:** Kieso (2020) Ch.16 pp.1253-1255.
-
 The income-statement consequence over the bond's full life:
 total reported interest expense EXCEEDS total cash coupon
 by exactly the amortized discount `Face − L_0` (which equals
@@ -231,14 +210,9 @@ Kieso (2020) Ch.16 pp.1254-1256.
 
 ## Escalate to Raw When
 
-Open Kieso Ch.16 (pp.1255-1260) directly when any of the
+Open Kieso Ch.16 (pp.1253-1255) directly when any of the
 criteria below applies. **Source:** Kieso (2020) Ch.16 pp.1253-1256.
 
-- the issuer's instrument fails the fixed-for-fixed
-  criterion (variable conversion ratio, variable principal,
-  contingent-adjusting features), requiring embedded-
-  derivative bifurcation under IFRS 9 instead of IAS 32
-  compound-instrument split. **Source:** Kieso (2020) Ch.16 pp.1253-1255.
 - the analyst needs the worked Roche Group numerical
   example for cross-check of the with-and-without method
   arithmetic. **Source:** Kieso (2020) Ch.16 pp.1254-1255.

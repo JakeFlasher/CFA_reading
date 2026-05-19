@@ -59,8 +59,8 @@ The four allowed values for `Source Stance:` on every 03 card are:
   (`03_Financial_Reporting_Analysis/Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf`)
   with a `pp.<N-M>` page span. The v16 extension anchor for the
   issuer-side convertible-bond compound-instrument accounting cards
-  under IAS 32 / IFRS 9 (Kieso Ch.16 Dilutive Securities and EPS,
-  book pp.1255-1268). Distinct from `primary-penman` because Kieso
+  under IAS 32 (Kieso Ch.16 Dilutive Securities and EPS, Convertible
+  Debt sub-section at PDF pp.1253-1258). Distinct from `primary-penman` because Kieso
   is a standards-treatment textbook (IFRS-canonical chapter
   organisation; specific liability/equity-split allocation worked
   examples) whereas Penman is an analytical-valuation textbook
@@ -190,7 +190,7 @@ for verification.
 The v16 Kieso scope is **Ch.16 only** (issuer-side convertible
 accounting; the EPS sub-sections inside Ch.16 are not the v16
 anchor — v16 cards anchor the Convertible Debt sub-section at PDF
-pp.1255-1268). Ch.17 (Investments — holder-side debt and equity
+pp.1253-1258). Ch.17 (Investments — holder-side debt and equity
 investments under IFRS 9) is in the chapter index for completeness
 but is OUT-OF-SCOPE for v16. Ch.14 (Non-Current Liabilities) is the
 canonical effective-interest amortization reference and is
@@ -211,7 +211,7 @@ mechanics; it is not anchored as a primary span.
   conversion/extinguishment derecognition; induced-conversion
   mechanics) live inside this chapter; per-card citations narrow
   to the applicable sub-section pp.<N-M> ranges (Convertible Debt
-  sub-section at PDF pp.1255-1268 within the chapter; EPS
+  sub-section at PDF pp.1253-1258 within the chapter; EPS
   sub-sections at PDF pp.1269-1338 are not anchored by v16).
 - **Ch.17 Investments (PDF pp.1339-1519)** — verified exactly via
   `CHAPTER 17 Investments` body marker at p.1339 and `PREVIEW OF

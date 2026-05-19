@@ -2,7 +2,6 @@
 Use when: framing the issuer-side derecognition mechanics when a compound-instrument convertible bond reaches a settlement event — the four canonical paths (maturity repurchase, maturity conversion, pre-maturity conversion, pre-maturity repurchase) plus induced conversions; the analyst's read of whether each settlement produces a gain/loss, where the original equity component lands, and what each path does to the balance sheet and income statement
 Primary raw source: 03_Financial_Reporting_Analysis/Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf pp.1255-1258
 Supporting sources:
-  - 03_Financial_Reporting_Analysis/Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf pp.1255-1260
   - CFA_Program_Curriculum/CFA_2022_Level_I_Volumes_1-6.pdf Vol.3/pp.435-488
 Repo touchpoints:
   - .claude/knowledge/03_financial_reporting_analysis/fra-issuer-side-compound-instrument-split.md
