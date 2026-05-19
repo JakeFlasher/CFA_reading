@@ -2,7 +2,7 @@
 
 ## Goal Description
 
-Close subcorpus 10 (Behavioral Finance) as the **11th Codex-verified-complete vertical** under the gate-first pipeline established across v1–v11, anchored on Shleifer 2000 *Inefficient Markets* and Gennaioli + Shleifer 2018 *A Crisis of Beliefs* as Primary sources, Hart + Mas-Colell *Simple Adaptive Strategies* as Supporting, and (per DEC-1 RESOLVED) the CFA L1 combined PDF + the OCR notes admit-extended as additional Primary anchors. Bundle this with **Track-B pre-work** that extends the CFA L1 matrix row to authorize {04, 10, 12} and the OCR notes matrix row to authorize {10}, reconciles the Vol.3-vs-Vol.4 anchor conflict at `.claude/knowledge/INDEX.md:16`, and sweeps the 6 located "219 cards" stale references in active-status documents — so v13 (subcorpus 04 Corporate Finance) and v14 (subcorpus 12 Alternative Investments) can launch with the source matrix pre-authorized. **Track-A1+A2 cross-vertical closure** rewrites at least 5 substantive content-card `future-10` deferrals into concrete `be-*.md` cross-links and at least 30 infrastructure-file `future-10` rewrites across the `02/03/05/09` knowledge directories, mirroring the v11 Round 8 AC-20 Phase A/B pattern. Final state: 11 closed verticals (≥234 cards), CFA L1 matrix authorized for {01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 17}, OCR notes authorized for {01, 02, 03, 04, 05, 06, 07, 09, 10, 11, 12, 17}, full-repo `future-10` occurrence count reduced by at least 35, and Codex final review at AGREE/COMPLETE or AGREE_WITH_CHANGES_APPLIED.
+Close subcorpus 10 (Behavioral Finance) as the **11th Codex-verified-complete vertical** under the gate-first pipeline established across v1–v11, anchored on Shleifer 2000 *Inefficient Markets* and Gennaioli + Shleifer 2018 *A Crisis of Beliefs* as Primary sources, Hart + Mas-Colell *Simple Adaptive Strategies* as Supporting, and (per DEC-1 RESOLVED) the CFA L1 combined PDF + the OCR notes admit-extended as additional Primary anchors. Bundle this with **Track-B pre-work** that extends the CFA L1 matrix row to authorize {04, 10, 12} and the OCR notes matrix row to authorize {10}, reconciles the Vol.3-vs-Vol.4 anchor conflict at `.claude/knowledge/INDEX.md:16`, and sweeps the 6 located "219 cards" stale references in active-status documents — so v13 (subcorpus 04 Corporate Finance) and v14 (subcorpus 12 Alternative Investments) can launch with the source matrix pre-authorized. **Track-A1+A2 cross-vertical closure** rewrites at least 5 substantive content-card `future-10` deferrals into concrete `be-*.md` cross-links and at least 30 infrastructure-file `future-10` rewrites across the `02/03/05/09` knowledge directories, mirroring the v11 Round 8 AC-20 Phase A/B pattern. Final state (post-v15 baseline 248 cards + 15-20 v12 BF cards): **11 closed verticals (≥263 cards lower bound, ≥268 upper bound)**, CFA L1 matrix authorized for {01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 17}, OCR notes authorized for {01, 02, 03, 04, 05, 06, 07, 09, 10, 11, 12, 17}, full-repo `future-10` occurrence count reduced by at least 35, and Codex final review at AGREE/COMPLETE or AGREE_WITH_CHANGES_APPLIED.
 
 ## Acceptance Criteria
 
@@ -109,7 +109,7 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
     - A volume draft of 50 KB or 150 KB falls outside the size band and fails the size check.
 
 - AC-9: Manifest scaling smoke-test extension
-  - `scripts/kb/smoke_manifest_scaling.py:97` `MIN_CARDS` updated manually after Batch 2 closure from 214 to `219 + actual_be_card_count` (lower bound 15 cards → 234; upper bound 20 cards → 239). Update is a one-line edit; no helper script required (per Codex round-2 confirmation).
+  - `scripts/kb/smoke_manifest_scaling.py:97` `MIN_CARDS` updated manually after Batch 2 closure from 248 to `248 + actual_be_card_count` (lower bound 15 cards → 263; upper bound 20 cards → 268). Update is a one-line edit; no helper script required (per Codex round-2 confirmation).
   - A new constant `BEHAVIORAL_SUBCORPUS = "10_behavioral_finance"` is added to the QUERY_SPEC scope.
   - 8 new FTS5 predicates added to `QUERY_SPEC` entries with kind `behavioral_required`: `noise trader`, `limits of arbitrage`, `sentiment`, `overreaction`, `representativeness`, `diagnostic expectations`, `belief-driven crisis`, `behavioral anomaly`. Each predicate's expected hit-set MUST include at least one card from `BEHAVIORAL_SUBCORPUS` (not generic-any-hit).
   - Positive Tests:
@@ -117,7 +117,7 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
     - Median latency per query remains below the 50 ms DEC-14 target.
   - Negative Tests:
     - A behavioral_required predicate satisfied only by 02 or 09 cards (no 10 hit) fails the per-10 negative-test enforcement.
-    - `MIN_CARDS = 214` with the post-v12 manifest of ≥234 cards triggers a stale-floor warning visible to the closure round.
+    - `MIN_CARDS = 248` with the post-v12 manifest of ≥263 cards triggers a stale-floor warning visible to the closure round.
 
 - AC-10: Track B (b) Vol.3-vs-Vol.4 reconciliation
   - `.claude/knowledge/INDEX.md:16` 04_corporate_finance row updated from `CFA L1 Vol.4 (anchor TBD)` to a concrete Vol.3 reading-range anchor (e.g., `CFA L1 Vol.3 Readings 31-39`) verified against the CFA L1 combined-PDF Table of Contents. The TOC verification step is explicit: open the combined PDF, scroll to the Vol.3 split, capture the Corporate Finance reading numbers, and use those exact numbers.
@@ -234,7 +234,7 @@ Mirror the v11 Round 8 Track-A + Track-B + Track-C1 bundling pattern, sequenced 
 - `scripts/kb/_lint_misc_gates.py:332-343` — `_ROLE_MAP_ACTIVATED_SUBCORPORA` registry.
 - `scripts/kb/tests/test_fm006_per_vertical_stance.py` — 59-fixture regression harness; v12 adds ≥12 fixtures.
 - `scripts/kb/build_html_volumes.py:756` — `_KB_CARD_BASENAME_PREFIXES` tuple (already includes `be-`).
-- `scripts/kb/smoke_manifest_scaling.py:97` — `MIN_CARDS` floor (currently 214; raised manually to 234-239 after Batch 2).
+- `scripts/kb/smoke_manifest_scaling.py:97` — `MIN_CARDS` floor (currently 248 post-v15; raised manually to 263-268 after Batch 2).
 - `.claude/knowledge/17_cross_cutting/_style_guide.md:114-142` — qualitative-marker precedent (informative reference; the per-10 5-marker set is distinct from 17's 6-marker normative set).
 - `.claude/knowledge/02_economics/_style_guide.md` — BOUNDARY-DISCIPLINE template (12-subsection structure).
 - `.claude/knowledge/_cfa_note_2_chapter_ledger.md` — OCR notes chapter ledger; Track B (a'') may add behavioral chapter rows.
@@ -449,7 +449,7 @@ Adopt OPTION B from the user's enumeration. Bundle subcorpus 10 (Behavioral Fina
 
 3. **Track C1 — Cross-vertical FM006 fixture additions**: Add 5-7 new fixtures to `scripts/kb/tests/test_fm006_per_vertical_stance.py` covering per-10 admission + rejection of non-admissible stances (mirroring the per-11 fixture pattern that added 13 cases). Mirror the FM006 branch in both `lint_cards.py` (around line 1093) and `build_manifest.py` (around line 1057).
 
-Sequencing: M0 lands Track B matrix edits as preflight (zero dependency on cards). M1-M3 authors Track A in 3 calibrated batches with parallel Track C1 fixture additions. M4 doc-sweep + manifest scaling smoke-test bump from `MIN_CARDS = 214` to `MIN_CARDS ≈ 234` with 8-10 behavioral-required FTS5 predicates (e.g., `noise trader`, `limits of arbitrage`, `sentiment`, `overreaction`, `representativeness`, `diagnostic expectations`, `belief-driven crisis`, `behavioral anomaly`). M5 closure + cross-vertical Codex review. Round budget estimate: **6-8 rounds** (between v10's 6 and v11's 9; below v11 because (i) only 2 primary stances vs 3, (ii) no extension-source equivalent of Crepey supporting-only, (iii) qualitative content does not require numerical-density gate exercising).
+Sequencing: M0 lands Track B matrix edits as preflight (zero dependency on cards). M1-M3 authors Track A in 3 calibrated batches with parallel Track C1 fixture additions. M4 doc-sweep + manifest scaling smoke-test bump from `MIN_CARDS = 248` to `MIN_CARDS ≈ 263` with 8-10 behavioral-required FTS5 predicates (e.g., `noise trader`, `limits of arbitrage`, `sentiment`, `overreaction`, `representativeness`, `diagnostic expectations`, `belief-driven crisis`, `behavioral anomaly`). M5 closure + cross-vertical Codex review. Round budget estimate: **6-8 rounds** (between v10's 6 and v11's 9; below v11 because (i) only 2 primary stances vs 3, (ii) no extension-source equivalent of Crepey supporting-only, (iii) qualitative content does not require numerical-density gate exercising).
 
 ### Objective Evidence
 
@@ -537,3 +537,71 @@ PRIMARY (Alt-2-bundled) is the consensus best-fit: it implements Codex's verifie
 Key methodological note on the qualitative-content question: subcorpus 10 does NOT require Critical Rule 1 amendment — "no worked numerics" is style-agnostic. However, the per-10 `_style_guide.md` should explicitly DISALLOW the math-flavored PROVES / DECOMPOSES source-marker set (used in 01, 02, 06, 07, 09) and REQUIRE the 17 ethics-style qualitative-marker set (REQUIRES / RECOMMENDS / PROHIBITS / PERMITS / APPLIES / ASSERTS) for behavioral-claim attribution. This is a style-guide-only change with zero new linter codes — a precedent already established by 17's deviation from the math-marker default.
 
 --- Original Design Draft End ---
+
+## Plan Readiness Status (2026-05-19, post-v15 closure refresh)
+
+Independent inventory pass confirms that **M0 (Track-B preflight) and M1
+(per-10 tooling scaffolding) are already complete** on disk and **M2
+(per-10 infrastructure authoring) is already complete in skeleton
+form**, ready for card-set population. Concretely:
+
+- **M0 Track-B matrix preflight**: DONE.
+  - `_corpus_planning/05_source_matrix.md:221` CFA L1 row authorizes
+    `{01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 17}` (10 + 04 + 12
+    extensions present).
+  - Line 228 OCR notes row authorizes
+    `{01, 02, 03, 04, 05, 06, 07, 09, 10, 11, 12, 17}` (10 extension
+    present).
+  - Line 233 Hart+Mas-Colell row authorizes `{02, 10}`.
+  - Lines 234-235 Shleifer 2000 + Gennaioli-Shleifer 2018 primary
+    rows authorize `{10}`.
+- **M0 Track-B (a'') OCR-notes behavioral-content audit**: DONE.
+  Audit found zero anchorable behavioral chapters; `primary-cfa-notes`
+  is admit-only-defensive (documented in
+  `_corpus_planning/08_subcorpus_10_stance_vocabulary.md`).
+- **M0 per-10 stance vocabulary file**: DONE.
+  `_corpus_planning/08_subcorpus_10_stance_vocabulary.md` authored
+  declaring the 4-stance vocabulary
+  `{primary-shleifer, primary-gennaioli-shleifer, primary-cfa,
+  primary-cfa-notes}`.
+- **M1 per-10 FM006 branch + dispatch**: DONE.
+  `_lint_fm006_dispatch.py:35` has the `primary-shleifer` entry plus
+  the analogous `primary-gennaioli-shleifer` and CFA defensive entries.
+  `lint_cards.py` and `build_manifest.py` have the per-10 FM006
+  vocabulary block enforcement.
+- **M1 per-10 FM006 test fixtures**: DONE.
+  `scripts/kb/tests/test_fm006_per_vertical_stance.py` has 12 per-10
+  fixtures (admit + coupling-mismatch + cross-vertical), plus
+  `scripts/kb/tests/test_build_manifest_per_vertical.py` has the
+  per-10 manifest mirror fixtures including 4 primary-shleifer +
+  primary-gennaioli-shleifer + primary-cfa + primary-cfa-notes
+  admit/reject tests.
+- **M2 per-10 infrastructure files (skeleton)**: DONE.
+  `.claude/knowledge/10_behavioral_finance/` contains all 5 framework
+  files: `_chapter_overviews.md`, `_dependency_order.md`,
+  `_diagram_primitives.md`, `_source_role_map.md`, `_style_guide.md`.
+  The role map declares **Status: SKELETON (no behavioral cards
+  authored yet)** with zero `be-*.md` rows mapped.
+- **Remaining work (M3-M5)**:
+  - **M3 Card authoring**: 0 of 15-20 `be-*.md` cards authored.
+    Batch 1 = 8-10 primary-shleifer cards; Batch 2 = 5-7
+    primary-gennaioli-shleifer cards; optional Batch 3 toward upper
+    bound.
+  - **M4 Volume + skill router + manifest**: `understanding-behavioral-
+    finance/SKILL.md` does NOT yet exist (no skill router for 10).
+    `volumes/be-volume-draft.md` and outline not yet authored.
+    INDEX.md row 22 still says "empty 0 cards"; manifest scaling
+    smoke `MIN_CARDS` and `behavioral_required` predicates not yet
+    added.
+  - **M5 Closure review**: not started.
+- **Baseline state at refresh**: `MIN_CARDS = 248` post-v15; aggregate
+  manifest 248 cards across 10 closed verticals; v12 BF would be
+  the 11th.
+
+This readiness state means v12 execution starts directly at **M3 Batch
+1** (8-10 primary-shleifer card authoring) without any M0-M2
+back-fill required. The remaining round-budget estimate is
+**5-7 rounds** (down from the original 6-8 because M0-M2 are already
+landed), with 3 rounds for Batch 1 + Batch 2 authoring, 1-2 rounds
+for M4 volume + router + manifest, and 1-2 rounds for M5 closure
+review.
