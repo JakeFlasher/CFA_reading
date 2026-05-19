@@ -1,6 +1,6 @@
 ---
 Use when: framing the panel-data inference discipline that gates CB-arb cross-issuer factor scoring — pooled OLS vs unit-fixed-effects vs random-effects estimators, the within transformation that sweeps issuer-specific intercepts out, and the Hausman specification test that adjudicates fixed-vs-random under unobserved-issuer-heterogeneity bias
-Primary raw source: 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417
+Primary raw source: 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470
 Supporting sources:
   - 01_Quantitative_Methods/Introductory Econometrics A Modern Approach, 8e (Jeffrey M. Wooldridge) (z-library.sk, 1lib.sk, z-lib.sk).pdf pp.421-485
 Repo touchpoints:
@@ -38,7 +38,7 @@ relative-value pipeline at
 benefits from this issuer-fixed-effects within-transformation
 whenever the cross-sectional signal is estimated on data with
 persistent issuer heterogeneity.
-**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
 
 Greene Ch.11.3 illustrates the panel-data machinery on a
 manufacturing-productivity panel of firms observed over multiple
@@ -54,7 +54,7 @@ above and the downstream signal-validation discipline at
 [`qm-signal-validation-oos-discipline`](qm-signal-validation-oos-discipline.md)
 gates which fixed-effects-estimated factor scores survive the
 out-of-sample test).
-**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
 
 ```
 <!-- primitive: panel-fixed-effects-decomp source: _diagram_primitives.md -->
@@ -100,7 +100,7 @@ unbiased and consistent under strict exogeneity `E[ε_{it} | x_{i,1},
 with `x_{it}`. The random-effects estimator is more efficient under
 the additional zero-correlation assumption but inconsistent under
 its violation.
-**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
 
 The Hausman specification test adjudicates the fixed-vs-random
 choice by computing a quadratic-form statistic in the difference
@@ -117,7 +117,7 @@ is documented at
 [`cb-relative-value-screens`](../08_convertible_bonds/cb-relative-value-screens.md)
 where the relative-value-screen scoring sits downstream of the
 issuer-fixed-effects choice made here.
-**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
 
 The Wooldridge Intro 8e treatment reframes the same machinery at
 undergraduate depth: the within (or "fixed effects") estimator is
@@ -145,7 +145,7 @@ regressor. Greene derives the within (fixed-effects) estimator
 within-transformed residual sum of squares; the unbiasedness of
 `β̂_FE` under strict exogeneity follows from the orthogonality of
 the demeaned regressor with the demeaned idiosyncratic shock.
-**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
 
 The random-effects estimator (source ASSERTS) imposes
 `E[α_i | x_{it}] = 0` and `Var(α_i) = σ_α²` and applies GLS to the
@@ -156,7 +156,7 @@ from each observation, with `θ = 1 − √(σ_ε² / (σ_ε² + T · σ_α²))`
 The random-effects estimator is more efficient than fixed effects
 under the zero-correlation assumption but inconsistent if the
 assumption fails.
-**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
 
 The Hausman specification test (source ASSERTS) exploits the fact
 that under the null of `Cov(α_i, x_{it}) = 0` both `β̂_FE` and
@@ -167,7 +167,7 @@ while `β̂_RE` is inconsistent so the difference has nontrivial
 probability limit. The statistic `H = (β̂_FE − β̂_RE)' · (V̂_FE −
 V̂_RE)^{-1} · (β̂_FE − β̂_RE)` is asymptotically `χ²_k` under the
 null, with `k` equal to the number of time-varying regressors.
-**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
 
 The between estimator (source ASSERTS) regresses unit-time-averaged
 responses `ȳ_i` on unit-time-averaged regressors `x̄_i` across the
@@ -200,18 +200,18 @@ number of clusters grows.
 ## Escalate to Raw When
 
 Open Greene 8e or Wooldridge Intro 8e directly when any of the
-criteria below applies. **Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+criteria below applies. **Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
 
 - The panel inference must handle a dynamic-panel specification with
   a lagged dependent variable on the right-hand side — the
   Arellano-Bond / system-GMM machinery is out of scope per the v7+
   CB-arb extension boundary discipline (see frontmatter `Out of
   scope:` field for the chapter-level boundary specification).
-  **Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+  **Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
 - The panel response is binary, ordinal, or censored (logit / probit
   / Tobit panel) — the nonlinear panel-likelihood machinery is out
   of scope per the v7+ CB-arb extension boundary policy.
-  **Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+  **Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
 - The cross-sectional unit count is small (single-digit issuers)
   and asymptotic-cluster justification fails — bootstrap or
   small-cluster-corrected inference depth is out of scope.
@@ -220,4 +220,4 @@ criteria below applies. **Source:** 01_Quantitative_Methods/William H. Greene - 
   is required (the would-be Wooldridge Cross/Panel 2e MIT Press 2010
   primary anchor) — the on-disk PDF is non-quotable per Critical
   Rule 4 (SCAN-quality OCR scan); the re-activation trigger is a
-  clean publisher PDF acquisition. **Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+  clean publisher PDF acquisition. **Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.

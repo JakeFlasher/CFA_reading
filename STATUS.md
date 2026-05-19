@@ -473,7 +473,7 @@ AC-19 path-B exception clauses for primary-wooldridge and primary-isl:
 
 ### AC-10 semantic spot-check pointer
 
-The 12-row semantic spot-check ledger (4 cards × 3 sections, with `pdftotext` excerpts and verdicts) lives at `.humanize/rlcr/2026-05-19_12-50-12/ac10-semantic-spot-check.md`. Summary: 9/12 verdicts are SUPPORTED (byte-aligned excerpts on cited pages); 3/12 are SUPPORTED-with-citation-precision-note (Card 4's three claims are substantively supported by Greene Ch.11 but cited page range pp.343-417 covers Ch.9-10 + first 5 pages of Ch.11 only; tightening to pp.413-470 is logged as a non-blocking follow-up).
+The 12-row semantic spot-check ledger (4 cards × 3 sections, with `pdftotext` excerpts and verdicts) lives at `.humanize/rlcr/2026-05-19_12-50-12/ac10-semantic-spot-check.md`. Summary: **12/12 verdicts are SUPPORTED** with byte-aligned excerpts on cited pages. Round 2 fix: Card 4's `Primary raw source:` and all body `**Source:**` markers in `qm-panel-cb-factor-inference.md` updated from `pp.343-417` to `pp.413-470` (Ch.11 "Models for Panel Data"); `_source_role_map.md:266` Card 4 lead-source row updated to match. All three Card 4 spot-check rows now use in-range excerpts from the Ch.11 §11.1 introduction (pooled / fixed-effects / random-effects enumeration), §11.3-11.4 fixed-effects mechanics (within-transformation formula), and §11.5.6 Hausman specification test (equation 11-43).
 
 ### Round 0 → Round 1 Codex deliberation summary
 
