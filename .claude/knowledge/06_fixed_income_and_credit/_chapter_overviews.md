@@ -54,7 +54,12 @@
       "cards": [
         "fi-key-rate-and-partial-duration",
         "fi-yield-curve-construction",
-        "fi-oas-and-effective-duration"
+        "fi-oas-and-effective-duration",
+        "fi-treasury-futures-basis",
+        "fi-butterfly-and-curve-trades",
+        "fi-term-structure-factor-models",
+        "fi-binomial-tree-callable-pricing-l2",
+        "fi-arbitrage-free-valuation-l2"
       ]
     },
     {
@@ -71,7 +76,21 @@
       "title": "Market Structure and Relative Value",
       "cards": [
         "fi-cash-bond-liquidity",
-        "fi-relative-value-screens"
+        "fi-relative-value-screens",
+        "fi-on-the-run-off-the-run-mechanics",
+        "fi-swap-spreads-and-libor-curve",
+        "fi-repo-and-specials-mechanics"
+      ]
+    },
+    {
+      "n": 9,
+      "title": "MBS Specialty",
+      "cards": [
+        "fi-mbs-prepayment-models",
+        "fi-mbs-burnout-and-seasoning",
+        "fi-mbs-oas-calculation-depth",
+        "fi-cmo-tranching-mechanics",
+        "fi-mbs-key-rate-and-effective-duration"
       ]
     }
   ],
@@ -79,7 +98,7 @@
     "fi-bond-anatomy-and-cashflows"
   ],
   "closing_cards": [
-    "fi-relative-value-screens"
+    "fi-mbs-key-rate-and-effective-duration"
   ],
   "out_of_scope": [],
   "allow_duplicate_card_coverage": false
@@ -146,13 +165,23 @@ The `fi-prepayment-risk-intuition` material is the chapter-5 contribution; see t
 
 ## Chapter 6 Overview
 
-The Curve Risk and Practitioner Extensions chapter develops 3 cards.
+The Curve Risk and Practitioner Extensions chapter develops 8 cards: 3 curriculum-core duration / curve-construction / OAS cards plus 5 Tuckman-anchored practitioner extensions covering Treasury-futures basis, butterfly / curve trades, term-structure factor models, and the L2-aligned binomial-tree and arbitrage-free valuation depth.
 
 The `fi-key-rate-and-partial-duration` material is the chapter-6 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** CFA L1 (2022) Vol.5/pp.275-310.
 
 The `fi-yield-curve-construction` material is the chapter-6 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Brigo et al. (Practice) pp.1-30.
 
 The `fi-oas-and-effective-duration` material is the chapter-6 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** CFA L1 (2022) Vol.5/pp.290-310.
+
+The `fi-treasury-futures-basis` material is the chapter-6 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Tuckman & Serrat 3e (2011) Ch.13-14 pp.351-399.
+
+The `fi-butterfly-and-curve-trades` material is the chapter-6 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Tuckman & Serrat 3e (2011) Ch.5 pp.153-169.
+
+The `fi-term-structure-factor-models` material is the chapter-6 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Tuckman & Serrat 3e (2011) Ch.6 pp.171-199.
+
+The `fi-binomial-tree-callable-pricing-l2` material is the chapter-6 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Tuckman & Serrat 3e (2011) Ch.7-10 pp.207-285.
+
+The `fi-arbitrage-free-valuation-l2` material is the chapter-6 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Tuckman & Serrat 3e (2011) Ch.7 pp.207-227.
 
 ## Chapter 7 Overview
 
@@ -166,8 +195,28 @@ The `fi-collateralization-and-csa` material is the chapter-7 contribution; see t
 
 ## Chapter 8 Overview
 
-The Market Structure and Relative Value chapter develops 2 cards.
+The Market Structure and Relative Value chapter develops 5 cards: 2 curriculum-core cash-bond-liquidity and relative-value cards plus 3 Tuckman-anchored microstructure extensions covering the on-the-run / off-the-run wedge, swap-spreads / LIBOR curve, and repo-and-specials mechanics.
 
 The `fi-cash-bond-liquidity` material is the chapter-8 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** CFA L1 (2022) Vol.5/pp.50-100.
 
 The `fi-relative-value-screens` material is the chapter-8 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** CFA L1 (2022) Vol.5/pp.350-380.
+
+The `fi-on-the-run-off-the-run-mechanics` material is the chapter-8 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Tuckman & Serrat 3e (2011) Ch.2 pp.69-93.
+
+The `fi-swap-spreads-and-libor-curve` material is the chapter-8 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Tuckman & Serrat 3e (2011) Ch.16-17 pp.435-481.
+
+The `fi-repo-and-specials-mechanics` material is the chapter-8 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Tuckman & Serrat 3e (2011) Ch.12 pp.327-349.
+
+## Chapter 9 Overview
+
+The MBS Specialty chapter develops 5 cards anchored on Davidson+Levin 2014 covering agency-pool prepayment models, burnout and seasoning modulators, OAS Monte-Carlo calculation depth, CMO tranching mechanics, and option-adjusted MBS duration measures.
+
+The `fi-mbs-prepayment-models` material is the chapter-9 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Davidson & Levin (2014) Ch.7 pp.121-144.
+
+The `fi-mbs-burnout-and-seasoning` material is the chapter-9 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Davidson & Levin (2014) Ch.7 pp.121-144.
+
+The `fi-mbs-oas-calculation-depth` material is the chapter-9 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Davidson & Levin (2014) Ch.9-10 pp.174-220.
+
+The `fi-cmo-tranching-mechanics` material is the chapter-9 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Davidson & Levin (2014) Ch.2 pp.22-38.
+
+The `fi-mbs-key-rate-and-effective-duration` material is the chapter-9 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Davidson & Levin (2014) Ch.10 pp.200-220.
