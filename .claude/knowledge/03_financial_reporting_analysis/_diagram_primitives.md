@@ -305,3 +305,64 @@ the invariant that links the three columns. Cards instantiating this
 primitive must NOT add concrete dollar values to any cell — per the
 03 style guide PROHIBITED-PATTERNS rule and the v5 critical rule
 on no-worked-numerical-examples.
+
+---
+
+## Primitive: cb-split-t-account
+
+Use this primitive when a card needs to depict the IAS 32 mandatory
+liability/equity split for a compound financial instrument at
+issuance — most notably a convertible bond from the issuer's
+perspective. The figure communicates that issue proceeds are
+**bifurcated** between a Liability component (the PV of contractual
+cash flows discounted at the market rate for a comparable
+non-convertible bond) and a residual Equity component (computed as
+proceeds minus liability), with the equity component remaining
+unaltered for subsequent fair-value changes in the embedded option.
+
+<!-- primitive: cb-split-t-account -->
+```
+       Convertible Bond Issuance (issuer-side, IAS 32 split)
+
+          +--------------------------+
+   Cash   |  Issue Proceeds  =  P    |    (single inflow)
+   (Dr.)  +--------------------------+
+                       |
+            split mandated by IAS 32.31
+                       |
+              +--------+--------+
+              v                 v
+   +----------------------+  +-------------------------+
+   |  LIABILITY (Cr.)     |  |  EQUITY (Cr.)           |
+   |  L_0 = PV(coupons +  |  |  E_0 = P - L_0          |
+   |          face;       |  |  (residual; no          |
+   |          r_market)   |  |   subsequent FV re-     |
+   |  r_market = yield    |  |   measurement under     |
+   |  on comparable non-  |  |   IAS 32.32)            |
+   |  convertible bond    |  |                         |
+   +----------------------+  +-------------------------+
+              |                       (parked in Share
+              |                        Premium - Conversion Equity)
+              v
+       subsequent measurement at amortized cost using
+       effective-interest method (extends the t-account
+       primitive's general amortized-cost convention)
+
+  Identity (issuance): P = L_0 + E_0
+  Asymmetry: L_0 is re-measured (amortization to face);
+             E_0 stays at carrying value through life.
+```
+
+The figure illustrates the residual-equity allocation principle and
+the asymmetric subsequent-measurement convention *symbolically* (no
+numeric values for proceeds, market rate, coupon rate, or split
+allocations). Cards instantiating this primitive must NOT plug in
+dollar amounts or specific yield levels — per the 03 style guide
+PROHIBITED-PATTERNS "Compound-instrument split numerical
+instantiation" rule and Critical Rule 1
+(no-worked-numerical-examples).
+
+**v16 instantiations**: `fra-issuer-side-compound-instrument-split.md`
+(Batch 5; Kieso Ch.16 anchor). Future cards covering
+compound-instrument mechanics from a different angle may instantiate
+this primitive too.

@@ -201,3 +201,37 @@ the correct future-N domain destination per the Ultimate Goal boundary.
 After Round-8 closure, `rg -n 'future-03' .claude/knowledge/05_equity/*.md`
 returns 0 matches and the resolution-disposition column above contains no
 mid-state outcomes.
+
+---
+
+## v16 Kieso CB-cap extension — 2 cards deferred to a future repair round
+
+The v16 03 FRA Extension Merge imports three Kieso-anchored cards on
+issuer-side convertible-bond compound-instrument accounting (Batch 5)
+into master. Two further candidate cards from the sibling v14 03
+Kieso CB-Cap Add-On are NOT imported in v16 because the Kieso Ch.16
+anchor does not substantiate their primary claims at the citation
+precision required by the corpus citation discipline. The current
+dispositions are:
+
+- `fra-ifrs9-vs-ias32-compound-evolution.md` — DEFERRED. The
+  fixed-for-fixed reclassification mechanics ("fixed-for-fixed" phrase
+  has zero hits in the full Kieso PDF; the embedded-derivative
+  appendix at pp.1425-1426 does not substantiate the IFRS 9 FVTPL
+  claims) require a direct IFRS 9 standard PDF or IASB conceptual
+  framework PDF as Primary source. Reactivation pathway: a future
+  repair round admitting that PDF to `_corpus_planning/05_source_matrix.md`
+  and re-authoring the card on the new anchor.
+- `fra-compound-instrument-disclosure-requirements.md` — DEFERRED.
+  Kieso Ch.16 has only EPS disclosure material; Appendix 17B has
+  general fair-value disclosure but not the IFRS 7
+  convertible-specific footnote baseline. Reactivation pathway: a
+  future repair round admitting Robinson 2020 4ed CFA-FSA or a
+  direct IFRS 7 standard PDF as new Supporting / Primary source and
+  re-authoring the card on that anchor.
+
+These two deferrals are tracked here, in the per-03 role map's
+"Batch 5 — v16 Kieso CB-cap extension" block, and in the v16 closure
+audit ledger (`STATUS.md` post-closure). The matrix rows for Robinson,
+White, Schilit, and Stickney admitted at M1 remain available as
+supporting candidates for the future repair round.

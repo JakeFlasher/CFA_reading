@@ -170,6 +170,60 @@ table" mandate).
 
 Citation form: `CFA_Program_Curriculum/CFA_2022_Level_I_Volumes_1-6.pdf Vol.<N>/pp.<P-Q>`.
 
+## Kieso IFRS 4e (2020) chapter index
+
+Verified against
+`03_Financial_Reporting_Analysis/Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf`
+(2581 pages; audited GOOD at 1676.6 chars/page; SHA256
+`1d1fe248aeff5c44e1850c3477ab769b030bfdb10471a8a022bb98f64f348788`;
+copyright 2020, Wiley 4e IFRS edition; ISBN 9781119607519). Chapter
+boundaries for Ch.16, Ch.17, and Ch.18 below use PDF page indices
+extracted via `pdftotext -f <p> -l <p>` against each chapter's
+`CHAPTER N` and `PREVIEW OF CHAPTER N` body markers (1-indexed
+against the on-disk PDF). Ch.14, Ch.15 spans are approximate because
+they are cross-reference-only (not v16 primary anchors). Per-card
+citations use the PDF-index convention (e.g. `Kieso (2020) Ch.16
+pp.1250-1338`); future refinements may add printed-book page numbers
+in parentheses if a card author has access to the printed edition
+for verification.
+
+The v16 Kieso scope is **Ch.16 only** (issuer-side convertible
+accounting; the EPS sub-sections inside Ch.16 are not the v16
+anchor — v16 cards anchor the Convertible Debt sub-section at PDF
+pp.1255-1268). Ch.17 (Investments — holder-side debt and equity
+investments under IFRS 9) is in the chapter index for completeness
+but is OUT-OF-SCOPE for v16. Ch.14 (Non-Current Liabilities) is the
+canonical effective-interest amortization reference and is
+cross-referenced from the v16 cards for the bond-side liability
+mechanics; it is not anchored as a primary span.
+
+- Ch.14 Non-Current Liabilities (PDF pp.~1100-1199; approximate
+  range; effective-interest amortization general reference; not a
+  primary anchor span but cross-referenced for bond-side mechanics)
+- Ch.15 Equity (PDF pp.~1200-1249; not in scope; approximate range)
+- **Ch.16 Dilutive Securities and Earnings per Share (PDF pp.1250-1338)** —
+  the primary anchor span; verified exactly via `CHAPTER 16` body
+  marker at p.1250 and `CHAPTER 17 Investments` body marker at
+  p.1339 (Ch.16's last page is therefore p.1338). Sub-section
+  anchors for issuer-side convertible-debt accounting
+  (compound-instrument liability/equity split under IAS 32;
+  effective-interest amortization on the liability component;
+  conversion/extinguishment derecognition; induced-conversion
+  mechanics) live inside this chapter; per-card citations narrow
+  to the applicable sub-section pp.<N-M> ranges (Convertible Debt
+  sub-section at PDF pp.1255-1268 within the chapter; EPS
+  sub-sections at PDF pp.1269-1338 are not anchored by v16).
+- **Ch.17 Investments (PDF pp.1339-1519)** — verified exactly via
+  `CHAPTER 17 Investments` body marker at p.1339 and `PREVIEW OF
+  CHAPTER 18` body marker at p.1520. OUT-OF-SCOPE for v16; recorded
+  here for chapter-index completeness only — holder-side IFRS 9
+  classification of debt + equity investments.
+- Ch.18 Revenue Recognition (PDF pp.1520+; not in scope; Ch.18
+  start verified exactly via `PREVIEW OF CHAPTER 18` body marker)
+
+Citation form: `Kieso (2020) Ch.<N> pp.<P-Q>` (PDF page indices;
+optional printed-page parenthetical if verified).
+
 ## Per-card source-stance plan (v5 DEC-4 = 22-26 cards, planned 24)
 
 Per the v5 DEC-4 resolution selecting the Codex-flagged broader card-count
@@ -237,6 +291,44 @@ section.
 | 24 | `fra-quality-of-financial-statements.md` | primary-penman | Penman (2013) Ch.18 pp.590-639 | extension |
 
 Total: 24 planned cards (band 22-26 per DEC-4 lower / upper).
+
+### Batch 5 — v16 Kieso CB-cap extension (3 imported cards; 2 deferred)
+
+The v16 extension adds three Kieso-anchored cards on issuer-side
+convertible-bond compound-instrument accounting under IAS 32. The
+import is sibling-provenanced from `/home/jakeshea/CFA_reading_03_addons`
+v14 03 Kieso CB-Cap Add-On; two further candidate cards (the
+IAS-32-vs-IFRS-9 boundary card and the IFRS 7 disclosure-baseline
+card) are deferred to a future repair round because the Kieso Ch.16
+anchor does not substantiate the fixed-for-fixed reclassification
+mechanics nor the IFRS 7 convertible-specific disclosure baseline at
+the citation precision required by the corpus citation discipline.
+
+| # | Card | Stance | Anchor span | CFA Relevance |
+|---|------|--------|-------------|---------------|
+| 25 | `fra-issuer-side-compound-instrument-split.md` | primary-kieso | Kieso (2020) Ch.16 pp.1253-1255 (Convertible Debt + Accounting for Convertible Debt + Accounting at Time of Issuance; IAS 32 with-and-without method; Illustrations 16.1–16.4) | extension |
+| 26 | `fra-effective-interest-amortization-bond-side.md` | primary-kieso | Kieso (2020) Ch.16 pp.1254-1256 (Roche issuance + Illustration 16.5 Convertible Bond Amortization Schedule; cross-ref Ch.14 for general effective-interest mechanics) | extension |
+| 27 | `fra-conversion-extinguishment-accounting.md` | primary-kieso | Kieso (2020) Ch.16 pp.1255-1258 (Settlement of Convertible Bonds: conversion at maturity p.1255, conversion before maturity p.1256, repurchase before maturity p.1257, induced conversions p.1258; Illustrations 16.6–16.7) | extension |
+
+Total after v16: 27 cards (24 v6-closed + 3 v16 Kieso imports).
+
+Deferred (not on disk; not registered in the manifest):
+
+- `fra-ifrs9-vs-ias32-compound-evolution.md` — IAS-32 / IFRS-9
+  classification boundary + embedded-derivative reclassification.
+  Deferred because the Kieso Ch.16 span does not support the
+  fixed-for-fixed reclassification mechanics ("fixed-for-fixed" has
+  zero hits in the full Kieso PDF; the embedded-derivative appendix
+  at pp.1425-1426 does not substantiate IFRS 9 FVTPL claims).
+  Reactivation pathway: a future repair round with a direct IFRS 9
+  standard PDF or IASB conceptual framework PDF as Primary source.
+- `fra-compound-instrument-disclosure-requirements.md` — IAS 32 /
+  IFRS 7 disclosure baseline for issuer compound-instrument
+  footnotes. Deferred because Kieso Ch.16 has only EPS disclosure
+  material; Appendix 17B has general fair-value disclosure but not
+  the IFRS 7 convertible-specific footnote baseline. Reactivation
+  pathway: a future repair round with Robinson 2020 4ed CFA-FSA or
+  a direct IFRS 7 standard PDF as new Supporting / Primary source.
 
 ## Supporting sources (v16 admission, plain supporting; no v16 card cites)
 

@@ -232,3 +232,54 @@ regulator enforcement) through firm-level reporting-quality ladder
 conservative-versus-aggressive bias, earnings-management indicators)
 to per-line-item quality red flags. **Source:** Penman (2013) Ch.18
 pp.590-639.
+
+## Chapter 7 Overview
+
+The Issuer-Side CB Compound-Instrument Accounting chapter develops
+three Kieso-anchored cards covering the IFRS treatment of convertible
+bonds from the issuer's perspective under IAS 32: the mandatory
+liability/equity bifurcation, the effective-interest amortization of
+the bond-side liability, and the settlement-path gain/loss recognition
+mechanics. Two further cards on the IAS-32-vs-IFRS-9 classification
+boundary (fixed-for-fixed criterion) and the IAS-32 / IFRS-7
+disclosure baseline are deferred to a future repair round with a
+direct IFRS 9 anchor: the Kieso Ch.16 anchor does not substantiate
+the fixed-for-fixed reclassification mechanics nor the IFRS 7
+convertible-specific disclosure baseline at the citation precision
+required by the corpus citation discipline.
+
+The issuer-side-compound-instrument-split material develops the
+IAS 32 mandatory bifurcation of convertible-bond issue proceeds into
+a liability component (PV of contractual cash flows discounted at the
+market rate for a comparable non-convertible bond) and a residual
+equity component, applies the "with-and-without" valuation method,
+and develops the asymmetric subsequent-measurement convention where
+the liability component amortizes toward face value while the equity
+component remains fixed at issuance. **Source:** Kieso (2020) Ch.16
+pp.1253-1255.
+
+The effective-interest-amortization-bond-side material develops the
+period-by-period accounting trajectory of the convertible bond's
+liability component, applies the effective-interest recursion to
+drive the carrying amount from `L_0` at issuance toward face value
+at maturity (climbing upward in the common discount-issuance case
+and falling downward in the mirror premium-issuance case), and
+shows that reported interest expense differs from cash coupon by
+the period's amortization (exceeding cash coupon in the discount
+case, falling below cash coupon in the premium case). The total
+lifetime gap of reported interest from cash coupon equals the
+amortized discount or premium `Face − L_0` (which equals the
+original equity component `E_0` only at par issuance P = Face;
+under general issuance the two are distinct).
+**Source:** Kieso (2020) Ch.16 pp.1254-1256.
+
+The conversion-extinguishment-accounting material develops the five
+settlement paths a convertible bond can take (repurchase at maturity,
+conversion at maturity, pre-maturity conversion, pre-maturity
+repurchase, induced conversion) and develops the rule that gain/loss
+recognition occurs only on the pre-maturity-repurchase path (where
+the with-and-without method is reapplied at the prevailing market
+rate for a shortened-maturity non-convertible bond) and on
+induced-conversion sweetener expense; the other three settlement
+paths transfer carrying amounts within equity without P&L impact.
+**Source:** Kieso (2020) Ch.16 pp.1255-1258.

@@ -1,6 +1,6 @@
 ---
 name: understanding-financial-reporting-analysis
-description: Routes financial-reporting and analysis questions to the distilled cards under .claude/knowledge/03_financial_reporting_analysis/. Use when tasks mention financial statements, financial reporting, accrual accounting, articulation of financial statements, double-entry mechanics, balance sheet, income statement, cash flow statement, IFRS, US GAAP, IFRS-vs-US-GAAP, inventory cost methods, FIFO, LIFO, weighted average, long-lived assets, capitalization, depreciation, amortization, deferred tax, income tax accounting, non-current liabilities, bonds, lease accounting, contingent liabilities, financial analysis techniques, ratio analysis, DuPont decomposition, return on equity, ROE, return on net operating assets, RNOA, earnings quality, sustainable earnings, persistence, accrual share of earnings, reporting quality, faithful representation, conservatism, aggressive bias, earnings management, fraud, financial statement applications, segment analysis, residual earnings valuation, earnings-based valuation, abnormal earnings growth, AEG, accrual anomaly, factor scoring on accruals, equity risk from accounting, credit risk from accounting, default-probability pro-forma, quality of financial statements, or anything under .claude/knowledge/03_financial_reporting_analysis/. Forbids EPUB citations (DEC-2 EPUB-blacklist) and worked numerical examples (Critical Rule 1). The 24 deliverables decompose into 14 primary-cfa cards anchored on CFA L1 Vol.2 + Vol.3 (Readings 15-26) and 10 primary-penman cards anchored on Penman Financial Statement Analysis and Security Valuation 5ed; the per-card stance is recorded in `_source_role_map.md`.
+description: Routes financial-reporting and analysis questions to the distilled cards under .claude/knowledge/03_financial_reporting_analysis/. Use when tasks mention financial statements, financial reporting, accrual accounting, articulation of financial statements, double-entry mechanics, balance sheet, income statement, cash flow statement, IFRS, US GAAP, IFRS-vs-US-GAAP, inventory cost methods, FIFO, LIFO, weighted average, long-lived assets, capitalization, depreciation, amortization, deferred tax, income tax accounting, non-current liabilities, bonds, lease accounting, contingent liabilities, financial analysis techniques, ratio analysis, DuPont decomposition, return on equity, ROE, return on net operating assets, RNOA, earnings quality, sustainable earnings, persistence, accrual share of earnings, reporting quality, faithful representation, conservatism, aggressive bias, earnings management, fraud, financial statement applications, segment analysis, residual earnings valuation, earnings-based valuation, abnormal earnings growth, AEG, accrual anomaly, factor scoring on accruals, equity risk from accounting, credit risk from accounting, default-probability pro-forma, quality of financial statements, issuer-side convertible-bond compound-instrument accounting, IAS 32 compound instrument, liability/equity split, with-and-without method, effective-interest amortization of convertible bond liability, conversion-event derecognition, extinguishment accounting, induced conversion, or anything under .claude/knowledge/03_financial_reporting_analysis/. Forbids EPUB citations (DEC-2 EPUB-blacklist) and worked numerical examples (Critical Rule 1). The 27 deliverables decompose into 14 primary-cfa cards anchored on CFA L1 Vol.2 + Vol.3 (Readings 15-26), 10 primary-penman cards anchored on Penman Financial Statement Analysis and Security Valuation 5ed, and 3 primary-kieso cards anchored on Kieso IFRS 4e Ch.16 (Convertible Debt sub-section, issuer-side compound-instrument accounting under IAS 32); the per-card stance is recorded in `_source_role_map.md`.
 ---
 
 # Understanding Financial Reporting and Analysis
@@ -17,13 +17,20 @@ the sixth complete vertical in the CFA Quick-Read Series alongside
 Volatility), 08 (Convertible Bonds), and 09 (Portfolio Management
 & Asset Pricing).
 
-The 03 surface decomposes 24 cards across four dependency-clean
+The 03 surface decomposes 27 cards across five dependency-clean
 batches under a hybrid sourcing policy. Per the
 [`_source_role_map.md`](../../knowledge/03_financial_reporting_analysis/_source_role_map.md)
 table, 14 cards declare `Source Stance: primary-cfa` against the
-CFA L1 combined-PDF Vol.2 R15-R16 + Vol.3 R17-R26, and 10 cards
+CFA L1 combined-PDF Vol.2 R15-R16 + Vol.3 R17-R26, 10 cards
 declare `Source Stance: primary-penman` against
-`Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf`.
+`Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf`,
+and 3 cards declare `Source Stance: primary-kieso` against
+`Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf` Ch.16 (issuer-side
+convertible-bond compound-instrument accounting; v16 Batch 5
+extension). Two further Batch 5 candidate cards
+(`fra-ifrs9-vs-ias32-compound-evolution`,
+`fra-compound-instrument-disclosure-requirements`) are deferred to
+a future repair round with a direct IFRS 9 / IFRS 7 anchor.
 
 The 14 `primary-cfa` cards anchor on CFA L1 readings:
 
@@ -72,7 +79,7 @@ accounting, quality-of-financial-statements synthesis).
 
 ## Cards (read in this order for unfamiliar tasks)
 
-24 cards across four dependency-clean batches. Read in dependency
+27 cards across five dependency-clean batches. Read in dependency
 order; the prerequisite DAG lives in
 [`_dependency_order.md`](../../knowledge/03_financial_reporting_analysis/_dependency_order.md).
 
@@ -111,6 +118,12 @@ order; the prerequisite DAG lives in
 22. [`.claude/knowledge/03_financial_reporting_analysis/fra-equity-risk-from-accounting.md`](../../knowledge/03_financial_reporting_analysis/fra-equity-risk-from-accounting.md) — accounting-risk-indicator families (earnings volatility, operating leverage, financial leverage, growth variability); reverse-engineering of expected return from forecasts of profitability and growth
 23. [`.claude/knowledge/03_financial_reporting_analysis/fra-credit-risk-from-accounting.md`](../../knowledge/03_financial_reporting_analysis/fra-credit-risk-from-accounting.md) — pro-forma default-scenario framework `Pr{default} = Pr{Cash available for debt service < Debt service requirement}`; leverage / coverage / liquidity / earnings-stability indicator families
 24. [`.claude/knowledge/03_financial_reporting_analysis/fra-quality-of-financial-statements.md`](../../knowledge/03_financial_reporting_analysis/fra-quality-of-financial-statements.md) — synthesis matrix integrating earnings quality + reporting quality + accrual position + credit indicator score; analyst's red-flag system
+
+### Fifth batch — issuer-side convertible-bond compound-instrument accounting under IAS 32 (v16 Kieso CB-cap extension)
+
+25. [`.claude/knowledge/03_financial_reporting_analysis/fra-issuer-side-compound-instrument-split.md`](../../knowledge/03_financial_reporting_analysis/fra-issuer-side-compound-instrument-split.md) — IAS 32 mandatory liability/equity bifurcation at issuance; with-and-without method (PV of contractual cash flows at the market rate for a comparable non-convertible bond becomes the liability; residual is the equity component); asymmetric subsequent measurement
+26. [`.claude/knowledge/03_financial_reporting_analysis/fra-effective-interest-amortization-bond-side.md`](../../knowledge/03_financial_reporting_analysis/fra-effective-interest-amortization-bond-side.md) — period-by-period accounting trajectory of the convertible bond's liability component; effective-interest recursion driving the carrying amount from `L_0` toward face; reported interest expense vs cash coupon gap
+27. [`.claude/knowledge/03_financial_reporting_analysis/fra-conversion-extinguishment-accounting.md`](../../knowledge/03_financial_reporting_analysis/fra-conversion-extinguishment-accounting.md) — five settlement paths (repurchase at maturity, conversion at maturity, pre-maturity conversion, pre-maturity repurchase, induced conversion); gain/loss recognition only on pre-maturity-repurchase + induced-conversion sweetener
 
 ## Boundary discipline (route to neighboring subcorpora)
 
@@ -213,9 +226,9 @@ than duplicating its content.
 ## Style and rule references
 
 - [`.claude/knowledge/03_financial_reporting_analysis/_style_guide.md`](../../knowledge/03_financial_reporting_analysis/_style_guide.md) — per-topic authoring standard (extends shared)
-- [`.claude/knowledge/03_financial_reporting_analysis/_dependency_order.md`](../../knowledge/03_financial_reporting_analysis/_dependency_order.md) — prerequisite DAG (24-card graph)
-- [`.claude/knowledge/03_financial_reporting_analysis/_diagram_primitives.md`](../../knowledge/03_financial_reporting_analysis/_diagram_primitives.md) — six named ASCII primitives (t-account, accrual-to-cash-bridge, statement-articulation-map, ratio-decomposition-tree, reporting-quality-ladder, inventory-cost-flow)
-- [`.claude/knowledge/03_financial_reporting_analysis/_source_role_map.md`](../../knowledge/03_financial_reporting_analysis/_source_role_map.md) — authoritative per-card primary anchor and Source Stance table; the 14 / 10 hybrid split between `primary-cfa` and `primary-penman` cards is enumerated by basename in the role-map's per-batch tables (and mirrored in this skill's overview)
+- [`.claude/knowledge/03_financial_reporting_analysis/_dependency_order.md`](../../knowledge/03_financial_reporting_analysis/_dependency_order.md) — prerequisite DAG (27-card graph)
+- [`.claude/knowledge/03_financial_reporting_analysis/_diagram_primitives.md`](../../knowledge/03_financial_reporting_analysis/_diagram_primitives.md) — seven named ASCII primitives (t-account, accrual-to-cash-bridge, statement-articulation-map, ratio-decomposition-tree, reporting-quality-ladder, inventory-cost-flow, cb-split-t-account)
+- [`.claude/knowledge/03_financial_reporting_analysis/_source_role_map.md`](../../knowledge/03_financial_reporting_analysis/_source_role_map.md) — authoritative per-card primary anchor and Source Stance table; the 14 / 10 / 3 hybrid split between `primary-cfa`, `primary-penman`, and `primary-kieso` cards is enumerated by basename in the role-map's per-batch tables (and mirrored in this skill's overview)
 - [`.claude/knowledge/03_financial_reporting_analysis/_future_03_resolution.md`](../../knowledge/03_financial_reporting_analysis/_future_03_resolution.md) — disposition map for the four explicit future-03 references in 05 Equity cards (3 RESOLVED-by-FRA + 2 OUT-OF-SCOPE re-routed to future-04 / future-13)
 - [`.claude/knowledge/_style_guide_common.md`](../../knowledge/_style_guide_common.md) — shared cross-cutting rules
 - [`CLAUDE.md`](../../../CLAUDE.md) Critical Rules 1-6 (no numerical examples, citations required, ASCII diagrams, OK/GOOD-rated PDFs only, EPUB blacklist, no invented proofs)
@@ -227,6 +240,8 @@ The authorized 03 sources are recorded in
 
 - `03_Financial_Reporting_Analysis/Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf` (audited GOOD; 769 pages; primary anchor for the 10 cards declared `primary-penman` per `_source_role_map.md` — `fra-articulation-of-financial-statements.md`, `fra-cash-vs-accrual-accounting.md`, `fra-ratio-decomposition-dupont.md`, `fra-earnings-quality-and-sustainability.md`, `fra-residual-earnings-valuation.md`, `fra-earnings-based-valuation.md`, `fra-accrual-anomaly-and-factor-scoring.md`, `fra-equity-risk-from-accounting.md`, `fra-credit-risk-from-accounting.md`, `fra-quality-of-financial-statements.md`) — chapter index covers Penman Ch.2 (Introduction to Financial Statements), Ch.4 (Cash vs Accrual Accounting), Ch.5 (Residual Earnings Valuation), Ch.6 (Earnings-based Valuation / AEG), Ch.9 (Statement of Shareholders' Equity, including SBC), Ch.10 (Analysis of Balance Sheet and Income Statement), Ch.11 (Analysis of Cash Flow Statement), Ch.12 (Profitability Analysis / DuPont), Ch.13 (Growth and Sustainable Earnings), Ch.18 (Quality of Financial Statements / Accrual Anomaly), Ch.19 (Equity Risk and Return), Ch.20 (Credit Risk and Return).
 - CFA L1 combined PDF Vol.2 (Readings 15-16: Introduction to Financial Statement Analysis; Financial Reporting Standards) and Vol.3 (Readings 17-26: Income Statements, Balance Sheets, Cash Flow Statements, Financial Analysis Techniques, Inventories, Long-Lived Assets, Income Taxes, Non-Current Liabilities, Financial Reporting Quality, Applications) — supporting anchor for `primary-penman` cards and primary anchor for `primary-cfa` cards. The `subcorpora` cell in the source matrix includes `03`.
+- `03_Financial_Reporting_Analysis/Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf` (audited GOOD; 2581 pages; primary anchor for the 3 cards declared `primary-kieso` per `_source_role_map.md` — `fra-issuer-side-compound-instrument-split.md`, `fra-effective-interest-amortization-bond-side.md`, `fra-conversion-extinguishment-accounting.md`) — Ch.16 (Dilutive Securities and Earnings per Share) Convertible Debt sub-section at PDF pp.1255-1268 covers the issuer-side IAS 32 compound-instrument bifurcation, the effective-interest amortization on the liability component, and the five settlement-path mechanics; Ch.14 (Non-Current Liabilities) is cross-referenced for the general effective-interest framework.
+- Four further supporting sources are admitted to the source matrix as plain supporting rows under master DEC-7 (no v16 card cites them): Robinson + Henry + Pirie + Broihahn 2020 4ed CFA-Institute International FSA, White + Sondhi + Fried 2003 3ed *Analysis and Use of Financial Statements*, Schilit + Perler 2018 4ed *Financial Shenanigans*, and Stickney + Brown + Wahlen 2013 8ed FRA-and-Valuation. Available for future v17+ cards.
 
 The per-03-subcorpus FM006 branch in both `scripts/kb/lint_cards.py`
 and `scripts/kb/build_manifest.py` admits `primary-penman` AND

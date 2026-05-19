@@ -112,12 +112,39 @@ manual review at AC-73 / AC-77 / AC-82 closure.
   P/E = 18; sector median = 14; relative-value premium = (18 − 14)
   / 14 = 29%." Per DEC-3 = Re-teach, Batch 4 cards may re-derive the
   P/E framework but at symbolic intuition depth — not numeric instantiation.
+- **Compound-instrument split numerical instantiation** (Batch 5-specific).
+  "Convertible bond issued at $1,000; market yield on comparable
+  non-convertible bond = 9%; PV of liability component = $887;
+  equity component = $113." The IAS 32 split identity
+  `Proceeds = L_0 + E_0` where `L_0 = PV(coupons + face; r_market)`
+  and `E_0 = Proceeds - L_0` may appear symbolically in any Batch 5
+  card; specific dollar allocations / market-rate plug-ins are
+  prohibited. The `cb-split-t-account` diagram primitive captures
+  the bifurcation structure conceptually, not numerically.
+- **Effective-interest amortization numeric ladder** (Batch 5-specific).
+  "Carrying amount Y1 = $887; interest expense Y1 = $887 × 9% = $80;
+  coupon Y1 = $1,000 × 4% = $40; amortization Y1 = $80 − $40 = $40;
+  carrying Y2 = $887 + $40 = $927; ..." The effective-interest
+  recursion `Carrying_t = Carrying_{t-1} + r_market × Carrying_{t-1}
+  − Coupon_t` may appear symbolically in any Batch 5 card;
+  period-by-period dollar amortization tables are prohibited.
+- **IFRS 9 fair-value-tracking arithmetic** (Batch 5-specific).
+  "Embedded derivative call option fair value at issuance = $50;
+  at year-end = $75; FVTPL gain = $25." Symbolic discussion of
+  embedded-derivative fair-value classification (FVTPL vs.
+  fixed-for-fixed equity treatment) is allowed at the Kieso-anchored
+  intuition depth; specific fair-value tracking arithmetic is
+  prohibited. The deeper IFRS 9 reclassification mechanics are
+  deferred to a future repair round with a direct IFRS 9 anchor.
 
 Rule ID: RULE-03-PROHIBITED-PATTERNS
 
 ### SOURCE-ROLE-POLICY
 
-Per AC-67 / AC-68 and DEC-2 = `Hybrid: primary-penman + primary-cfa`:
+Per AC-67 / AC-68 and DEC-2 = `Hybrid: primary-penman + primary-cfa`,
+extended in v5 to admit `primary-cfa-notes` (notes/CFA_note_2.ocr.pdf
+hybrid policy) and extended in v16 to admit `primary-kieso` for the
+Kieso CB-cap Batch 5 cards:
 
 - **`primary-penman` admissible on analytical / extension cards.**
   Cards in Batch 3 (Analysis / Quality) and Batch 4 (Extension /
@@ -142,15 +169,33 @@ Per AC-67 / AC-68 and DEC-2 = `Hybrid: primary-penman + primary-cfa`:
   sources:` to provide deeper textbook context. The per-card
   source-stance assignment is in `_source_role_map.md`.
 
-- **Per-03-subcorpus FM006 branch enforces the hybrid set.** A 03
-  card with `Source Stance` not in `{primary-penman, primary-cfa}`
-  is rejected by both `lint_cards.py` and `build_manifest.py`,
-  even if the stance value is itself enum-valid for some other
-  subcorpus. Specifically rejected on 03: legacy `theoretical` /
-  `practitioner` / `mixed` (admissible globally for 06/07/08), v3
-  `primary-cochrane` / `primary-pedersen` / `supporting-only`
-  (admissible globally for 09), v4 `primary-damodaran` (admissible
-  globally for 05).
+- **`primary-cfa-notes` admissible on CFA-notes-anchored cards (v5
+  DEC-2 hybrid policy).** Cards in Batch 1/2 whose anchor narrative is
+  the `notes/CFA_note_2.ocr.pdf` hybrid notes set declare
+  `Source Stance: primary-cfa-notes` and cite `notes/CFA_note_2.ocr.pdf`
+  as the `Primary raw source:` with a `pp.<N-M>` page-span citation.
+
+- **`primary-kieso` admissible on v16 issuer-side CB-cap cards.**
+  Cards in Batch 5 declare `Source Stance: primary-kieso` and cite
+  `03_Financial_Reporting_Analysis/Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf`
+  as the `Primary raw source:` with a page-span citation to Kieso
+  Ch.16's convertible-debt sub-section (PDF pp.1255-1268). CFA L1
+  and Penman may appear in `Supporting sources:` for context, but
+  the Kieso Ch.16 page span is the controlling primary anchor. Two
+  candidate cards (`fra-ifrs9-vs-ias32-compound-evolution`,
+  `fra-compound-instrument-disclosure-requirements`) are deferred to
+  a future repair round with a direct IFRS 9 / IFRS 7 anchor and
+  are not on disk at v16 closure.
+
+- **Per-03-subcorpus FM006 branch enforces the FRA set.** A 03
+  card with `Source Stance` not in `{primary-penman, primary-cfa,
+  primary-cfa-notes, primary-kieso}` is rejected by both
+  `lint_cards.py` and `build_manifest.py`, even if the stance value
+  is itself enum-valid for some other subcorpus. Specifically
+  rejected on 03: legacy `theoretical` / `practitioner` / `mixed`
+  (admissible globally for 06/07/08), v3 `primary-cochrane` /
+  `primary-pedersen` / `supporting-only` (admissible globally for
+  09), v4 `primary-damodaran` (admissible globally for 05).
 
 - **CFA L1 Vol.2 / Vol.3 may appear as `Primary raw source:`** for
   `primary-cfa` cards (the CFA reading IS the primary anchor for
@@ -409,9 +454,14 @@ The shared frontmatter field `CFA Relevance:` accepts `core`,
 - `extension`: REQUIRED for the 6 Batch-4 extension /
   valuation-re-teach cards. These cards re-derive valuation
   mechanics within Penman's accrual-accounting frame per DEC-3.
-  `Source Stance: primary-penman` is required. CFA L1 Vol.4 (Equity)
-  supporting cite is optional and used only when bridging to 05
-  Equity's L1-anchored framework; cards may also cite 05 Equity
+  The 3 v16 Batch 5 Kieso CB-cap cards also use `extension`
+  because they extend the FRA vertical into issuer-side
+  convertible-bond compound-instrument accounting beyond the
+  original CFA-core surface. `Source Stance: primary-penman` is
+  required for Batch 4; `Source Stance: primary-kieso` is required
+  for v16 Batch 5. CFA L1 Vol.4 (Equity) supporting cite is optional
+  and used only when bridging to 05 Equity's L1-anchored framework
+  on Batch 4 cards; Batch 5 cards may also cite 05 Equity
   cards as `Repo touchpoints:` for cross-reference.
 
 - `adjacent`: reserved for the small number of 03 cards that bridge
