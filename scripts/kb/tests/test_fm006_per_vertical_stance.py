@@ -50,6 +50,7 @@ CFA_COMBINED_PATH = "CFA_Program_Curriculum/CFA_2022_Level_I_Volumes_1-6.pdf"
 MWG_PATH = "02_Economics/MasColell_Whinston_Green_1995_Microeconomic_Theory.pdf"
 ROMER_PATH = "02_Economics/Romer_Advanced_Macroeconomics_5ed.pdf"
 PENMAN_PATH = "03_Financial_Reporting_Analysis/Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf"
+KIESO_PATH = "03_Financial_Reporting_Analysis/Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf"
 COCHRANE_PATH = "09_Portfolio_Management_and_Asset_Pricing/Cochrane_2005_Asset_Pricing_Revised.pdf"
 PEDERSEN_PATH = "09_Portfolio_Management_and_Asset_Pricing/Pedersen_2015_Efficiently_Inefficient.pdf"
 MCNEIL_PATH = "11_Risk_Management/McNeil_Frey_Embrechts_Quantitative_Risk_Management.pdf"
@@ -436,6 +437,87 @@ def _check_03_primary_penman_still_works() -> bool:
     """Regression: 03 admits primary-penman."""
     penman = "03_Financial_Reporting_Analysis/Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf"
     return _stance_admission("03_financial_reporting_analysis", "fra", penman, "primary-penman", "extension")
+
+
+# --- Subcorpus 03 v16 Kieso-extension fixtures (10 paired): admit
+# primary-kieso; reject all coupling mismatches; reject per-03-only
+# stance leakage onto other verticals; admit primary-cfa-notes regression. ---
+
+def _check_03_primary_kieso_admitted() -> bool:
+    """03 admits primary-kieso with Kieso 2020 IFRS 4ed."""
+    return _stance_admission(
+        "03_financial_reporting_analysis", "fra", KIESO_PATH,
+        "primary-kieso", cfa_rel="extension",
+    )
+
+def _check_03_primary_cfa_admitted() -> bool:
+    """03 regression: primary-cfa admitted with CFA L1 combined PDF."""
+    return _stance_admission(
+        "03_financial_reporting_analysis", "fra", CFA_COMBINED_PATH,
+        "primary-cfa", cfa_rel="core", primary_span="Vol.2/pp.1-30",
+    )
+
+def _check_03_primary_cfa_notes_admitted() -> bool:
+    """03 regression: primary-cfa-notes admitted with CFA notes OCR
+    (v5 DEC-2 hybrid policy — admit-only-defensive but enum-admitted)."""
+    return _stance_admission(
+        "03_financial_reporting_analysis", "fra", CFA_NOTES_PATH,
+        "primary-cfa-notes", cfa_rel="core", primary_span="pp.68-75",
+    )
+
+def _check_03_stance_kieso_with_penman_mismatch_rejected() -> bool:
+    """03 rejects primary-kieso paired with Penman PDF (FM006 coupling)."""
+    return _stance_rejection(
+        "03_financial_reporting_analysis", "fra", PENMAN_PATH,
+        "primary-kieso", cfa_rel="extension",
+    )
+
+def _check_03_stance_kieso_with_cfa_combined_mismatch_rejected() -> bool:
+    """03 rejects primary-kieso paired with CFA L1 combined PDF
+    (FM006 coupling)."""
+    return _stance_rejection(
+        "03_financial_reporting_analysis", "fra", CFA_COMBINED_PATH,
+        "primary-kieso", cfa_rel="extension",
+    )
+
+def _check_03_stance_kieso_with_cfa_notes_mismatch_rejected() -> bool:
+    """03 rejects primary-kieso paired with CFA notes OCR
+    (FM006 coupling)."""
+    return _stance_rejection(
+        "03_financial_reporting_analysis", "fra", CFA_NOTES_PATH,
+        "primary-kieso", cfa_rel="extension",
+    )
+
+def _check_03_primary_kieso_on_01_rejected() -> bool:
+    """01 rejects primary-kieso (per-03 stance not admissible on 01)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", KIESO_PATH, "primary-kieso",
+        cfa_rel="extension",
+    )
+
+def _check_03_primary_kieso_on_06_rejected() -> bool:
+    """06 rejects primary-kieso (per-03 stance not admissible on 06)."""
+    return _stance_rejection(
+        "06_fixed_income_and_credit", "fi", KIESO_PATH, "primary-kieso",
+        cfa_rel="extension",
+    )
+
+def _check_03_primary_kieso_on_08_rejected() -> bool:
+    """08 rejects primary-kieso (per-03 stance not admissible on 08)."""
+    return _stance_rejection(
+        "08_convertible_bonds", "cb", KIESO_PATH, "primary-kieso",
+        cfa_rel="extension",
+    )
+
+def _check_03_inward_primary_tuckman_rejected() -> bool:
+    """03 rejects primary-tuckman (per-06 v15-extension stance is not
+    admissible on 03). Locks in the inward cross-vertical direction
+    (mirrors the per-06 inward primary-esl test added in v15
+    Round 7a [P2])."""
+    return _stance_rejection(
+        "03_financial_reporting_analysis", "fra", TUCKMAN_PATH,
+        "primary-tuckman", cfa_rel="extension",
+    )
 
 def _check_09_supporting_only_still_requires_cfa_combined() -> bool:
     """Regression: 09's supporting-only still requires CFA combined PDF (per v3 semantics)."""
@@ -971,6 +1053,17 @@ _FM006_FIXTURES = [
     ("09 regression: primary-cochrane still admitted on extension", _check_09_primary_cochrane_still_works),
     ("05 regression: primary-damodaran still admitted", _check_05_primary_damodaran_still_works),
     ("03 regression: primary-penman still admitted", _check_03_primary_penman_still_works),
+    # v16 plan AC-6: per-03 fixtures (10 total: 3 positive admit + 3 coupling mismatch + 3 cross-vertical + 1 inward)
+    ("03 v16 primary-kieso admitted", _check_03_primary_kieso_admitted),
+    ("03 v16 primary-cfa admitted", _check_03_primary_cfa_admitted),
+    ("03 v16 primary-cfa-notes admitted (v5 DEC-2 hybrid)", _check_03_primary_cfa_notes_admitted),
+    ("03 v16 stance primary-kieso with Penman primary rejected (FM006 coupling)", _check_03_stance_kieso_with_penman_mismatch_rejected),
+    ("03 v16 stance primary-kieso with CFA combined primary rejected (FM006 coupling)", _check_03_stance_kieso_with_cfa_combined_mismatch_rejected),
+    ("03 v16 stance primary-kieso with CFA notes primary rejected (FM006 coupling)", _check_03_stance_kieso_with_cfa_notes_mismatch_rejected),
+    ("03 v16 cross-vertical primary-kieso on 01 rejected", _check_03_primary_kieso_on_01_rejected),
+    ("03 v16 cross-vertical primary-kieso on 06 rejected", _check_03_primary_kieso_on_06_rejected),
+    ("03 v16 cross-vertical primary-kieso on 08 rejected", _check_03_primary_kieso_on_08_rejected),
+    ("03 v16 inward cross-vertical primary-tuckman on 03 rejected", _check_03_inward_primary_tuckman_rejected),
     ("09 regression: supporting-only still requires CFA combined", _check_09_supporting_only_still_requires_cfa_combined),
     # v10 plan AC-1: per-02 fixtures (12 total: 4 positive + 8 negative)
     ("02 primary-cfa admitted", _check_02_primary_cfa_admitted),

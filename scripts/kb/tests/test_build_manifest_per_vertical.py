@@ -1794,6 +1794,105 @@ def _check_v15_primary_davidson_levin_on_08_rejected_by_manifest() -> bool:
         )
 
 
+_KIESO_LABEL = (
+    "03_Financial_Reporting_Analysis/"
+    "Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf"
+)
+
+
+def _check_v16_source_stance_primary_kieso_accepted_by_manifest() -> bool:
+    """FRA positive (manifest defense-in-depth): a 03 card with
+    `Source Stance: primary-kieso` paired with the Kieso 2020 IFRS 4ed
+    PDF as Primary raw source is accepted by the manifest validator.
+    Mirrors the v15 primary-tuckman / primary-davidson-levin positive
+    fixtures (manifest-mirrors-linter defense-in-depth)."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "03_financial_reporting_analysis", "fra", "03",
+            _KIESO_LABEL, "primary-kieso", "extension", "pp.1255-1268",
+            "fra-kieso-positive",
+        )
+        code, out = _run_build(tmp)
+        if code != 0:
+            return False
+        if "Source Stance" in out and "not in" in out:
+            return False
+        if "primary-kieso" in out and "requires" in out:
+            return False
+        return (tmp / ".claude" / "kb_manifest.sqlite").exists()
+
+
+def _check_v16_primary_kieso_on_01_rejected_by_manifest() -> bool:
+    """FRA negative (cross-subcorpus): a 01 card with `Source Stance:
+    primary-kieso` is rejected by the manifest's per-01 branch (per-03
+    stance not admissible on 01). Matrix authorizes Kieso for 01+03 so
+    CITE-012 does not fire — the failure isolates per-NN stance-
+    vocabulary enforcement."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "01_quantitative_methods", "qm", "01, 03",
+            _KIESO_LABEL, "primary-kieso", "extension", "pp.1255-1268",
+            "qm-kieso-cross-subcorpus-rejected",
+        )
+        code, out = _run_build(tmp)
+        if code != 1:
+            return False
+        return (
+            "subcorpus 01 requires" in out
+            and "primary-kieso" in out
+            and "CITE-012" not in out
+        )
+
+
+def _check_v16_primary_kieso_on_06_rejected_by_manifest() -> bool:
+    """FRA negative (cross-subcorpus): a 06 card with `Source Stance:
+    primary-kieso` is rejected by the manifest's per-06 branch
+    (per-03 stance not admissible on 06). Matrix authorizes Kieso
+    for 03+06 so CITE-012 does not fire."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "06_fixed_income_and_credit", "fi", "03, 06",
+            _KIESO_LABEL, "primary-kieso", "extension", "pp.1255-1268",
+            "fi-kieso-cross-subcorpus-rejected",
+        )
+        code, out = _run_build(tmp)
+        if code != 1:
+            return False
+        return (
+            "subcorpus 06 requires" in out
+            and "primary-kieso" in out
+            and "CITE-012" not in out
+        )
+
+
+def _check_v16_stance_kieso_with_penman_mismatch_rejected_by_manifest() -> bool:
+    """FRA negative (FM006-COUPLING mismatch): a 03 card with
+    `Source Stance: primary-kieso` paired with Penman as Primary raw
+    source is rejected by the manifest's coupling check (the dispatch
+    helper rejects the stance↔PDF mismatch)."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _PENMAN_LABEL = (
+            "03_Financial_Reporting_Analysis/"
+            "Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf"
+        )
+        _build_per_10_manifest_card(
+            tmp, "03_financial_reporting_analysis", "fra", "03",
+            _PENMAN_LABEL, "primary-kieso", "extension", "pp.1-50",
+            "fra-kieso-with-penman-coupling-rejected",
+        )
+        code, out = _run_build(tmp)
+        if code != 1:
+            return False
+        return (
+            "primary-kieso" in out
+            and "Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf" in out
+        )
+
+
 def main() -> int:
     tests = [
         ("v4 AC-50 Source Stance: primary-damodaran accepted by manifest on 05 card (positive)",
@@ -1862,6 +1961,14 @@ def main() -> int:
          _check_v15_primary_tuckman_on_01_rejected_by_manifest),
         ("v15 cross-subcorpus primary-davidson-levin on 08 rejected by manifest (negative)",
          _check_v15_primary_davidson_levin_on_08_rejected_by_manifest),
+        ("v16 Source Stance: primary-kieso accepted by manifest on 03 card (positive)",
+         _check_v16_source_stance_primary_kieso_accepted_by_manifest),
+        ("v16 cross-subcorpus primary-kieso on 01 rejected by manifest (negative)",
+         _check_v16_primary_kieso_on_01_rejected_by_manifest),
+        ("v16 cross-subcorpus primary-kieso on 06 rejected by manifest (negative)",
+         _check_v16_primary_kieso_on_06_rejected_by_manifest),
+        ("v16 FM006-COUPLING primary-kieso with Penman primary rejected by manifest (negative)",
+         _check_v16_stance_kieso_with_penman_mismatch_rejected_by_manifest),
     ]
     failures = 0
     for name, fn in tests:

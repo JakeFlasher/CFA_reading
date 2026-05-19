@@ -22,9 +22,9 @@ review guidance carried from v3 AC-35).
 > approximate (typically ±2 pages near a section break), the entry
 > notes the approximation.
 
-## Source-stance vocabulary (v5 DEC-2 hybrid policy)
+## Source-stance vocabulary (v5 DEC-2 hybrid policy + v16 Kieso extension)
 
-The three allowed values for `Source Stance:` on every 03 card are:
+The four allowed values for `Source Stance:` on every 03 card are:
 
 - `primary-penman` — card's `Primary raw source:` is
   `03_Financial_Reporting_Analysis/Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf`
@@ -54,12 +54,24 @@ The three allowed values for `Source Stance:` on every 03 card are:
   on PDF pp.68-75). Used by cards that distill the CFA notes' FRA
   chapter directly.
 
+- `primary-kieso` — card's `Primary raw source:` is the Kieso 2020
+  IFRS 4ed textbook
+  (`03_Financial_Reporting_Analysis/Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf`)
+  with a `pp.<N-M>` page span. The v16 extension anchor for the
+  issuer-side convertible-bond compound-instrument accounting cards
+  under IAS 32 / IFRS 9 (Kieso Ch.16 Dilutive Securities and EPS,
+  book pp.1255-1268). Distinct from `primary-penman` because Kieso
+  is a standards-treatment textbook (IFRS-canonical chapter
+  organisation; specific liability/equity-split allocation worked
+  examples) whereas Penman is an analytical-valuation textbook
+  (informativeness / quality-of-earnings frame). Per v16 DEC-4 path A.
+
 The per-03-subcorpus FM006 branch in both validators rejects every
 other admissible value: legacy `theoretical` / `practitioner` /
 `mixed` (admissible only on 06/07/08 cards), v3 `primary-cochrane` /
 `primary-pedersen` / `supporting-only` (admissible only on 09 cards),
 v4 `primary-damodaran` (admissible only on 05 cards). The 03
-source-role map narrows the global enum to the two-value hybrid set,
+source-role map narrows the global enum to the four-value hybrid set,
 mirroring the v3 Round-12 per-09-subcorpus and v4 per-05-subcorpus
 stance vocabulary discipline (see
 `BL-20260505-stance-enum-vs-plan-vocabulary` Round-12 generalization
@@ -225,6 +237,39 @@ section.
 | 24 | `fra-quality-of-financial-statements.md` | primary-penman | Penman (2013) Ch.18 pp.590-639 | extension |
 
 Total: 24 planned cards (band 22-26 per DEC-4 lower / upper).
+
+## Supporting sources (v16 admission, plain supporting; no v16 card cites)
+
+Per v16 DEC-7 path A (Codex recommendation at Round 0), four
+additional 03 sources were admitted to `_corpus_planning/05_source_matrix.md`
+as plain `supporting` rows (`quotable: yes`, `primary_or_supporting:
+supporting`). No v16 card cites them; AC-19 at v16 closure accepts the
+4 supporting-orphan rows because AC-19's hard coverage rule applies
+only to imported `primary` rows. Future v17+ cards may cite these as
+Supporting sources freely without re-touching the matrix.
+
+- `03_Financial_Reporting_Analysis/Robinson_Henry_Pirie_Broihahn_2020_International_FSA_4ed.pdf`
+  — Robinson + Henry + Pirie + Broihahn 2020 4ed, the CFA Institute's
+  official International FSA 4ed text. Available as Supporting source
+  for any 03 card that benefits from the CFA-Institute-published FSA
+  treatment of IFRS / US GAAP framework comparison, ratio
+  decomposition, or earnings-quality diagnostics.
+- `03_Financial_Reporting_Analysis/White_Sondhi_Fried_2003_Analysis_and_Use_of_Financial_Statements_3ed.pdf`
+  — White + Sondhi + Fried 2003 3ed, the classic FSA generalist
+  reference. Available as Supporting source for cards covering
+  statement articulation, ratio analysis, and accrual-vs-cash
+  reconciliation at the textbook depth Penman + Kieso + Robinson
+  don't fully cover.
+- `03_Financial_Reporting_Analysis/Schilit_Perler_2018_Financial_Shenanigans_4ed.pdf`
+  — Schilit + Perler 2018 4ed *Financial Shenanigans*. Available as
+  Supporting source for earnings-management / accounting-fraud
+  detection cards (cross-link to Penman's earnings-quality treatment
+  + the per-03 `fra-earnings-quality-and-sustainability` card).
+- `03_Financial_Reporting_Analysis/Stickney_Brown_Wahlen_2013_FRA_and_Valuation_8ed.pdf`
+  — Stickney + Brown + Wahlen 2013 8ed FRA-and-Valuation, a
+  comprehensive FRA-and-valuation reference. Available as Supporting
+  source for cards bridging accounting depth and valuation (similar
+  scope to Penman but different pedagogical structure).
 
 ## Boundary discipline
 
