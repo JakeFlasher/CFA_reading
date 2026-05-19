@@ -169,3 +169,53 @@ validation role exactly once and averages the `K` validation errors
 to produce a less-noisy out-of-sample error estimate than a single
 holdout split provides. **Source:** notes/CFA_note_2.ocr.pdf
 pp.14-15.
+
+## Chapter 4 Overview
+
+The CB-Arb Synthesis chapter is the v7+ extension authored under the
+v14 plan; four cards extend the Chapter 1-3 regression / time-series
+/ ML toolkit with cross-source synthesis anchors and apply the result
+to the CB-arb factor modeling + out-of-sample signal validation
+domain.
+
+The CB-arb factor-construction material in
+[`qm-cb-arb-factor-construction.md`](qm-cb-arb-factor-construction.md)
+extends the v7 regression foundation with the cross-sectional
+factor-scoring pipeline anchored on Hastie ESL 2e Ch.3-4 linear
+models + ridge / lasso shrinkage and ESL Ch.10 boosting (with Greene
+8e Ch.7 and Wooldridge Intro 8e Ch.6-7 supporting); CB-arb
+application grounding via cross-link to
+[`cb-relative-value-screens`](../08_convertible_bonds/cb-relative-value-screens.md).
+**Source:** 01_Quantitative_Methods/ESLII_print12_toc.pdf pp.43-99.
+
+The out-of-sample signal-validation material in
+[`qm-signal-validation-oos-discipline.md`](qm-signal-validation-oos-discipline.md)
+extends the v7 supervised-ML pipeline with the bias-variance
+decomposition + K-fold cross-validation discipline anchored on ESL
+Ch.7 model assessment (with ISLP Ch.5 Python supporting at L1 depth);
+the in-sample / out-of-sample firewall gates CB-arb backtest realism
+via cross-link to
+[`cb-arbitrage-strategy`](../08_convertible_bonds/cb-arbitrage-strategy.md).
+**Source:** 01_Quantitative_Methods/ESLII_print12_toc.pdf pp.219-260.
+
+The conditional-volatility material in
+[`qm-volatility-model-garch-multivariate.md`](qm-volatility-model-garch-multivariate.md)
+extends the v7 ARCH foundation with the GARCH(1,1) + multivariate
+BEKK / DCC machinery anchored on Tsay TSA 3e Ch.3-4 (with Tsay
+Multivariate Ch.10 supporting); the conditional-variance forecast
+feeds CB-arb vega via cross-links to
+[`cb-volatility-surface`](../08_convertible_bonds/cb-volatility-surface.md)
+and
+[`cb-greeks-delta-gamma-vega`](../08_convertible_bonds/cb-greeks-delta-gamma-vega.md).
+**Source:** 01_Quantitative_Methods/Analysis of Financial Time Series.pdf pp.97-200.
+
+The panel-data inference material in
+[`qm-panel-cb-factor-inference.md`](qm-panel-cb-factor-inference.md)
+extends the v7 regression-inference foundation with the panel-data
+fixed-effects / random-effects / Hausman-test machinery anchored on
+Greene 8e Ch.11 (with Wooldridge Intro 8e Ch.13-14 supporting); the
+unit-fixed-effects within transformation controls for unobserved
+issuer heterogeneity in CB-arb cross-issuer factor regressions via
+cross-link to
+[`cb-relative-value-screens`](../08_convertible_bonds/cb-relative-value-screens.md).
+**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.

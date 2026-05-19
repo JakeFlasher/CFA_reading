@@ -60,3 +60,16 @@ on disk (DEP-004) and every on-disk card is declared (DEP-005).
 
 - card: `qm-structured-data-ml.md`
   - prerequisite: `qm-multiple-linear-regression-foundations.md`
+
+- card: `qm-cb-arb-factor-construction.md`
+  - prerequisite: none
+
+- card: `qm-signal-validation-oos-discipline.md`
+  - prerequisite: `qm-cb-arb-factor-construction.md`
+
+- card: `qm-volatility-model-garch-multivariate.md`
+  - prerequisite: `qm-cb-arb-factor-construction.md`
+
+- card: `qm-panel-cb-factor-inference.md`
+  - prerequisite: `qm-cb-arb-factor-construction.md`
+  - prerequisite: `qm-signal-validation-oos-discipline.md`

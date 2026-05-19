@@ -24,7 +24,7 @@ lines anywhere in a card; PRIM-005 flags drift between an instantiation
 body and the canonical primitive body; PRIM-006 flags banned fence
 languages (mermaid, plantuml, graphviz, dot, d2, kroki, vega, vegalite).
 
-The 7 primitives below cover the canonical 01 set:
+The 10 primitives below cover the canonical 01 set (7 v7 + 3 v7+ extension):
 
 1. `regression-scatter-and-fit` — `(x, y)` scatter cloud with the
    fitted line `ŷ = b̂_0 + b̂_1 · x` overlaid. The OLS-foundations
@@ -46,15 +46,33 @@ The 7 primitives below cover the canonical 01 set:
 7. `model-selection-penalty-curve` — AIC vs BIC penalty growth as a
    function of model complexity `k`; the linear `2(k+1)` slope and the
    logarithmic `ln(n)·(k+1)` slope rendered side by side.
+8. `cv-fold-rotation` — K-fold cross-validation rotation
+   schematic. Shows the fold-`k` partition rotating through the
+   validation role across `K` rounds; the canonical anchor for the
+   v7+ `qm-signal-validation-oos-discipline.md` card per AC-7.
+9. `garch-volatility-clustering` — conditional-variance clustering
+   schematic. Shows `ε_t²` autocorrelation under stable ARCH(1) /
+   GARCH(1,1) where large shocks cluster temporally; the canonical
+   anchor for the v7+ `qm-volatility-model-garch-multivariate.md` card.
+10. `panel-fixed-effects-decomp` — `y_{it} = α_i +
+    β x_{it} + ε_{it}` decomposition diagram showing the unit-fixed-
+    effect `α_i` factored out of the residual variance; the canonical
+    anchor for the v7+ `qm-panel-cb-factor-inference.md` card per AC-7.
 
 Authoring requirement (forward): every primitive in this registry
 MUST be instantiated by at least one card authored across the 01
 batches. In particular, the `model-selection-penalty-curve` primitive
 MUST be instantiated by `qm-aic-bic-model-selection.md` per AC-3's
 mandatory-instantiation rule; the Batch-0 authoring of that card
-satisfies the requirement. The remaining six primitives are claimed by
-specific cards in Batches 0/1/2 per `_style_guide.md`'s
-RULE-01-DIAGRAM-INTERPRETATION mapping. The requirement is satisfied
+satisfies the requirement. The remaining six v7 primitives are claimed
+by specific cards in Batches 0/1/2 per `_style_guide.md`'s
+RULE-01-DIAGRAM-INTERPRETATION mapping. The 3 v7+ extension primitives
+(8 / 9 / 10 above) are claimed by the v14-plan v7+ cards:
+`cv-fold-rotation` by `qm-signal-validation-oos-
+discipline.md`, `garch-volatility-clustering` by
+`qm-volatility-model-garch-multivariate.md`, and
+`panel-fixed-effects-decomp` by
+`qm-panel-cb-factor-inference.md`. The requirement is satisfied
 incrementally as cards land; at vertical-closure time every primitive
 has at least one instantiated card.
 
@@ -241,4 +259,102 @@ parsimony for large `n`. The canonical anchor for the
        +--------------------+-----+----------> complexity k
        0                   k*_BIC  k*_AIC
                           (BIC prefers fewer regressors than AIC)
+```
+
+## Primitive: cv-fold-rotation
+
+Use this primitive when a card needs to show the K-fold cross-
+validation discipline: the data set is partitioned into `K` disjoint
+folds, and across `K` rounds each fold rotates through the validation
+role exactly once while the other `K − 1` folds form the training
+set. The canonical anchor for the v7+
+`qm-signal-validation-oos-discipline.md` card; the diagram makes the
+out-of-sample evaluation rotation explicit and contrasts it with a
+single train/validation/test holdout split.
+
+<!-- primitive: cv-fold-rotation -->
+```
+   K-fold rotation (K = 5 illustrated)
+   ──────────────────────────────────────────────────────
+   Round   Fold 1   Fold 2   Fold 3   Fold 4   Fold 5
+   ─────   ──────   ──────   ──────   ──────   ──────
+     1      VAL      TRN      TRN      TRN      TRN
+     2      TRN      VAL      TRN      TRN      TRN
+     3      TRN      TRN      VAL      TRN      TRN
+     4      TRN      TRN      TRN      VAL      TRN
+     5      TRN      TRN      TRN      TRN      VAL
+   ──────────────────────────────────────────────────────
+   CV error = (1/K) · Σ_k Err(model trained on TRN_k,
+                              evaluated on VAL_k)
+
+   Each observation appears in VAL exactly once and in
+   TRN exactly K − 1 times; the rotation eliminates the
+   single-split variance of a one-shot holdout.
+```
+
+## Primitive: garch-volatility-clustering
+
+Use this primitive when a card needs to show conditional-variance
+clustering — the empirical hallmark of ARCH / GARCH effects. Large
+absolute residuals tend to be followed by large absolute residuals
+(volatility clustering), and small by small (calm regimes). The
+diagram shows two contrasting residual-magnitude time-series traces:
+a quiet IID regime with constant variance, and a clustered regime
+where bursts of high `|ε_t|` cluster temporally. The canonical anchor
+for the v7+ `qm-volatility-model-garch-multivariate.md` card.
+
+<!-- primitive: garch-volatility-clustering -->
+```
+   |ε_t|  (absolute residual magnitude)
+       ^
+       |         IID / constant variance (no clustering)
+       |    . . . . . . . . . . . . . . . . . . . . . .
+       |    . . . . . . . . . . . . . . . . . . . . . .
+       +────────────────────────────────────────────────> t
+       |
+       |   ARCH/GARCH conditional-variance clustering
+       |
+       |              ■■■                ■■■■
+       |              ■■■■              ■■■■■
+       |   .  .  .   ■■■■■   .  .  .   ■■■■■■   .  .
+       |   . .  . .  ■■■■■■   . . .   ■■■■■■■  . . .
+       +────────────────────────────────────────────────> t
+                    └─cluster─┘        └──cluster──┘
+
+   E[ε_t² | F_{t−1}] = a_0 + a_1·ε_{t−1}² + ...  (ARCH/GARCH)
+   Large shock at t−1 inflates conditional variance at t.
+```
+
+## Primitive: panel-fixed-effects-decomp
+
+Use this primitive when a card needs to show the panel-data fixed-
+effects decomposition: each observation `y_{it}` decomposes into a
+unit-specific intercept `α_i` (the fixed effect), a common slope
+`β · x_{it}`, and an idiosyncratic residual `ε_{it}`. The within
+transformation `y_{it} − ȳ_i` sweeps the fixed effect out, leaving
+slope identification driven by within-unit variation only. The
+canonical anchor for the v7+ `qm-panel-cb-factor-inference.md` card.
+
+<!-- primitive: panel-fixed-effects-decomp -->
+```
+   y_{it} = α_i + β · x_{it} + ε_{it}
+   ───────────────────────────────────────────────────────
+                       ▲          ▲           ▲
+                       │          │           │
+        unit-fixed-effect      common      idiosyncratic
+        (issuer / firm /       slope       within-unit
+         person α_i)           β            shock ε_{it}
+
+   Within transformation (sweeps α_i out):
+   (y_{it} − ȳ_i) = β · (x_{it} − x̄_i) + (ε_{it} − ε̄_i)
+
+   ───────────────────────────────────────────────────────
+        Unit i = 1    │    Unit i = 2    │    Unit i = 3
+                      │                  │
+        ●     ●       │      ●           │           ●
+          ●           │   ●     ●        │     ●  ●
+                      │                  │
+        ─── α_1 ───   │   ─── α_2 ───   │   ─── α_3 ───
+                      │                  │
+        within-i β identified after subtracting α_i
 ```

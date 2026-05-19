@@ -53,6 +53,26 @@ SHLEIFER_PATH = "10_Behavioral_Finance/Shleifer_2000_Inefficient_Markets.pdf"
 GENNAIOLI_SHLEIFER_PATH = "10_Behavioral_Finance/Gennaioli_Shleifer_A_Crisis_of_Beliefs.pdf"
 CFA_NOTES_PATH = "notes/CFA_note_2.ocr.pdf"
 
+# v7+ CB-arb extension per-01 v7+ extension fixture paths (mirror the
+# lint_cards.py / build_manifest.py constants). Each path corresponds to
+# a GOOD-rated PDF registered in the source-matrix registration step and admitted by the per-01
+# 7-value v7+ FM006 vocabulary per the canonical CB-focus stance vocabulary.
+ESL_PATH = "01_Quantitative_Methods/ESLII_print12_toc.pdf"
+TSAY_TSA_PATH = "01_Quantitative_Methods/Analysis of Financial Time Series.pdf"
+TSAY_MULTIVARIATE_PATH = (
+    "01_Quantitative_Methods/Multivariate Time Series Analysis "
+    "(Ruey S. Tsay) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
+WOOLDRIDGE_INTRO_PATH = (
+    "01_Quantitative_Methods/Introductory Econometrics A Modern Approach, 8e "
+    "(Jeffrey M. Wooldridge) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
+GREENE_PATH = (
+    "01_Quantitative_Methods/William H. Greene - Econometric Analysis "
+    "Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf"
+)
+ISLP_PATH = "01_Quantitative_Methods/ISLP_website.pdf"
+
 
 def _run_linter(tmp_root: Path, card_relpath: str) -> tuple[int, str]:
     proc = subprocess.run(
@@ -589,6 +609,169 @@ def _check_10_cross_primary_mcneil_rejected() -> bool:
     )
 
 
+# --- Subcorpus 01 (Quantitative Methods) v7+ extension fixtures (15
+# total per v7+ CB-arb extension: 7 positive admit covering the full 7-value
+# vocabulary + 5 wrong-primary negatives + 3 cross-subcorpus rejections).
+# Mirrors the v10 per-02 (12 fixtures) and v11 per-11 (13 fixtures)
+# precedents. The 7-value vocabulary `{primary-cfa, primary-cfa-notes,
+# primary-esl, primary-tsay, primary-wooldridge, primary-greene,
+# primary-isl}` is enforced by the v7+ CB-arb extension per-01 FM006 extension
+# in both lint_cards.py and build_manifest.py per the canonical CB-focus stance vocabulary. ---
+
+def _check_01_primary_cfa_admitted() -> bool:
+    """01 admits primary-cfa with CFA combined PDF primary (v7 base)."""
+    return _stance_admission(
+        "01_quantitative_methods", "qm", CFA_COMBINED_PATH, "primary-cfa",
+        "core", primary_span="Vol.1/pp.300-360",
+    )
+
+
+def _check_01_primary_cfa_notes_admitted() -> bool:
+    """01 admits primary-cfa-notes with notes/CFA_note_2.ocr.pdf primary (v7 base)."""
+    return _stance_admission(
+        "01_quantitative_methods", "qm", CFA_NOTES_PATH, "primary-cfa-notes",
+        "core",
+    )
+
+
+def _check_01_primary_esl_admitted() -> bool:
+    """01 admits primary-esl with ESL 2e primary (v7+ CB-arb extension)."""
+    return _stance_admission(
+        "01_quantitative_methods", "qm", ESL_PATH, "primary-esl",
+        "extension",
+    )
+
+
+def _check_01_primary_tsay_admitted() -> bool:
+    """01 admits primary-tsay with Tsay TSA 3e primary (v7+ CB-arb extension)."""
+    return _stance_admission(
+        "01_quantitative_methods", "qm", TSAY_TSA_PATH, "primary-tsay",
+        "extension",
+    )
+
+
+def _check_01_primary_wooldridge_admitted() -> bool:
+    """01 admits primary-wooldridge with Wooldridge Intro 8e primary (v7+ CB-arb)."""
+    return _stance_admission(
+        "01_quantitative_methods", "qm", WOOLDRIDGE_INTRO_PATH,
+        "primary-wooldridge", "extension",
+    )
+
+
+def _check_01_primary_greene_admitted() -> bool:
+    """01 admits primary-greene with Greene 8e primary (v7+ CB-arb extension)."""
+    return _stance_admission(
+        "01_quantitative_methods", "qm", GREENE_PATH, "primary-greene",
+        "extension",
+    )
+
+
+def _check_01_primary_isl_admitted() -> bool:
+    """01 admits primary-isl with ISLP Python primary (v7+ CB-arb extension,
+    canonical Python Python edition)."""
+    return _stance_admission(
+        "01_quantitative_methods", "qm", ISLP_PATH, "primary-isl",
+        "extension",
+    )
+
+
+def _check_01_stance_esl_with_tsay_mismatch_rejected() -> bool:
+    """01 rejects primary-esl paired with Tsay TSA primary (FM006 coupling)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", TSAY_TSA_PATH, "primary-esl",
+        cfa_rel="extension",
+    )
+
+
+def _check_01_stance_tsay_with_esl_mismatch_rejected() -> bool:
+    """01 rejects primary-tsay paired with ESL primary (FM006 coupling)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", ESL_PATH, "primary-tsay",
+        cfa_rel="extension",
+    )
+
+
+def _check_01_stance_wooldridge_with_greene_mismatch_rejected() -> bool:
+    """01 rejects primary-wooldridge with Greene primary (FM006 coupling)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", GREENE_PATH, "primary-wooldridge",
+        cfa_rel="extension",
+    )
+
+
+def _check_01_stance_greene_with_wooldridge_mismatch_rejected() -> bool:
+    """01 rejects primary-greene with Wooldridge Intro primary (FM006 coupling)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", WOOLDRIDGE_INTRO_PATH, "primary-greene",
+        cfa_rel="extension",
+    )
+
+
+def _check_01_stance_isl_with_esl_mismatch_rejected() -> bool:
+    """01 rejects primary-isl with ESL primary (FM006 coupling; canonical Python
+    Python ISLP must be cited, not its sibling ESL)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", ESL_PATH, "primary-isl",
+        cfa_rel="extension",
+    )
+
+
+def _check_01_cross_primary_damodaran_rejected() -> bool:
+    """01 rejects primary-damodaran (v4 stance valid only on 05)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", DAMODARAN_PATH, "primary-damodaran",
+        cfa_rel="extension",
+    )
+
+
+def _check_01_cross_primary_mcneil_rejected() -> bool:
+    """01 rejects primary-mcneil (v11 stance valid only on 11)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", MCNEIL_PATH, "primary-mcneil",
+        cfa_rel="extension",
+    )
+
+
+def _check_01_cross_primary_esl_on_05_rejected() -> bool:
+    """05 rejects primary-esl (v7+ CB-arb stance valid only on 01;
+    per-subcorpus narrowing per the v10/v11 pattern)."""
+    return _stance_rejection(
+        "05_equity", "eq", ESL_PATH, "primary-esl",
+        cfa_rel="extension",
+    )
+
+
+def _check_01_primary_tsay_multivariate_rejected() -> bool:
+    """01 rejects primary-tsay-multivariate. The reserved stance is
+    explicitly NOT admitted per the canonical CB-focus stance
+    vocabulary (Tsay Multivariate is supporting-only on 01 cards;
+    cards needing its multivariate-vol depth cite it in
+    `Supporting sources:` while declaring `primary-tsay` paired to
+    Tsay TSA 3e)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", TSAY_MULTIVARIATE_PATH,
+        "primary-tsay-multivariate", cfa_rel="extension",
+    )
+
+
+def _check_01_legacy_theoretical_rejected() -> bool:
+    """01 rejects legacy `theoretical` stance (admissible only on 06/07/08
+    under the legacy vocabulary preserved for closed-vertical cards)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", ESL_PATH, "theoretical",
+        cfa_rel="extension",
+    )
+
+
+def _check_01_cross_primary_penman_rejected() -> bool:
+    """01 rejects primary-penman (the v5 03-FRA stance valid only on 03;
+    per-subcorpus narrowing prevents leakage into 01)."""
+    return _stance_rejection(
+        "01_quantitative_methods", "qm", PENMAN_PATH, "primary-penman",
+        cfa_rel="extension",
+    )
+
+
 def _check_10_fm006_coupling_literal_diagnostic_emitted() -> bool:
     """10 rejects primary-shleifer paired with Gennaioli-Shleifer PDF AND
     emits the literal `FM006-COUPLING` diagnostic code (not just generic
@@ -683,6 +866,27 @@ _FM006_FIXTURES = [
     ("10 legacy theoretical rejected", _check_10_legacy_theoretical_rejected),
     ("10 cross-vertical primary-mcneil on 10 rejected", _check_10_cross_primary_mcneil_rejected),
     ("10 FM006-COUPLING literal diagnostic code emitted for wrong-primary mismatch", _check_10_fm006_coupling_literal_diagnostic_emitted),
+    # v7+ CB-arb extension: per-01 v7+ extension fixtures (15 total: 7 positive
+    # admit covering the full 7-value vocabulary + 5 wrong-primary
+    # negatives + 3 cross-subcorpus rejections)
+    ("01 v7 base primary-cfa admitted", _check_01_primary_cfa_admitted),
+    ("01 v7 base primary-cfa-notes admitted", _check_01_primary_cfa_notes_admitted),
+    ("01 v7+ CB-arb primary-esl admitted", _check_01_primary_esl_admitted),
+    ("01 v7+ CB-arb primary-tsay admitted", _check_01_primary_tsay_admitted),
+    ("01 v7+ CB-arb primary-wooldridge admitted", _check_01_primary_wooldridge_admitted),
+    ("01 v7+ CB-arb primary-greene admitted", _check_01_primary_greene_admitted),
+    ("01 v7+ CB-arb primary-isl admitted (Python canonical)", _check_01_primary_isl_admitted),
+    ("01 stance primary-esl with Tsay TSA primary rejected (FM006 coupling)", _check_01_stance_esl_with_tsay_mismatch_rejected),
+    ("01 stance primary-tsay with ESL primary rejected (FM006 coupling)", _check_01_stance_tsay_with_esl_mismatch_rejected),
+    ("01 stance primary-wooldridge with Greene primary rejected (FM006 coupling)", _check_01_stance_wooldridge_with_greene_mismatch_rejected),
+    ("01 stance primary-greene with Wooldridge primary rejected (FM006 coupling)", _check_01_stance_greene_with_wooldridge_mismatch_rejected),
+    ("01 stance primary-isl with ESL primary rejected (FM006 coupling, canonical-Python-ISLP must be cited)", _check_01_stance_isl_with_esl_mismatch_rejected),
+    ("01 cross-vertical primary-damodaran rejected (v4 stance valid only on 05)", _check_01_cross_primary_damodaran_rejected),
+    ("01 cross-vertical primary-mcneil rejected (v11 stance valid only on 11)", _check_01_cross_primary_mcneil_rejected),
+    ("05 cross-vertical primary-esl rejected (v7+ CB-arb stance valid only on 01)", _check_01_cross_primary_esl_on_05_rejected),
+    ("01 reserved primary-tsay-multivariate rejected (Tsay Multivariate is supporting-only on 01)", _check_01_primary_tsay_multivariate_rejected),
+    ("01 legacy `theoretical` stance rejected (legacy vocabulary preserved only for 06/07/08)", _check_01_legacy_theoretical_rejected),
+    ("01 cross-vertical primary-penman rejected (v5 stance valid only on 03)", _check_01_cross_primary_penman_rejected),
 ]
 
 

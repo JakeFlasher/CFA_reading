@@ -157,3 +157,152 @@ relevant rows here (lift the sentinel, declare the verified
 and re-run the lint stack. The CFA-notes PDF row is shared with
 02/03/04/05/06/07/09/11/12/17; an update to the matrix row affects
 multiple verticals' role maps.
+
+---
+
+## v7+ Extension: CB-Arb Synthesis Batch (v14 plan)
+
+The v14 plan extends the v7-closed 01 vertical with 4 cross-source
+synthesis cards anchored on 6 newly-fetched GOOD-rated
+`01_Quantitative_Methods/` PDFs (Tsay 3e, Hastie ESL 2e, ISLP Python,
+Wooldridge Intro 8e, Tsay Multivariate, Greene 8e) in service of the
+documented CB-FOCUS PIVOT (CB-arb factor modeling + out-of-sample
+signal validation only). All 4 v7+ extension cards declare `CFA
+Relevance: extension` (NOT `core` — the new sources are L2-academic
+depth, not L1-core curriculum); the v7 13-card surface continues to
+declare `CFA Relevance: core` per the section above.
+
+### v7+ extension stance vocabulary
+
+Per resolved DEC-2, the per-01 FM006 stance vocabulary is extended
+from the v7 base 2-value set `{primary-cfa, primary-cfa-notes}` to
+the full 7-value v7+ set:
+
+```
+{
+  primary-cfa,                # v7 base, CFA L1 combined PDF
+  primary-cfa-notes,          # v7 base, notes/CFA_note_2.ocr.pdf
+  primary-esl,                # v7+, Hastie ESL 2e (factor scoring + ML)
+  primary-tsay,               # v7+, Tsay TSA 3e (GARCH univariate)
+  primary-wooldridge,         # v7+, Wooldridge Intro Econometrics 8e
+  primary-greene,             # v7+, Greene Econometric Analysis 8e
+  primary-isl                 # v7+, ISLP 2e Python (DEC-6 canonical)
+}
+```
+
+Cross-subcorpus and legacy stances explicitly REJECTED on 01:
+
+- legacy `theoretical / practitioner / mixed` (admissible only on 06/07/08)
+- v3 `primary-cochrane / primary-pedersen / supporting-only` (only on 09)
+- v4 `primary-damodaran` (only on 05)
+- v5 `primary-penman` (only on 03)
+- v10 `primary-mwg / primary-romer` (only on 02)
+- v11 `primary-mcneil` (only on 11)
+- behavioral `primary-shleifer / primary-gennaioli-shleifer` (only on 10)
+- `primary-tsay-multivariate` (NOT admitted; Tsay Multivariate is
+  supporting-only per the canonical CB-focus stance vocabulary — cards needing its multivariate-vol
+  depth cite it in `Supporting sources:` while declaring `Source Stance:
+  primary-tsay`)
+
+Defense-in-depth coupling: a card declaring `Source Stance: primary-X`
+MUST cite `X_PDF` in `Primary raw source:`. Both validators
+(`scripts/kb/lint_cards.py`, `scripts/kb/build_manifest.py`) enforce
+the coupling with FM006 diagnostics naming the expected and actual PDF
+paths. The 15 NEW per-01 pytest fixtures in
+`scripts/kb/tests/test_fm006_per_vertical_stance.py` (7 admit-positive
+covering the full 7-value vocabulary + 5 wrong-primary negatives + 3
+cross-subcorpus rejections) lock the validator behavior.
+
+### Per-card source budget
+
+Every v7+ extension card MUST follow the per-card source budget
+(per AC-2 + `_style_guide.md` RULE-01-V14-SOURCE-BUDGET):
+
+- Exactly 1 lead source in `Primary raw source:` with narrow `pp.<N-M>`.
+- Up to 3 supporting sources in `Supporting sources:` with narrow `pp.<N-M>`.
+- Total ≤ 4 distinct PDFs cited per card.
+
+### CB-arb application grounding policy (per resolved DEC-1)
+
+Every CB-arb application sentence in a v7+ extension card MUST be
+grounded either:
+
+(a) by a direct cited-source example or methodology that the sentence
+    paraphrases (the source pinpoints the passage), OR
+(b) by an explicit cross-link to a named existing 08 card (typically
+    `cb-arbitrage-strategy.md`, `cb-relative-value-screens.md`,
+    `cb-volatility-surface.md`, or `cb-greeks-delta-gamma-vega.md`).
+
+See `_style_guide.md` RULE-01-V14-CB-ARB-GROUNDING for examples of
+admissible vs INADMISSIBLE forms. Generic statistical-learning claims
+without one of these two grounding modes are rejected at Codex
+calibration.
+
+### Per-card source-role map (4 rows)
+
+The 4 v7+ extension card rows below declare each card's lead-source
++ supporting-source spans, declared `Source Stance:`, source-PROVES-
+vs-ASSERTS-vs-DECOMPOSES markers, and CB-arb application grounding
+line. Page spans are narrow per RULE-01-V14-SOURCE-BUDGET and the AC-2
+narrow-span invariant.
+
+> **Forward-declaration scope note (SCOPE-002 escape)**: The v7+
+> extension card basenames in the table below are forward-declared and
+> not yet on disk; backticks around the card-filename in column 1 are
+> intentionally OMITTED so the `_lint_misc_gates.py`
+> `_role_map_row_card_token` parser (which requires backtick-wrapped
+> `qm-NAME.md` to register a card key) does NOT raise SCOPE-002 for
+> these forward-declared cards. When each card is authored in a
+> subsequent round (AC-4 / AC-5 / AC-6), its row's first cell switches
+> from plain-text `qm-NAME.md` to backticked `` `qm-NAME.md` `` so
+> the row joins the SCOPE-mapped set and the symmetric SCOPE-001 /
+> SCOPE-002 / SCOPE-003 checks then apply.
+
+| card | lead-source PDF + primary_span | supporting sources (≤3) + spans | stance | CFA Relevance | source mode marker | CB-arb application grounding |
+|---|---|---|---|---|---|---|
+| `qm-cb-arb-factor-construction.md` | ESL 2e Ch.3-4 pp.43-99 (linear models, ridge / lasso shrinkage) | (1) ESL 2e Ch.10 pp.337-384 (boosting; in-scope tree ensemble for the pilot; random forests are out of scope and live in ESL Ch.15); (2) Greene 8e Ch.7 pp.143-180 (multiple regression inference); (3) Wooldridge Intro 8e Ch.6-7 pp.176-235 (multiple-regression interpretation + dummy variables for cross-issuer features) | primary-esl | extension | ESL ASSERTS the OLS / ridge / lasso / boosting algorithms at symbolic depth without invoking CB-arb specifics; Greene + Wooldridge ASSERT the regression-inference machinery without CB context | cross-link grounding: every CB-arb application sentence in the card carries an explicit `[link](../08_convertible_bonds/cb-relative-value-screens.md)` to the practitioner-quoted CB-arb relative-value screens (adjusted conversion premium, credit/equity ratio, implied-vs-realized vol gap, parity-spread to bond-floor) that consume the factor-construction ranker output. No claim of an ESL Ch.10 corporate-bond example is made — ESL Ch.10 develops boosting on synthetic data and standard ML benchmark sets, and the CB-arb adaptation is documented in the CB vertical's practitioner literature reached via the cross-link. |
+| `qm-signal-validation-oos-discipline.md` | ESL 2e Ch.7 pp.219-260 (model assessment + cross-validation + bias-variance) | (1) ISLP 2e Python Ch.5 pp.197-228 (resampling methods at L1 depth; canonical Python edition) | primary-esl | extension | ESL ASSERTS the K-fold cross-validation algorithm and bias-variance trade-off without CB context; ISLP ASSERTS the resampling discipline at intro depth | direct: ESL Ch.7.10 "Cross-Validation" framing of in-sample vs out-of-sample error directly applies to CB-arb backtest realism; cross-link to `../08_convertible_bonds/cb-arbitrage-strategy.md` for the CB-arb signal-validation context |
+| `qm-volatility-model-garch-multivariate.md` | Tsay 3e Ch.3-4 pp.97-200 (ARCH / GARCH(1,1) univariate volatility models; §3.4 ARCH at p.102, §3.4.4 Some Examples at p.109, §3.5 GARCH at p.113) | (1) Tsay Multivariate Ch.10 pp.359-410 (multivariate volatility models; covariance estimation; supporting-only role per the per-card source budget — Tsay Multivariate is NOT a separate `primary-X` stance per the canonical CB-focus stance vocabulary) | primary-tsay | extension | Tsay ASSERTS the ARCH / GARCH(1,1) recursion and the multivariate-vol covariance estimator without CB-arb specifics | dual-channel grounding: the direct Tsay grounding example — Ch.3 §3.4.4 ARCH on Deutsche mark / U.S. dollar 10-minute exchange-rate returns (Figure 3.2) — is descriptive evidence for volatility clustering / ARCH motivation in the time-series source domain; the CB-arb application grounding itself is supplied by explicit cross-links to `../08_convertible_bonds/cb-volatility-surface.md` (CB implied-vol-surface context for vega input to CB Greeks) and `../08_convertible_bonds/cb-greeks-delta-gamma-vega.md` (vega-attribution context for cross-issuer gamma) |
+| `qm-panel-cb-factor-inference.md` | Greene 8e Ch.11 pp.343-417 (panel-data models: pooled OLS, fixed effects, random effects, Hausman test) | (1) Wooldridge Intro 8e Ch.13-14 pp.421-485 (pooled cross-section + panel methods at intro depth; supporting per the per-card source budget — Wooldridge Cross/Panel 2e is the would-be deeper primary but the SCAN row is non-quotable per the SCAN row policy) | primary-greene | extension | Greene ASSERTS the panel fixed-effects + random-effects estimators and the Hausman specification test without CB-arb specifics; Wooldridge ASSERTS the within / between decomposition at intro depth | direct: Greene Ch.11.3 illustrates panel fixed effects on a manufacturing-productivity panel; the same fixed-effects-by-issuer machinery applies to controlling for unobserved issuer heterogeneity in CB-arb relative-value factor inference; cross-link to `../08_convertible_bonds/cb-relative-value-screens.md` for the CB issuer-panel context. **Out of scope note**: Wooldridge Cross/Panel 2e (2010, MIT Press) is the would-be deepest primary anchor for graduate-depth fixed/random-effects panel-data CB-arb factor inference, but the on-disk PDF (audit SCAN 0.0 cpp; Network ScanGear) is non-quotable per Critical Rule 4. Re-activation trigger: clean publisher PDF acquisition + audit GOOD/OK. |
+
+Total v7+ extension rows: 4 (matches the v14 plan's canonical 4-card path
+per resolved DEC-5 + DEC-7). The capstone synthesis is rendered as a
+volume-level paragraph in `volumes/qm-volume-draft.md` per resolved
+DEC-7, NOT as a standalone card. The 5th candidate
+`qm-statistical-learning-to-cb-arb-pl.md` is explicitly NOT authored;
+its synthesis content lives in the Chapter 4 lead or end-of-chapter
+coda of the QM volume per AC-9 (Round 5 deliverable).
+
+Each card's CB-arb application grounding line above satisfies DEC-1 by
+naming either the cited source's own example (direct) AND providing
+an explicit cross-link target in `Repo touchpoints:` (additive). The
+panel-inference card carries the explicit SCAN-future-deepening
+`Out of scope:` note required by AC-6 + resolved DEC-5.
+
+### v7+ extension card prerequisite ordering
+
+The 4 v7+ extension cards form a DAG with the factor-construction
+pilot as the root (per AC-4 calibration-card-first batch policy). The
+DAG is described in prose below rather than ASCII art to avoid the
+forward-declared basenames being inadvertently re-parsed by other
+gates as card references:
+
+- The pilot card "qm-cb-arb-factor-construction.md" (Round 3 / AC-4)
+  has no prerequisites and serves as the dependency root.
+- The signal-validation card "qm-signal-validation-oos-discipline.md"
+  (Batch 1 / Round 4 / AC-5) has the pilot as its prerequisite (the
+  validation card's CV machinery applies to the pilot's factor
+  scoring as the OOS-evaluation step).
+- The GARCH card "qm-volatility-model-garch-multivariate.md" (Batch 1
+  / Round 4 / AC-5) has the pilot as its prerequisite (the vol-model
+  estimation feeds the pilot's vega-attribution factor).
+- The panel-inference card "qm-panel-cb-factor-inference.md" (Batch 2
+  / Round 5 / AC-6) has BOTH the pilot AND the signal-validation card
+  as prerequisites (the panel-factor-validation thread relies on the
+  signal-validation card's CV machinery for cross-issuer panel-fit
+  validation).
+
+The DAG is added to `_dependency_order.md` in each card's authoring
+round (not in this v7+ extension role-map, which only declares
+intent). The DEP-004 / DEP-005 invariants are enforced by
+`scripts/kb/lint_cards.py --check-deps` after each card lands.

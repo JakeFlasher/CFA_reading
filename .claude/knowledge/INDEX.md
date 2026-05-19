@@ -10,7 +10,7 @@ Skill matches or a human needs a one-page topic router.
 
 | Subcorpus | Topic area | Status | Cards | Primary anchor sources |
 |---|---|---|------:|---|
-| `01_quantitative_methods/` | **Quantitative Methods** | **complete** | **13** | `notes/CFA_note_2.ocr.pdf` (primary anchor for all 13 cards; OCR'd CFA L1 quantitative-methods chapter, pp.1-20); CFA L1 Vol.1 (supporting reference) |
+| `01_quantitative_methods/` | **Quantitative Methods (+ v14 CB-arb synthesis extension)** | **complete** | **17** | `notes/CFA_note_2.ocr.pdf` (primary anchor for the 13 v7-base cards; OCR'd CFA L1 quantitative-methods chapter, pp.1-20); CFA L1 Vol.1 (supporting reference); ESL 2e (`primary-esl`, 2 v14 cards); Tsay TSA 3e (`primary-tsay`, 1 v14 card); Greene 8e Global Edition 2019 (`primary-greene`, 1 v14 card); Wooldridge Intro 8e + ISLP 2e Python + Tsay Multivariate (supporting / reserved-for-future stances `primary-wooldridge`, `primary-isl`); Wooldridge Cross/Panel 2e SCAN-pending REPLACE-PENDING (`quotable: no`) |
 | `02_economics/` | **Economics** | **complete** | **29** | CFA L1 Vol.2 R8-R14 (primary anchor for 6 of 7 Batch 2 cards under `primary-cfa`); `MasColell_Whinston_Green_1995_Microeconomic_Theory.pdf` (primary anchor for 12 Batch 0 micro-foundation cards + 1 Batch 3 cross-cutting card under `primary-mwg`); `Romer_Advanced_Macroeconomics_5ed.pdf` (primary anchor for 9 Batch 1 macro-foundation cards under `primary-romer`); `notes/CFA_note_2.ocr.pdf` Ch.9 (primary anchor for 1 Batch 2 currency-parity card under `primary-cfa-notes`); `Cochrane_Fiscal_Theory_of_the_Price_Level.pdf` + `MasColell_General_Equilibrium_and_Game_Theory.pdf` + `Hart_MasColell_Simple_Adaptive_Strategies_Regret_Matching.pdf` (supporting only) |
 | `03_financial_reporting_analysis/` | **FRA** | **complete** | **24** | `Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf` (primary anchor for the 10 `primary-penman` cards); CFA L1 Vol.2 Readings 15-16 + Vol.3 Readings 17-26 (primary anchor for the 14 `primary-cfa` cards; supporting anchor for the 10 `primary-penman` cards) |
 | `04_corporate_finance/` | Corporate Finance | empty | 0 | CFA L1 Vol.4 (anchor TBD) |
@@ -28,7 +28,7 @@ Skill matches or a human needs a one-page topic router.
 | `16_esg/` | ESG | empty | 0 | CFA L1 ESG sections (TBD) |
 | `17_cross_cutting/` | **Ethics & Professional Standards** | **complete** | **16** | CFA L1 Vol.6 Readings 56-60 (primary anchor for the 15 `primary-cfa` Standards-doctrine cards); `notes/CFA_note_2.ocr.pdf` pp.115-116 (primary anchor for the 1 `primary-cfa-notes` application-case card on the Ghosh dissemination-delay fact pattern; per plan v8 DEC-1, subcorpus 17 hosts both Ethics readings and genuine multi-topic synthesis cards) |
 
-**Total authored: 219 of expected ~320-463 cards** (16 ordinary topics ×
+**Total authored: 235 of expected ~320-463 cards** (16 ordinary topics ×
 20-28 each, plus optional 0-15 synthesis cards in subcorpus 17).
 Subcorpus 08 closure verified Round 4 by Codex; subcorpus 06 closure
 verified Round 10 by Codex (per the continuation plan

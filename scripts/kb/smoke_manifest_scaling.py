@@ -94,7 +94,7 @@ MANIFEST_PATH = REPO_ROOT / ".claude" / "kb_manifest.sqlite"
 
 LATENCY_TARGET_MS = 50
 LATENCY_HARD_MS = 200
-MIN_CARDS = 231
+MIN_CARDS = 235
 
 EQUITY_SUBCORPUS = "05_equity"
 PM_SUBCORPUS = "09_portfolio_management_and_asset_pricing"

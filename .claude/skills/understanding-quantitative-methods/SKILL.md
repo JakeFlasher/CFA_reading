@@ -1,6 +1,6 @@
 ---
 name: understanding-quantitative-methods
-description: Routes quantitative-methods questions to the distilled cards under .claude/knowledge/01_quantitative_methods/. Use when tasks mention multiple regression, OLS, Gauss-Markov assumptions, ANOVA decomposition, SST / SSR / SSE, mean-square ratio, F-statistic, R² / adjusted R², AIC / BIC information criteria, model selection, slope-coefficient t-test, overall F-test, partial F-test, regression assumption violations, heteroskedasticity, Breusch-Pagan, serial correlation, Durbin-Watson, Breusch-Godfrey, multicollinearity, variance-inflation factor, VIF, leverage, studentised residual, Cook's distance, influence analysis, time-series, trend model, AR(p), covariance stationarity, unit root, Dickey-Fuller, autocorrelation decay, ARCH(1), conditional heteroskedasticity, GLS, LASSO, L1 penalty, penalised regression, classification and regression trees, CART, decision trees, principal components analysis, PCA, dimensionality reduction, supervised machine learning, train / validation / test, bias-variance, K-fold cross-validation, structured-data ML, or anything under .claude/knowledge/01_quantitative_methods/. Forbids EPUB citations (DEC-2 EPUB-blacklist) and worked numerical examples (Critical Rule 1). The 13 deliverables anchor on `notes/CFA_note_2.ocr.pdf` pp.1-20 (the OCR'd CFA L1 quantitative-methods chapter) with CFA L1 Vol.1 as supporting reference.
+description: Routes quantitative-methods questions to the distilled cards under .claude/knowledge/01_quantitative_methods/. Use when tasks mention multiple regression, OLS, Gauss-Markov assumptions, ANOVA decomposition, SST / SSR / SSE, mean-square ratio, F-statistic, R² / adjusted R², AIC / BIC information criteria, model selection, slope-coefficient t-test, overall F-test, partial F-test, regression assumption violations, heteroskedasticity, Breusch-Pagan, serial correlation, Durbin-Watson, Breusch-Godfrey, multicollinearity, variance-inflation factor, VIF, leverage, studentised residual, Cook's distance, influence analysis, time-series, trend model, AR(p), covariance stationarity, unit root, Dickey-Fuller, autocorrelation decay, ARCH(1), conditional heteroskedasticity, GLS, LASSO, L1 penalty, penalised regression, classification and regression trees, CART, decision trees, principal components analysis, PCA, dimensionality reduction, supervised machine learning, train / validation / test, bias-variance, K-fold cross-validation, structured-data ML — or any of the v7+ CB-arb synthesis extension topics: cross-sectional CB-arb factor scoring, ridge / lasso shrinkage, boosting (tree-ensemble), out-of-sample signal validation, K-fold cross-validation gate for CB-arb backtest realism, ARCH / GARCH(1,1) conditional volatility for CB underlying-equity vega, BEKK / DCC multivariate volatility for cross-issuer CB gamma attribution, panel-data fixed / random effects for cross-issuer factor inference, Hausman specification test, clustered standard errors for panel-data inference — or anything under .claude/knowledge/01_quantitative_methods/. Forbids EPUB citations (DEC-2 EPUB-blacklist) and worked numerical examples (Critical Rule 1). The 17 deliverables (13 v7 foundation + 4 v7+ CB-arb synthesis extension) anchor on `notes/CFA_note_2.ocr.pdf` pp.1-20 (the OCR'd CFA L1 quantitative-methods chapter) for the v7 13-card foundation and on 6 newly-audited GOOD-rated cross-source synthesis PDFs (Hastie ESL 2e, ISLP Python, Tsay TSA 3e, Tsay Multivariate, Wooldridge Intro Econometrics 8e, Greene 8e) for the v7+ 4-card CB-arb synthesis extension.
 ---
 
 # Understanding Quantitative Methods
@@ -12,26 +12,41 @@ coefficients, time-series foundations including unit-root testing
 and ARCH conditional heteroskedasticity, and the supervised-machine-
 learning extensions covered by the CFA L1 reading on big-data / ML
 (LASSO, CART, PCA, the supervised-ML pipeline with bias-variance and
-K-fold cross-validation). It is the seventh complete vertical in the
-CFA Quick-Read Series alongside 03 (FRA), 05 (Equity), 06 (Fixed
-Income & Credit), 07 (Derivatives & Volatility), 08 (Convertible
-Bonds), and 09 (Portfolio Management & Asset Pricing).
+K-fold cross-validation) — PLUS the v7+ CB-arb synthesis extension
+authored under the v14 plan (cross-sectional CB-arb factor
+construction, out-of-sample signal validation, conditional volatility
+models, panel-data inference with issuer-fixed effects). It is the
+seventh complete vertical in the CFA Quick-Read Series alongside 03
+(FRA), 05 (Equity), 06 (Fixed Income & Credit), 07 (Derivatives &
+Volatility), 08 (Convertible Bonds), 09 (Portfolio Management & Asset
+Pricing), and 11 (Risk Management).
 
-The 01 surface decomposes 13 cards into three batches: 5 foundational
+The 01 surface decomposes 17 cards into four batches: 5 foundational
 regression cards (the prototype on regression foundations plus the
 4 Batch-0 cards on ANOVA / R² / AIC-BIC / hypothesis tests), 4
 inference-and-diagnostics cards (Batch 1: assumption violations,
-influence analysis, time-series foundations, ARCH), and 4 extension
-cards (Batch 2: LASSO, CART, PCA, supervised-ML pipeline). Every
-card anchors on `notes/CFA_note_2.ocr.pdf` (the OCR'd CFA L1
-quantitative-methods chapter, pp.1-20) with `CFA L1 Vol.1` as
-supporting reference via the `LOS:` frontmatter field for
-non-prototype cards.
+influence analysis, time-series foundations, ARCH), 4 ML extension
+cards (Batch 2: LASSO, CART, PCA, supervised-ML pipeline), and 4
+v7+ CB-arb synthesis extension cards (Batch 3 / v14: CB-arb factor
+construction, out-of-sample signal validation, conditional volatility
+models with GARCH / multivariate BEKK / DCC, panel-data CB-arb factor
+inference). The v7 13-card foundation anchors on
+`notes/CFA_note_2.ocr.pdf` (the OCR'd CFA L1 quantitative-methods
+chapter, pp.1-20) with `CFA L1 Vol.1` as supporting reference via
+the `LOS:` frontmatter field for non-prototype cards. The v7+ 4-card
+CB-arb synthesis extension is anchored on 6 newly-audited GOOD-rated
+cross-source PDFs per the v14 plan's CB-FOCUS PIVOT scope: Hastie
+ESL 2e, ISLP 2e Python, Tsay TSA 3e, Tsay Multivariate, Wooldridge
+Intro Econometrics 8e, and Greene 8e. Per-01 FM006 stance
+vocabulary admits the 7-value v7+ set
+`{primary-cfa, primary-cfa-notes, primary-esl, primary-tsay,
+primary-wooldridge, primary-greene, primary-isl}`.
 
 ## Cards (read in this order for unfamiliar tasks)
 
-13 cards across three dependency-clean batches. Read in dependency
-order; the prerequisite DAG lives in
+17 cards across four dependency-clean batches (v7 13-card foundation
++ v7+ 4-card CB-arb synthesis extension). Read in dependency order;
+the prerequisite DAG lives in
 [`_dependency_order.md`](../../knowledge/01_quantitative_methods/_dependency_order.md).
 
 ### Prototype (the regression-foundations anchor)
@@ -98,6 +113,40 @@ order; the prerequisite DAG lives in
 13. [`.claude/knowledge/01_quantitative_methods/qm-structured-data-ml.md`](../../knowledge/01_quantitative_methods/qm-structured-data-ml.md)
     — supervised-ML pipeline (train / validation / test partition);
     bias-variance distinction; K-fold cross-validation procedure
+
+### Fourth batch (v7+ — CB-arb synthesis extension, v14 plan)
+
+14. [`.claude/knowledge/01_quantitative_methods/qm-cb-arb-factor-construction.md`](../../knowledge/01_quantitative_methods/qm-cb-arb-factor-construction.md)
+    — CB-arb cross-sectional factor scoring; ESL Ch.3-4 linear models
+    + ridge / lasso shrinkage for high-dimensional feature spaces;
+    ESL Ch.10 boosting (tree-ensemble) as the in-scope nonlinear
+    extension (random forests in Ch.15 explicitly out of scope per
+    boundary policy); CB-arb application grounding via cross-link to
+    `cb-relative-value-screens.md`. `Source Stance: primary-esl`.
+15. [`.claude/knowledge/01_quantitative_methods/qm-signal-validation-oos-discipline.md`](../../knowledge/01_quantitative_methods/qm-signal-validation-oos-discipline.md)
+    — out-of-sample signal-validation discipline; bias-variance
+    decomposition; K-fold cross-validation estimator;
+    one-standard-error rule; ESL Ch.7 lead with ISLP Ch.5 Python at
+    L1 supporting depth; the in-sample / out-of-sample firewall
+    that gates CB-arb backtest realism via cross-link to
+    `cb-arbitrage-strategy.md`. `Source Stance: primary-esl`.
+16. [`.claude/knowledge/01_quantitative_methods/qm-volatility-model-garch-multivariate.md`](../../knowledge/01_quantitative_methods/qm-volatility-model-garch-multivariate.md)
+    — conditional-volatility models; ARCH(m) / GARCH(m, s) / GARCH(1,1)
+    practitioner default; persistence + IGARCH limit; multivariate
+    `Σ_t` via BEKK + DCC for cross-issuer applications; verified Tsay
+    Ch.3 §3.4.4 Deutsche mark / U.S. dollar 10-minute ARCH example as
+    the descriptive grounding; CB-arb vega-attribution application via
+    cross-links to `cb-volatility-surface.md` and
+    `cb-greeks-delta-gamma-vega.md`. `Source Stance: primary-tsay`.
+17. [`.claude/knowledge/01_quantitative_methods/qm-panel-cb-factor-inference.md`](../../knowledge/01_quantitative_methods/qm-panel-cb-factor-inference.md)
+    — panel-data CB-arb factor inference; pooled OLS / unit-fixed-
+    effects / random-effects estimators; within transformation that
+    sweeps the issuer intercept out; Hausman specification test;
+    clustered standard errors; Greene Ch.11 lead with Wooldridge Intro
+    Ch.13-14 supporting; CB-arb issuer-heterogeneity-control
+    application via Greene Ch.11.3 manufacturing-productivity panel
+    example AND cross-link to `cb-relative-value-screens.md`.
+    `Source Stance: primary-greene`.
 
 ## Boundary discipline (route to neighboring subcorpora)
 

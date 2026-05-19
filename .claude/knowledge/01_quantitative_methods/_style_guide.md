@@ -347,3 +347,205 @@ candidates: any Batch-0 card that drifts into worked SS-partition
 arithmetic for ANOVA, any Batch-1 card that paraphrases an
 OLS-residual proof the OCR'd notes only assert, any Batch-2 card
 that derives a bias-variance bound beyond the notes' assertion depth.)
+
+## v7+ Extension Rules (v14 plan)
+
+The v14 plan extends the v7-closed 01 vertical with a calibration-gated
+bundle of 4 cross-source synthesis cards anchored on 6 newly-fetched
+GOOD-rated `01_Quantitative_Methods/` PDFs in service of the documented
+CB-FOCUS PIVOT. The rules in this section apply to new cards authored
+under the v14 extension only; the existing 13 v7-closed cards are
+preserved intact and continue to follow the v7 base rules above.
+
+### v7+ FM006 stance vocabulary (RULE-01-V14-FM006-VOCAB)
+
+Per resolved DEC-2, the per-01 FM006 stance vocabulary is extended to
+the full 7-value per-source set:
+
+```
+{
+  primary-cfa,                # v7 base, CFA L1 combined PDF
+  primary-cfa-notes,          # v7 base, notes/CFA_note_2.ocr.pdf
+  primary-esl,                # v14 v7+, Hastie ESL 2e 2009
+  primary-tsay,               # v14 v7+, Tsay TSA 3e 2010
+  primary-wooldridge,         # v14 v7+, Wooldridge Intro 8e
+  primary-greene,             # v14 v7+, Greene 8e 2019 Global
+  primary-isl                 # v14 v7+, ISLP 2e 2023 Python (DEC-6)
+}
+```
+
+The per-01 FM006 branch in `scripts/kb/lint_cards.py` and
+`scripts/kb/build_manifest.py` admits exactly this set; every other
+admissible value (legacy `theoretical / practitioner / mixed`; v3
+`primary-cochrane / primary-pedersen / supporting-only`; v4
+`primary-damodaran`; v5 `primary-penman`; v10 `primary-mwg /
+primary-romer`; v11 `primary-mcneil`; behavioral `primary-shleifer /
+primary-gennaioli-shleifer`) is rejected on 01. The reserved
+`primary-tsay-multivariate` is NOT admitted (Tsay Multivariate is
+supporting-only on 01 cards per the canonical CB-focus stance vocabulary; cards that need its
+multivariate-vol depth cite it in `Supporting sources:` while
+declaring `Source Stance: primary-tsay`).
+
+Defense-in-depth coupling: each new `primary-X` stance is paired with
+a global `X_PDF` path constant in both validators; a card declaring
+`Source Stance: primary-X` MUST cite `X_PDF` in its `Primary raw
+source:` field (substring containment check). Mismatched stance /
+primary-source pairs are rejected with the FM006 diagnostic naming
+the expected and actual PDF paths.
+
+Rule ID: RULE-01-V14-FM006-VOCAB
+
+### Per-card source budget (RULE-01-V14-SOURCE-BUDGET)
+
+Every v14 v7+ extension card MUST follow the per-card source budget:
+
+- Exactly 1 lead source declared in `Primary raw source:`, with a
+  narrow `pp.<N-M>` page span (topic-label-matched, not a broad page
+  band such as `pp.1-200`).
+- Up to 3 supporting sources declared in `Supporting sources:`, each
+  with a narrow `pp.<N-M>` (or `Vol.<N>/pp.<P-Q>` for the CFA combined
+  PDF) page span.
+- Total ≤ 4 distinct PDFs cited per card (1 primary + ≤ 3 supporting).
+
+A card whose `Supporting sources:` list exceeds 3 entries or whose
+total distinct-PDF citations exceed 4 is rejected at Codex
+calibration / `--check-style-guide` review. The budget reflects the
+v14 plan AC-2 rule on per-card source budgets and matches the v10 /
+v11 multi-anchor precedents (where most cards anchor on 1 primary +
+1-2 supporting).
+
+Rule ID: RULE-01-V14-SOURCE-BUDGET
+
+### CB-arb application-language grounding (RULE-01-V14-CB-ARB-GROUNDING)
+
+Per resolved DEC-1, every CB-arb application sentence in a v14 v7+
+card MUST be grounded in one of two ways:
+
+1. **Direct source example backing**: the cited source contains an
+   explicit example, calculation, or methodology that the card's
+   sentence paraphrases AND the source's example is one whose
+   text the author has literally inspected on the cited pages. The
+   source citation pinpoints the passage by narrow `pp.<N-M>` span.
+   Example admissible form: "Tsay 3e Ch.3 §3.4.4 illustrates the
+   ARCH model using Deutsche mark / U.S. dollar 10-minute exchange-
+   rate returns (Figure 3.2); the same conditional-variance
+   machinery is the building block for any equity-vol estimator
+   (see `cb-volatility-surface.md` for the CB underlying-equity vol
+   input to vega). **Source:** Tsay 3e pp.109-115." The example's
+   first sentence is a literal paraphrase of the §3.4.4 worked
+   example the author verified by inspecting the Tsay 3e Ch.3 TOC
+   (Ch.3 §3.4 The ARCH Model at p.102; §3.4.4 Some Examples at
+   p.109; §3.5 GARCH at p.113); the second sentence bridges to the
+   CB-arb domain via cross-link.
+
+2. **Named cross-link to an existing 08 card**: the CB-arb claim is
+   grounded by an explicit `[link](../08_convertible_bonds/<card>.md)`
+   to a named 08 card that anchors the CB-arb fact (typically
+   `cb-arbitrage-strategy.md`, `cb-relative-value-screens.md`,
+   `cb-volatility-surface.md`, or `cb-greeks-delta-gamma-vega.md`).
+   Example admissible form: "Cross-validation discipline is the
+   in-sample / out-of-sample firewall for CB-arb backtest realism (see
+   `cb-arbitrage-strategy.md` for the delta-hedged-convertible signal
+   pipeline). **Source:** ESL 2e Ch.7 pp.219-260."
+
+Generic statistical-learning claims without one of these two
+grounding modes are rejected at Codex calibration. Example
+INADMISSIBLE form (rejected): "Cross-validation is relevant to
+CB-arb because regression is general." This is generic / unsourced
+on the CB-arb application; the rule forces the writer to either find
+a direct CB / convertible / bond / credit example in the source OR
+add the 08 cross-link.
+
+Rule ID: RULE-01-V14-CB-ARB-GROUNDING
+
+### v7+ Prohibited patterns (RULE-01-V14-PROHIBITED-EXT)
+
+In addition to the v7 RULE-01-PROHIBITED-PATTERNS list above, v14 v7+
+cards MUST NOT contain:
+
+- **Worked ESL boosting iteration counts.** "After 200 boosting
+  rounds the training error is 0.07 and test error is 0.18." Symbolic
+  AdaBoost / gradient-boosting framework `F_M(x) = Σ_m α_m h_m(x)`
+  yes; specific iteration counts and error numbers no.
+- **Worked GARCH parameter fits.** "GARCH(1,1) on data gives α = 0.07,
+  β = 0.92, persistence α + β = 0.99." Symbolic GARCH recursion
+  `σ_t² = ω + α · ε_{t-1}² + β · σ_{t-1}²` yes; fitted parameters no.
+- **Greene Wald-test p-value plug-ins.** "Wald-test statistic = 12.3,
+  p-value = 0.002, reject H_0." Symbolic Wald form
+  `W = (Rβ̂ − r)' [R · V̂(β̂) · R']⁻¹ (Rβ̂ − r) ~ χ²(q)` yes; specific
+  p-value evaluation no.
+- **ISL / ISLP Python or R code snippets in cards.** No code blocks
+  containing `from sklearn.linear_model import Lasso`, `library(glmnet)`,
+  `fit$cv.glmnet(...)`, or any other source-language code. Symbolic
+  algorithm descriptions yes; code snippets no.
+- **R-edition ISLP citations.** Per resolved DEC-6, the on-disk Python
+  edition of ISLP is the sole canonical ISLP source for this repo.
+  Card body or frontmatter citations that reference the R edition
+  page numbers (e.g., `ISL 1ed (2013) R-edition pp.<N-M>`) are
+  rejected. Cite the on-disk Python edition's pp.<N-M> verified
+  against the ISLP_website.pdf TOC.
+- **SCAN-PDF citations.** Per AC-1 + CITE-003 / CITE-012, no card
+  may cite the Wooldridge Cross/Panel 2e SCAN PDF in `Primary raw
+  source:` or `Supporting sources:`. The panel-inference card
+  (`qm-panel-cb-factor-inference.md`) carries an explicit `Out of
+  scope:` note that Wooldridge Cross/Panel 2e is the would-be deepest
+  primary pending clean publisher PDF acquisition; until then Greene
+  Ch.11 + Wooldridge Intro Ch.13-14 are the substitute anchors per
+  resolved DEC-5.
+
+Rule ID: RULE-01-V14-PROHIBITED-EXT
+
+### v7+ BOUNDARY-DISCIPLINE extensions (RULE-01-V14-BOUNDARY-EXT)
+
+The v7 RULE-01-BOUNDARY-DISCIPLINE rule names 5 cross-vertical
+boundaries (equity beta → 05, yield-curve regression → 06, portfolio
+factor-model → 09, VaR backtesting → 11, AI factor models →
+future-12). The v14 v7+ extension adds within-source boundaries that
+keep cards inside the CB-arb scope and out of broader L2 ML /
+time-series / big-data depth:
+
+- **ESL Ch.12-13 kernel methods / SVM → out of scope.** The v7+
+  cards anchor on ESL Ch.3-4 (linear models) + Ch.7 (model
+  assessment, used by the sibling signal-validation card) + Ch.10
+  (boosting only — NOT random forests; see the Ch.15 boundary
+  below). ESL Ch.12 SVMs and Ch.13 prototype-and-NN methods are out
+  of scope per the canonical CB-focus pivot. If a card's analysis
+  would pull from Ch.12-13, the card stops at the boundary and notes
+  in `Out of scope:` that kernel methods / SVM are deferred to a
+  future L2-ML extension plan.
+- **ESL Ch.11 neural-net depth → out of scope.** Deep neural-network
+  depth (Ch.11 backpropagation derivations, deep-learning
+  architectures) is out of scope; the in-scope ML machinery is
+  Ch.10 boosting only.
+- **ESL Ch.15 random forests → out of scope.** Random-forest depth
+  is in ESL Ch.15 (NOT Ch.10-11); RF is out of scope for the v7+
+  CB-arb extension. The pilot card admits boosting (ESL Ch.10) as
+  the in-scope tree-ensemble; cards needing RF or bagging depth must
+  defer to a future L2-ML extension plan.
+- **ESL Ch.14 unsupervised clustering / SOMs → out of scope.**
+  Cluster analysis, self-organizing maps, association rules, and
+  market-basket analysis are out of scope; the CB-arb application
+  context is supervised factor scoring + signal validation.
+- **Tsay state-space / Kalman-filter depth → out of scope.** The
+  GARCH card anchors on Tsay TSA Ch.3-4 (ARCH / GARCH univariate)
+  with Tsay Multivariate Ch.10 (multivariate-vol covariance
+  estimation) as supporting. Advanced state-space models / Kalman
+  filter / particle filter depth (Tsay TSA Ch.11 and later) are out
+  of scope.
+- **Greene panel-data IV / GMM estimation depth → out of scope.**
+  The panel-inference card anchors on Greene Ch.11 (panel-data
+  fixed/random effects) with Wooldridge Intro Ch.13-14 supporting.
+  Instrumental variables / GMM / dynamic panel estimators (Greene
+  Ch.13-15 / Wooldridge Intro Ch.15-17) are out of scope.
+- **Wooldridge Intro reduced-form structural depth → out of scope.**
+  The panel-inference card uses Wooldridge Intro's Ch.13-14 panel-data
+  treatment; reduced-form vs structural distinctions in Ch.16 are out
+  of scope (deferred to a future econometrics extension plan).
+- **Big-data / distributed-computing / Spark / MapReduce → out of
+  scope.** ESL Ch.18 high-dimensional regression touches sparse-data
+  algorithms; CFA L2 LM7 "Big Data Projects" is broader scope. The
+  v14 cards are not big-data-pipeline cards; the boundary is the
+  shrinkage / variable-selection statistical machinery (admitted)
+  vs. distributed-computing infrastructure (out of scope).
+
+Rule ID: RULE-01-V14-BOUNDARY-EXT

@@ -5,13 +5,19 @@ distills the canonical 17-area CFA Level 1 curriculum, plus a focused
 convertible-securities sub-corpus, into vivid-yet-rigorous quick-read books
 with ASCII diagrams and traceable PDF citations.
 
-> **Status:** **ten Codex-verified-complete verticals** — 08 (Convertible Bonds,
+> **Status:** **ten Codex-verified-complete verticals + v14 QM extension merged** — 08 (Convertible Bonds,
 > 24 cards), 06 (Fixed Income & Credit, 22), 07 (Derivatives & Volatility, 20),
 > 09 (Portfolio Management & Asset Pricing, 24), 05 (Equity, 24), 03
-> (Financial Reporting & Analysis, 24), 01 (Quantitative Methods, 13),
+> (Financial Reporting & Analysis, 24), **01 (Quantitative Methods, 17 — v7 base 13 + v14 CB-arb synthesis 4)**,
 > 17 (Ethics & Professional Standards, 16), 02 (Economics, 29), and
 > **11 (Risk Management, 23)** per v11 Round 9 GT-AC-7 final cross-vertical Codex review (AGREE_WITH_CHANGES_APPLIED).
-> 219 cards in the aggregate FTS5 manifest. v10
+> 235 cards in the aggregate FTS5 manifest (post-v14: MIN_CARDS=235). v14
+> QM extension (`plans/cfa-quick-read-kb-plan-v14-merge-sibling-qm-extension.md`)
+> imported 4 CB-arb synthesis cards from sibling `../CFA_reading_01_addons` with
+> per-01 FM006 7-value vocabulary `{primary-cfa, primary-cfa-notes, primary-esl,
+> primary-tsay, primary-wooldridge, primary-greene, primary-isl}` under AC-5
+> least-privilege coupling; v13a/v13b CB closure preserved as authoritative via
+> AC-3 SHA256 diff-zero invariant. v10
 > Economics ships under a **tri-anchor FRA-mirror hybrid** (per-02 FM006
 > stance branch admits `{primary-cfa, primary-mwg, primary-romer,
 > primary-cfa-notes}`): 12 cards under `primary-mwg` (Batch 0 Micro

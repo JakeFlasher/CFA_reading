@@ -184,6 +184,21 @@ ALLOWED_SOURCE_STANCE = {
     # across the multi-topic subcorpora listed in that source-matrix
     # row (01, 02, 03, 04, 05, 06, 07, 09, 10, 11, 12, 17). Mirrors the linter.
     "primary-cfa-notes",
+    # v14 plan vocabulary required by AC-5 for subcorpus 01
+    # Quantitative Methods extension (CB-Arb synthesis capstone).
+    # The 5 stance values below pair with the 5 GOOD-rated
+    # `01_Quantitative_Methods/` PDFs (ESL / Tsay TSA 3e / Wooldridge
+    # Intro 8e / Greene 8e Global / ISLP 2e Python). The per-01 FM006
+    # branch admits `{primary-cfa, primary-cfa-notes, primary-esl,
+    # primary-tsay, primary-wooldridge, primary-greene, primary-isl}`
+    # under least-privilege coupling (Wooldridge Cross/Panel 2e SCAN
+    # is NOT a primary anchor; cards declaring `primary-wooldridge`
+    # must cite Wooldridge Intro 8e). Mirrors the linter.
+    "primary-esl",
+    "primary-tsay",
+    "primary-wooldridge",
+    "primary-greene",
+    "primary-isl",
     # Per-subcorpus stance vocabularies for 06/07/08 (inventory-exact).
     # Philips / Thorp+Kassouf / Zubulake are not admitted because their
     # source-matrix rows are `primary_or_supporting: supporting`. Koziol
@@ -334,6 +349,35 @@ ROMER_PDF = (
 MCNEIL_PDF = (
     "11_Risk_Management/"
     "McNeil_Frey_Embrechts_Quantitative_Risk_Management.pdf"
+)
+# v14 plan per-01 v7+ CB-arb extension PDF constants (defense-in-depth
+# mirror of lint_cards.py). FM006 coupling enforces stance↔PDF pairing.
+ESL_PDF = (
+    "01_Quantitative_Methods/"
+    "ESLII_print12_toc.pdf"
+)
+TSAY_TSA_PDF = (
+    "01_Quantitative_Methods/"
+    "Analysis of Financial Time Series.pdf"
+)
+TSAY_MULTIVARIATE_PDF = (
+    "01_Quantitative_Methods/"
+    "Multivariate Time Series Analysis "
+    "(Ruey S. Tsay) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
+WOOLDRIDGE_INTRO_PDF = (
+    "01_Quantitative_Methods/"
+    "Introductory Econometrics A Modern Approach, 8e "
+    "(Jeffrey M. Wooldridge) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
+GREENE_PDF = (
+    "01_Quantitative_Methods/"
+    "William H. Greene - Econometric Analysis Global Edition "
+    "(2019, Pearson-prentice Hall) - libgen.li.pdf"
+)
+ISLP_PDF = (
+    "01_Quantitative_Methods/"
+    "ISLP_website.pdf"
 )
 SHLEIFER_PDF = (
     "10_Behavioral_Finance/"
@@ -732,6 +776,48 @@ def _validate_rows(rows: list[dict]) -> list[str]:
                         f"`Primary raw source` to cite `{CFA_NOTES_PDF}`; got "
                         f"`{primary_for_role.strip()}`"
                     )
+            elif stance == "primary-esl":
+                if ESL_PDF not in primary_for_role:
+                    errors.append(
+                        f"{r['path']}: `Source Stance: primary-esl` requires "
+                        f"`Primary raw source` to cite `{ESL_PDF}`; got "
+                        f"`{primary_for_role.strip()}`"
+                    )
+            elif stance == "primary-tsay":
+                if TSAY_TSA_PDF not in primary_for_role:
+                    errors.append(
+                        f"{r['path']}: `Source Stance: primary-tsay` requires "
+                        f"`Primary raw source` to cite `{TSAY_TSA_PDF}` "
+                        f"(Tsay 3e Analysis of Financial Time Series; the v14 "
+                        f"CB-arb `primary-tsay` stance maps to Tsay TSA 3e only "
+                        f"— Tsay Multivariate is supporting-only per the v14 "
+                        f"AC-5 least-privilege coupling); got "
+                        f"`{primary_for_role.strip()}`"
+                    )
+            elif stance == "primary-wooldridge":
+                if WOOLDRIDGE_INTRO_PDF not in primary_for_role:
+                    errors.append(
+                        f"{r['path']}: `Source Stance: primary-wooldridge` requires "
+                        f"`Primary raw source` to cite `{WOOLDRIDGE_INTRO_PDF}` "
+                        f"(Wooldridge Intro Econometrics 8e; Wooldridge "
+                        f"Cross/Panel 2e is SCAN-row non-quotable per the SCAN "
+                        f"row policy); got `{primary_for_role.strip()}`"
+                    )
+            elif stance == "primary-greene":
+                if GREENE_PDF not in primary_for_role:
+                    errors.append(
+                        f"{r['path']}: `Source Stance: primary-greene` requires "
+                        f"`Primary raw source` to cite `{GREENE_PDF}`; got "
+                        f"`{primary_for_role.strip()}`"
+                    )
+            elif stance == "primary-isl":
+                if ISLP_PDF not in primary_for_role:
+                    errors.append(
+                        f"{r['path']}: `Source Stance: primary-isl` requires "
+                        f"`Primary raw source` to cite `{ISLP_PDF}` (ISLP 2e "
+                        f"Python edition; DEC-6 Python-canonical); got "
+                        f"`{primary_for_role.strip()}`"
+                    )
             elif stance == "primary-hull":
                 if HULL_PDF not in primary_for_role:
                     errors.append(
@@ -980,24 +1066,31 @@ def _validate_rows(rows: list[dict]) -> list[str]:
                     f"05; all are rejected on 03)"
                 )
         if sub_num == "01":
-            # v7 AC-1 per-01-subcorpus stance vocabulary enforcement
-            # (manifest defense-in-depth mirror of the lint_cards.py
-            # per-01 branch). The 01 source-role map narrows admissible
-            # stances to `primary-cfa-notes` (default for cards anchored
-            # on the OCR'd CFA notes PDF) and `primary-cfa` (reserved
-            # for cards whose Vol.1 narrow span has been verified).
-            # Every other admissible value is rejected on 01 (legacy
-            # stances from 06/07/08, v3 stances from 09, v4 stance
-            # from 05, v5 stance from 03). Mirrors the v3 Round-12
-            # per-09, v4 per-05, and v5 per-03 discipline.
+            # v7 AC-1 per-01-subcorpus stance vocabulary enforcement;
+            # v14 AC-5 extension admits the 5 CB-arb-synthesis stances
+            # (primary-esl, primary-tsay, primary-wooldridge,
+            # primary-greene, primary-isl) under least-privilege
+            # coupling. Manifest defense-in-depth mirror of the
+            # lint_cards.py per-01 branch.
+            #
+            # The 01 source-role map narrows admissible stances to the
+            # 7-value set: primary-cfa-notes, primary-cfa, primary-esl,
+            # primary-tsay, primary-wooldridge, primary-greene,
+            # primary-isl. Every other admissible value is rejected on
+            # 01 (legacy stances from 06/07/08, v3 stances from 09, v4
+            # stance from 05, v5 stance from 03). Mirrors the v3
+            # Round-12 per-09, v4 per-05, and v5 per-03 discipline.
             if stance and stance not in {
                 "primary-cfa-notes", "primary-cfa",
+                "primary-esl", "primary-tsay", "primary-wooldridge",
+                "primary-greene", "primary-isl",
             }:
                 errors.append(
                     f"{r['path']}: subcorpus 01 requires `Source Stance` "
-                    f"∈ {{primary-cfa-notes, primary-cfa}} per the v7 "
-                    f"plan's AC-1 audit-stance invariant in "
-                    f"`_source_role_map.md`; got "
+                    f"∈ {{primary-cfa, primary-cfa-notes, primary-esl, "
+                    f"primary-tsay, primary-wooldridge, primary-greene, "
+                    f"primary-isl}} per the v14 plan's AC-5 audit-stance "
+                    f"invariant in `_source_role_map.md`; got "
                     f"`Source Stance: {stance}` "
                     f"(legacy `theoretical`/`practitioner`/`mixed` remain "
                     f"allowed in 06/07/08; v3 `primary-cochrane`/"

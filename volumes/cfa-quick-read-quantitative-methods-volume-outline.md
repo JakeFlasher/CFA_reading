@@ -18,10 +18,15 @@ volume draft at `volumes/qm-volume-draft.md` inherits citations from
 these backing cards via the chapter-overview anchors at
 `.claude/knowledge/01_quantitative_methods/_chapter_overviews.md`.
 
-The three required chapters are listed below in the order they will
-appear in the assembled draft, matching the prerequisite topology in
+The required chapters are listed below in the order they will appear
+in the assembled draft, matching the prerequisite topology in
 `.claude/knowledge/01_quantitative_methods/_dependency_order.md`
-(verified by `--check-outline-topological`).
+(verified by `--check-outline-topological`). Chapter 4 is the v7+
+CB-arb synthesis extension authored under the v14 plan; it builds on
+the Chapter 1-3 foundation by extending the regression / time-series /
+ML toolkit with cross-source synthesis anchors (ESL, ISLP, Tsay,
+Greene, Wooldridge) and applying the result to the CB-arb factor
+modeling + out-of-sample signal validation domain.
 
 ## Chapter 1 — Regression Foundations
 
@@ -102,12 +107,47 @@ K-fold cross-validation).
 
 - Backing: [`.claude/knowledge/01_quantitative_methods/qm-structured-data-ml.md`](../.claude/knowledge/01_quantitative_methods/qm-structured-data-ml.md)
 
+## Chapter 4 — CB-Arb Synthesis
+
+This chapter extends the Chapter 1-3 regression / time-series / ML
+toolkit with the v7+ CB-arb synthesis batch authored under the v14
+plan. Four H3 subsections cover the cross-sectional factor-construction
+pipeline (ESL Ch.3-4 linear models + ridge / lasso + Ch.10 boosting),
+the out-of-sample signal-validation discipline that gates CB-arb
+backtest realism (ESL Ch.7 bias-variance + K-fold cross-validation;
+ISLP Ch.5 Python supporting), the conditional-variance vol-model
+estimation that feeds CB-arb vega (Tsay TSA 3e Ch.3-4 ARCH / GARCH;
+Tsay Multivariate Ch.10 BEKK / DCC), and the panel-data fixed-effects
+inference that controls for unobserved issuer heterogeneity in
+cross-issuer factor regressions (Greene 8e Ch.11; Wooldridge Intro 8e
+Ch.13-14 supporting). The chapter lead carries a volume-level capstone
+paragraph (per resolved DEC-7) that synthesises the four-card batch
+back into the CB-arb statistical-learning pipeline as a single
+end-to-end discipline.
+
+### 4.1 CB-Arb Factor Construction (Linear Models, Shrinkage, Boosting)
+
+- Backing: [`.claude/knowledge/01_quantitative_methods/qm-cb-arb-factor-construction.md`](../.claude/knowledge/01_quantitative_methods/qm-cb-arb-factor-construction.md)
+
+### 4.2 Out-of-Sample Signal Validation (Bias-Variance, K-Fold CV)
+
+- Backing: [`.claude/knowledge/01_quantitative_methods/qm-signal-validation-oos-discipline.md`](../.claude/knowledge/01_quantitative_methods/qm-signal-validation-oos-discipline.md)
+
+### 4.3 Conditional Volatility Models (ARCH, GARCH, Multivariate BEKK / DCC)
+
+- Backing: [`.claude/knowledge/01_quantitative_methods/qm-volatility-model-garch-multivariate.md`](../.claude/knowledge/01_quantitative_methods/qm-volatility-model-garch-multivariate.md)
+
+### 4.4 Panel-Data CB-Arb Factor Inference (Fixed / Random Effects, Hausman)
+
+- Backing: [`.claude/knowledge/01_quantitative_methods/qm-panel-cb-factor-inference.md`](../.claude/knowledge/01_quantitative_methods/qm-panel-cb-factor-inference.md)
+
 ## Cross-Reference Sanity Check
 
-- Total cards backing the outline: 13 (one card per H3 leaf; no
-  card backs multiple leaves; every authored 01 card is reached).
-- Stub sections: 0 (all 13 cards authored across Round 1 / Round 2
-  / Round 3).
+- Total cards backing the outline: 17 (one card per H3 leaf; no
+  card backs multiple leaves; every authored 01 card is reached —
+  v7 13-card foundation + v14 4-card CB-arb synthesis extension).
+- Stub sections: 0 (all 17 cards authored across Round 1 / Round 2
+  / Round 3 of v7 and Round 3 / Round 5 / Round 6 of v14).
 - Out-of-scope sections: 0.
 
 ## Notes on Mapping Method
@@ -116,15 +156,20 @@ K-fold cross-validation).
   path so the draft assembly can mechanically inherit citations
   from the card.
 - One card per leaf: the volume's `### N.k` subsection count equals
-  the authored 01 card count (13), which is the AC-9 H3-count-equals-
+  the authored 01 card count (17), which is the AC-9 H3-count-equals-
   card-count rule.
 - Outline order matches the prerequisite topology in
   `_dependency_order.md`: each card appears in the outline AFTER all
   of its declared prerequisites. The `--check-outline-topological`
-  gate verifies this.
+  gate verifies this. The Chapter 4 ordering reflects the dependency
+  DAG: the pilot factor-construction card precedes both signal-
+  validation and GARCH (its two direct children); the panel-inference
+  card depends on both pilot and signal-validation so it lands last.
 - Chapter slicing matches the chapter-overview file at
   `.claude/knowledge/01_quantitative_methods/_chapter_overviews.md`:
   Chapter 1 covers cards #1-#4 (Foundations + ANOVA + R² + AIC/BIC),
   Chapter 2 covers cards #5-#7 (Hypothesis tests + assumption
   violations + influence), Chapter 3 covers cards #8-#13 (time-
-  series + ARCH + LASSO + CART + PCA + supervised-ML pipeline).
+  series + ARCH + LASSO + CART + PCA + supervised-ML pipeline),
+  Chapter 4 covers cards #14-#17 (CB-arb factor construction + signal
+  validation + GARCH + panel-data factor inference).

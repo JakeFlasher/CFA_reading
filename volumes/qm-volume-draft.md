@@ -361,3 +361,164 @@ less-noisy out-of-sample error estimate than a single train /
 validation split provides. K-fold is the standard pipeline
 companion to the train / validation / test partition.
 [Backing card](../.claude/knowledge/01_quantitative_methods/qm-structured-data-ml.md#mathematical-reasoning)
+
+## Chapter 4 — CB-Arb Synthesis
+
+This chapter is the v7+ CB-arb synthesis extension authored under
+the v14 plan. Four cross-source synthesis cards extend the
+Chapter 1-3 regression / time-series / ML toolkit and apply the
+result to the CB-arb factor modeling + out-of-sample signal
+validation domain. The four cards develop the cross-sectional
+factor-construction pipeline (ESL Ch.3-4 linear models + ridge /
+lasso + Ch.10 boosting), the out-of-sample signal-validation
+discipline (ESL Ch.7 bias-variance + K-fold cross-validation; ISLP
+Ch.5 Python supporting), the conditional-volatility models (Tsay
+TSA 3e Ch.3-4 ARCH / GARCH; Tsay Multivariate Ch.10 BEKK / DCC),
+and the panel-data inference machinery (Greene 8e Ch.11; Wooldridge
+Intro 8e Ch.13-14 supporting).
+[Backing card](../.claude/knowledge/01_quantitative_methods/_chapter_overviews.md#chapter-4-overview)
+
+**Capstone synthesis.** The four CB-arb synthesis cards compose a
+single statistical-learning pipeline for convertible-arbitrage
+signal generation. The factor-construction step (4.1) supplies a
+cross-sectional ranker `ŝ_{i,t}` over the convertible universe via
+the ESL linear-models + ridge / lasso shrinkage estimator family,
+with boosting available for nonlinear interaction structure.
+**Source:** 01_Quantitative_Methods/ESLII_print12_toc.pdf pp.43-99.
+The conditional-volatility step (4.3) supplies the conditional-
+variance forecast `σ_t²` that feeds the vega input to the CB Greeks
+computation downstream via the Tsay ARCH / GARCH(1,1) recursion,
+illustrated on the verified Tsay Ch.3 §3.4.4 Deutsche mark / U.S.
+dollar 10-minute exchange-rate returns example (Figure 3.2).
+**Source:** 01_Quantitative_Methods/Analysis of Financial Time Series.pdf pp.97-200.
+The panel-data inference step (4.4) controls for unobserved issuer
+heterogeneity in the cross-sectional factor regression by sweeping
+the issuer-fixed-effect `α_i` out of the score equation via the
+within transformation; the Hausman test adjudicates fixed-vs-
+random under the issuer-fixed-effect-vs-regressor correlation
+null. **Source:**
+01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+The out-of-sample signal-validation step (4.2) wraps the pipeline
+in a K-fold cross-validation gate that prevents over-fitted rankers
+from passing into the trading book; the bias-variance decomposition
+and the one-standard-error rule are the conceptual anchors.
+**Source:** 01_Quantitative_Methods/ESLII_print12_toc.pdf pp.219-260.
+The same out-of-sample loss-distribution discipline carries over
+to the trading-book validation surface at
+[`rm-backtesting-investment-strategies`](../.claude/knowledge/11_risk_management/rm-backtesting-investment-strategies.md),
+which evaluates a deployed strategy by exceedance-counting against
+its loss-distribution forecast — the K-fold CV gate at 4.2 is the
+research-stage analog of the rm-backtesting deployment-stage
+exceedance check, and the two together form the in-sample / out-of-
+sample / live-deployment firewall for CB-arb signals.
+**Source:** notes/CFA_note_2.ocr.pdf pp.85-86.
+
+The foundational chapters (Chapter 1, Chapter 2, and Chapter 3)
+remain the notes-anchored base layer; this Chapter 4 extension
+adds the cross-source synthesis surface on top of that base
+without modifying it.
+**Source:** notes/CFA_note_2.ocr.pdf pp.1-20.
+[Backing card](../.claude/knowledge/01_quantitative_methods/_chapter_overviews.md#chapter-4-overview)
+
+### 4.1 CB-Arb Factor Construction (Linear Models, Shrinkage, Boosting)
+
+A cross-sectional CB-arb factor model posits that the period-`t`
+forward-looking signal `s_{i,t}` for issuer `i` is a linear
+combination of `k` predictor scores `(x_{1,i,t}, ..., x_{k,i,t})`
+plus an idiosyncratic residual, with coefficients `(β_1, ..., β_k)`
+estimated by OLS or its regularised cousins ridge and lasso when
+the feature dimension grows large relative to the cross-sectional
+sample size. Boosting extends the linear surface with an additive
+ensemble of decision trees that captures nonlinear interactions
+the linear model misses, at the cost of interpretability.
+[Backing card](../.claude/knowledge/01_quantitative_methods/qm-cb-arb-factor-construction.md#intuition)
+
+The ridge and lasso shrinkage estimators add penalty terms to the
+OLS objective: ridge solves
+`argmin_β { ‖y − Xβ‖² + λ · ‖β‖² }` (L2 penalty; bias-toward-zero)
+while lasso solves `argmin_β { ‖y − Xβ‖² + λ · ‖β‖₁ }` (L1 penalty;
+simultaneous shrinkage + feature selection). The CB-arb application
+ranks issuers cross-sectionally on the fitted `ŝ_{i,t}` and trades
+the cross-section per the practitioner-quoted screens at
+[`cb-relative-value-screens`](../.claude/knowledge/08_convertible_bonds/cb-relative-value-screens.md).
+[Backing card](../.claude/knowledge/01_quantitative_methods/qm-cb-arb-factor-construction.md#definition)
+
+### 4.2 Out-of-Sample Signal Validation (Bias-Variance, K-Fold CV)
+
+The signal-validation discipline is the in-sample / out-of-sample
+firewall that prevents over-fitted rankers from passing into the
+CB-arb trading book. The data is partitioned into training (where
+the model is fit), validation (where the hyperparameter `λ` is
+tuned), and test (touched once at the end as the honest proxy for
+out-of-sample P&L). K-fold cross-validation generalises the single
+holdout split by rotating each fold through the validation role
+exactly once; the K validation errors are averaged into a
+less-noisy estimate of out-of-sample error than a single split
+provides.
+[Backing card](../.claude/knowledge/01_quantitative_methods/qm-signal-validation-oos-discipline.md#intuition)
+
+The bias-variance decomposition `E[(Y − f̂(x))²] = σ_ε² + (E[f̂(x)]
+− f(x))² + Var(f̂(x))` separates the prediction error into
+irreducible noise, squared bias, and estimator variance; the
+K-fold CV estimator `CV(λ) = (1/K) · Σ L(Y_{V_k}, f̂^{−k}(x_{V_k};
+λ))` averages the per-fold validation errors and the one-standard-
+error rule selects the most regularised `λ` within one standard
+error of the CV minimum. The CB-arb backtest-realism application
+gates trade selection via cross-link to
+[`cb-arbitrage-strategy`](../.claude/knowledge/08_convertible_bonds/cb-arbitrage-strategy.md).
+[Backing card](../.claude/knowledge/01_quantitative_methods/qm-signal-validation-oos-discipline.md#definition)
+
+### 4.3 Conditional Volatility Models (ARCH, GARCH, Multivariate BEKK / DCC)
+
+Tsay Ch.3 §3.4.4 motivates ARCH on the Deutsche mark / U.S. dollar
+10-minute exchange-rate returns (Figure 3.2): the empirical
+returns exhibit volatility clustering — large absolute returns
+follow large absolute returns and small follow small — which an
+i.i.d. constant-variance model cannot reproduce but an ARCH model
+with conditional variance driven by lagged squared shocks does.
+The ARCH(m) form is `σ_t² = α_0 + α_1·ε_{t-1}² + ... + α_m·ε_{t-m}²`
+and the GARCH(m, s) generalisation adds lagged conditional
+variances: `σ_t² = α_0 + Σ α_i ε_{t-i}² + Σ β_j σ_{t-j}²`.
+[Backing card](../.claude/knowledge/01_quantitative_methods/qm-volatility-model-garch-multivariate.md#intuition)
+
+The GARCH(1, 1) is the practitioner default for univariate
+conditional-vol estimation; weak stationarity requires `α_1 + β_1
+< 1` and the half-life of a shock to the conditional variance is
+`ln(0.5) / ln(α_1 + β_1)` (the integrated-GARCH limit `α_1 + β_1 =
+1` is the boundary case). The multivariate generalisation via BEKK
+or DCC parameterises the time-varying covariance matrix `Σ_t` for
+cross-issuer applications. The CB-arb vega-attribution application
+feeds the conditional-variance forecast into the vega computation
+via cross-links to
+[`cb-volatility-surface`](../.claude/knowledge/08_convertible_bonds/cb-volatility-surface.md)
+and
+[`cb-greeks-delta-gamma-vega`](../.claude/knowledge/08_convertible_bonds/cb-greeks-delta-gamma-vega.md).
+[Backing card](../.claude/knowledge/01_quantitative_methods/qm-volatility-model-garch-multivariate.md#definition)
+
+### 4.4 Panel-Data CB-Arb Factor Inference (Fixed / Random Effects, Hausman)
+
+A CB-arb cross-issuer factor regression on the stacked
+`(x_{it}, y_{it})` panel inherits an omitted-variable bias whenever
+unobserved issuer-specific level effects are correlated with the
+regressors; the unit-fixed-effects estimator removes that bias by
+subtracting the within-issuer mean from every observation, sweeping
+the unobserved intercept `α_i` out of the score equation. Greene
+Ch.11.3 illustrates the within estimator on a manufacturing-
+productivity panel of firms observed over multiple years; the same
+fixed-effects-by-issuer machinery applies to controlling for
+unobserved issuer heterogeneity in CB-arb relative-value factor
+inference via cross-link to
+[`cb-relative-value-screens`](../.claude/knowledge/08_convertible_bonds/cb-relative-value-screens.md).
+[Backing card](../.claude/knowledge/01_quantitative_methods/qm-panel-cb-factor-inference.md#intuition)
+
+The Hausman specification test adjudicates fixed-vs-random effects
+via the quadratic-form statistic `H = (β̂_FE − β̂_RE)' · (V̂_FE −
+V̂_RE)^{-1} · (β̂_FE − β̂_RE)`, asymptotically chi-square
+distributed under the null of zero correlation between `α_i` and
+`x_{it}`. Rejection of the null is the operational signal that
+issuer-fixed-effects must be retained for unbiased CB-arb factor
+slope inference. The clustered-standard-errors correction at
+Wooldridge Intro Ch.13-14 supports inference on the within-fitted
+slopes under arbitrary within-issuer serial correlation of the
+idiosyncratic shock.
+[Backing card](../.claude/knowledge/01_quantitative_methods/qm-panel-cb-factor-inference.md#definition)

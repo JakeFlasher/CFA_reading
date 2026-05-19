@@ -7,6 +7,7 @@ Repo touchpoints:
   - .claude/knowledge/09_portfolio_management_and_asset_pricing/pm-factor-models-intuition.md
   - .claude/knowledge/09_portfolio_management_and_asset_pricing/pm-capm-and-sml.md
   - .claude/knowledge/09_portfolio_management_and_asset_pricing/pm-stochastic-discount-factor-intuition.md
+  - .claude/knowledge/01_quantitative_methods/qm-cb-arb-factor-construction.md
 Out of scope: empirical estimation of factor models (cross-sectional and time-series regressions, Fama-MacBeth procedure — Cochrane Pt.II); Hansen-Jagannathan bound construction (Cochrane Ch.5 advanced section); GMM machinery (Cochrane Ch.10+); equity-factor implementation at security level (deferred to future-05); behavioral / sentiment alternative explanations for anomalies (deferred to future-10)
 Version family: Cochrane 2005 Revised
 CFA Relevance: extension

@@ -245,6 +245,12 @@ ALLOWED_SOURCE_STANCE = {
     # subcorpora listed in the source-matrix row for
     # `notes/CFA_note_2.ocr.pdf` (01, 02, 03, 04, 05, 06, 07, 09, 10, 11, 12, 17).
     "primary-cfa-notes",
+    # v14 per-01 v7+ CB-arb extension vocabulary (AC-5 7-value set).
+    "primary-esl",
+    "primary-tsay",
+    "primary-wooldridge",
+    "primary-greene",
+    "primary-isl",
     # Per-subcorpus stance vocabularies for 06/07/08. Per-subcorpus FM006
     # branches narrow each subcorpus to its admissible subset; this global
     # set lists every legal value across all subcorpora. Inventory-exact:
@@ -350,6 +356,22 @@ MCNEIL_PDF = (
     "11_Risk_Management/"
     "McNeil_Frey_Embrechts_Quantitative_Risk_Management.pdf"
 )
+# v14 per-01 v7+ CB-arb extension PDF constants (FM006 coupling).
+ESL_PDF = "01_Quantitative_Methods/ESLII_print12_toc.pdf"
+TSAY_TSA_PDF = "01_Quantitative_Methods/Analysis of Financial Time Series.pdf"
+TSAY_MULTIVARIATE_PDF = (
+    "01_Quantitative_Methods/Multivariate Time Series Analysis "
+    "(Ruey S. Tsay) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
+WOOLDRIDGE_INTRO_PDF = (
+    "01_Quantitative_Methods/Introductory Econometrics A Modern Approach, 8e "
+    "(Jeffrey M. Wooldridge) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
+GREENE_PDF = (
+    "01_Quantitative_Methods/William H. Greene - Econometric Analysis "
+    "Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf"
+)
+ISLP_PDF = "01_Quantitative_Methods/ISLP_website.pdf"
 SHLEIFER_PDF = (
     "10_Behavioral_Finance/"
     "Shleifer_2000_Inefficient_Markets.pdf"
@@ -466,6 +488,44 @@ SUBCORPUS_08_PRIMARIES = frozenset({
     SJTU_ANTAI_2014_PDF,
     HKEX_CH16_PDF, HKEX_CH28_PDF,
 })
+# FM006 stance↔PDF coupling tables. Each entry maps a stance value to
+# (expected_pdf_path, optional_note_string). The note is appended verbatim
+# to the FM006 error message (prefixed by a space if non-empty).
+# Replaces the previously inline elif chain. Complex stances with
+# additional checks (primary-cfa / primary-cochrane / primary-pedersen /
+# supporting-only) remain inline in the elif chain above the dispatch.
+_STANCE_PDF_SINGLE: dict[str, tuple[str, str]] = {
+    "primary-damodaran": (DAMODARAN_PDF, ""),
+    "primary-penman": (PENMAN_PDF, ""),
+    "primary-mwg": (MWG_PDF, ""),
+    "primary-romer": (ROMER_PDF, ""),
+    "primary-mcneil": (MCNEIL_PDF, ""),
+    "primary-shleifer": (SHLEIFER_PDF, ""),
+    "primary-gennaioli-shleifer": (GENNAIOLI_SHLEIFER_PDF, ""),
+    "primary-cfa-notes": (CFA_NOTES_PDF, " (the OCR'd CFA notes PDF)"),
+    "primary-esl": (ESL_PDF, ""),
+    "primary-tsay": (TSAY_TSA_PDF, " (Tsay TSA 3e; Tsay Multivariate supporting-only per AC-5)"),
+    "primary-wooldridge": (WOOLDRIDGE_INTRO_PDF, " (Wooldridge Intro 8e; Cross/Panel 2e SCAN-row non-quotable)"),
+    "primary-greene": (GREENE_PDF, ""),
+    "primary-isl": (ISLP_PDF, " (ISLP 2e Python edition, DEC-6 canonical)"),
+    "primary-hull": (HULL_PDF, ""),
+    "primary-lando": (LANDO_PDF, ""),
+    "primary-brigo": (BRIGO_MERCURIO_PDF, ""),
+    "primary-crepey": (CREPEY_PDF, ""),
+    "primary-glasserman": (GLASSERMAN_PDF, ""),
+    "primary-calamos": (CALAMOS_PDF, ""),
+    "primary-despiegeleer": (DESPIEGELEER_PDF, ""),
+    "primary-anduquan": (ANDUQUAN_PDF, ""),
+    "primary-anduquan-3ed": (ANDUQUAN_3ED_PDF, ""),
+    "primary-csrc": (CSRC_STANDARD_60_PDF, ""),
+    "primary-lianhe-research": (LIANHE_2025_PDF, ""),
+    "primary-nafmii-dajia": (NAFMII_DAJIA_2024_PDF, ""),
+    "primary-sjtu-antai": (SJTU_ANTAI_2014_PDF, ""),
+}
+_STANCE_PDF_DUAL: dict[str, tuple[tuple[str, str], str]] = {
+    "primary-sse-szse": ((SSE_COMPILATION_PDF, SZSE_RULE_PDF), ""),
+    "primary-hkex": ((HKEX_CH16_PDF, HKEX_CH28_PDF), ""),
+}
 BANNED_FENCE_LANGS = frozenset({
     "mermaid", "plantuml", "graphviz", "dot", "d2", "kroki", "vega", "vegalite",
 })
@@ -742,209 +802,38 @@ def _check_frontmatter(
                                             f"`Primary raw source` to cite "
                                             f"`{PEDERSEN_PDF}`; got "
                                             f"`{primary_for_role.strip()}`"))
-            elif v == "primary-damodaran":
-                if DAMODARAN_PDF not in primary_for_role:
+            elif v in _STANCE_PDF_SINGLE:
+                pdf, note = _STANCE_PDF_SINGLE[v]
+                if pdf not in primary_for_role:
                     diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-damodaran` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{DAMODARAN_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-penman":
-                if PENMAN_PDF not in primary_for_role:
+                                            f"`Source Stance: {v}` requires `Primary raw source` to cite "
+                                            f"`{pdf}`{note}; got `{primary_for_role.strip()}`"))
+            elif v in _STANCE_PDF_DUAL:
+                (pdf1, pdf2), note = _STANCE_PDF_DUAL[v]
+                if pdf1 not in primary_for_role and pdf2 not in primary_for_role:
                     diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-penman` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{PENMAN_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-mwg":
-                if MWG_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-mwg` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{MWG_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-romer":
-                if ROMER_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-romer` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{ROMER_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-mcneil":
-                if MCNEIL_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-mcneil` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{MCNEIL_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-shleifer":
-                if SHLEIFER_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-shleifer` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{SHLEIFER_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-gennaioli-shleifer":
-                if GENNAIOLI_SHLEIFER_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-gennaioli-shleifer` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{GENNAIOLI_SHLEIFER_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-cfa-notes":
-                if CFA_NOTES_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-cfa-notes` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{CFA_NOTES_PDF}` (the OCR'd CFA notes PDF); "
-                                            f"got `{primary_for_role.strip()}`"))
-            elif v == "primary-hull":
-                if HULL_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-hull` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{HULL_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-lando":
-                if LANDO_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-lando` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{LANDO_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-brigo":
-                if BRIGO_MERCURIO_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-brigo` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{BRIGO_MERCURIO_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-crepey":
-                if CREPEY_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-crepey` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{CREPEY_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-glasserman":
-                if GLASSERMAN_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-glasserman` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{GLASSERMAN_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-calamos":
-                if CALAMOS_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-calamos` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{CALAMOS_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-despiegeleer":
-                if DESPIEGELEER_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-despiegeleer` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{DESPIEGELEER_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-anduquan":
-                if ANDUQUAN_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-anduquan` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{ANDUQUAN_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-anduquan-3ed":
-                if ANDUQUAN_3ED_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-anduquan-3ed` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{ANDUQUAN_3ED_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-csrc":
-                if CSRC_STANDARD_60_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-csrc` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{CSRC_STANDARD_60_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-lianhe-research":
-                if LIANHE_2025_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-lianhe-research` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{LIANHE_2025_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-nafmii-dajia":
-                if NAFMII_DAJIA_2024_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-nafmii-dajia` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{NAFMII_DAJIA_2024_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-sse-szse":
-                if (SSE_COMPILATION_PDF not in primary_for_role
-                        and SZSE_RULE_PDF not in primary_for_role):
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-sse-szse` requires "
-                                            f"`Primary raw source` to cite either "
-                                            f"`{SSE_COMPILATION_PDF}` or "
-                                            f"`{SZSE_RULE_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-sjtu-antai":
-                if SJTU_ANTAI_2014_PDF not in primary_for_role:
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-sjtu-antai` requires "
-                                            f"`Primary raw source` to cite "
-                                            f"`{SJTU_ANTAI_2014_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
-            elif v == "primary-hkex":
-                if (HKEX_CH16_PDF not in primary_for_role
-                        and HKEX_CH28_PDF not in primary_for_role):
-                    diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                            f"`Source Stance: primary-hkex` requires "
-                                            f"`Primary raw source` to cite either "
-                                            f"`{HKEX_CH16_PDF}` or "
-                                            f"`{HKEX_CH28_PDF}`; got "
-                                            f"`{primary_for_role.strip()}`"))
+                                            f"`Source Stance: {v}` requires `Primary raw source` to cite either "
+                                            f"`{pdf1}` or `{pdf2}`{note}; got `{primary_for_role.strip()}`"))
             elif v == "supporting-only":
-                # `supporting-only` semantics are subcorpus-aware. 09
-                # retains the existing CFA-combined-PDF-required
-                # semantics. 06 / 07 / 08 supporting-only semantics are
-                # enforced by their respective per-subcorpus FM006
-                # branches further below; those branches admit a per-
-                # subcorpus set of admissible primary-source paths
-                # instead of the single CFA combined PDF.
+                # Subcorpus-aware: 09 requires CFA combined PDF; 06/07/08
+                # enforced via per-subcorpus FM006 branches below.
                 supporting_card_sub = _card_subcorpus(card, repo_root)
                 if supporting_card_sub == "09":
                     if relevance_for_role == "extension":
                         diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                                f"`Source Stance: supporting-only` is reserved "
-                                                f"for CFA-core cards on subcorpus 09; extension "
-                                                f"cards must declare `Source Stance: primary-cochrane` "
-                                                f"or `Source Stance: primary-pedersen` per "
-                                                f"DEC-16/17 and the 09 source-role map; got "
-                                                f"`CFA Relevance: extension`"))
+                                                f"`Source Stance: supporting-only` is reserved for CFA-core 09 cards; "
+                                                f"extension cards must declare `primary-cochrane` or `primary-pedersen` "
+                                                f"per DEC-16/17; got `CFA Relevance: extension`"))
                     if (COCHRANE_PDF in primary_for_role
                             or PEDERSEN_PDF in primary_for_role):
                         diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                                f"subcorpus 09 `Source Stance: supporting-only` "
-                                                f"forbids Cochrane / Pedersen as `Primary raw source` "
-                                                f"(the 09 source-role map reserves those primaries "
-                                                f"for `primary-cochrane` / `primary-pedersen` "
-                                                f"extension cards per DEC-16/17); supporting-only "
-                                                f"09 cards anchor on the CFA L1 combined PDF and "
-                                                f"may cite Cochrane / Pedersen only in "
-                                                f"`Supporting sources:`. Got "
-                                                f"`{primary_for_role.strip()}`"))
+                                                f"subcorpus 09 `Source Stance: supporting-only` forbids Cochrane/Pedersen "
+                                                f"as `Primary raw source` (DEC-16/17 reserves them for primary-* extension "
+                                                f"cards); got `{primary_for_role.strip()}`"))
                     if CFA_COMBINED_PDF not in primary_for_role:
                         diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                                f"subcorpus 09 `Source Stance: supporting-only` "
-                                                f"requires `Primary raw source` to cite "
-                                                f"`{CFA_COMBINED_PDF}` (the 09 source-role map "
-                                                f"defines supporting-only as a stance whose "
-                                                f"Primary raw source is the CFA L1 combined "
-                                                f"PDF); got `{primary_for_role.strip()}`"))
+                                                f"subcorpus 09 `Source Stance: supporting-only` requires `Primary raw source` "
+                                                f"to cite `{CFA_COMBINED_PDF}`; got `{primary_for_role.strip()}`"))
 
     # FM006 per-subcorpus enforcement: independent of `Source Stance` value.
     # The 09 source-role map reserves Cochrane / Pedersen Primary raw source
@@ -955,14 +844,8 @@ def _check_frontmatter(
     # tuple directly.
     card_sub = _card_subcorpus(card, repo_root)
     if card_sub == "09":
-        # Round 12 closure of Codex Round-11 [P2]: the 09 source-role map
-        # mandates the v3 stance vocabulary (primary-cfa / primary-cochrane
-        # / primary-pedersen / supporting-only) on every 09 card. Legacy
-        # stance values (`theoretical` / `practitioner` / `mixed`) remain
-        # admissible globally for 06/07/08 backwards compat but are
-        # rejected on 09 specifically — they bypass every per-stance
-        # FM006 branch above and the Round-11 per-09-subcorpus primary-PDF
-        # branch only catches a subset of resulting leakage shapes.
+        # Round 12 (Codex R-11 [P2]): per-09 mandates v3 vocabulary;
+        # legacy stances rejected on 09 (allowed only on 06/07/08).
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
         if stance_for_sub in LEGACY_SOURCE_STANCES:
             diags.append(Diagnostic("ERROR", card, 1, "FM006",
@@ -991,19 +874,8 @@ def _check_frontmatter(
                                         f"{relevance_for_sub}` with "
                                         f"`{PEDERSEN_PDF}` as Primary raw source"))
     if card_sub == "05":
-        # v4 AC-51 per-05-subcorpus stance vocabulary enforcement.
-        # The 05 source-role map mandates `Source Stance: primary-damodaran`
-        # on every 05 card (CFA-core AND extension). Legacy stances
-        # (`theoretical` / `practitioner` / `mixed`) remain admissible
-        # globally for 06/07/08 backwards compat; v3 stances
-        # (`primary-cfa` / `primary-cochrane` / `primary-pedersen` /
-        # `supporting-only`) remain admissible globally for 09; but on
-        # 05 specifically every other admissible value bypasses the
-        # source-role-map's single-value contract, so the per-05 branch
-        # rejects them all. Mirrors the v3 Round-12 per-09-subcorpus
-        # stance vocabulary discipline (see
-        # `BL-20260505-stance-enum-vs-plan-vocabulary` Round-12
-        # generalization).
+        # v4 AC-51: per-05 admits {primary-damodaran, primary-cfa-notes}
+        # only (see BL-20260505-stance-enum-vs-plan-vocabulary).
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
         if stance_for_sub and stance_for_sub not in {
             "primary-damodaran", "primary-cfa-notes",
@@ -1022,21 +894,8 @@ def _check_frontmatter(
                                     f"remain allowed in 09; both sets are "
                                     f"rejected on 05)"))
     if card_sub == "03":
-        # v5 AC-68 per-03-subcorpus stance vocabulary enforcement.
-        # The 03 source-role map applies the v5 DEC-2 hybrid policy:
-        # admissible stances on 03 cards are `primary-penman` (analytical
-        # / extension cards anchored on Penman 5ed) and `primary-cfa`
-        # (CFA-curriculum-anchored standards / mechanics cards). Every
-        # other admissible value bypasses the source-role-map's hybrid
-        # contract: legacy stances (`theoretical` / `practitioner` /
-        # `mixed`) remain admissible globally for 06/07/08; v3 stances
-        # (`primary-cochrane` / `primary-pedersen` / `supporting-only`)
-        # remain admissible globally for 09; v4 stance
-        # (`primary-damodaran`) remains admissible globally for 05; but
-        # on 03 specifically every value outside the hybrid set is
-        # rejected. Mirrors the v3 Round-12 per-09 and v4 per-05
-        # stance vocabulary discipline (see
-        # `BL-20260505-stance-enum-vs-plan-vocabulary`).
+        # v5 AC-68 + DEC-2 hybrid: per-03 admits {primary-penman,
+        # primary-cfa, primary-cfa-notes}.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
         if stance_for_sub and stance_for_sub not in {
             "primary-penman", "primary-cfa", "primary-cfa-notes",
@@ -1059,34 +918,24 @@ def _check_frontmatter(
                                     f"`primary-damodaran` remains allowed "
                                     f"in 05; all are rejected on 03)"))
     if card_sub == "01":
-        # v7 AC-1 per-01-subcorpus stance vocabulary enforcement.
-        # The 01 source-role map narrows admissible stances to
-        # `primary-cfa-notes` (the default for cards anchored on the
-        # OCR'd CFA notes PDF) and `primary-cfa` (reserved for cards
-        # whose Vol.1 narrow span has been verified). Every other
-        # admissible value bypasses the source-role-map's single-
-        # source-family contract: legacy stances (`theoretical` /
-        # `practitioner` / `mixed`) remain admissible globally for
-        # 06/07/08; v3 stances (`primary-cochrane` /
-        # `primary-pedersen` / `supporting-only`) remain admissible
-        # globally for 09; v4 stance (`primary-damodaran`) remains
-        # admissible globally for 05; v5 stance (`primary-penman`)
-        # remains admissible globally for 03; but on 01 specifically
-        # every value outside the two-element set is rejected. Mirrors
-        # the v3 Round-12 per-09, v4 per-05, and v5 per-03 stance
-        # vocabulary discipline (see
-        # `BL-20260505-stance-enum-vs-plan-vocabulary`).
+        # v7 AC-1 + v14 AC-5: per-01 admits 7-value set under least-
+        # privilege coupling (each stance ↔ one GOOD-quotable matrix
+        # row). See BL-20260505-stance-enum-vs-plan-vocabulary.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
         if stance_for_sub and stance_for_sub not in {
             "primary-cfa-notes", "primary-cfa",
+            "primary-esl", "primary-tsay", "primary-wooldridge",
+            "primary-greene", "primary-isl",
         }:
             diags.append(Diagnostic("ERROR", card, 1, "FM006",
                                     f"subcorpus 01 requires "
-                                    f"`Source Stance` ∈ {{primary-cfa-notes, "
-                                    f"primary-cfa}} per the v7 plan's AC-1 "
-                                    f"audit-stance invariant in "
-                                    f"`_source_role_map.md`; got "
-                                    f"`Source Stance: {stance_for_sub}` "
+                                    f"`Source Stance` ∈ {{primary-cfa, "
+                                    f"primary-cfa-notes, primary-esl, "
+                                    f"primary-tsay, primary-wooldridge, "
+                                    f"primary-greene, primary-isl}} per "
+                                    f"the v14 plan's AC-5 audit-stance "
+                                    f"invariant in `_source_role_map.md`; "
+                                    f"got `Source Stance: {stance_for_sub}` "
                                     f"(legacy `theoretical`/`practitioner`/"
                                     f"`mixed` remain allowed in 06/07/08; "
                                     f"v3 `primary-cochrane`/"
@@ -1096,22 +945,7 @@ def _check_frontmatter(
                                     f"in 05; v5 `primary-penman` remains "
                                     f"allowed in 03; all are rejected on 01)"))
     if card_sub == "17":
-        # v8 AC-0 per-17-subcorpus stance vocabulary enforcement
-        # (Ethics & Professional Standards). The 17 source-role map
-        # narrows admissible stances to `primary-cfa` (the default for
-        # Standards / Code / GIPS doctrine cards anchored on CFA L1
-        # Vol.6 Readings 56-60) and `primary-cfa-notes` (reserved for
-        # application case cards anchored on `notes/CFA_note_2.ocr.pdf`
-        # pp.115-117). Every other admissible value bypasses the
-        # source-role-map's single-source-family contract: legacy
-        # stances (`theoretical` / `practitioner` / `mixed`) remain
-        # admissible globally for 06/07/08; v3 stances (`primary-
-        # cochrane` / `primary-pedersen` / `supporting-only`) remain
-        # admissible globally for 09; v4 stance (`primary-damodaran`)
-        # remains admissible globally for 05; v5 stance (`primary-
-        # penman`) remains admissible globally for 03; but on 17
-        # specifically every value outside the two-element set is
-        # rejected. Mirrors the v7 AC-1 per-01 stance discipline.
+        # v8 AC-0: per-17 (Ethics) admits {primary-cfa, primary-cfa-notes}.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
         if stance_for_sub and stance_for_sub not in {
             "primary-cfa", "primary-cfa-notes",
