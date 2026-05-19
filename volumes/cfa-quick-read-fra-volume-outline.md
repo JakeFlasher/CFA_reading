@@ -214,21 +214,50 @@ analyst-protocol checklist.
 
 - Backing: [`.claude/knowledge/03_financial_reporting_analysis/fra-quality-of-financial-statements.md`](../.claude/knowledge/03_financial_reporting_analysis/fra-quality-of-financial-statements.md)
 
+## Chapter 7 — Kieso Extension: Issuer-Side Convertible-Bond Compound-Instrument Accounting under IAS 32
+
+Specialty extension covering issuer-side IFRS treatment of
+convertible bonds under IAS 32. Three cards land in v16 from the
+Kieso CB-cap sibling extension; two further candidate cards
+(IAS-32-vs-IFRS-9 boundary + IFRS 7 disclosure baseline) are
+deferred to a future repair round with a direct IFRS 9 / IFRS 7
+anchor (Kieso Ch.16 does not substantiate those topics at the
+required citation precision).
+
+### 7.1 IAS 32 Compound-Instrument Split at Issuance
+
+- Backing: [`.claude/knowledge/03_financial_reporting_analysis/fra-issuer-side-compound-instrument-split.md`](../.claude/knowledge/03_financial_reporting_analysis/fra-issuer-side-compound-instrument-split.md)
+
+### 7.2 Effective-Interest Amortization of the Liability Leg
+
+- Backing: [`.claude/knowledge/03_financial_reporting_analysis/fra-effective-interest-amortization-bond-side.md`](../.claude/knowledge/03_financial_reporting_analysis/fra-effective-interest-amortization-bond-side.md)
+
+### 7.3 Five Settlement Paths and Gain/Loss Recognition
+
+- Backing: [`.claude/knowledge/03_financial_reporting_analysis/fra-conversion-extinguishment-accounting.md`](../.claude/knowledge/03_financial_reporting_analysis/fra-conversion-extinguishment-accounting.md)
+
 ## Cross-Reference Sanity Check
 
-- Total cards backing the outline: 24 (full FRA card-set target).
+- Total cards backing the outline: 27 (24 v6-closed CFA-core /
+  Penman-extension cards + 3 v16 Kieso CB-cap extension cards).
 - Stub sections: 0 (every leaf carries a backing-card link).
 - Out-of-scope sections: 0 (no `[appendix-only]` /
   `[reference-only]` flags needed; every authored 03 card lives
   in exactly one leaf).
-- Chapter count: 6.
+- Chapter count: 7.
+- Deferred-card placeholders: 0 leaves in the outline (the 2
+  deferred cards have no outline entry until they are
+  reauthored from a direct IFRS 9 / IFRS 7 anchor; their absence
+  is documented in `_source_role_map.md` Batch 5 deferral section
+  and `_future_03_resolution.md`).
 - Dependency-respecting progression: every chapter's leaves are
   the prerequisites of (or peers of) the next chapter's leaves;
   every leaf appears after its declared prerequisites; foundations
   open the volume, statement-level structures and the reporting
   framework follow, then standards-driven measurement, then the
-  analyst's quantitative and quality lens, and finally the
-  Penman accounting-anchored valuation extension across the last
-  two chapters. The deterministic dependency-DAG verification is
-  delegated to `--check-outline-topological`, which exits 0 on
+  analyst's quantitative and quality lens, then the
+  Penman accounting-anchored valuation extension across two
+  chapters, then the Kieso issuer-side CB-cap extension as a
+  specialty closer. The deterministic dependency-DAG verification
+  is delegated to `--check-outline-topological`, which exits 0 on
   this file.

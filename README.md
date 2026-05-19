@@ -7,10 +7,20 @@ with ASCII diagrams and traceable PDF citations.
 
 > **Status:** **ten Codex-verified-complete verticals + v13a/v13b Chinese-CB extension + v14 QM extension + v15 06 FI extension merged** — **08 (Convertible Bonds, 34 cards — base 24 + v13a/v13b Chinese-CB 10)**, **06 (Fixed Income & Credit, 36 — base 22 + v13a companion `fi-chinese-cb-recovery` + v15 13 Tuckman/Davidson+Levin extension)**, 07 (Derivatives & Volatility, 20),
 > 09 (Portfolio Management & Asset Pricing, 24), 05 (Equity, 24), 03
-> (Financial Reporting & Analysis, 24), **01 (Quantitative Methods, 17 — v7 base 13 + v14 CB-arb synthesis 4)**,
+> **03 (Financial Reporting & Analysis, 27 — v6 base 24 + v16 Kieso CB-cap extension 3)**, **01 (Quantitative Methods, 17 — v7 base 13 + v14 CB-arb synthesis 4)**,
 > 17 (Ethics & Professional Standards, 16), 02 (Economics, 29), and
 > **11 (Risk Management, 24 — v11 base 23 + v13a companion `rm-chinese-cb-default-cohort-attribution`)** per v11 Round 9 GT-AC-7 final cross-vertical Codex review (AGREE_WITH_CHANGES_APPLIED).
-> 248 cards in the aggregate FTS5 manifest (post-v15: MIN_CARDS=248). Per-vertical sum: 34+36+20+24+24+24+17+16+29+24 = 248. v15
+> 256 cards in the aggregate FTS5 manifest (post-v16: MIN_CARDS=256). Per-vertical sum: 34+36+20+24+27+24+17+16+29+24+5 = 256. v16
+> 03 FRA extension (`plans/cfa-quick-read-kb-plan-v16-merge-sibling-03-fra-extension.md`)
+> imported 3 Kieso-primary issuer-side convertible-bond compound-instrument-accounting
+> cards from sibling `../CFA_reading_03_addons` (Kieso IFRS 4e Ch.16 pp.1253-1258
+> Convertible Debt sub-section) with per-03 FM006 4-value vocabulary
+> `{primary-penman, primary-cfa, primary-cfa-notes, primary-kieso}`; 2 further
+> candidate cards (IAS-32-vs-IFRS-9 boundary + IFRS 7 disclosure baseline)
+> deferred per DEC-11 pending direct IFRS 9 / IFRS 7 standard PDFs;
+> v13a/v13b CB + v14 QM + v15 FI closures preserved as authoritative via
+> AC-3 quadruple SHA256 diff-zero invariant (SEMANTIC for `_lint_fm006_dispatch.py`
+> per DEC-5 path-(a) generalised dispatch helper). v15
 > 06 FI extension (`plans/cfa-quick-read-kb-plan-v15-merge-sibling-fi-extension.md`)
 > imported 13 Fixed Income cards from sibling `../CFA_reading_06_addons` (8 Tuckman
 > cash-bond practitioner + 5 Davidson+Levin MBS specialty) with per-06 FM006

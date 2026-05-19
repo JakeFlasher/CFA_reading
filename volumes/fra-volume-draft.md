@@ -1415,3 +1415,171 @@ statements but emphasizes different line items, footnotes, and
 ratios according to the analyst's question; the L1-depth
 treatment is the unified analyst protocol that spans all three.
 **Source:** CFA L1 Curriculum (2022) Vol.3/pp.561-598.
+
+## Chapter 7 — Kieso Extension: Issuer-Side Convertible-Bond Compound-Instrument Accounting under IAS 32
+
+This chapter develops the issuer-side accounting for convertible
+bonds under IFRS — a specialty extension beyond the original
+CFA-core surface — anchored on Kieso IFRS 4e Chapter 16
+(Dilutive Securities and Earnings per Share, Convertible Debt
+sub-section). The treatment covers the IAS 32 mandatory
+liability/equity bifurcation at issuance, the effective-interest
+amortization of the bond-side liability through the bond's life,
+and the five settlement-path mechanics (conversion at maturity,
+conversion before maturity, repurchase at maturity, repurchase
+before maturity, induced conversion) — with attention to which
+paths produce gain/loss recognition in profit or loss and which
+move carrying amounts entirely within equity. Two further
+candidate cards on the IAS-32-vs-IFRS-9 classification boundary
+(fixed-for-fixed criterion) and the IAS-32 / IFRS-7 disclosure
+baseline are deferred to a future repair round with a direct IFRS
+9 / IFRS 7 anchor: the Kieso chapter does not develop the
+fixed-for-fixed reclassification mechanics nor the IFRS 7
+convertible-specific disclosure baseline at the citation precision
+required by the corpus citation discipline. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/_chapter_overviews.md#chapter-7-overview)
+
+### 7.1 IAS 32 Compound-Instrument Split at Issuance
+
+A convertible bond from the issuer's perspective is two things at
+once: a contractual obligation to pay coupons and principal in
+cash (the debt leg) AND the holder's right to convert into a
+fixed number of ordinary shares (the equity leg). IAS 32 treats
+this dual nature as definitional: a convertible bond is a
+compound financial instrument, and the issuer must split the
+issue proceeds into a liability component and an equity component
+on day one. The split is mandatory, not elective, and the entire
+issue proceeds cannot be classified as either debt or equity in
+isolation. The accounting visibility of both rights on the
+balance sheet is what enables downstream leverage / coverage /
+share-dilution analyses to read each leg separately.
+**Source:** Kieso (2020) Ch.16 pp.1253-1255.
+
+The mechanical procedure is the "with-and-without" method, which
+prescribes valuing the liability first and deriving the equity as
+the residual. The procedure has three steps: (i) identify total
+fair value at issuance, which is the proceeds `P`; (ii) compute
+the liability component `L_0` as the PV of all contractual cash
+flows (coupons + principal) discounted at the market rate
+`r_market` for a comparable non-convertible bond; (iii) compute
+the equity component `E_0` as the residual `E_0 = P − L_0`. The
+reverse — assigning a value to equity first and deriving the
+liability as the residual — is prohibited because equity is
+itself defined as a residual interest (assets minus liabilities),
+so equity-first assignment would be inconsistent with the
+conceptual framework. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-issuer-side-compound-instrument-split.md#definition)
+
+The journal entry on the issuance date debits Cash for the full
+proceeds `P` and credits two distinct accounts: Bonds Payable at
+the liability component `L_0`, and Share Premium — Conversion
+Equity at the residual equity component `E_0`. The asymmetry
+this creates persists through the bond's life: the liability
+component `L_t` is subsequently re-measured at amortized cost
+using the effective-interest method (it amortizes toward face
+value), while the equity component `E_t` stays constant at `E_0`
+through the life of the instrument — IAS 32 does not require
+subsequent fair-value remeasurement of the equity component. The
+identity `P = L_0 + E_0` at issuance is the conservation law that
+the accounting preserves; the analyst's leverage ratio at any
+mid-life point should use the current `L_t`, not face value
+(which overstates leverage) and not the original `L_0` (which
+understates leverage mid-life). [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-issuer-side-compound-instrument-split.md#mathematical-reasoning)
+
+### 7.2 Effective-Interest Amortization of the Liability Leg
+
+Once a convertible bond is issued and split per IAS 32, the
+liability component `L_0` typically sits below face value in the
+common discount-issuance case (where the market rate `r_market`
+exceeds the bond's stated coupon rate `c`, so the PV of
+contractual cash flows discounted at `r_market` falls short of
+face). The discount `Face − L_0` is amortized into reported
+interest expense over the bond's life via the effective-interest
+method, so the carrying amount `L_t` rises monotonically from
+`L_0` at issuance toward `Face` at maturity. The premium-issuance
+mirror case (where `c > r_market`, so `L_0 > Face`) runs the same
+recursion with reversed sign — premium amortizes down and `L_t`
+falls from `L_0` toward `Face`. Either way, by construction
+`L_T = Face` at maturity. **Source:** Kieso (2020) Ch.16
+pp.1254-1256.
+
+The recursion is three identities: `Interest_t = r_market ·
+L_{t-1}` (interest expense recognized each period equals the
+market rate applied to the prior period's carrying amount),
+`Discount_amort_t = Interest_t − Coupon` (the period's
+amortization equals reported interest expense less the cash
+coupon `Coupon = c · Face`), and `L_t = L_{t-1} +
+Discount_amort_t` (the new carrying amount equals the prior
+carrying plus the amortization). The boundary conditions are
+`L_0 = PV(coupons + face; r_market)` at issuance and `L_T = Face`
+at maturity. The recursion converges to `Face` by construction —
+the discount fully amortizes over the bond's life. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-effective-interest-amortization-bond-side.md#definition)
+
+The substantive analyst reading is that REPORTED interest expense
+on a convertible bond EXCEEDS the cash coupon in the
+discount-issuance case, and the gap widens each reporting period
+because the carrying amount keeps climbing. An analyst comparing
+the convertible issuer's interest-coverage ratio against a
+straight-debt peer's must use reported interest expense (not the
+cash coupon) to see the apples-to-apples economic cost of the
+borrowing — the conversion-option value `E_0` may have looked
+"free" at issuance (residual; not a cash outflow), but the issuer
+pays for it indirectly via elevated reported interest expense
+over the bond's life. The total lifetime gap of reported interest
+from cash coupon equals exactly the amortized discount `Face −
+L_0` (which equals the original equity component `E_0` only at
+par issuance `P = Face`; under general issuance `E_0 = P − L_0` is
+distinct from `Face − L_0`). The cash-flow-statement treatment
+mirrors the income-statement asymmetry: the cash coupon is the
+operating cash outflow (IFRS default), and the non-cash discount
+amortization is added back in the indirect-method CFO bridge from
+net income. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-effective-interest-amortization-bond-side.md#mathematical-reasoning)
+
+### 7.3 Five Settlement Paths and Gain/Loss Recognition
+
+A convertible bond on the issuer's balance sheet eventually exits
+via one of four canonical paths — defined by two binary choices,
+WHEN settlement happens (at maturity vs before) and WHAT happens
+(conversion to shares vs cash redemption) — plus a fifth
+issuer-initiated variant (induced conversion). The five paths
+have distinct accounting mechanics. The analytical takeaway:
+gain/loss recognition in profit or loss happens ONLY on the
+pre-maturity-repurchase path (Path 4) and on the induced-conversion
+sweetener (Path 5); every other path is gain/loss-neutral, with
+the original equity component `E_0` always landing in equity
+(sometimes transferred to Share Premium — Ordinary, sometimes
+retained as Share Premium — Conversion Equity). **Source:** Kieso
+(2020) Ch.16 pp.1255-1258.
+
+The at-maturity paths (Path 1 repurchase, Path 2 conversion) are
+gain/loss-neutral by construction. At maturity, the carrying
+amount has fully amortized to `L_T = Face`, so there is no
+discount left to recognize: Path 1 derecognizes the liability at
+face and records the cash outflow, with `E_0` remaining in Share
+Premium — Conversion Equity; Path 2 transfers Face from Bonds
+Payable and `E_0` from Share Premium — Conversion Equity into
+Share Capital — Ordinary (at par × shares issued) and Share
+Premium — Ordinary (the residual). Path 3 (conversion before
+maturity) mirrors Path 2 but uses `L_t` instead of `Face`; the
+unamortized gap `Face − L_t` (a discount in the common
+discount-issuance case, a premium in the mirror case) does NOT
+get recognized as expense or gain at conversion — it simply
+ceases to exist because the bond is gone. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-conversion-extinguishment-accounting.md#definition)
+
+Path 4 (repurchase before maturity) is the ONLY path producing
+income-statement gain/loss recognition. The accounting bifurcates
+the repurchase price `P_repurchase` into a new liability component
+and a new equity component using the SAME with-and-without method
+as at issuance — but recomputed at the PREVAILING market rate for
+a non-convertible bond with the SHORTENED remaining maturity.
+The gain/loss on the liability leg equals `L_t − L_repurch` (gain
+if the carrying amount exceeds the recomputed liability, loss if
+it falls short); the equity adjustment is a within-equity
+reclassification reducing Share Premium — Conversion Equity by
+the implied equity component of the repurchase price. Path 5
+(induced conversion) is an issuer-side accelerant: the issuer
+offers a sweetener (cash, additional shares, or other
+consideration) to encourage early conversion before the holder's
+option would otherwise be exercised. The sweetener is recognized
+as Conversion Expense in the current period — NOT as a reduction
+of equity raised — because it pays the holder for the SERVICE of
+converting earlier than the holder would have chosen otherwise.
+[Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-conversion-extinguishment-accounting.md#mathematical-reasoning)

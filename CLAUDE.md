@@ -25,16 +25,21 @@ volume serving as the deepest specialty drill.
 > Risk + 3 Operational Risk, anchored on McNeil-Frey-Embrechts QRM 2015 + CFA L1 Vol.6
 > R51 + notes Ch.11 pp.81-88; Crepey-Bielecki-Brigo as Supporting source on
 > rm-portfolio-xva-aggregation only per matrix Crepey: 06, 11 extension).
-> 248 cards total in the aggregate FTS5 manifest after v13a/v13b Chinese-CB, v14 QM,
-> and v15 06 FI extensions. The
+> 256 cards total in the aggregate FTS5 manifest after v13a/v13b Chinese-CB, v14 QM,
+> v15 06 FI, and v16 03 FRA Kieso CB-cap extensions. The
 > 03 closure used the post-Option-D backing-card-link pattern: each chapter lead in
 > `volumes/fra-volume-draft.md` ends with
 > `[Backing card](.../_chapter_overviews.md#chapter-N-overview)` resolving to a per-
 > chapter section in the new auxiliary file
-> `.claude/knowledge/03_financial_reporting_analysis/_chapter_overviews.md`, whose 6
-> sections cover all 24 fra-* card basenames 1:1 by topic-paragraph correspondence; the
+> `.claude/knowledge/03_financial_reporting_analysis/_chapter_overviews.md`, whose 7
+> sections cover all 27 fra-* card basenames 1:1 by topic-paragraph correspondence
+> (v6 base 24 + v16 Kieso CB-cap 3); the
 > new `TRANS-001` diagnostic in `scripts/kb/lint_cards.py` enforces this one-level
-> backing-card-transitivity coverage. The 17 closure anchors on CFA L1 Vol.6 Readings
+> backing-card-transitivity coverage. The v16 03 FRA extension imports 3 Kieso-primary
+> issuer-side convertible-bond compound-instrument-accounting cards anchored on Kieso
+> IFRS 4e Ch.16 pp.1253-1258; 2 further candidate cards (IAS-32-vs-IFRS-9 boundary +
+> IFRS 7 disclosure baseline) are deferred per DEC-11 pending direct IFRS 9 / IFRS 7
+> standard PDFs. The 17 closure anchors on CFA L1 Vol.6 Readings
 > 56-60 (the matrix-confirmed ethics location; the original draft's Vol.1 anchor was
 > corrected per Codex Round-1 verification) and introduces the ethics source-marker set
 > (REQUIRES / RECOMMENDS / PERMITS / PROHIBITS / APPLIES / ASSERTS) in place of the
@@ -57,10 +62,14 @@ volume serving as the deepest specialty drill.
 > Chinese-CB extension bumped the floor to `MIN_CARDS = 231` and added 8
 > cb_required predicates; v14 QM extension bumped the floor to `MIN_CARDS = 235`
 > and added 4 qm-required predicates; v15 06 FI extension bumped the floor to
-> `MIN_CARDS = 248` (current) and added 12 fixed_income_required predicates (MBS,
+> `MIN_CARDS = 248` and added 12 fixed_income_required predicates (MBS,
 > OAS, prepayment, CMO, burnout, swap spread, repo, butterfly, Treasury futures,
-> PCA, arbitrage-free, implied repo), with the combined required-predicate sets
-> plus the older required-kind sets.
+> PCA, arbitrage-free, implied repo); v16 03 FRA Kieso CB-cap extension bumped
+> the floor to `MIN_CARDS = 256` (current) and added 8 fra_compound_required
+> predicates (compound financial instrument, liability component, equity
+> component, effective interest, IAS 32, convertible bond, induced conversion,
+> extinguishment), with the combined required-predicate sets plus the older
+> required-kind sets.
 > Named follow-on plans remain queued: v12 Behavioral Finance (subcorpus 10;
 > Shleifer 2000 + Gennaioli-Shleifer anchors registered), Aggregate-HTML-Book-Bundle
 > infrastructure (multi-volume orchestrator generalizing the 08 cb-book.html pattern
