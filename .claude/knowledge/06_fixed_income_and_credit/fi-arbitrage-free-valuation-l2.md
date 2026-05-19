@@ -56,9 +56,9 @@ The **arbitrage-free condition** for a term-structure model is that the model, c
 
 A **replication portfolio** is a portfolio of traded instruments (typically zero-coupon bonds at a discrete set of tenors) whose cash flows reproduce a target security's cash flows. The no-arbitrage condition implies the target security's price equals the replication portfolio's price. For deterministic-cash-flow bonds this is the foundational discount-and-sum identity. For stochastic-cash-flow bonds the replication is dynamic (rebalanced over time) and the no-arbitrage price is the cost of the self-financing replication strategy. **Source:** Tuckman & Serrat 3e (2011) Ch.7 pp.207-227.
 
-The **risk-neutral measure** `Q` is the probability measure under which every traded security's discounted price is a martingale (the discount factor uses the short rate). Pricing under `Q` reduces the valuation problem to computing the expectation of the discounted payoff under `Q`. **Source:** Brigo+Mercurio (2006) Ch.1 pp.10-35.
+The **risk-neutral measure** `Q` is the probability measure under which every traded security's discounted price is a martingale (the discount factor uses the short rate). Pricing under `Q` reduces the valuation problem to computing the expectation of the discounted payoff under `Q`. **Source:** Brigo+Mercurio (2006) Ch.1-2 pp.10-35.
 
-The **stochastic discount factor (SDF)** `M_t` is the random discount applied to the future payoff such that `Price_0 = E[M_T · Payoff_T]` under the physical (real-world) measure. Equivalently `M_T = e^(−∫_0^T r_s ds) · (dQ/dP)_T` factors into the deterministic discount times the change-of-measure Radon-Nikodym derivative. **Source:** Brigo+Mercurio (2006) Ch.1 pp.10-35.
+The **stochastic discount factor (SDF)** `M_t` is the random discount applied to the future payoff such that `Price_0 = E[M_T · Payoff_T]` under the physical (real-world) measure. Equivalently `M_T = e^(−∫_0^T r_s ds) · (dQ/dP)_T` factors into the deterministic discount times the change-of-measure Radon-Nikodym derivative. **Source:** Brigo+Mercurio (2006) Ch.1-2 pp.10-35.
 
 The **deterministic-vs-stochastic-discounting distinction**: for a bond whose cash flows do not depend on future short rates (a vanilla fixed-coupon non-callable Treasury), the discount-and-sum recipe with the observed spot rates is exact. For a bond whose cash flows depend on future short rates (callable, putable, FRN, MBS), the discount must be applied path-by-path under the risk-neutral measure; the arbitrage-free condition is the joint constraint on the path distribution and the discount weights. **Source:** Tuckman & Serrat 3e (2011) Ch.7 pp.207-227.
 
@@ -66,7 +66,7 @@ The **deterministic-vs-stochastic-discounting distinction**: for a bond whose ca
 
 For a non-contingent bond paying cash flows `CF_1, CF_2, ..., CF_N` at known dates `t_1, ..., t_N`, the no-arbitrage price is `P = Σ_k B(0, t_k) · CF_k` where `B(0, t_k)` is the observed zero-coupon bond price at tenor `t_k`. This is the foundational arbitrage-free identity and underlies the spot-rate curve framework of [`fi-spot-par-forward-curves.md`](./fi-spot-par-forward-curves.md#mathematical-reasoning). **Source:** Tuckman & Serrat 3e (2011) Ch.7 pp.207-227.
 
-For a contingent claim with payoff `f(r_t, t)` (dependent on the short-rate path), the no-arbitrage price under the risk-neutral measure `Q` is `P = E_Q[ exp(−∫_0^T r_s ds) · f(r_T, T) ]`. The risk-neutral measure is constructed via Girsanov's theorem so that the discounted prices of traded securities are martingales. The calibration of the term-structure model to the observed spot curve pins down the model's drift function (after the volatility is specified). **Source:** Brigo+Mercurio (2006) Ch.1 pp.10-35.
+For a contingent claim with payoff `f(r_t, t)` (dependent on the short-rate path), the no-arbitrage price under the risk-neutral measure `Q` is `P = E_Q[ exp(−∫_0^T r_s ds) · f(r_T, T) ]`. The risk-neutral measure is constructed via Girsanov's theorem so that the discounted prices of traded securities are martingales. The calibration of the term-structure model to the observed spot curve pins down the model's drift function (after the volatility is specified). **Source:** Brigo+Mercurio (2006) Ch.1-2 pp.10-35.
 
 The **two-curve discounting framework** developed in [`fi-swap-spreads-and-libor-curve.md`](./fi-swap-spreads-and-libor-curve.md#mathematical-reasoning) (Tuckman Ch.17) refines the arbitrage-free condition for the post-2008 world where collateralization changes the relevant discount rate: collateralized derivatives discount at the OIS rate (the cost of the cash collateral) while floating-coupon-projection uses the LIBOR / SOFR forwards (the rate at which the floating leg resets). The arbitrage-free condition becomes a joint constraint on both curves. **Source:** Tuckman & Serrat 3e (2011) Ch.17 pp.457-481.
 
@@ -74,7 +74,7 @@ The connection to the binomial-tree implementation from [`fi-binomial-tree-calla
 
 The connection to short-rate models from [`fi-short-rate-models.md`](./fi-short-rate-models.md#mathematical-reasoning) is the model-class specification: a short-rate model (Vasicek, CIR, Hull-White) provides the parametric form for `r_t`; the arbitrage-free framework provides the calibration constraint. Together they yield a usable pricing recipe for contingent claims. **Source:** Tuckman & Serrat 3e (2011) Ch.8 pp.229-249.
 
-A subtle but critical point: the arbitrage-free framework does NOT pin down the volatility of the short-rate process. The framework only constrains the drift (after volatility is specified) so that the term structure is matched. The volatility specification is therefore an exogenous modeling choice; different volatility specifications produce different prices for contingent claims even when both are arbitrage-free with respect to the observed term structure. This is the source of the "model risk" in fixed-income contingent-claim pricing. **Source:** Brigo+Mercurio (2006) Ch.1 pp.10-35.
+A subtle but critical point: the arbitrage-free framework does NOT pin down the volatility of the short-rate process. The framework only constrains the drift (after volatility is specified) so that the term structure is matched. The volatility specification is therefore an exogenous modeling choice; different volatility specifications produce different prices for contingent claims even when both are arbitrage-free with respect to the observed term structure. This is the source of the "model risk" in fixed-income contingent-claim pricing. **Source:** Brigo+Mercurio (2006) Ch.1-2 pp.10-35.
 
 ## See Also
 
@@ -93,9 +93,9 @@ Ch.7 pp.207-227; Ch.17 pp.457-481.
 
 - The card user needs the explicit risk-neutral-measure
   construction via Girsanov's theorem for a particular
-  short-rate model — escalate to Brigo+Mercurio Ch.1 for the
+  short-rate model — escalate to Brigo+Mercurio Ch.1-2 for the
   measure-theoretic framework.
-  **Source:** Brigo+Mercurio (2006) Ch.1 pp.10-35.
+  **Source:** Brigo+Mercurio (2006) Ch.1-2 pp.10-35.
 - The card user needs the calibration of a continuous-time
   short-rate model to a dated term structure at numerical
   precision — Tuckman provides the conceptual framework and
@@ -114,4 +114,4 @@ Ch.7 pp.207-227; Ch.17 pp.457-481.
   same calibrated term structure) — Tuckman provides the
   conceptual framework; the empirical decomposition requires
   dated model-runs and is out of CFA L1 and L2 scope.
-  **Source:** Brigo+Mercurio (2006) Ch.1 pp.10-35.
+  **Source:** Brigo+Mercurio (2006) Ch.1-2 pp.10-35.

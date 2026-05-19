@@ -4,7 +4,7 @@ Primary raw source: 06_Fixed_Income_and_Credit/Wiley Finance  Fixed Income Secur
 Supporting sources:
   - 06_Fixed_Income_and_Credit/Brigo_Mercurio_Interest_Rate_Models_Theory_and_Practice.pdf pp.10-35
   - Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf pp.155-170
-  - 06_Fixed_Income_and_Credit/Wiley Finance  Fixed Income Securities  Tools for Todays Markets (University Edition) (3rd Edition) (Tuckman, Bruce(Author)) (z-library.sk, 1lib.sk, z-lib.sk).pdf pp.551-585
+  - 06_Fixed_Income_and_Credit/Wiley Finance  Fixed Income Securities  Tools for Todays Markets (University Edition) (3rd Edition) (Tuckman, Bruce(Author)) (z-library.sk, 1lib.sk, z-lib.sk).pdf pp.536-585
 Repo touchpoints:
   - .claude/knowledge/06_fixed_income_and_credit/fi-spot-par-forward-curves.md
   - .claude/knowledge/06_fixed_income_and_credit/fi-yield-curve-construction.md
@@ -48,7 +48,7 @@ The **swap spread** at tenor `T` is `SwapFixedRate(T) − TreasuryParYield(T)`. 
 
 The **Z-spread** (zero-volatility spread) of a corporate or risky bond is the parallel shift to the Treasury (or swap) spot curve that equates the discounted cash flows to the observed market price — assuming no embedded options. The Z-spread differs from the swap spread because Z-spread compares a risky bond to a reference curve (chosen to be the swap curve in practitioner workflows), whereas the swap spread compares the two riskless reference curves (swap vs Treasury). **Source:** Tuckman & Serrat 3e (2011) Ch.20 pp.585.
 
-The **asset-swap spread** is the spread that the swap dealer pays to the bond holder when the holder swaps the bond's fixed coupons for floating-rate receipts. It is the most operational of the spread definitions — it is a transacted price, not a model output. Z-spread and asset-swap spread differ by terms-of-trade effects (Tuckman shows the wedge is small for investment-grade bonds and large for distressed bonds). **Source:** Tuckman & Serrat 3e (2011) Ch.19 pp.551-572.
+The **asset-swap spread** is the spread that the swap dealer pays to the bond holder when the holder swaps the bond's fixed coupons for floating-rate receipts. It is the most operational of the spread definitions — it is a transacted price, not a model output. Z-spread and asset-swap spread differ by terms-of-trade effects (Tuckman shows the wedge is small for investment-grade bonds and large for distressed bonds). **Source:** Tuckman & Serrat 3e (2011) Ch.19 pp.536-572.
 
 The **two-curve discounting framework** post-2008 separates the cash-flow-projection curve (LIBOR / SOFR-projected forwards) from the discount curve (OIS / collateralized rate) — the wedge between them is the funding-and-collateral premium. **Source:** Tuckman & Serrat 3e (2011) Ch.17 pp.457-481.
 

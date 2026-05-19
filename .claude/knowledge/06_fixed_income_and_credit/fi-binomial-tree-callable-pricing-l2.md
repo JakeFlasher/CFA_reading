@@ -44,13 +44,12 @@ recombining binomial tree (3 periods shown)
    backward induction for a callable bond with call schedule K_t:
        at maturity T: V_T = face + final coupon
        at each interior node and time step:
-           V_t(node) = max{
-              K_t  if t in the call schedule (issuer calls if value > K_t),
-              D · [q · V_{t+1}(up) + (1−q) · V_{t+1}(down)] + coupon_t
-           }
-           interpretation: take the min of (no-call value) and (call price),
-           since the issuer optimally calls when no-call value exceeds K_t —
-           swap max for min when modeling from the issuer's perspective.
+           NoCallValue_t = coupon_t
+              + D · [q · V_{t+1}(up) + (1−q) · V_{t+1}(down)]
+           V_t(node) = min{ K_t, NoCallValue_t }
+              for t in the call schedule (issuer calls when
+              NoCallValue_t > K_t; outside the call schedule the
+              constraint is inactive and V_t = NoCallValue_t).
    the tree's calibration: short-rate volatilities chosen so the
    risk-neutral price of every zero-coupon bond at each maturity
    matches the observed spot-rate curve (no-arbitrage condition).
