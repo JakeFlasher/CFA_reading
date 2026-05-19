@@ -6,7 +6,7 @@
 
 ## Goal Description
 
-Bring master `/home/jakeshea/CFA_reading` to functional equivalence with sibling `/home/jakeshea/CFA_reading_03_addons` v14 03 Kieso CB-Cap Add-On by importing **5 new fra-* cards** focused on issuer-side convertible-bond compound-instrument accounting under IAS 32 / IFRS 9 (mandatory liability/equity split at issuance, effective-interest amortization of the bond-side liability, conversion-event derecognition, extinguishment accounting on issuer call, compound-instrument disclosure requirements), **5 new source-matrix rows** (Kieso 4ed IFRS 2020 as `primary`, plus 4 supporting-dormant rows: Robinson+Henry+Pirie+Broihahn 2020 4ed CFA-FSA, White+Sondhi+Fried 2003 3ed, Schilit+Perler 2018 4ed *Financial Shenanigans*, Stickney+Brown+Wahlen 2013 8ed FRA-and-Valuation — all already on master disk; matrix-row registration only), per-03 FM006 stance vocabulary extension from 3 → 4 values (adds `primary-kieso`; existing `{primary-penman, primary-cfa, primary-cfa-notes}` from v5 DEC-2 hybrid policy preserved), paired test fixtures, per-03 framework-file growth (`_source_role_map.md` ~+12 lines, `_dependency_order.md` ~+25 lines, `_chapter_overviews.md` ~+50 lines with a new Chapter 7 "Issuer-Side CB Compound-Instrument Accounting", `_style_guide.md` ~+30 lines, `_future_03_resolution.md` newly imported), `volumes/fra-volume-draft.md` extended with a new Chapter 7 (~+200 lines), and a single-commit `MIN_CARDS` bump (248 → 258) plus a new `fra_compound_required` FTS5 predicate set in `smoke_manifest_scaling.py`.
+Bring master `/home/jakeshea/CFA_reading` to functional equivalence with sibling `/home/jakeshea/CFA_reading_03_addons` v14 03 Kieso CB-Cap Add-On by importing **5 new fra-* cards** focused on issuer-side convertible-bond compound-instrument accounting under IAS 32 / IFRS 9 (mandatory liability/equity split at issuance, effective-interest amortization of the bond-side liability, conversion-event derecognition, extinguishment accounting on issuer call, compound-instrument disclosure requirements), **5 new source-matrix rows** (Kieso 4ed IFRS 2020 as `primary`, plus 4 supporting-dormant rows: Robinson+Henry+Pirie+Broihahn 2020 4ed CFA-FSA, White+Sondhi+Fried 2003 3ed, Schilit+Perler 2018 4ed *Financial Shenanigans*, Stickney+Brown+Wahlen 2013 8ed FRA-and-Valuation — all already on master disk; matrix-row registration only), per-03 FM006 stance vocabulary extension from 3 → 4 values (adds `primary-kieso`; existing `{primary-penman, primary-cfa, primary-cfa-notes}` from v5 DEC-2 hybrid policy preserved), paired test fixtures, per-03 framework-file growth (`_source_role_map.md` ~+12 lines, `_dependency_order.md` ~+25 lines, `_chapter_overviews.md` ~+50 lines with a new Chapter 7 "Issuer-Side CB Compound-Instrument Accounting", `_style_guide.md` ~+30 lines, `_future_03_resolution.md` newly imported), `volumes/fra-volume-draft.md` extended with a new Chapter 7 (~+200 lines), and a single-commit `MIN_CARDS` bump (248 → 256; revised from 258 per Round 2 Codex Path A scope-reduction) plus a new `fra_compound_required` FTS5 predicate set in `smoke_manifest_scaling.py`.
 
 The merge is **one-way** sibling → master. Master's **four** previously-closed extensions plus the **in-progress v12 BF Batch 0** must be preserved as authoritative under a hard SHA256 diff-zero invariant: (1) v13a/v13b Chinese-CB closure (10 cb-china-* cards + `fi-chinese-cb-recovery.md` + `rm-chinese-cb-default-cohort-attribution.md` + 8 Chinese-CB PDFs + per-08 13-value FM006 admit-set + cb_required FTS5 predicates); (2) v14 QM extension closure (4 qm-* cards + per-01 framework + qm-volume-draft.md + per-01 FM006 7-value admit-set + qm-required predicates + the `_lint_fm006_dispatch.py` helper module introduced during v14 QM refactor); (3) v15 06 FI extension closure (13 fi-* cards + per-06 framework + per-06 8-value FM006 admit-set + fixed_income_required predicates + the chapter-lead Option-D backing-card links in fi-volume-draft.md); (4) v12 BF Batch 0 mid-state (5 be-* foundation cards + per-10 framework + per-10 4-value FM006 admit-set + per-10 fixtures; the v12 plan execution will resume Batches 1-2 + M4-M5 after v16 lands).
 
@@ -86,7 +86,8 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
 - AC-7: Five named FRA cards imported intact
   - Positive Tests:
     - The 5 files are present in `.claude/knowledge/03_financial_reporting_analysis/` with full YAML frontmatter (`Use when`, `Primary raw source`, `Supporting sources`, `Repo touchpoints`, `Out of scope`, `Version family`, `CFA Relevance`, `Source Stance`, `deliverable-ready: true`).
-    - **5 Kieso-primary cards** (all stance `primary-kieso`): `fra-compound-instrument-disclosure-requirements`, `fra-conversion-extinguishment-accounting`, `fra-effective-interest-amortization-bond-side`, `fra-ifrs9-vs-ias32-compound-evolution`, `fra-issuer-side-compound-instrument-split`.
+    - **3 Kieso-primary cards imported** (all stance `primary-kieso`): `fra-conversion-extinguishment-accounting`, `fra-effective-interest-amortization-bond-side`, `fra-issuer-side-compound-instrument-split`.
+    - **2 Kieso-primary cards deferred** per Round 2 Codex Path A (failed AC-10 semantic spot-check against Kieso Ch.16 pp.1255-1268): `fra-compound-instrument-disclosure-requirements` (IFRS 7 disclosure-baseline claims not in Ch.16; Kieso Appendix 17B has general fair-value disclosure but not the convertible-specific footnote baseline) and `fra-ifrs9-vs-ias32-compound-evolution` (fixed-for-fixed phrase has ZERO hits in full Kieso PDF; embedded-derivative appendix at pp.1425-1426 doesn't substantiate the IFRS 9 FVTPL claims). Deferred to a future repair round that explores Robinson 2020 4ed or direct IFRS 9 standard PDF as new Supporting / Primary sources.
     - `python3 scripts/kb/lint_cards.py` exits 0 for each.
   - Negative Tests:
     - Any of the 5 cards is missing, truncated, or carries an unaccepted stance value.
@@ -134,7 +135,7 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
 
 - AC-12: Volume disposition (per DEC-1)
   - Positive Tests (DEC-1 path-B, default following v15 precedent = build-now):
-    - `volumes/fra-volume-draft.md` gains a new Chapter 7 (~+200 lines) enumerating the 5 Kieso cards with the post-Option-D backing-card-link pattern (chapter-lead anchors into `_chapter_overviews.md#chapter-7-overview`).
+    - `volumes/fra-volume-draft.md` gains a new Chapter 7 (~+200 lines) enumerating the 3 Kieso cards (revised from 5 per Round 2 Codex Path A; 2 deferred) with the post-Option-D backing-card-link pattern (chapter-lead anchors into `_chapter_overviews.md#chapter-7-overview`).
     - Pre-existing Chapters 1-6 of `volumes/fra-volume-draft.md` are byte-identical to master HEAD (the v6 closure invariant; AC-3 component).
     - `volumes/cfa-quick-read-fra-volume-outline.md` extended with Chapter 7 outline.
     - `python3 scripts/kb/check_volume_citations.py volumes/fra-volume-draft.md` exits 0.
@@ -149,7 +150,7 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
 - AC-13: Manifest rebuild with zero unintended retractions
   - Positive Tests:
     - `python3 scripts/kb/build_manifest.py --retraction-check` exits 0 after all 5 cards land.
-    - Aggregate card count = `baseline_master_count + 5 = 253 + 5 = 258`.
+    - Aggregate card count = `baseline_master_count + 3 = 253 + 3 = 256` (revised from 258 per Round 2 Codex Path A: 2 cards deferred — `fra-compound-instrument-disclosure-requirements` + `fra-ifrs9-vs-ias32-compound-evolution` failed AC-10 semantic spot-check against Kieso Ch.16; Kieso doesn't anchor IFRS 7 disclosure baseline or fixed-for-fixed concept).
     - The 5 new cards appear with `deliverable_ready: true`.
     - `.claude/retracted_cards.json` is unchanged from the AC-1 baseline.
   - Negative Tests:
@@ -158,7 +159,7 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
 
 - AC-14: Smoke floor reconciled and `fra_compound_required` predicate set added
   - Positive Tests:
-    - `MIN_CARDS` updated from `248` → `258` in `scripts/kb/smoke_manifest_scaling.py` in a single commit at end of merge (skips the v12 BF Batch 0 intermediate `253` since v12 closure will bump MIN_CARDS higher when Batches 1-2 + M4 land).
+    - `MIN_CARDS` updated from `248` → `256` in `scripts/kb/smoke_manifest_scaling.py` in a single commit at end of merge (skips the v12 BF Batch 0 intermediate `253`; revised from 258 per Round 2 Codex Path A scope-reduction).
     - New `fra_compound_required` predicate set added with 7-9 predicates covering the new Kieso CB-cap surface: candidates include `Kieso`, `"compound instrument"`, `"liability equity split"`, `"effective interest amortization"`, `"conversion accounting"`, `"extinguishment accounting"`, `IAS\\s+32`, `IFRS\\s+9`, `"convertible bond issuance"` — final set chosen during M2 to minimize collision with existing predicates (lesson from v15 Round 2 author-name-heavy collision concern).
     - Each `fra_compound_required` predicate produces ≥1 FTS5 hit on the v16-post-merge manifest scoped to subcorpus 03.
     - Existing predicate sets (`shared`, `equity_required`, `cross_vertical_05_required`, `fra_required`, `cross_vertical_03_required`, `qm_required`, `ethics_required`, `economics_required`, `risk_required`, `cb_required`, `fixed_income_required`) unchanged in shape.
@@ -205,7 +206,7 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
 
 - AC-18: Closure audit evidence ledger **appended to STATUS.md** (NOT the plan — lesson from v14 QM Round 1)
   - Positive Tests:
-    - `STATUS.md` carries a new section `## v16 03 FRA Extension Merge — Closure Audit Ledger (AC-18)` containing: accepted-files table (≥13 rows), preserved-master / ignored / not-imported table (≥20 rows covering 01, 06, 08, 10, 11 + plans + scripts + INDEX), quantitative deltas (matrix 54→59, cards 253→258, MIN_CARDS 248→258, retracted_cards SHA unchanged, zero new retraction events, lint_cards.py post-v16 line count), exact gate commands with exit codes, AC-3 quadruple SHA256 diff-zero proof pointer/table covering v13a/v13b CB + v14 QM + v15 FI + v12 BF Batch 0 paths, AC-19 row-to-card coverage table.
+    - `STATUS.md` carries a new section `## v16 03 FRA Extension Merge — Closure Audit Ledger (AC-18)` containing: accepted-files table (≥13 rows), preserved-master / ignored / not-imported table (≥20 rows covering 01, 06, 08, 10, 11 + plans + scripts + INDEX), quantitative deltas (matrix 54→59, cards 253→256, MIN_CARDS 248→256, retracted_cards SHA unchanged, zero new retraction events, lint_cards.py post-v16 line count), exact gate commands with exit codes, AC-3 quadruple SHA256 diff-zero proof pointer/table covering v13a/v13b CB + v14 QM + v15 FI + v12 BF Batch 0 paths, AC-19 row-to-card coverage table.
     - The plan file is NOT modified after session start (will be session-locked by start-rlcr-loop hook).
   - Negative Tests:
     - The plan file gains an AC-18 closure ledger section (forbidden during active loop).
@@ -226,11 +227,11 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
 
 ### Upper Bound (Maximum Acceptable Scope)
 
-Imports all 5 sibling v14-03-Kieso cards into `.claude/knowledge/03_financial_reporting_analysis/`, adds 5 source-matrix rows (1 primary GOOD-quotable + 4 supporting-dormant GOOD-quotable with future-reactivation annotation), extends per-03 FM006 to 4 values with new `primary-kieso` entry added to the existing `_STANCE_PDF_SINGLE` dispatch table, adds ≥6 paired test fixtures plus cross-vertical regression in `test_fm006_per_vertical_stance.py` plus ≥2-4 manifest mirrors in `test_build_manifest_per_vertical.py` per the v15 Round 7a AC-6 "both validators" precedent, grows per-03 framework files (`_source_role_map.md` ~+12 lines, `_dependency_order.md` ~+25 lines, `_chapter_overviews.md` ~+50 lines with new Chapter 7, `_style_guide.md` ~+30 lines, `_future_03_resolution.md` newly imported), authors a new Chapter 7 in `volumes/fra-volume-draft.md` (~+200 lines) with Option-D backing-card-link pattern, bumps `MIN_CARDS` 248→258, adds the `fra_compound_required` FTS5 predicate set with 7-9 predicates, updates STATUS.md/README.md/INDEX.md/per-03 SKILL.md, runs the full gate stack including pytest, captures a closure audit ledger with quadruple SHA256 diff-zero proof for v13a/v13b CB + v14 QM + v15 FI + v12 BF Batch 0, commits each milestone as a logical checkpoint with messages referencing the originating sibling v14-03-Kieso round.
+Imports all 5 sibling v14-03-Kieso cards into `.claude/knowledge/03_financial_reporting_analysis/`, adds 5 source-matrix rows (1 primary GOOD-quotable + 4 supporting-dormant GOOD-quotable with future-reactivation annotation), extends per-03 FM006 to 4 values with new `primary-kieso` entry added to the existing `_STANCE_PDF_SINGLE` dispatch table, adds ≥6 paired test fixtures plus cross-vertical regression in `test_fm006_per_vertical_stance.py` plus ≥2-4 manifest mirrors in `test_build_manifest_per_vertical.py` per the v15 Round 7a AC-6 "both validators" precedent, grows per-03 framework files (`_source_role_map.md` ~+12 lines, `_dependency_order.md` ~+25 lines, `_chapter_overviews.md` ~+50 lines with new Chapter 7, `_style_guide.md` ~+30 lines, `_future_03_resolution.md` newly imported), authors a new Chapter 7 in `volumes/fra-volume-draft.md` (~+200 lines) with Option-D backing-card-link pattern, bumps `MIN_CARDS` 248→256, adds the `fra_compound_required` FTS5 predicate set with 7-9 predicates, updates STATUS.md/README.md/INDEX.md/per-03 SKILL.md, runs the full gate stack including pytest, captures a closure audit ledger with quadruple SHA256 diff-zero proof for v13a/v13b CB + v14 QM + v15 FI + v12 BF Batch 0, commits each milestone as a logical checkpoint with messages referencing the originating sibling v14-03-Kieso round.
 
 ### Lower Bound (Minimum Acceptable Scope)
 
-Imports the 5 FRA cards, adds the 5 matrix rows, extends per-03 FM006 to 4 values with paired stance↔row coupling, adds ≥6 paired test fixtures + cross-vertical regression + ≥2 manifest mirrors, updates the per-03 framework files for SCOPE symmetry (including the new Chapter 7 in `_chapter_overviews.md`), bumps `MIN_CARDS` 248→258 in a single commit, passes the full gate stack at closure, and produces the closure audit ledger with quadruple SHA256 diff-zero proof for all four prior closures + v12 mid-state. Volume integration deferred per DEC-1 path-A if user prefers (Chapter 7 in `_chapter_overviews.md` lands but `volumes/fra-volume-draft.md` Chapter 7 deferred to a follow-on round). README/STATUS/INDEX updates limited to status-line changes.
+Imports the 5 FRA cards, adds the 5 matrix rows, extends per-03 FM006 to 4 values with paired stance↔row coupling, adds ≥6 paired test fixtures + cross-vertical regression + ≥2 manifest mirrors, updates the per-03 framework files for SCOPE symmetry (including the new Chapter 7 in `_chapter_overviews.md`), bumps `MIN_CARDS` 248→256 in a single commit, passes the full gate stack at closure, and produces the closure audit ledger with quadruple SHA256 diff-zero proof for all four prior closures + v12 mid-state. Volume integration deferred per DEC-1 path-A if user prefers (Chapter 7 in `_chapter_overviews.md` lands but `volumes/fra-volume-draft.md` Chapter 7 deferred to a follow-on round). README/STATUS/INDEX updates limited to status-line changes.
 
 Upper and lower bounds converge at the AC level (all 19 ACs must be satisfied for closure). They differ in: (i) volume integration (DEC-1), and (ii) surrounding-doc polish surface.
 
@@ -290,7 +291,7 @@ sibling /CFA_reading_03_addons       master /CFA_reading
                             │      new Chapter 7 in _chap_over)    │
                             ├──────────────────────────────────────┤
                             │ M4  Manifest rebuild + MIN_CARDS     │
-                            │      bump 248 → 258 + new            │
+                            │      bump 248 → 256 + new            │
                             │      fra_compound_required predicates│
                             ├──────────────────────────────────────┤
                             │ M5  Non-FRA triage + volume disp     │
@@ -424,7 +425,7 @@ Each task carries exactly one routing tag (`coding` = Claude executes; `analyze`
 | task-16 | AC-10 semantic spot-check: ≥15 rows (5 cards × 3 sections); record in `.humanize/rlcr/<loop>/ac10-semantic-spot-check.md`; tighten any out-of-range citations during this task | AC-10 | coding | task-15 |
 | task-codex-mid | Mid-merge Opus sub-agent calibration reviewing M3 outcomes before manifest rebuild (Codex usage budget conservative; use Opus per established v15 / v12 pattern) | AC-7, AC-10 | analyze | task-16 |
 | task-17 | Run `build_manifest.py --retraction-check`; verify 5 cards added, zero retractions, aggregate=258 | AC-13 | coding | task-codex-mid |
-| task-18 | Edit `smoke_manifest_scaling.py`: bump `MIN_CARDS` 248→258 + add `fra_compound_required` predicate set (7-9 predicates) | AC-14 | coding | task-17 |
+| task-18 | Edit `smoke_manifest_scaling.py`: bump `MIN_CARDS` 248→256 + add `fra_compound_required` predicate set (7-9 predicates) | AC-14 | coding | task-17 |
 | task-19 | Run `smoke_manifest_scaling.py`; verify all `fra_compound_required` predicates produce ≥1 hit in subcorpus 03 | AC-14 | coding | task-18 |
 | task-20 | DEC-1 volume disposition (default path-B = author Chapter 7 in `volumes/fra-volume-draft.md` + outline; path-A = defer) | AC-12 | coding | task-19 |
 | task-21 | Execute individual-review triage of sibling-modified non-FRA files per M0 inventory; apply imports / preserves / merges per DEC-2 | AC-16 | coding | task-20 |
@@ -463,9 +464,15 @@ Each task carries exactly one routing tag (`coding` = Claude executes; `analyze`
 
 ## Pending User Decisions
 
-All 9 decisions RESOLVED at Round 0 (user direct + Codex recommendation on DEC-7). Recorded here for traceability.
+All 9 decisions RESOLVED at Round 0 (user direct + Codex recommendation on DEC-7). DEC-11 added at Round 2 (mid-loop) per Codex Round 2 pre-M3 review verdict DISAGREE on [P0]: 2 of 5 sibling cards fail AC-10 semantic spot-check against Kieso Ch.16 pp.1255-1268. Recorded here for traceability.
 
-- DEC-1: Volume disposition. **RESOLVED — Path B (build Chapter 7 now)**. Author Chapter 7 in `volumes/fra-volume-draft.md` + outline covering 5 Kieso cards with Option-D backing-card-link pattern during M5.
+- DEC-11: 2-card defer decision. **RESOLVED — Path A (defer both unsupported cards)** per Codex Round 2 follow-up consultation (2026-05-20). Defer `fra-compound-instrument-disclosure-requirements` (Kieso Ch.16 has only EPS disclosure; Appendix 17B has general fair-value disclosure but not IFRS 7 convertible-specific footnote baseline) and `fra-ifrs9-vs-ias32-compound-evolution` (fixed-for-fixed phrase has ZERO hits in full Kieso PDF). Robinson 2020 4ed CFA-Institute FSA exploration deferred to a future repair round per Codex's "tight PDF check and fully recertify every affected paraphrase" discipline standard — out of scope for v16 M3.
+  - AC-7 floor: 5 → 3 imported cards.
+  - AC-14 MIN_CARDS bump target: 258 → 256.
+  - AC-19 row-to-card coverage: primary-kieso cited by 3 cards (not 5).
+  - Matrix rows stay at 59 (Kieso primary + 4 supporting still admitted in M1; the 2 deferred cards' future-round citations would use these without re-touching the matrix).
+
+- DEC-1: Volume disposition. **RESOLVED — Path B (build Chapter 7 now)**. Author Chapter 7 in `volumes/fra-volume-draft.md` + outline covering 3 Kieso cards (revised from 5 per Round 2 Codex Path A; 2 deferred) with Option-D backing-card-link pattern during M5.
 
 - DEC-2: Sibling-modified non-FRA file triage. **RESOLVED — Path A (individual review)** per v14 QM / v15 FI precedent. Default disposition `preserve-master-authoritative` because sibling forked pre-v13a + pre-v14 + pre-v15 + pre-v12.
 
