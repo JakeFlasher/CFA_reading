@@ -342,6 +342,29 @@ def _check_06_primary_davidson_levin_on_11_rejected() -> bool:
         "primary-davidson-levin", cfa_rel="extension",
     )
 
+def _check_06_inward_primary_esl_rejected() -> bool:
+    """06 rejects primary-esl (per-01 v14-extension stance is not admissible on
+    06). Locks in the inward cross-vertical direction: per-06 admit-set must
+    reject the v14 CB-arb-synthesis stances even though they exist in the
+    global ALLOWED_SOURCE_STANCE."""
+    return _stance_rejection(
+        "06_fixed_income_and_credit", "fi", ESL_PATH, "primary-esl",
+        cfa_rel="extension",
+    )
+
+def _check_06_supporting_only_with_tuckman_primary_admitted() -> bool:
+    """06 admits supporting-only paired with Tuckman as Primary. Locks in the
+    v15 SUBCORPUS_06_PRIMARIES extension: post-v15, TUCKMAN_PDF is one of the
+    06-admissible primary anchors, so a card declaring `Source Stance:
+    supporting-only` with Tuckman as Primary raw source passes the per-06
+    supporting-only check (which requires Primary ∈ SUBCORPUS_06_PRIMARIES).
+    Pre-v15 this would have been rejected because Tuckman was not yet a
+    06 primary."""
+    return _stance_admission(
+        "06_fixed_income_and_credit", "fi", TUCKMAN_PATH, "supporting-only",
+        cfa_rel="extension",
+    )
+
 
 # --- Subcorpus 07 fixtures (7) ---
 
@@ -927,6 +950,8 @@ _FM006_FIXTURES = [
     ("06 v15 cross-vertical primary-tuckman on 07 rejected", _check_06_primary_tuckman_on_07_rejected),
     ("06 v15 cross-vertical primary-davidson-levin on 08 rejected", _check_06_primary_davidson_levin_on_08_rejected),
     ("06 v15 cross-vertical primary-davidson-levin on 11 rejected", _check_06_primary_davidson_levin_on_11_rejected),
+    ("06 v15 inward cross-vertical primary-esl on 06 rejected", _check_06_inward_primary_esl_rejected),
+    ("06 v15 supporting-only with Tuckman primary admitted (SUBCORPUS_06_PRIMARIES extension)", _check_06_supporting_only_with_tuckman_primary_admitted),
     ("07 primary-cfa admitted", _check_07_primary_cfa_admitted),
     ("07 primary-hull admitted", _check_07_primary_hull_admitted),
     ("07 primary-glasserman admitted", _check_07_primary_glasserman_admitted),
