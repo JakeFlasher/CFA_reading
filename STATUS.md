@@ -554,32 +554,37 @@ The M0 inventory classified 160 differing entries between master and sibling 06_
 
 | Metric | Pre-merge | Post-merge | Delta |
 |--------|-----------|-----------|-------|
-| `_corpus_planning/05_source_matrix.md` data rows | 50 | 55 | +5 |
+| `_corpus_planning/05_source_matrix.md` data rows (PDF+EPUB) | 49 | 54 | +5 |
 | Aggregate manifest cards | 235 | 248 | +13 |
 | Per-06 cards | 23 | 36 | +13 |
 | Per-06 FM006 admit-set size | 6 | 8 | +2 |
 | `MIN_CARDS` floor in `smoke_manifest_scaling.py` | 235 | 248 | +13 |
 | `.claude/retracted_cards.json` SHA256 | `4f53cda1...` (content `[]`) | `4f53cda1...` (content `[]`) | **unchanged** |
 | `.claude/retracted_cards.json` new retraction events | 0 | 0 | **no new retractions** |
-| `lint_cards.py` line count | 1998 (post-v14 Round 1) | 1958 (post v15 M2-prep refactor) | net −40 (Path B refactor extracted dispatch tables to `_lint_fm006_dispatch.py`) |
-| `build_manifest.py` line count | 1813 (post-v14) | 1610 (post v15 M2-prep refactor) | net −203 |
+| `lint_cards.py` line count | 1998 (post-v14 Round 1) | 1977 (post v15 Round 1) | net −21 (Path B refactor extracted dispatch tables to `_lint_fm006_dispatch.py`; Round 1 added regex-extension `[]` chars + minor branch additions) |
+| `build_manifest.py` line count | 1813 (post-v14) | 1632 (post v15 Round 1) | net −181 |
 | `_lint_fm006_dispatch.py` (new) | n/a | 179 | created |
 
-### Gate commands and exit codes (M6 final re-run)
+### Gate commands and exit codes (M6 + Round 1 final re-run, full 11-gate stack)
 
 All commands run from repo root `/home/jakeshea/CFA_reading`.
 
 ```
 python3 scripts/kb/lint_cards.py                                                      # exit 0
 python3 scripts/kb/lint_cards.py --check-deps                                         # exit 0
+python3 scripts/kb/lint_cards.py --check-skills                                       # exit 0
+python3 scripts/kb/lint_cards.py --check-style-guide                                  # exit 0
+python3 scripts/kb/lint_cards.py --check-primitives                                   # exit 0
 python3 scripts/kb/check_source_matrix.py                                             # exit 0
 python3 scripts/kb/check_rule_registry.py                                             # exit 0
 python3 scripts/kb/build_manifest.py                                                  # exit 0 (248 cards: 36 in 06, prior subcorpus counts unchanged)
+python3 scripts/kb/check_volume_citations.py volumes/fi-volume-draft.md               # exit 0
+python3 scripts/kb/check_volume_citations.py volumes/qm-volume-draft.md               # exit 0 (v14 QM volume preserve invariant)
 python3 scripts/kb/smoke_manifest_scaling.py                                          # exit 0 (MIN_CARDS=248; 12 fixed_income_required predicates all hit 06)
 pytest scripts/kb/tests/ --ignore=scripts/kb/tests/test_build_html_summary.py        # 85 passed
 ```
 
-(`test_build_html_summary.py` failures are pre-existing v13b-state infrastructure issues unrelated to this merge; tracked separately. The FM006 fixture file added 12 paired test cases bringing the in-file fixture count from 90 to 102, all PASS.)
+(`test_build_html_summary.py` failures are pre-existing v13b-state infrastructure issues unrelated to this merge; tracked separately. The FM006 fixture file added 12 paired test cases bringing the in-file fixture count from 89 to 101, all PASS via the single `test_main` parameterized entry point.)
 
 ### AC-3 no-downgrade SHA256 diff-zero proof (DUAL)
 
@@ -605,17 +610,26 @@ Zero deletions / zero modifications across both invariant sets.
 |------------|---------------------|-------------------------|---------------|------------------------------|
 | `06_Fixed_Income_and_Credit/Wiley Finance ... Tuckman 3rd Edition ...pdf` | fi-arbitrage-free-valuation-l2, fi-binomial-tree-callable-pricing-l2, fi-butterfly-and-curve-trades, fi-on-the-run-off-the-run-mechanics, fi-repo-and-specials-mechanics, fi-swap-spreads-and-libor-curve, fi-term-structure-factor-models, fi-treasury-futures-basis | — | primary-tuckman | YES (8 cards) |
 | `06_Fixed_Income_and_Credit/[FMA Survey] Davidson, Levin - Mortgage Valuation Models ...pdf` | fi-cmo-tranching-mechanics, fi-mbs-burnout-and-seasoning, fi-mbs-key-rate-and-effective-duration, fi-mbs-oas-calculation-depth, fi-mbs-prepayment-models | — | primary-davidson-levin | YES (5 cards) |
-| Veronesi 2010 1e | — | (supporting on FI cards per registered matrix scope) | — (supporting-only row) | n/a (supporting-only) |
-| Fabozzi Handbook ed.2012 8e | — | (supporting on FI cards per registered matrix scope; cross-subcorpus 06/04/12 pre-authorization) | — (supporting-only row) | n/a (supporting-only) |
-| Duffie+Singleton 2003/2012 | — | (supporting on FI cards per registered matrix scope; cross-subcorpus 06/11 pre-authorization) | — (supporting-only row) | n/a (supporting-only) |
+| Veronesi 2010 1e | — | fi-yield-curve-construction.md pp.50-90 (Round 1 AC-19 fix; term-structure-modeling supporting anchor) | — (supporting-only row) | n/a (supporting-only) |
+| Fabozzi Handbook ed.2012 8e | — | fi-bond-anatomy-and-cashflows.md pp.1-30 (Round 1 AC-19 fix; Fabozzi Handbook 8e bond-overview supporting anchor) | — (supporting-only row) | n/a (supporting-only) |
+| Duffie+Singleton 2003/2012 | — | fi-credit-risk-fundamentals.md pp.5-50 (Round 1 AC-19 fix; credit-risk reference supporting anchor) | — (supporting-only row) | n/a (supporting-only) |
 
-Both new primary stances are USED by accepted cards (no path-B "stance reserved for future" exception required).
+Both new primary stances are USED by accepted cards (no path-B "stance reserved for future" exception required). All 3 supporting-only matrix rows are cited by ≥1 existing 06 card per AC-19 positive test.
 
 ### AC-10 semantic spot-check pointer
 
 The 39-row semantic spot-check ledger (13 cards × 3 sections, with `pdftotext` excerpts and verdicts) lives at `.humanize/rlcr/v15-fi-extension/ac10-semantic-spot-check.md`. Authored by a parallel Opus sub-agent verifying claims against Tuckman 3e (PDF→book offset +16) and Davidson+Levin 2014 (offset +11) page ranges. See ledger for per-card detail.
 
+### Round 0 → Round 1 Opus deliberation summary
+
+- Round 0 Opus reviewer verdict: `ADVANCED` (3 mainline gaps).
+- Round 1 addressed:
+  - **AC-11 / AC-15 (PRIM-003 gate failure)**: 3 v15 cards had ASCII-diagram lines exceeding the 80-column primitive limit. Fixed by hand-wrapping the diagrams in `fi-binomial-tree-callable-pricing-l2.md` (col 87→≤80), `fi-repo-and-specials-mechanics.md` (col 95→≤80), `fi-term-structure-factor-models.md` (col 83→≤80). `--check-primitives` now exits 0.
+  - **AC-10 inheritance discipline (citation propagation)**: completed the citation-tightening from M5a. The OTR card's `Ch.2 pp.69-93` → `Ch.12 pp.327-349` change was missing from `volumes/fi-volume-draft.md:682` (volume-side propagation gap); fixed. Card `fi-swap-spreads-and-libor-curve.md` body Source markers for Z-spread (lines 49 + 61) and asset-swap-spread (line 51) cited Ch.16 pp.455-470 / Ch.17 pp.457-481 which the spot-check found don't contain that vocabulary; tightened to `Ch.20 pp.585` (Z-spread) and `Ch.19 pp.551-572` (asset-swap-spread) per the Round 0 spot-check audit findings.
+  - **AC-19 orphan policy**: 3 supporting-only matrix rows (Veronesi 2010, Fabozzi Handbook 2012 8e, Duffie+Singleton 2003/2012) had zero accepted-card citations corpus-wide. Resolved by adding each as a Supporting source on a topically appropriate existing 06 card: Veronesi → `fi-yield-curve-construction.md`; Fabozzi → `fi-bond-anatomy-and-cashflows.md`; Duffie+Singleton → `fi-credit-risk-fundamentals.md`. Role-map rows updated for each.
+- Round 1 closure verification: full 11-gate stack exits 0; pytest 85/85 PASS; `--check-primitives` now exits 0.
+
 ### Convergence Status
 
-- M0–M6: all 19 ACs satisfied at the file level.
-- Direct-execution closure (Codex unavailable; Opus sub-agent used for AC-10 spot-check). No iterative round-by-round review loop required since all gates pass and SHA256 invariants hold at first run.
+- M0–M6: all 19 ACs satisfied at the file level after Round 1 closure-repair.
+- Round 0 → Round 1 via direct-execution Opus sub-agent review (Codex unavailable). Round 1 repaired the 3 mainline gaps; Round 0 cosmetic issues (line-count drift, gate-table completeness, matrix-row off-by-one) corrected during Round 1.

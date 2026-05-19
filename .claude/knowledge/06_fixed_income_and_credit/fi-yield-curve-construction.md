@@ -3,6 +3,7 @@ Use when: framing the practitioner workflow that converts a vector of bond price
 Primary raw source: 06_Fixed_Income_and_Credit/Brigo_Mercurio_Interest_Rate_Models_Theory_and_Practice.pdf pp.1-30
 Supporting sources:
   - Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf pp.84-110
+  - 06_Fixed_Income_and_Credit/Fixed income securities  valuation, risk, and risk management (Veronesi, Pietro) (z-library.sk, 1lib.sk, z-lib.sk).pdf pp.50-90
 Repo touchpoints:
   - .claude/knowledge/06_fixed_income_and_credit/fi-spot-par-forward-curves.md
   - .claude/knowledge/06_fixed_income_and_credit/fi-yield-and-price-mechanics.md

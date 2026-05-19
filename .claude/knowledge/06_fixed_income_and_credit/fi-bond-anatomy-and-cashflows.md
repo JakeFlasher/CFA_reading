@@ -3,6 +3,7 @@ Use when: framing what a fixed-coupon bond IS at issuance — the cash-flow prof
 Primary raw source: CFA_Program_Curriculum/CFA_2022_Level_I_Volumes_1-6.pdf Vol.5/pp.5-30
 Supporting sources:
   - Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf pp.78-92
+  - 06_Fixed_Income_and_Credit/The handbook of fixed income securities..pdf pp.1-30
 Repo touchpoints:
   - .claude/knowledge/06_fixed_income_and_credit/fi-yield-and-price-mechanics.md
   - .claude/knowledge/06_fixed_income_and_credit/fi-credit-risk-fundamentals.md

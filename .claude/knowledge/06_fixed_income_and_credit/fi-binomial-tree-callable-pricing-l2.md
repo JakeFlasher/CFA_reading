@@ -45,12 +45,12 @@ recombining binomial tree (3 periods shown)
        at maturity T: V_T = face + final coupon
        at each interior node and time step:
            V_t(node) = max{
-              K_t   if t is in the call schedule  (issuer calls if value > call price),
+              K_t  if t in the call schedule (issuer calls if value > K_t),
               D · [q · V_{t+1}(up) + (1−q) · V_{t+1}(down)] + coupon_t
            }
-           interpretation: take the min of (the no-call value) and the (call price),
-           since the issuer optimally calls when the no-call value exceeds K_t —
-           swap the max for a min when modeling from the issuer's perspective.
+           interpretation: take the min of (no-call value) and (call price),
+           since the issuer optimally calls when no-call value exceeds K_t —
+           swap max for min when modeling from the issuer's perspective.
    the tree's calibration: short-rate volatilities chosen so the
    risk-neutral price of every zero-coupon bond at each maturity
    matches the observed spot-rate curve (no-arbitrage condition).

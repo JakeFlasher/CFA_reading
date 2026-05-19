@@ -37,14 +37,14 @@ empirical PCA decomposition of curve yield changes
                           positive at long tenors
        curvature loading: positive at short and long
                           tenors, negative at the middle
-   level shift                slope tilt                curvature bend
-     loading                    loading                    loading
-       ^   ^^^^^^^^^               ^         /                ^   .  .
-       |  '         '              |        /                 |  '    '
-       |  '         '              |       /                  | '      '
-       |  '         '              |  --- /                   |---       ---
-       |  '         '              | /                        |
-       +------+------> tenor      +------+------> tenor       +------+------> tenor
+   level shift             slope tilt             curvature bend
+     loading                 loading                  loading
+       ^   ^^^^^^^^^           ^         /              ^   .  .
+       |  '         '          |        /               |  '    '
+       |  '         '          |       /                | '      '
+       |  '         '          |  --- /                 |---       ---
+       |  '         '          | /                      |
+       +------+----> tenor    +------+----> tenor      +------+----> tenor
 ```
 
 ## Definition

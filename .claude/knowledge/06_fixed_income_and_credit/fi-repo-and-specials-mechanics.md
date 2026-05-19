@@ -24,18 +24,17 @@ A repurchase agreement (repo) is a short-term collateralized loan: the borrower 
 
 ```
 repo cash flows for an overnight repo
-   t = today                                        t = next day
-       |                                                  |
-       |   borrower delivers bond + receives cash         |
-       |        face F, market price P                    |
-       v                                                  v
-   *---+----------------------------------------------+---*
-         <- 1 period ->     repo rate r
-                                                              borrower repurchases bond
-                                                              cash repaid =
-                                                              P · (1 + r · Δt) − coupon accrual
-                                                              gain to lender:
-                                                              r · Δt × P
+   t = today                              t = next day
+       |                                       |
+       |  borrower delivers bond + cash to     |
+       |  lender; face F, market price P       |
+       v                                       v
+   *---+-----------------------------------+---*
+         <- 1 period ->   repo rate r
+                                          borrower repurchases bond:
+                                          cash repaid =
+                                              P·(1 + r·Δt) − accrual
+                                          lender's gain = r·Δt · P
    gc rate vs special rate (same maturity, same date)
       gc rate          r_gc
       special rate     r_sp

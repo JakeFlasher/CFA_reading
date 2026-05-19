@@ -3,6 +3,7 @@ Use when: framing the building blocks of credit risk — rating, default probabi
 Primary raw source: CFA_Program_Curriculum/CFA_2022_Level_I_Volumes_1-6.pdf Vol.5/pp.330-370
 Supporting sources:
   - Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf pp.5-30
+  - 06_Fixed_Income_and_Credit/Darrell Duffie_ Kenneth J. Singleton - Credit Risk_ Pricing, Measurement, and Management (2012, Princeton University Press) [10.1515_9781400829170] - libgen.li.pdf pp.5-50
 Repo touchpoints:
   - .claude/knowledge/06_fixed_income_and_credit/fi-bond-anatomy-and-cashflows.md
   - .claude/knowledge/08_convertible_bonds/cb-credit-spread-machinery.md

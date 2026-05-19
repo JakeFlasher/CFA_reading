@@ -679,7 +679,7 @@ status. Off-the-run bonds trade at wider spreads with thinner
 inventory. The yield wedge `y_otr − y_off` is the on-the-run
 liquidity premium, which oscillates with the auction cycle and
 widens in distressed markets. **Source:** Tuckman & Serrat 3e
-(2011) Ch.2 pp.69-93.
+(2011) Ch.12 pp.327-349.
 
 Specialness in the repo market is the financial link between
 auction status and yield: an on-the-run bond is in high demand
