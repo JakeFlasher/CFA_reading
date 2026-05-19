@@ -5,12 +5,19 @@ distills the canonical 17-area CFA Level 1 curriculum, plus a focused
 convertible-securities sub-corpus, into vivid-yet-rigorous quick-read books
 with ASCII diagrams and traceable PDF citations.
 
-> **Status:** **ten Codex-verified-complete verticals + v13a/v13b Chinese-CB extension + v14 QM extension merged** — **08 (Convertible Bonds, 34 cards — base 24 + v13a/v13b Chinese-CB 10)**, **06 (Fixed Income & Credit, 23 — base 22 + v13a companion `fi-chinese-cb-recovery`)**, 07 (Derivatives & Volatility, 20),
+> **Status:** **ten Codex-verified-complete verticals + v13a/v13b Chinese-CB extension + v14 QM extension + v15 06 FI extension merged** — **08 (Convertible Bonds, 34 cards — base 24 + v13a/v13b Chinese-CB 10)**, **06 (Fixed Income & Credit, 36 — base 22 + v13a companion `fi-chinese-cb-recovery` + v15 13 Tuckman/Davidson+Levin extension)**, 07 (Derivatives & Volatility, 20),
 > 09 (Portfolio Management & Asset Pricing, 24), 05 (Equity, 24), 03
 > (Financial Reporting & Analysis, 24), **01 (Quantitative Methods, 17 — v7 base 13 + v14 CB-arb synthesis 4)**,
 > 17 (Ethics & Professional Standards, 16), 02 (Economics, 29), and
 > **11 (Risk Management, 24 — v11 base 23 + v13a companion `rm-chinese-cb-default-cohort-attribution`)** per v11 Round 9 GT-AC-7 final cross-vertical Codex review (AGREE_WITH_CHANGES_APPLIED).
-> 235 cards in the aggregate FTS5 manifest (post-v14: MIN_CARDS=235). Per-vertical sum: 34+23+20+24+24+24+17+16+29+24 = 235. v14
+> 248 cards in the aggregate FTS5 manifest (post-v15: MIN_CARDS=248). Per-vertical sum: 34+36+20+24+24+24+17+16+29+24 = 248. v15
+> 06 FI extension (`plans/cfa-quick-read-kb-plan-v15-merge-sibling-fi-extension.md`)
+> imported 13 Fixed Income cards from sibling `../CFA_reading_06_addons` (8 Tuckman
+> cash-bond practitioner + 5 Davidson+Levin MBS specialty) with per-06 FM006
+> 8-value vocabulary `{primary-cfa, primary-hull, primary-lando, primary-brigo,
+> primary-crepey, primary-tuckman, primary-davidson-levin, supporting-only}`;
+> v13a/v13b CB and v14 QM closures preserved as authoritative via AC-3 dual
+> SHA256 diff-zero invariant. v14
 > QM extension (`plans/cfa-quick-read-kb-plan-v14-merge-sibling-qm-extension.md`)
 > imported 4 CB-arb synthesis cards from sibling `../CFA_reading_01_addons` with
 > per-01 FM006 7-value vocabulary `{primary-cfa, primary-cfa-notes, primary-esl,

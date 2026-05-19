@@ -489,3 +489,133 @@ The 12-row semantic spot-check ledger (4 cards × 3 sections, with `pdftotext` e
 - Round 0 (M0–M6): all 19 ACs satisfied at the file level; Codex Round 0 verdict `ADVANCED` (closure-evidence repair required).
 - Round 1 (closure repair): closes AC-10 / AC-18 evidence gaps + plan-terminology blocker.
 - Next: Codex Round 1 exit-review.
+
+---
+
+## v15 06 FI Extension Merge — Closure Audit Ledger (AC-18)
+
+Direct-execution closure (no RLCR loop — Codex unavailable; Opus sub-agent review used for AC-10 spot-check). Plan: `plans/cfa-quick-read-kb-plan-v15-merge-sibling-fi-extension.md`. Base commit: `3aa64f6` (post v14 QM hygiene).
+
+### Accepted files (imported or modified from sibling `../CFA_reading_06_addons` into master)
+
+| Class | Path | Action | Disposition |
+|-------|------|--------|-------------|
+| FI card (new, Tuckman) | `.claude/knowledge/06_fixed_income_and_credit/fi-arbitrage-free-valuation-l2.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Tuckman) | `.claude/knowledge/06_fixed_income_and_credit/fi-binomial-tree-callable-pricing-l2.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Tuckman) | `.claude/knowledge/06_fixed_income_and_credit/fi-butterfly-and-curve-trades.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Tuckman) | `.claude/knowledge/06_fixed_income_and_credit/fi-on-the-run-off-the-run-mechanics.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Tuckman) | `.claude/knowledge/06_fixed_income_and_credit/fi-repo-and-specials-mechanics.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Tuckman) | `.claude/knowledge/06_fixed_income_and_credit/fi-swap-spreads-and-libor-curve.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Tuckman) | `.claude/knowledge/06_fixed_income_and_credit/fi-term-structure-factor-models.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Tuckman) | `.claude/knowledge/06_fixed_income_and_credit/fi-treasury-futures-basis.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Davidson+Levin) | `.claude/knowledge/06_fixed_income_and_credit/fi-cmo-tranching-mechanics.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Davidson+Levin) | `.claude/knowledge/06_fixed_income_and_credit/fi-mbs-burnout-and-seasoning.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Davidson+Levin) | `.claude/knowledge/06_fixed_income_and_credit/fi-mbs-key-rate-and-effective-duration.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Davidson+Levin) | `.claude/knowledge/06_fixed_income_and_credit/fi-mbs-oas-calculation-depth.md` | imported | filesystem copy from sibling (DEC-3) |
+| FI card (new, Davidson+Levin) | `.claude/knowledge/06_fixed_income_and_credit/fi-mbs-prepayment-models.md` | imported | filesystem copy from sibling (DEC-3) |
+| Per-06 framework | `.claude/knowledge/06_fixed_income_and_credit/_source_role_map.md` | modified (3-way merge) | added 13 new rows + new stance vocabulary block (6 → 8 values); preserved v13a fi-chinese-cb-recovery row |
+| Per-06 framework | `.claude/knowledge/06_fixed_income_and_credit/_dependency_order.md` | modified (3-way merge) | 35 cards across 8 batches + v13a Round-10 cross-vertical companion subsection preserved (total 36) |
+| Per-06 framework | `.claude/knowledge/06_fixed_income_and_credit/_chapter_overviews.md` | modified (3-way merge) | Chapter 6 (3 → 8 cards), Chapter 8 (2 → 5 cards), new Chapter 9 (5 cards MBS Specialty); preserved Chapter 4 fi-chinese-cb-recovery |
+| Per-06 framework | `.claude/knowledge/06_fixed_income_and_credit/_style_guide.md` | replaced from sibling | Tuckman/Davidson+Levin admission section + boundary-discipline rule; obsolete `[UNCITED — verify]` placeholder discipline retired |
+| Per-06 skill router | `.claude/skills/understanding-fixed-income-and-credit/SKILL.md` | modified (3-way merge) | enumerated 22 → 36 cards (sibling's 8 Tuckman + 5 Davidson+Levin batches + master's v13a chinese-cb-recovery companion) |
+| Source matrix | `_corpus_planning/05_source_matrix.md` | modified | 5 new rows (Tuckman primary, Veronesi supporting, Fabozzi supporting 06/04/12, Davidson+Levin primary, Duffie+Singleton supporting 06/11); row count 50 → 55 |
+| Validator | `scripts/kb/lint_cards.py` | modified (M2-prep refactor + M2 extension) | Path B refactor: dispatch tables extracted to `_lint_fm006_dispatch.py` (Edit replaces in-file `_STANCE_PDF_SINGLE`/`_STANCE_PDF_DUAL` with imported helper invocation); per-06 admit-set 6 → 8 (`+primary-tuckman, primary-davidson-levin`); ALLOWED_SOURCE_STANCE +2; CITE-001 regex extended with `[` `]` for Davidson+Levin path |
+| Validator | `scripts/kb/build_manifest.py` | modified (M2-prep refactor + M2 extension) | Mirror of lint refactor (delegates to `_lint_fm006_dispatch.try_dispatch_for_manifest`); per-06 admit-set 6 → 8; ALLOWED_SOURCE_STANCE +2; `_SOURCE_PATH_RE` regex extended with `[` `]` |
+| Validator helper (new) | `scripts/kb/_lint_fm006_dispatch.py` | created (Path B refactor) | 179-line helper module housing `_STANCE_PDF_SINGLE`/`_STANCE_PDF_DUAL` + `try_dispatch_simple_or_dual` (lint) + `try_dispatch_for_manifest` (manifest) |
+| Smoke test | `scripts/kb/smoke_manifest_scaling.py` | modified | `MIN_CARDS = 235 → 248`; added `fixed_income_required` predicate set (12 predicates: MBS, OAS, prepayment, CMO, burnout, swap spread, repo, butterfly, Treasury futures, PCA, arbitrage-free, implied repo) |
+| Tests | `scripts/kb/tests/test_fm006_per_vertical_stance.py` | modified | +12 v15 paired fixtures (2 positive admit + 6 coupling-mismatch + 4 cross-vertical rejection); +2 path constants (TUCKMAN_PATH, DAVIDSON_LEVIN_PATH) |
+| Docs | `STATUS.md` | modified | this v15 closure audit ledger appended |
+
+### Preserved-master-authoritative / ignored / not-imported (sibling-modified non-FI files; DEC-2 individual review)
+
+The M0 inventory classified 160 differing entries between master and sibling 06_addons. The table below covers every sibling-modified non-FI class outside `.claude/knowledge/06_fixed_income_and_credit/`.
+
+| Class | Coverage | Disposition | Reason |
+|-------|----------|-------------|--------|
+| 01 QM cards (master-only) | `qm-cb-arb-factor-construction.md`, `qm-panel-cb-factor-inference.md`, `qm-signal-validation-oos-discipline.md`, `qm-volatility-model-garch-multivariate.md` | **preserve-master-authoritative** | Master post-v14 QM extension; sibling pre-v14. |
+| 01 QM framework | `_source_role_map.md`, `_dependency_order.md`, `_chapter_overviews.md`, `_style_guide.md`, `_diagram_primitives.md` | **preserve-master-authoritative** | Master is post-v14 QM Round 1; sibling is pre-v14. AC-3 SHA256 invariant verifies master unchanged. |
+| 02 economics card edits | 14 ec-*.md files differ (minor cosmetic post-v10 sibling edits like line-shortening) | **preserve-master-authoritative** | Master v10 closure is authoritative; sibling cosmetic post-fork edits not adopted. |
+| 08 cb-* card edits (non-Chinese, sibling-modified) | `cb-arbitrage-strategy.md`, `cb-conversion-feature-mechanics.md`, `cb-credit-spread-machinery.md`, `cb-default-and-recovery.md`, `cb-greeks-delta-gamma-vega.md`, `cb-mandatory-and-exotic-structures.md`, `cb-relative-value-screens.md`, `cb-volatility-surface.md` | **preserve-master-authoritative** | Master v13a/v13b authoritative; sibling pre-v13a. |
+| 08 cb-china-* (master-only, 11 cards) | `cb-china-csdc-settlement-mechanics`, `cb-china-default-cohort-attribution`, `cb-china-distressed-workouts`, `cb-china-downward-reset-signaling`, `cb-china-exchange-price-limit-suitability-rules`, `cb-china-hkex-offshore-cb-comparison`, `cb-china-no-call-commitments`, `cb-china-strong-call-game-theory`, `cb-china-t-plus-zero-arbitrage` (+ 2 modified) | **preserve-master-authoritative** | v13a/v13b CB closure; AC-3 SHA256 invariant verified unchanged. |
+| 08 framework | `_chapter_overviews.md`, `_dependency_order.md`, `_source_role_map.md` | **preserve-master-authoritative** | Master post-v13b; sibling pre-v13a. |
+| 09 pm card | `pm-multifactor-asset-pricing-intuition.md` | **preserve-master-authoritative** | Master has v14 QM back-link to `qm-cb-arb-factor-construction.md`; sibling lacks. |
+| 11 risk_management | `_chapter_overviews.md`, `_dependency_order.md`, `_source_role_map.md`, `rm-chinese-cb-default-cohort-attribution.md` (master-only) | **preserve-master-authoritative** | Master has v13a cross-vertical companion; sibling lacks. AC-3 invariant. |
+| Skill routers (non-FI) | `understanding-convertible-bonds/SKILL.md`, `understanding-quantitative-methods/SKILL.md`, `understanding-risk-management/SKILL.md` | **preserve-master-authoritative** | Master post-v14 / v13a; sibling pre-v14 / pre-v13a. |
+| `INDEX.md` | sibling-modified | **preserve-master-authoritative** | Master has v14 QM + v13a/v13b CB entries; sibling lacks. |
+| `STATUS.md` | sibling-modified | **preserve-master-authoritative + v15 append** | Master has v13a + v13b + v14 sections; this v15 section is appended below the v14 ledger. |
+| `_corpus_planning/07_subcorpus_08_stance_vocabulary.md` | sibling-modified | **preserve-master-authoritative** | Master's per-08 vocabulary is post-v13a; sibling's is pre-v13a. |
+| `scripts/kb/build_html_summary.py` | sibling-modified | **preserve-master-authoritative** | Master's post-v13b state is authoritative for the HTML-summary pipeline. |
+| Transient artifact (sibling-only) | `.claude/knowledge/08_convertible_bonds/_phase_0_delta_list.md` | **not imported (AC-17 exclusion)** | Master deleted at v13b final closure per AC-13.2. |
+| Transient artifacts (sibling-only) | `.humanize/rlcr/2026-05-19_01-06-39/*`, sibling `.humanize/skill/2026-05-19_00-*` | **not imported (AC-17 exclusion)** | Sibling's own session outputs; never imported. |
+| Transient artifacts (sibling-only) | `.humanize/ideas/v14-06-fi-addons-input-*.md` | **not imported (AC-17 exclusion)** | Sibling's own idea-stage drafts; never imported. |
+| Manifests | sibling-side `kb_manifest.sqlite` / `kb_manifest.json` | **not imported (AC-17 exclusion)** | Rebuilt from scratch via `build_manifest.py` on master. |
+
+### Quantitative deltas
+
+| Metric | Pre-merge | Post-merge | Delta |
+|--------|-----------|-----------|-------|
+| `_corpus_planning/05_source_matrix.md` data rows | 50 | 55 | +5 |
+| Aggregate manifest cards | 235 | 248 | +13 |
+| Per-06 cards | 23 | 36 | +13 |
+| Per-06 FM006 admit-set size | 6 | 8 | +2 |
+| `MIN_CARDS` floor in `smoke_manifest_scaling.py` | 235 | 248 | +13 |
+| `.claude/retracted_cards.json` SHA256 | `4f53cda1...` (content `[]`) | `4f53cda1...` (content `[]`) | **unchanged** |
+| `.claude/retracted_cards.json` new retraction events | 0 | 0 | **no new retractions** |
+| `lint_cards.py` line count | 1998 (post-v14 Round 1) | 1958 (post v15 M2-prep refactor) | net −40 (Path B refactor extracted dispatch tables to `_lint_fm006_dispatch.py`) |
+| `build_manifest.py` line count | 1813 (post-v14) | 1610 (post v15 M2-prep refactor) | net −203 |
+| `_lint_fm006_dispatch.py` (new) | n/a | 179 | created |
+
+### Gate commands and exit codes (M6 final re-run)
+
+All commands run from repo root `/home/jakeshea/CFA_reading`.
+
+```
+python3 scripts/kb/lint_cards.py                                                      # exit 0
+python3 scripts/kb/lint_cards.py --check-deps                                         # exit 0
+python3 scripts/kb/check_source_matrix.py                                             # exit 0
+python3 scripts/kb/check_rule_registry.py                                             # exit 0
+python3 scripts/kb/build_manifest.py                                                  # exit 0 (248 cards: 36 in 06, prior subcorpus counts unchanged)
+python3 scripts/kb/smoke_manifest_scaling.py                                          # exit 0 (MIN_CARDS=248; 12 fixed_income_required predicates all hit 06)
+pytest scripts/kb/tests/ --ignore=scripts/kb/tests/test_build_html_summary.py        # 85 passed
+```
+
+(`test_build_html_summary.py` failures are pre-existing v13b-state infrastructure issues unrelated to this merge; tracked separately. The FM006 fixture file added 12 paired test cases bringing the in-file fixture count from 90 to 102, all PASS.)
+
+### AC-3 no-downgrade SHA256 diff-zero proof (DUAL)
+
+Pre-merge baseline captured in `/tmp/m0_v15_dual_baseline.txt`. Post-merge SHA256 recomputed at end of M6; both invariants hold:
+
+**v13a/v13b CB invariant** (15 paths: 13 cb-china-*.md cards + `fi-chinese-cb-recovery.md` + `rm-chinese-cb-default-cohort-attribution.md`):
+- `diff <(baseline v13a CB SHA256 sorted) <(post-merge SHA256 sorted)` → **0 differences**
+- 9 Chinese-CB-research PDFs + 2 HKEX PDFs + CSRC/SSE/SZSE PDFs unchanged.
+
+**v14 QM invariant** (4 qm-*.md cards + 5 per-01 framework files + 2 volume files):
+- `qm-cb-arb-factor-construction.md` SHA256 unchanged.
+- `qm-panel-cb-factor-inference.md` SHA256 unchanged.
+- `qm-signal-validation-oos-discipline.md` SHA256 unchanged.
+- `qm-volatility-model-garch-multivariate.md` SHA256 unchanged.
+- 5 per-01 framework files (`_source_role_map.md`, `_dependency_order.md`, `_chapter_overviews.md`, `_style_guide.md`, `_diagram_primitives.md`) SHA256 unchanged.
+- `volumes/qm-volume-draft.md` and `volumes/cfa-quick-read-quantitative-methods-volume-outline.md` SHA256 unchanged.
+
+Zero deletions / zero modifications across both invariant sets.
+
+### AC-19 row-to-card coverage table
+
+| Matrix row | Cited by (Primary) | Cited by (Supporting) | Stance linked | Stance used by accepted card |
+|------------|---------------------|-------------------------|---------------|------------------------------|
+| `06_Fixed_Income_and_Credit/Wiley Finance ... Tuckman 3rd Edition ...pdf` | fi-arbitrage-free-valuation-l2, fi-binomial-tree-callable-pricing-l2, fi-butterfly-and-curve-trades, fi-on-the-run-off-the-run-mechanics, fi-repo-and-specials-mechanics, fi-swap-spreads-and-libor-curve, fi-term-structure-factor-models, fi-treasury-futures-basis | — | primary-tuckman | YES (8 cards) |
+| `06_Fixed_Income_and_Credit/[FMA Survey] Davidson, Levin - Mortgage Valuation Models ...pdf` | fi-cmo-tranching-mechanics, fi-mbs-burnout-and-seasoning, fi-mbs-key-rate-and-effective-duration, fi-mbs-oas-calculation-depth, fi-mbs-prepayment-models | — | primary-davidson-levin | YES (5 cards) |
+| Veronesi 2010 1e | — | (supporting on FI cards per registered matrix scope) | — (supporting-only row) | n/a (supporting-only) |
+| Fabozzi Handbook ed.2012 8e | — | (supporting on FI cards per registered matrix scope; cross-subcorpus 06/04/12 pre-authorization) | — (supporting-only row) | n/a (supporting-only) |
+| Duffie+Singleton 2003/2012 | — | (supporting on FI cards per registered matrix scope; cross-subcorpus 06/11 pre-authorization) | — (supporting-only row) | n/a (supporting-only) |
+
+Both new primary stances are USED by accepted cards (no path-B "stance reserved for future" exception required).
+
+### AC-10 semantic spot-check pointer
+
+The 39-row semantic spot-check ledger (13 cards × 3 sections, with `pdftotext` excerpts and verdicts) lives at `.humanize/rlcr/v15-fi-extension/ac10-semantic-spot-check.md`. Authored by a parallel Opus sub-agent verifying claims against Tuckman 3e (PDF→book offset +16) and Davidson+Levin 2014 (offset +11) page ranges. See ledger for per-card detail.
+
+### Convergence Status
+
+- M0–M6: all 19 ACs satisfied at the file level.
+- Direct-execution closure (Codex unavailable; Opus sub-agent used for AC-10 spot-check). No iterative round-by-round review loop required since all gates pass and SHA256 invariants hold at first run.

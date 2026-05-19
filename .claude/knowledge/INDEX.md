@@ -15,7 +15,7 @@ Skill matches or a human needs a one-page topic router.
 | `03_financial_reporting_analysis/` | **FRA** | **complete** | **24** | `Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf` (primary anchor for the 10 `primary-penman` cards); CFA L1 Vol.2 Readings 15-16 + Vol.3 Readings 17-26 (primary anchor for the 14 `primary-cfa` cards; supporting anchor for the 10 `primary-penman` cards) |
 | `04_corporate_finance/` | Corporate Finance | empty | 0 | CFA L1 Vol.4 (anchor TBD) |
 | `05_equity/` | **Equity** | **complete** | **24** | `Damodaran_Investment_Valuation_4ed.pdf` (primary anchor for ALL 24 cards); CFA L1 Vol.4 (Readings 36-38, supporting anchor for the 19 CFA-core cards) |
-| `06_fixed_income_and_credit/` | **Fixed Income & Credit** | **complete** | **22** | CFA L1 Vol.5 (Readings 41-46); `Hull_Options_Futures_and_Other_Derivatives.pdf`; `Lando_Credit_Risk_Modeling.pdf`; `Brigo_Mercurio_Interest_Rate_Models.pdf`; `Crepey_Bielecki_Brigo_Counterparty_Risk_and_Funding.pdf` |
+| `06_fixed_income_and_credit/` | **Fixed Income & Credit (+ v15 Tuckman / Davidson+Levin extension)** | **complete** | **36** | CFA L1 Vol.5 (Readings 41-46); `Hull_Options_Futures_and_Other_Derivatives.pdf`; `Lando_Credit_Risk_Modeling.pdf`; `Brigo_Mercurio_Interest_Rate_Models.pdf`; `Crepey_Bielecki_Brigo_Counterparty_Risk_and_Funding.pdf`; `Wiley Finance ... Tuckman 3rd Edition ...pdf` (primary-tuckman, 8 v15 cash-bond practitioner cards); `[FMA Survey] Davidson, Levin - Mortgage Valuation Models ...pdf` (primary-davidson-levin, 5 v15 MBS specialty cards) |
 | `07_derivatives_and_volatility/` | **Derivatives & Volatility** | **complete** | **20** | CFA L1 Vol.5 (Readings 45-46); `Hull_Options_Futures_and_Other_Derivatives.pdf`; `Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf` |
 | `08_convertible_bonds/` | **Convertible Bonds (targeted)** | **complete** | **24** | Calamos 2003; DeSpiegeleer/Schoutens/Van Hulle 2014; Koziol 2004; Philips 1997; Thorp+Kassouf 1967; Zubulake; theoretical anchors Hull, Lando, Glasserman; 安道全 (Chinese-market) |
 | `09_portfolio_management_and_asset_pricing/` | **PM & Asset Pricing** | **complete** | **24** | CFA L1 Vol.6 (Readings 48-51); `Cochrane_2005_Asset_Pricing_Revised.pdf`; `Pedersen_2015_Efficiently_Inefficient.pdf` |
@@ -28,7 +28,7 @@ Skill matches or a human needs a one-page topic router.
 | `16_esg/` | ESG | empty | 0 | CFA L1 ESG sections (TBD) |
 | `17_cross_cutting/` | **Ethics & Professional Standards** | **complete** | **16** | CFA L1 Vol.6 Readings 56-60 (primary anchor for the 15 `primary-cfa` Standards-doctrine cards); `notes/CFA_note_2.ocr.pdf` pp.115-116 (primary anchor for the 1 `primary-cfa-notes` application-case card on the Ghosh dissemination-delay fact pattern; per plan v8 DEC-1, subcorpus 17 hosts both Ethics readings and genuine multi-topic synthesis cards) |
 
-**Total authored: 235 of expected ~320-463 cards** (16 ordinary topics ×
+**Total authored: 248 of expected ~320-463 cards** (16 ordinary topics ×
 20-28 each, plus optional 0-15 synthesis cards in subcorpus 17).
 Subcorpus 08 closure verified Round 4 by Codex; subcorpus 06 closure
 verified Round 10 by Codex (per the continuation plan
