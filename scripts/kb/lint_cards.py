@@ -245,7 +245,9 @@ ALLOWED_SOURCE_STANCE = {
     # subcorpora listed in the source-matrix row for
     # `notes/CFA_note_2.ocr.pdf` (01, 02, 03, 04, 05, 06, 07, 09, 10, 11, 12, 17).
     "primary-cfa-notes",
-    # v14 per-01 v7+ CB-arb extension vocabulary (AC-5 7-value set).
+    # Per-01 CB-arb extension stances paired with the GOOD-quotable
+    # `01_Quantitative_Methods/` matrix rows under the per-01
+    # least-privilege stance policy (each stance ↔ one PDF).
     "primary-esl",
     "primary-tsay",
     "primary-wooldridge",
@@ -356,7 +358,8 @@ MCNEIL_PDF = (
     "11_Risk_Management/"
     "McNeil_Frey_Embrechts_Quantitative_Risk_Management.pdf"
 )
-# v14 per-01 v7+ CB-arb extension PDF constants (FM006 coupling).
+# Per-01 CB-arb extension PDF constants used by the FM006 stance↔PDF
+# coupling dispatch table below.
 ESL_PDF = "01_Quantitative_Methods/ESLII_print12_toc.pdf"
 TSAY_TSA_PDF = "01_Quantitative_Methods/Analysis of Financial Time Series.pdf"
 TSAY_MULTIVARIATE_PDF = (
@@ -504,7 +507,7 @@ _STANCE_PDF_SINGLE: dict[str, tuple[str, str]] = {
     "primary-gennaioli-shleifer": (GENNAIOLI_SHLEIFER_PDF, ""),
     "primary-cfa-notes": (CFA_NOTES_PDF, " (the OCR'd CFA notes PDF)"),
     "primary-esl": (ESL_PDF, ""),
-    "primary-tsay": (TSAY_TSA_PDF, " (Tsay TSA 3e; Tsay Multivariate supporting-only per AC-5)"),
+    "primary-tsay": (TSAY_TSA_PDF, " (Tsay TSA 3e; Tsay Multivariate is supporting-only under the per-01 least-privilege stance policy)"),
     "primary-wooldridge": (WOOLDRIDGE_INTRO_PDF, " (Wooldridge Intro 8e; Cross/Panel 2e SCAN-row non-quotable)"),
     "primary-greene": (GREENE_PDF, ""),
     "primary-isl": (ISLP_PDF, " (ISLP 2e Python edition, DEC-6 canonical)"),
@@ -918,9 +921,10 @@ def _check_frontmatter(
                                     f"`primary-damodaran` remains allowed "
                                     f"in 05; all are rejected on 03)"))
     if card_sub == "01":
-        # v7 AC-1 + v14 AC-5: per-01 admits 7-value set under least-
-        # privilege coupling (each stance ↔ one GOOD-quotable matrix
-        # row). See BL-20260505-stance-enum-vs-plan-vocabulary.
+        # Per-01 source-role-map narrows the admissible stances to the
+        # CFA-anchored pair plus the 5 CB-arb extension anchors, each
+        # paired one-to-one with a GOOD-quotable matrix row
+        # (least-privilege coupling). See BL-20260505-stance-enum-vs-plan-vocabulary.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
         if stance_for_sub and stance_for_sub not in {
             "primary-cfa-notes", "primary-cfa",
@@ -933,8 +937,8 @@ def _check_frontmatter(
                                     f"primary-cfa-notes, primary-esl, "
                                     f"primary-tsay, primary-wooldridge, "
                                     f"primary-greene, primary-isl}} per "
-                                    f"the v14 plan's AC-5 audit-stance "
-                                    f"invariant in `_source_role_map.md`; "
+                                    f"the per-01 source-role-map stance "
+                                    f"policy in `_source_role_map.md`; "
                                     f"got `Source Stance: {stance_for_sub}` "
                                     f"(legacy `theoretical`/`practitioner`/"
                                     f"`mixed` remain allowed in 06/07/08; "

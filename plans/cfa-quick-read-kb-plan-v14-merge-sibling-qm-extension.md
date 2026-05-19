@@ -583,3 +583,130 @@ A surprising finding from exploration that should shape the plan: the sibling re
 If a different primary were chosen, the most useful folds would be: under D5 as primary, D3 becomes the per-round acceptance mechanism and D6 becomes the per-round Codex review; under D6 as primary, D3 becomes Codex's recommended mechanism and D5 becomes Codex's recommended orchestration. The substantive content is the same in each framing — only the entry point changes.
 
 --- Original Design Draft End ---
+
+---
+
+## Round 0 Closure Audit Ledger (AC-18)
+
+Appended during Round 1 per Codex's Round 0 review feedback. This ledger consolidates accepted/preserved/rejected files, matrix and card-count deltas, retraction state, gate-command exit codes, the AC-3 no-downgrade proof pointer, and the AC-19 row-to-card coverage table required by AC-18. Base commit: `81a0028e581384d756bbfe8d4ba7fe3d86a86cba`. Round 0 merge commit: `f6f4548` (`v14 Round 0: merge sibling QM extension into master`).
+
+### Accepted files (imported or modified from sibling `../CFA_reading_01_addons` into master)
+
+| Class | Path | Action | Disposition |
+|-------|------|--------|-------------|
+| QM card (new) | `.claude/knowledge/01_quantitative_methods/qm-cb-arb-factor-construction.md` | imported | filesystem copy from sibling (DEC-3) |
+| QM card (new) | `.claude/knowledge/01_quantitative_methods/qm-signal-validation-oos-discipline.md` | imported | filesystem copy from sibling (DEC-3) |
+| QM card (new) | `.claude/knowledge/01_quantitative_methods/qm-volatility-model-garch-multivariate.md` | imported | filesystem copy from sibling (DEC-3) |
+| QM card (new) | `.claude/knowledge/01_quantitative_methods/qm-panel-cb-factor-inference.md` | imported | filesystem copy from sibling (DEC-3) |
+| Per-01 framework | `.claude/knowledge/01_quantitative_methods/_source_role_map.md` | modified | appended v7+ extension section (159 → 308 lines) |
+| Per-01 framework | `.claude/knowledge/01_quantitative_methods/_dependency_order.md` | modified | DAG entries for 4 new cards |
+| Per-01 framework | `.claude/knowledge/01_quantitative_methods/_chapter_overviews.md` | modified | chapter mentions for 4 new cards |
+| Per-01 framework | `.claude/knowledge/01_quantitative_methods/_diagram_primitives.md` | modified | v14 primitives added; sibling content imported |
+| Per-01 framework | `.claude/knowledge/01_quantitative_methods/_style_guide.md` | modified | per-card source-budget + CB-arb grounding rules |
+| Per-01 skill router | `.claude/skills/understanding-quantitative-methods/SKILL.md` | modified | enumerated 13 → 17 cards |
+| Source matrix | `_corpus_planning/05_source_matrix.md` | modified | 7 new rows for QM PDFs (row count 43 → 50; Tsay Multivariate downgraded from sibling's `primary` to `supporting` per AC-5 least-privilege) |
+| Validator | `scripts/kb/lint_cards.py` | modified | per-01 FM006 admit-set 2 → 7; ALLOWED_SOURCE_STANCE +5 stances; 6 PDF constants; FM006-COUPLING dispatch tables `_STANCE_PDF_SINGLE` + `_STANCE_PDF_DUAL`; Round 1 plan-terminology cleanup |
+| Validator | `scripts/kb/build_manifest.py` | modified | mirror of lint admit-set 2 → 7; ALLOWED_SOURCE_STANCE +5; PDF constants; per-stance coupling branches; Round 1 plan-terminology cleanup |
+| Smoke test | `scripts/kb/smoke_manifest_scaling.py` | modified | `MIN_CARDS = 231 → 235` |
+| Tests | `scripts/kb/tests/test_fm006_per_vertical_stance.py` | modified | strict superset from sibling (701 → 905 lines, 15+ paired per-01 fixtures + cross-vertical regression) |
+| Volume | `volumes/qm-volume-draft.md` | modified | sibling's Chapter 4 "CB-Arb Synthesis" appended to master's Chapters 1-3 (363 → 524 lines) |
+| Volume outline | `volumes/cfa-quick-read-quantitative-methods-volume-outline.md` | modified | sibling's v14 outline |
+| Cross-vertical | `.claude/knowledge/09_portfolio_management_and_asset_pricing/pm-multifactor-asset-pricing-intuition.md` | modified | added one `Repo touchpoints:` entry pointing to `qm-cb-arb-factor-construction.md` |
+| Docs | `STATUS.md` | modified | v14 milestone block; 01 row updated 13 → 17; gate output lines refreshed (231 → 235 / `MIN_CARDS=235`) |
+| Docs | `README.md` | modified | status block (219 → 235; 01 from 13 → 17; v14 closure language) |
+| Docs | `.claude/knowledge/INDEX.md` | modified | 01 row + total card count (219 → 235) |
+
+### Preserved-master-authoritative / ignored / not-imported (sibling-modified non-QM files; DEC-2 individual review)
+
+The M0 inventory classified 173 differing entries across 4 buckets. The table below covers every sibling-modified non-QM class outside `.claude/knowledge/01_quantitative_methods/`; full per-file ledger is in `.humanize/rlcr/2026-05-19_12-50-12/m0-evidence-ledger.md`.
+
+| Class | Coverage | Disposition | Reason |
+|-------|----------|-------------|--------|
+| 02 economics card edits | 15 ec-*.md files differ between repos | **preserve-master-authoritative** | Master is post-Review-Round-17–21; sibling is pre-v13a snapshot. AC-3 SHA256 invariant verifies master content unchanged. |
+| 02 economics framework | `_diagram_primitives.md`, `_style_guide.md` | **preserve-master-authoritative** | Same as above. |
+| 08 cb-* card edits (non-Chinese) | `cb-arbitrage-strategy`, `cb-conversion-feature-mechanics`, `cb-credit-spread-machinery`, `cb-default-and-recovery`, `cb-greeks-delta-gamma-vega`, `cb-mandatory-and-exotic-structures`, `cb-relative-value-screens`, `cb-volatility-surface` | **preserve-master-authoritative** | Master is v13a/v13b authoritative; sibling is pre-v13a snapshot. |
+| 08 cb-china-* card edits | `cb-china-call-redemption-rules`, `cb-china-csrc-disclosure-timing`, `cb-china-downward-conversion`, `cb-china-trading-mechanics` | **preserve-master-authoritative** | Master's post-v13a versions are authoritative; AC-3 invariant. |
+| 08 framework | `_chapter_overviews.md`, `_dependency_order.md`, `_source_role_map.md` | **preserve-master-authoritative** | Master has v13a/v13b expanded vocabulary; sibling is pre-Round-15 snapshot. |
+| 06 framework | `_chapter_overviews.md`, `_dependency_order.md`, `_source_role_map.md` | **preserve-master-authoritative** | Master is post-v13a (cross-vertical Chinese-CB companion landed); sibling is pre-v13a. |
+| 11 framework + cards | `_chapter_overviews.md`, `_dependency_order.md`, `_source_role_map.md`, `rm-backtesting-investment-strategies.md` | **preserve-master-authoritative** | Master has v13a cross-vertical companion `rm-chinese-cb-default-cohort-attribution.md`; sibling lacks it. |
+| Skill routers | `understanding-convertible-bonds/SKILL.md`, `understanding-fixed-income-and-credit/SKILL.md`, `understanding-risk-management/SKILL.md` | **preserve-master-authoritative** | Master enumerates v13a/v13b cross-vertical companion cards; sibling routers list fewer cards. |
+| Test files | `scripts/kb/tests/test_build_html_volumes.py`, `test_build_manifest.py`, `test_trans_002_explicit_map.py` | **preserve-master-authoritative** | Master is post-v13a; sibling pre-v13a. |
+| Plans | `plans/cfa-quick-read-kb-plan-v14-01-qm-cb-arb-synthesis-capstone.md` (sibling-only) | **ignore** | Sibling's own plan file; master tracks its merge plan at `plans/cfa-quick-read-kb-plan-v14-merge-sibling-qm-extension.md`. |
+| Transient artifact | `.claude/knowledge/08_convertible_bonds/_phase_0_delta_list.md` (sibling-only) | **not imported (AC-17 exclusion)** | Sibling's pre-Round-15 transient planning ledger; AC-17 forbids import. |
+| Transient artifacts | `.humanize/rlcr/2026-05-19_01-07-22/*` (sibling-only) | **not imported (AC-17 exclusion)** | Sibling's RLCR loop outputs. |
+| Transient artifacts | `.humanize/skill/2026-05-19_*` (sibling-only) | **not imported (AC-17 exclusion)** | Sibling's Codex consult outputs. |
+| Source PDFs | `03_Financial_Reporting_Analysis/` 5 PDFs (master-only) | **preserve-master-authoritative** | Master-only acquisitions; preserve. |
+| Source PDFs | `06_Fixed_Income_and_Credit/...Fabozzi handbook.crdownload` (sibling-only partial) | **ignore** | Sibling has incomplete `.crdownload`; master has the completed PDF. |
+| Source PDFs | `20_Chinese_Convertible_Bonds_Research/` (master-only subtrees) | **preserve-master-authoritative** | All 9 Chinese-CB source PDFs are master-only; AC-3 invariant verifies SHA256 unchanged. |
+| `.gitignore` | sibling-modified | **import-after-review (single line)** | Sibling adds one entry; review confirmed it does not affect this round's work surface. |
+
+### Quantitative deltas
+
+| Metric | Pre-merge | Post-merge | Delta |
+|--------|-----------|-----------|-------|
+| `_corpus_planning/05_source_matrix.md` data rows | 43 | 50 | +7 |
+| Aggregate manifest cards | 231 | 235 | +4 |
+| Per-01 cards | 13 | 17 | +4 |
+| Per-01 FM006 admit-set size | 2 | 7 | +5 |
+| `MIN_CARDS` floor in `smoke_manifest_scaling.py` | 231 | 235 | +4 |
+| `.claude/retracted_cards.json` SHA256 | `4f53cda1...` (content `[]`) | `4f53cda1...` (content `[]`) | **unchanged** |
+| `.claude/retracted_cards.json` new retraction events | 0 | 0 | **no new retractions** |
+| `lint_cards.py` line count | 2160 (pre-merge baseline) | 1998 (post Round 1 cleanup) | -162 (net; Round 0 +135 then Round 1 refactor & terminology cleanup -297) |
+
+### Gate commands and exit codes (Round 1 final re-run; AC-15 closure)
+
+All commands run from repo root `/home/jakeshea/CFA_reading`.
+
+```
+python3 scripts/kb/lint_cards.py                                                      # exit 0
+python3 scripts/kb/lint_cards.py --check-deps                                         # exit 0
+python3 scripts/kb/lint_cards.py --check-skills                                       # exit 0
+python3 scripts/kb/lint_cards.py --check-style-guide                                  # exit 0
+python3 scripts/kb/lint_cards.py --check-primitives                                   # exit 0
+python3 scripts/kb/check_source_matrix.py                                             # exit 0
+python3 scripts/kb/build_manifest.py --retraction-check                               # exit 0 (235 cards; 17 in 01; zero retractions)
+python3 scripts/kb/check_volume_citations.py volumes/qm-volume-draft.md               # exit 0
+python3 scripts/kb/lint_cards.py --check-document volumes/qm-volume-draft.md          # exit 0
+python3 scripts/kb/smoke_manifest_scaling.py                                          # exit 0 (MIN_CARDS=235; required predicate sets unchanged)
+pytest scripts/kb/tests/ tools/tests/                                                 # 137 passed
+```
+
+### AC-3 no-downgrade SHA256 diff-zero proof
+
+Pre-merge baseline captured in `.humanize/rlcr/2026-05-19_12-50-12/m0-evidence-ledger.md` (§ "Bucket D1/D2/D3"). Post-merge SHA256 recomputed at end of M6 (Round 0) and re-verified during Round 1 closure; `diff <(M0 baseline SHA256 sorted) <(post-merge SHA256 sorted)` for all v13a/v13b CB paths (13 `cb-china-*.md` cards + `fi-chinese-cb-recovery.md` + `rm-chinese-cb-default-cohort-attribution.md` + 9 Chinese-CB PDFs + `plans/cfa-quick-read-kb-plan-v13-china-cb-deep-research.md`) exits **0**. Zero deletions / zero modifications. The per-08 FM006 admit-set literal text in both validators is path-scoped-unchanged outside the per-01 stance branch. The `cb_required` predicate set in `smoke_manifest_scaling.py` is unchanged in shape.
+
+### AC-19 row-to-card coverage table (path-B exception evidence)
+
+| Matrix row | Cited by (Primary) | Cited by (Supporting) | Stance linked | Stance used by accepted card |
+|------------|---------------------|-------------------------|---------------|------------------------------|
+| `01_Quantitative_Methods/ESLII_print12_toc.pdf` | qm-cb-arb-factor-construction, qm-signal-validation-oos-discipline | — | primary-esl | YES (Cards 1 + 2) |
+| `01_Quantitative_Methods/Analysis of Financial Time Series.pdf` (Tsay TSA 3e) | qm-volatility-model-garch-multivariate | — | primary-tsay | YES (Card 3) |
+| `01_Quantitative_Methods/Multivariate Time Series Analysis (Ruey S. Tsay).pdf` | — (supporting-only row) | qm-volatility-model-garch-multivariate | — (no `primary-tsay-multivariate` per least-privilege) | n/a (supporting-only) |
+| `01_Quantitative_Methods/Introductory Econometrics A Modern Approach, 8e (Wooldridge).pdf` | — | qm-cb-arb-factor-construction, qm-panel-cb-factor-inference | primary-wooldridge | NO — RESERVED for future per-01 card (path-B exception (a)+(b)+(c) satisfied) |
+| `01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019).pdf` | qm-panel-cb-factor-inference | qm-cb-arb-factor-construction | primary-greene | YES (Card 4) |
+| `01_Quantitative_Methods/ISLP_website.pdf` | — | qm-signal-validation-oos-discipline | primary-isl | NO — RESERVED for future per-01 card (path-B exception (a)+(b)+(c) satisfied) |
+| `01_Quantitative_Methods/Econometric Analysis of Cross Section and Panel Data, 2ed (Wooldridge).pdf` | — (`quotable: no` SCAN) | — | — (REPLACE-PENDING) | n/a (non-quotable; guarded by AC-4 negative test) |
+
+AC-19 path-B exception clauses for primary-wooldridge and primary-isl:
+- (a) Paired GOOD-quotable matrix row: ✓ (Wooldridge Intro 8e GOOD; ISLP GOOD).
+- (b) Paired positive/negative test fixtures: ✓ (admit + cross-subcorpus reject + FM006-COUPLING wrong-primary in `scripts/kb/tests/test_fm006_per_vertical_stance.py`).
+- (c) Closure notes record "stance reserved for future per-01 card" rationale: ✓ (this row in this table).
+
+### AC-10 semantic spot-check pointer
+
+The 12-row semantic spot-check ledger (4 cards × 3 sections, with `pdftotext` excerpts and verdicts) lives at `.humanize/rlcr/2026-05-19_12-50-12/ac10-semantic-spot-check.md`. Summary: 9/12 verdicts are SUPPORTED (byte-aligned excerpts on cited pages); 3/12 are SUPPORTED-with-citation-precision-note (Card 4's three claims are substantively supported by Greene Ch.11 but cited page range pp.343-417 covers Ch.9-10 + first 5 pages of Ch.11 only; tightening to pp.413-470 is logged as a non-blocking follow-up).
+
+### Round 0 → Round 1 Codex deliberation summary
+
+- Round 0 Codex verdict: `ADVANCED` (not COMPLETE). Two mainline gaps + one blocking side issue.
+- Round 1 addressed:
+  - **AC-10**: added `ac10-semantic-spot-check.md` with 12 verified rows.
+  - **AC-18**: appended this closure ledger to the plan (above).
+  - **Blocking side issue (plan-terminology cleanup)**: removed `v14` / `AC-5` references from validator code/comments at the lines Codex flagged in `lint_cards.py` (248, 359, 507, 921-936) and `build_manifest.py` (187, 353, 791-794, 1069-1092); replaced with durable domain wording (`per AC-5` → `under the per-01 least-privilege stance policy`; `v14 plan's AC-5 audit-stance invariant` → `per-01 source-role-map stance policy`). Historical `AC-` references outside the v14 diff (v4 / v5 / v10 / v11 plan-vocabulary comments) left intact per Codex's explicit guidance.
+- Round 1 closure verification: full 11-gate stack still exits 0; pytest 137/137 still PASS; `lint_cards.py` line count now 1998 (under 2000-line modularity limit).
+
+### Convergence Status
+
+- Round 0 (M0–M6): all 19 ACs satisfied at the file level; Codex Round 0 verdict `ADVANCED`.
+- Round 1 (this round): closes AC-10 / AC-18 evidence gaps + plan-terminology blocker.
+- Next: Codex Round 1 exit-review.
