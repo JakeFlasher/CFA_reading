@@ -20,7 +20,7 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
 
 - AC-1: Live baseline capture and dirty-worktree protection complete before any edit
   - Positive Tests:
-    - Plan ledger records current `MIN_CARDS` literal (expected `248` post-v15, NOT yet bumped to reflect v12 Batch 0 manifest of 253), current data-row count of `_corpus_planning/05_source_matrix.md` (expected `53` post-v15 (reviewer-verified count via `awk '/^## Matrix$/,/^## Notes$/'`)), current deliverable-ready card count from `python3 scripts/kb/build_manifest.py --retraction-check` (expected `253` after v12 Batch 0), current per-03 FM006 admit-set from both validators (expected `{primary-cfa, primary-penman}`, 2 values), current `.claude/retracted_cards.json` SHA256 (expected `4f53cda1...` content `[]`).
+    - Plan ledger records current `MIN_CARDS` literal (expected `248` post-v15, NOT yet bumped to reflect v12 Batch 0 manifest of 253), current data-row count of `_corpus_planning/05_source_matrix.md` (expected `54` post-v15 (reviewer-verified count via `awk '/^## Matrix$/,/^## Notes$/'`)), current deliverable-ready card count from `python3 scripts/kb/build_manifest.py --retraction-check` (expected `253` after v12 Batch 0), current per-03 FM006 admit-set from both validators (expected `{primary-cfa, primary-penman}`, 2 values), current `.claude/retracted_cards.json` SHA256 (expected `4f53cda1...` content `[]`).
     - Current per-01 / per-06 / per-08 / per-10 / per-11 / per-17 FM006 admit-sets from v9..v15 closures are documented as the inherited starting state.
     - `git status --short` and `git diff --stat` outputs captured.
   - Negative Tests:
@@ -51,7 +51,7 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
   - Positive Tests:
     - 5 new rows added to `_corpus_planning/05_source_matrix.md`: Kieso+Weygandt+Warfield 2020 4ed IFRS (`primary`, audit GOOD, subcorpora=03), Robinson+Henry+Pirie+Broihahn 2020 4ed CFA-FSA (`supporting`, GOOD, subcorpora=03, with `supporting-dormant` annotation), White+Sondhi+Fried 2003 3ed (`supporting`, GOOD, subcorpora=03, with `supporting-dormant` annotation), Schilit+Perler 2018 4ed *Financial Shenanigans* (`supporting`, GOOD, subcorpora=03, with `supporting-dormant` annotation), Stickney+Brown+Wahlen 2013 8ed FRA-and-Valuation (`supporting`, GOOD, subcorpora=03, with `supporting-dormant` annotation).
     - Each row's `source_sha256` re-audited via `tools/audit_pdf_quality.py` against the on-disk PDFs in master's `03_Financial_Reporting_Analysis/` (already byte-identical to sibling, confirmed during plan drafting).
-    - `python3 scripts/kb/check_source_matrix.py` exits 0; matrix row count 53 → 58.
+    - `python3 scripts/kb/check_source_matrix.py` exits 0; matrix row count 54 → 59.
   - Negative Tests:
     - Any FRA card lands before its primary source is matrix-registered.
     - Kieso row marked `primary_or_supporting: supporting` (must be `primary` to admit `primary-kieso` stance).
@@ -205,7 +205,7 @@ Following TDD philosophy, each criterion includes positive and negative tests fo
 
 - AC-18: Closure audit evidence ledger **appended to STATUS.md** (NOT the plan — lesson from v14 QM Round 1)
   - Positive Tests:
-    - `STATUS.md` carries a new section `## v16 03 FRA Extension Merge — Closure Audit Ledger (AC-18)` containing: accepted-files table (≥13 rows), preserved-master / ignored / not-imported table (≥20 rows covering 01, 06, 08, 10, 11 + plans + scripts + INDEX), quantitative deltas (matrix 53→58, cards 253→258, MIN_CARDS 248→258, retracted_cards SHA unchanged, zero new retraction events, lint_cards.py post-v16 line count), exact gate commands with exit codes, AC-3 quadruple SHA256 diff-zero proof pointer/table covering v13a/v13b CB + v14 QM + v15 FI + v12 BF Batch 0 paths, AC-19 row-to-card coverage table.
+    - `STATUS.md` carries a new section `## v16 03 FRA Extension Merge — Closure Audit Ledger (AC-18)` containing: accepted-files table (≥13 rows), preserved-master / ignored / not-imported table (≥20 rows covering 01, 06, 08, 10, 11 + plans + scripts + INDEX), quantitative deltas (matrix 54→59, cards 253→258, MIN_CARDS 248→258, retracted_cards SHA unchanged, zero new retraction events, lint_cards.py post-v16 line count), exact gate commands with exit codes, AC-3 quadruple SHA256 diff-zero proof pointer/table covering v13a/v13b CB + v14 QM + v15 FI + v12 BF Batch 0 paths, AC-19 row-to-card coverage table.
     - The plan file is NOT modified after session start (will be session-locked by start-rlcr-loop hook).
   - Negative Tests:
     - The plan file gains an AC-18 closure ledger section (forbidden during active loop).
@@ -254,7 +254,7 @@ sibling /CFA_reading_03_addons       master /CFA_reading
         ┌──────────────┐                   ┌──────────────┐
         │ 5 new FRA    │                   │ baseline:    │
         │ cards + 5    │                   │ 253 cards,   │
-        │ matrix rows  │                   │ 53 matrix    │
+        │ matrix rows  │                   │ 54 matrix    │
         │ (1 primary   │   filesystem      │ rows, per-03 │
         │  + 4 sup-    │   copy with       │ FM006 2-val  │
         │  dormant) +  │── attribution ──▶ │ + v13a/v13b  │
@@ -319,7 +319,7 @@ Key lessons applied from v14 QM, v15 FI, v12 Batch 0:
 - `/home/jakeshea/CFA_reading/scripts/kb/smoke_manifest_scaling.py` — `MIN_CARDS=248`; predicate sets to extend with `fra_compound_required` 7-9 predicate group.
 - `/home/jakeshea/CFA_reading/scripts/kb/tests/test_fm006_per_vertical_stance.py` — 103 fixtures post-v15-Round-7a-[P2]; v16 adds ≥6 fixtures (target 109+ post-v16).
 - `/home/jakeshea/CFA_reading/scripts/kb/tests/test_build_manifest_per_vertical.py` — 1891 lines post-v15-Round-7; v16 adds ≥2-4 manifest mirrors.
-- `/home/jakeshea/CFA_reading/_corpus_planning/05_source_matrix.md` — 53-row baseline post-v15 (Round 0 reviewer-verified count via `awk '/^## Matrix$/,/^## Notes$/'`); AC-4 adds 5 rows → 58.
+- `/home/jakeshea/CFA_reading/_corpus_planning/05_source_matrix.md` — 54-row baseline post-v15 (M0 task-01 re-verified count via `awk '/^## Matrix$/,/^## Notes$/'`; Round 0 FIND-2's claim of 53 was a false-positive); AC-4 adds 5 rows → 59.
 - `/home/jakeshea/CFA_reading_03_addons/.claude/knowledge/03_financial_reporting_analysis/` — 5 new fra-* card source files (sibling-only): fra-compound-instrument-disclosure-requirements.md, fra-conversion-extinguishment-accounting.md, fra-effective-interest-amortization-bond-side.md, fra-ifrs9-vs-ias32-compound-evolution.md, fra-issuer-side-compound-instrument-split.md.
 - `/home/jakeshea/CFA_reading_03_addons/plans/cfa-quick-read-kb-plan-v14-03-kieso-cb-cap.md` — sibling's plan (the v14-03-Kieso plan; reference for AC structure + DEC-9 supporting-dormant policy + DEC-10 Chapter 7 placement).
 - `/home/jakeshea/CFA_reading/plans/cfa-quick-read-kb-plan-v14-merge-sibling-qm-extension.md` — first sibling-merge template; reference for non-FRA triage discipline + dispatch-table extension pattern.
@@ -331,7 +331,7 @@ Key lessons applied from v14 QM, v15 FI, v12 Batch 0:
 ### Milestones
 
 1. M0: Baseline + Decisions + Inventory (AC-1, AC-2)
-   - Capture live state: `MIN_CARDS=248`, matrix row count 53, deliverable-ready 253 (after v12 BF Batch 0), per-03 admit-set `{primary-cfa, primary-penman}`, per-01/06/08/10/11 admit-sets (v9..v15 inheritance), retracted_cards SHA, `git status`/`git diff`.
+   - Capture live state: `MIN_CARDS=248`, matrix row count 54, deliverable-ready 253 (after v12 BF Batch 0), per-03 admit-set `{primary-cfa, primary-penman}`, per-01/06/08/10/11 admit-sets (v9..v15 inheritance), retracted_cards SHA, `git status`/`git diff`.
    - **Quadruple SHA256 baseline capture**: (a) v13a/v13b CB paths (15 items); (b) v14 QM paths (4 qm-* + 5 per-01 framework + 2 QM volume files); (c) v15 FI paths (13 fi-* + per-06 framework + fi-volume-draft.md + fi-volume-outline + `_lint_fm006_dispatch.py`); (d) v12 BF Batch 0 paths (5 be-* + per-10 framework + `_corpus_planning/08_subcorpus_10_stance_vocabulary.md`).
    - **Kieso TOC verification**: pdftotext-extract Kieso's TOC; verify Ch.16 + Ch.17 page spans against the sibling card frontmatter (lesson from v15 Round 9 systematic-miscoded-chapters finding).
    - Resolve DEC-1 / DEC-2 / DEC-3 / DEC-4 / DEC-5 / DEC-6 before M1 begins.
@@ -395,7 +395,7 @@ Each task carries exactly one routing tag (`coding` = Claude executes; `analyze`
 
 | Task ID | Description | Target AC | Tag | Depends On |
 |---------|-------------|-----------|-----|------------|
-| task-01 | Capture live baseline (MIN_CARDS=248, matrix row count=53, deliverable-ready=253, per-03 admit-set, per-01/06/08/10/11 admit-sets + dispatch-table contents, retracted_cards SHA, git status, git diff) | AC-1 | coding | - |
+| task-01 | Capture live baseline (MIN_CARDS=248, matrix row count=54, deliverable-ready=253, per-03 admit-set, per-01/06/08/10/11 admit-sets + dispatch-table contents, retracted_cards SHA, git status, git diff) | AC-1 | coding | - |
 | task-02 | Run `diff -rq` master vs sibling (filtered); classify differing entries into 4 buckets; append inventory ledger | AC-2 | coding | task-01 |
 | task-03a | Capture SHA256 baseline for v13a/v13b CB paths (15 items) | AC-3 | coding | task-01 |
 | task-03b | Capture SHA256 baseline for v14 QM paths (11 items) | AC-3 | coding | task-01 |
