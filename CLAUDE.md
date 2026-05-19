@@ -22,7 +22,7 @@ volume serving as the deepest specialty drill.
 > Risk + 3 Operational Risk, anchored on McNeil-Frey-Embrechts QRM 2015 + CFA L1 Vol.6
 > R51 + notes Ch.11 pp.81-88; Crepey-Bielecki-Brigo as Supporting source on
 > rm-portfolio-xva-aggregation only per matrix Crepey: 06, 11 extension).
-> 219 cards total in the aggregate FTS5 manifest. The
+> 235 cards total in the aggregate FTS5 manifest after v13a/v13b Chinese-CB and v14 QM extensions. The
 > 03 closure used the post-Option-D backing-card-link pattern: each chapter lead in
 > `volumes/fra-volume-draft.md` ends with
 > `[Backing card](.../_chapter_overviews.md#chapter-N-overview)` resolving to a per-
@@ -49,9 +49,11 @@ volume serving as the deepest specialty drill.
 > test to `MIN_CARDS = 192` with 10 economics-required FTS5 predicates; v11 bumped
 > the floor to `MIN_CARDS = 214` and added 10 risk-required FTS5 predicates (VaR,
 > expected shortfall, backtesting, coherent risk, stress test, scenario analysis,
-> hazard rate, default probability, value-added, active return) so the current
-> smoke test is at `MIN_CARDS = 214` with the combined 10 econ + 10 risk required
-> predicates plus the older required-kind sets.
+> hazard rate, default probability, value-added, active return); v13a/v13b
+> Chinese-CB extension bumped the floor to `MIN_CARDS = 231` and added 8
+> cb_required predicates; v14 QM extension bumped the floor to `MIN_CARDS = 235`
+> (current) with the combined required-predicate sets plus the older
+> required-kind sets.
 > Named follow-on plans remain queued: v12 Behavioral Finance (subcorpus 10;
 > Shleifer 2000 + Gennaioli-Shleifer anchors registered), Aggregate-HTML-Book-Bundle
 > infrastructure (multi-volume orchestrator generalizing the 08 cb-book.html pattern

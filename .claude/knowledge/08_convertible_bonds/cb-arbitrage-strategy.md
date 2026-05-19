@@ -9,6 +9,7 @@ Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-greeks-delta-gamma-vega.md
   - .claude/knowledge/08_convertible_bonds/cb-credit-vs-equity-decomposition.md
   - .claude/knowledge/08_convertible_bonds/cb-china-t-plus-zero-arbitrage.md
+  - .claude/knowledge/01_quantitative_methods/qm-signal-validation-oos-discipline.md
 Out of scope: capital-structure arbitrage of equity-vs-bond, listed-fund replication, regulatory capital treatment for arb books
 Version family: Calamos 2003 1ed; DeSpiegeleer 2014 1ed; Thorp+Kassouf 1967 1ed
 CFA Relevance: extension

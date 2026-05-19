@@ -7,6 +7,8 @@ Supporting sources:
 Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-conversion-premium.md
   - .claude/knowledge/08_convertible_bonds/cb-credit-spread-machinery.md
+  - .claude/knowledge/01_quantitative_methods/qm-cb-arb-factor-construction.md
+  - .claude/knowledge/01_quantitative_methods/qm-panel-cb-factor-inference.md
 Out of scope: full quantitative-screen implementations, factor-model factor weights, transaction-cost modeling
 Version family: Calamos 2003 1ed; DeSpiegeleer 2014 1ed; Philips 1997 1ed
 CFA Relevance: extension

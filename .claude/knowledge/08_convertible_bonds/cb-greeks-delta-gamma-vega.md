@@ -11,6 +11,7 @@ Repo touchpoints:
   - .claude/knowledge/07_derivatives_and_volatility/deriv-greeks-overview.md
   - .claude/knowledge/07_derivatives_and_volatility/deriv-delta-and-hedging.md
   - .claude/knowledge/07_derivatives_and_volatility/deriv-vega-and-theta.md
+  - .claude/knowledge/01_quantitative_methods/qm-volatility-model-garch-multivariate.md
 Out of scope: numerical Greek calculation, vol-surface construction, calibration to listed quotes
 Version family: DeSpiegeleer 2014 1ed; Calamos 2003 1ed; Hull (recent ed.)
 CFA Relevance: extension

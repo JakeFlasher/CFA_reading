@@ -10,6 +10,7 @@ Repo touchpoints:
   - .claude/knowledge/07_derivatives_and_volatility/deriv-implied-volatility.md
   - .claude/knowledge/07_derivatives_and_volatility/deriv-vol-surface-anatomy.md
   - .claude/knowledge/07_derivatives_and_volatility/deriv-local-volatility.md
+  - .claude/knowledge/01_quantitative_methods/qm-volatility-model-garch-multivariate.md
 Out of scope: stochastic-volatility model calibration, full SABR / Heston implementations, exotic-vol-surface arbitrage
 Version family: Hull (recent ed.); DeSpiegeleer 2014 1ed; Calamos 2003 1ed
 CFA Relevance: extension
