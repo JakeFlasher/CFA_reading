@@ -20,19 +20,19 @@ Round-author checklist when landing a be-card file:
 
 Foundation slate covering limits-of-arbitrage theory, noise-trader equilibrium, the two-model mispricing taxonomy, Hart+Mas-Colell-supporting regret-matching foundations, and the sentiment-vs-fundamentals divergence framing. All Batch 0 cards declare `prerequisite: none`. Three Batch 0 cards (`be-regret-matching-foundations`, `be-noise-trader-equilibrium`, `be-sentiment-vs-fundamentals`) cite Hart+Mas-Colell in `Supporting sources:` as the adaptive-strategies / regret-matching reference.
 
-- card: `be-limits-of-arbitrage.md` (planned)
+- card: `be-limits-of-arbitrage.md`
   - prerequisite: none
 
-- card: `be-noise-trader-equilibrium.md` (planned)
+- card: `be-noise-trader-equilibrium.md`
   - prerequisite: none
 
-- card: `be-two-model-mispricing.md` (planned)
+- card: `be-two-model-mispricing.md`
   - prerequisite: none
 
-- card: `be-regret-matching-foundations.md` (planned)
+- card: `be-regret-matching-foundations.md`
   - prerequisite: none
 
-- card: `be-sentiment-vs-fundamentals.md` (planned)
+- card: `be-sentiment-vs-fundamentals.md`
   - prerequisite: none
 
 ### Batch 1 — Mispricing Patterns (5 cards, `primary-shleifer`)

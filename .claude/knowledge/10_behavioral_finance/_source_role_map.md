@@ -1,6 +1,6 @@
 # Per-10 Source-Role Map — Subcorpus 10 Behavioral Finance
 
-## Status: SKELETON (no behavioral cards authored yet)
+## Status: Batch 0 Foundations populated (5 cards authored; Batch 1 + Batch 2 pending)
 
 This file exists in skeleton form so the `_ROLE_MAP_ACTIVATED_SUBCORPORA` registry for `10_behavioral_finance` can activate without firing SCOPE-001. **Zero `be-*.md` rows** are mapped here yet — the per-card table below is intentionally empty pending behavioral-finance card authoring. As cards land, each card adds a new row to the per-card mapping table; the SCOPE-001 / SCOPE-002 / SCOPE-003 gates then enforce that the mapping stays one-to-one with the cards on disk.
 
@@ -31,8 +31,11 @@ Each future `be-*.md` card added to `.claude/knowledge/10_behavioral_finance/` M
 
 | Card | Source Stance | Primary raw source | Supporting sources |
 |------|----------------|--------------------|--------------------|
-
-*(table currently empty — future Shleifer / Gennaioli-Shleifer / Hart+Mas-Colell behavioral cards will populate rows here)*
+| `be-limits-of-arbitrage.md` | primary-shleifer | `10_Behavioral_Finance/Shleifer_2000_Inefficient_Markets.pdf` pp.5-40 (Ch.1-2 limits-of-arbitrage theory + four-condition activation gate) | — |
+| `be-noise-trader-equilibrium.md` | primary-shleifer | `10_Behavioral_Finance/Shleifer_2000_Inefficient_Markets.pdf` pp.65-100 (Ch.5 noise-trader-risk equilibrium + clientele-weighted price formation) | `02_Economics/Hart_MasColell_Simple_Adaptive_Strategies_Regret_Matching.pdf` pp.5-30 (regret-matching foundation for clientele-weight dynamics) |
+| `be-two-model-mispricing.md` | primary-shleifer | `10_Behavioral_Finance/Shleifer_2000_Inefficient_Markets.pdf` pp.41-65 (Ch.4 representativeness-overreaction / conservatism-underreaction taxonomy) | — |
+| `be-regret-matching-foundations.md` | primary-shleifer | `10_Behavioral_Finance/Shleifer_2000_Inefficient_Markets.pdf` pp.65-100 (Ch.5 adaptive-strategies bridge for clientele-segmentation framework) | `02_Economics/Hart_MasColell_Simple_Adaptive_Strategies_Regret_Matching.pdf` pp.5-50 (Hart+Mas-Colell regret-matching algorithm + correlated-equilibrium convergence) |
+| `be-sentiment-vs-fundamentals.md` | primary-shleifer | `10_Behavioral_Finance/Shleifer_2000_Inefficient_Markets.pdf` pp.115-150 (Ch.8 divergence-and-convergence case studies + bounded-deviation envelope) | `02_Economics/Hart_MasColell_Simple_Adaptive_Strategies_Regret_Matching.pdf` pp.30-50 (regret-matching dynamics for path-dependent clientele-weight evolution) |
 
 ## Anchor Disambiguation Notes
 
