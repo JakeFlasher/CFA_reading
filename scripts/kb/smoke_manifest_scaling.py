@@ -1,9 +1,8 @@
-"""v11 AC-16 (post v10 AC-10 / v8 AC-10 / v7 AC-10 / AC-83 / AC-66 / AC-33 / AC-49 carry-forward) manifest scaling smoke test.
+"""v15 FI-extension (post v11 AC-16 / v10 AC-10 / v8 AC-10 / v7 AC-10 / AC-83 / AC-66 / AC-33 / AC-49 carry-forward) manifest scaling smoke test.
 
-Verifies the FTS5 manifest at the post-v13a vertical-closure card count
-(>=231 cards after the 10 v13a-authored cards landed in 08 / 11 / 06
-on top of the post-v11 214-card baseline) and exercises the query-kind
-contracts:
+Verifies the FTS5 manifest at the post-v15 vertical-closure card count
+(>=248 cards after the 13 v15-imported FI cards landed in 06 on top of
+the post-v14 235-card baseline) and exercises the query-kind contracts:
 
   - shared (legacy AC-33 / AC-49 carry-forward): any of the expected
     subcorpora must appear in hits. Pre-existing twelve-query set.
@@ -94,7 +93,7 @@ MANIFEST_PATH = REPO_ROOT / ".claude" / "kb_manifest.sqlite"
 
 LATENCY_TARGET_MS = 50
 LATENCY_HARD_MS = 200
-MIN_CARDS = 235
+MIN_CARDS = 248
 
 EQUITY_SUBCORPUS = "05_equity"
 PM_SUBCORPUS = "09_portfolio_management_and_asset_pricing"
@@ -410,6 +409,46 @@ QUERY_SPEC = [
     ("Zhang", "Zhang", "cb_required", {CB_SUBCORPUS}),
     ("SZSE", "SZSE", "cb_required", {CB_SUBCORPUS}),
     ("offshore", "offshore", "cb_required", {CB_SUBCORPUS}),
+    # v15 FI-extension 06-required terms (Fixed Income vertical post-v15
+    # coverage). All 12 predicates are FTS5-tokenization-validated and
+    # return at least one `06_fixed_income_and_credit` hit against the
+    # indexed metadata fields. These cover the 13 v15-imported cards
+    # across the Tuckman cash-bond practitioner cluster (on-the-run,
+    # swap-spreads, repo, Treasury futures, butterfly, factor models,
+    # binomial trees, arbitrage-free valuation) and the Davidson+Levin
+    # MBS specialty cluster (prepayment, burnout, OAS, CMO, MBS-duration).
+    ("MBS", "MBS", "fixed_income_required", {"06_fixed_income_and_credit"}),
+    ("OAS", "OAS", "fixed_income_required", {"06_fixed_income_and_credit"}),
+    ("prepayment", "prepayment", "fixed_income_required", {"06_fixed_income_and_credit"}),
+    ("CMO", "CMO", "fixed_income_required", {"06_fixed_income_and_credit"}),
+    ("burnout", "burnout", "fixed_income_required", {"06_fixed_income_and_credit"}),
+    (
+        "swap spread",
+        '"swap spread"',
+        "fixed_income_required",
+        {"06_fixed_income_and_credit"},
+    ),
+    ("repo", "repo", "fixed_income_required", {"06_fixed_income_and_credit"}),
+    ("butterfly", "butterfly", "fixed_income_required", {"06_fixed_income_and_credit"}),
+    (
+        "Treasury futures",
+        '"Treasury futures"',
+        "fixed_income_required",
+        {"06_fixed_income_and_credit"},
+    ),
+    ("PCA", "PCA", "fixed_income_required", {"06_fixed_income_and_credit"}),
+    (
+        "arbitrage-free",
+        '"arbitrage-free"',
+        "fixed_income_required",
+        {"06_fixed_income_and_credit"},
+    ),
+    (
+        "implied repo",
+        '"implied repo"',
+        "fixed_income_required",
+        {"06_fixed_income_and_credit"},
+    ),
 ]
 
 
@@ -443,6 +482,8 @@ def _expected_hit(kind: str, hit_subcorpora: set[str], expected_subcorpora: set[
         return RISK_SUBCORPUS in hit_subcorpora
     if kind == "cb_required":
         return CB_SUBCORPUS in hit_subcorpora
+    if kind == "fixed_income_required":
+        return "06_fixed_income_and_credit" in hit_subcorpora
     raise ValueError(f"Unknown query kind: {kind!r}")
 
 
@@ -600,6 +641,10 @@ def main() -> int:
             elif r["kind"] == "risk_required":
                 failures.append(
                     f"{r['label']!r}: v11 AC-16 11-only contract requires {RISK_SUBCORPUS!r} in hits; got {r['hit_subcorpora']}"
+                )
+            elif r["kind"] == "fixed_income_required":
+                failures.append(
+                    f"{r['label']!r}: v15 FI-extension 06-only contract requires '06_fixed_income_and_credit' in hits; got {r['hit_subcorpora']}"
                 )
             else:
                 failures.append(
