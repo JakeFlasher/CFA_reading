@@ -215,6 +215,7 @@ ALLOWED_SOURCE_STANCE = {
     "primary-crepey",
     "primary-tuckman",
     "primary-davidson-levin",
+    "primary-kieso",
     "primary-glasserman",
     "primary-calamos",
     "primary-despiegeleer",
