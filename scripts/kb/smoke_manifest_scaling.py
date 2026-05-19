@@ -93,7 +93,7 @@ MANIFEST_PATH = REPO_ROOT / ".claude" / "kb_manifest.sqlite"
 
 LATENCY_TARGET_MS = 50
 LATENCY_HARD_MS = 200
-MIN_CARDS = 248
+MIN_CARDS = 256
 
 EQUITY_SUBCORPUS = "05_equity"
 PM_SUBCORPUS = "09_portfolio_management_and_asset_pricing"
@@ -449,6 +449,54 @@ QUERY_SPEC = [
         "fixed_income_required",
         {"06_fixed_income_and_credit"},
     ),
+    (
+        "compound financial instrument",
+        "compound AND financial AND instrument",
+        "fra_compound_required",
+        {FRA_SUBCORPUS},
+    ),
+    (
+        "liability component",
+        '"liability component"',
+        "fra_compound_required",
+        {FRA_SUBCORPUS},
+    ),
+    (
+        "equity component",
+        '"equity component"',
+        "fra_compound_required",
+        {FRA_SUBCORPUS},
+    ),
+    (
+        "effective interest",
+        '"effective interest"',
+        "fra_compound_required",
+        {FRA_SUBCORPUS},
+    ),
+    (
+        "IAS 32",
+        '"IAS 32"',
+        "fra_compound_required",
+        {FRA_SUBCORPUS},
+    ),
+    (
+        "convertible bond",
+        '"convertible bond"',
+        "fra_compound_required",
+        {FRA_SUBCORPUS},
+    ),
+    (
+        "induced conversion",
+        "induced AND conversion",
+        "fra_compound_required",
+        {FRA_SUBCORPUS},
+    ),
+    (
+        "extinguishment",
+        "extinguishment",
+        "fra_compound_required",
+        {FRA_SUBCORPUS},
+    ),
 ]
 
 
@@ -484,6 +532,8 @@ def _expected_hit(kind: str, hit_subcorpora: set[str], expected_subcorpora: set[
         return CB_SUBCORPUS in hit_subcorpora
     if kind == "fixed_income_required":
         return "06_fixed_income_and_credit" in hit_subcorpora
+    if kind == "fra_compound_required":
+        return FRA_SUBCORPUS in hit_subcorpora
     raise ValueError(f"Unknown query kind: {kind!r}")
 
 
