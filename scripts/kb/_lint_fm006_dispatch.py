@@ -105,6 +105,9 @@ _STANCE_PDF_SINGLE: dict[str, tuple[str, str]] = {
         "Andrew Davidson, Alexander Levin - Mortgage Valuation Models_ "
         "Embedded Options, Risk, and Uncertainty "
         "(2014, Oxford University Press) - libgen.li.pdf", ""),
+    "primary-kieso": (
+        "03_Financial_Reporting_Analysis/"
+        "Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf", ""),
 }
 
 _STANCE_PDF_DUAL: dict[str, tuple[tuple[str, str], str]] = {
@@ -176,4 +179,170 @@ def try_dispatch_for_manifest(
                 f"{note}; got `{primary_for_role.strip()}`"
             )
         return True
+    return False
+
+
+# Per-subcorpus admit-set table for the per-NN FM006 vocabulary enforcement
+# branches in `lint_cards.py` + `build_manifest.py`. Each entry maps a
+# 2-digit subcorpus code (e.g., "03") to a tuple of:
+#   (frozenset of admitted stance values, error-suffix-context string).
+# The error-suffix-context is appended after the generic
+# "subcorpus N requires `Source Stance` ∈ {...}" prefix in the FM006
+# diagnostic, preserving the per-vertical-specific justification text that
+# pre-v16 inline branches carried verbatim.
+#
+# Subcorpora with admit-set-only branches (no additional logic like
+# supporting-only PRIMARIES checks or FM006-COUPLING startswith gates)
+# fully delegate the admit-set check to `admit_set_check()` below; the
+# call site in `lint_cards.py` shrinks to ~3 lines.
+#
+# Subcorpora WITH additional per-NN logic (per-06's SUBCORPUS_06_PRIMARIES
+# supporting-only check; per-10's FM006-COUPLING startswith strictness;
+# per-09's legacy-stance + relevance-gate composite) still delegate the
+# admit-set check to `admit_set_check()` but keep their additional logic
+# inline in `lint_cards.py`.
+#
+# Per-09 (complex multi-stage check with legacy-stance + Cochrane/Pedersen
+# relevance gates) is intentionally OMITTED from this table; its branch
+# remains entirely inline because the admit-set semantics differ (rejects
+# LEGACY_SOURCE_STANCES rather than checking membership of an admit-set).
+_PER_NN_ADMIT_INFO: dict[str, tuple[frozenset[str], str]] = {
+    "01": (
+        frozenset({
+            "primary-cfa", "primary-cfa-notes",
+            "primary-esl", "primary-tsay", "primary-wooldridge",
+            "primary-greene", "primary-isl",
+        }),
+        " per the per-01 source-role-map stance policy in "
+        "`_source_role_map.md`",
+    ),
+    "02": (
+        frozenset({
+            "primary-cfa", "primary-mwg", "primary-romer",
+            "primary-cfa-notes",
+        }),
+        " per the v10 FRA-mirror tri-anchor design in "
+        "`_source_role_map.md` (primary-cfa-notes is admissible because "
+        "the source matrix authorizes `notes/CFA_note_2.ocr.pdf` for 02)",
+    ),
+    "03": (
+        frozenset({
+            "primary-penman", "primary-cfa", "primary-cfa-notes",
+            "primary-kieso",
+        }),
+        " per the v5 DEC-2 hybrid policy in `_source_role_map.md` "
+        "(primary-cfa-notes is admissible because the source matrix "
+        "authorizes `notes/CFA_note_2.ocr.pdf` for 03; primary-kieso "
+        "is the v16 4th-stance extension anchored on Kieso 2020 IFRS "
+        "4ed for issuer-side CB compound-instrument accounting cards)",
+    ),
+    "05": (
+        frozenset({
+            "primary-damodaran", "primary-cfa-notes",
+        }),
+        " per `_source_role_map.md` (primary-cfa-notes is admissible "
+        "because the source matrix authorizes `notes/CFA_note_2.ocr.pdf` "
+        "for 05)",
+    ),
+    "06": (
+        frozenset({
+            "primary-cfa", "primary-hull", "primary-lando",
+            "primary-brigo", "primary-crepey",
+            "primary-tuckman", "primary-davidson-levin",
+            "supporting-only",
+        }),
+        " per the enforced stance vocabulary in `_source_role_map.md`",
+    ),
+    "07": (
+        frozenset({
+            "primary-cfa", "primary-hull", "primary-glasserman",
+            "supporting-only",
+        }),
+        " per the enforced stance vocabulary in `_source_role_map.md`",
+    ),
+    "08": (
+        frozenset({
+            "primary-calamos", "primary-despiegeleer",
+            "primary-hull", "primary-lando",
+            "primary-glasserman", "primary-anduquan",
+            "primary-anduquan-3ed", "primary-csrc",
+            "primary-lianhe-research", "primary-nafmii-dajia",
+            "primary-sse-szse", "primary-sjtu-antai",
+            "primary-hkex",
+            "supporting-only",
+        }),
+        " per `_corpus_planning/07_subcorpus_08_stance_vocabulary.md`",
+    ),
+    "10": (
+        frozenset({
+            "primary-shleifer", "primary-gennaioli-shleifer",
+            "primary-cfa", "primary-cfa-notes",
+        }),
+        " per `_corpus_planning/08_subcorpus_10_stance_vocabulary.md` "
+        "(`primary-cfa` and `primary-cfa-notes` are admit-only-defensive "
+        "per the audit documented in the stance-vocabulary file)",
+    ),
+    "11": (
+        frozenset({
+            "primary-cfa", "primary-mcneil", "primary-cfa-notes",
+        }),
+        " per the v11 FRA-mirror bi-anchor design in "
+        "`_source_role_map.md` (primary-cfa-notes is admissible because "
+        "the source matrix authorizes `notes/CFA_note_2.ocr.pdf` for 11; "
+        "`supporting-only` is excluded for FRA-pattern parity matching "
+        "the v5 per-03 exclusion; `primary-crepey` is excluded per the "
+        "resolved per-11 stance vocabulary)",
+    ),
+    "17": (
+        frozenset({
+            "primary-cfa", "primary-cfa-notes",
+        }),
+        " per the v8 plan's AC-1 audit-stance invariant in "
+        "`_source_role_map.md`",
+    ),
+}
+
+
+def admit_set_check(
+    card_sub: str, stance: str, card, diags: list, Diagnostic
+) -> bool:
+    """Per-subcorpus FM006 admit-set check (lint side).
+
+    Returns True if the subcorpus has no admit-set entry in
+    `_PER_NN_ADMIT_INFO` OR the stance is empty OR the stance is in the
+    per-NN admit-set. Returns False after appending an FM006 diagnostic
+    to `diags` when the stance is non-empty and NOT in the admit-set.
+    """
+    info = _PER_NN_ADMIT_INFO.get(card_sub)
+    if info is None or not stance:
+        return True
+    admit_set, suffix = info
+    if stance in admit_set:
+        return True
+    admit_list = ", ".join(sorted(admit_set))
+    diags.append(Diagnostic("ERROR", card, 1, "FM006",
+        f"subcorpus {card_sub} requires `Source Stance` ∈ "
+        f"{{{admit_list}}}{suffix}; got `Source Stance: {stance}`"))
+    return False
+
+
+def admit_set_check_manifest(
+    card_sub: str, stance: str, row_path: str, errors: list
+) -> bool:
+    """Manifest-side mirror of `admit_set_check`.
+
+    Same dispatch table (`_PER_NN_ADMIT_INFO`); appends errors as plain
+    f-strings instead of Diagnostic objects.
+    """
+    info = _PER_NN_ADMIT_INFO.get(card_sub)
+    if info is None or not stance:
+        return True
+    admit_set, suffix = info
+    if stance in admit_set:
+        return True
+    admit_list = ", ".join(sorted(admit_set))
+    errors.append(
+        f"{row_path}: subcorpus {card_sub} requires `Source Stance` ∈ "
+        f"{{{admit_list}}}{suffix}; got `Source Stance: {stance}`"
+    )
     return False

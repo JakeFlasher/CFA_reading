@@ -268,6 +268,7 @@ ALLOWED_SOURCE_STANCE = {
     "primary-crepey",         # 06 (Crepey+Bielecki+Brigo counterparty/CVA anchor)
     "primary-tuckman",        # 06 (Tuckman+Serrat 3e cash-bond practitioner anchor)
     "primary-davidson-levin", # 06 (Davidson+Levin MBS specialty anchor)
+    "primary-kieso",          # 03 (Kieso 2020 IFRS 4ed CB-compound-instrument anchor, v16)
     "primary-glasserman",     # 07/08 (Glasserman Monte Carlo anchor)
     "primary-calamos",        # 08 (Calamos convertible-arbitrage anchor)
     "primary-despiegeleer",   # 08 (DeSpiegeleer+Schoutens+Van Hulle anchor)
@@ -347,6 +348,10 @@ DAMODARAN_PDF = (
 PENMAN_PDF = (
     "03_Financial_Reporting_Analysis/"
     "Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf"
+)
+KIESO_PDF = (
+    "03_Financial_Reporting_Analysis/"
+    "Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf"
 )
 MWG_PDF = (
     "02_Economics/"
@@ -485,6 +490,14 @@ DAVIDSON_LEVIN_PDF = (
     "Embedded Options, Risk, and Uncertainty "
     "(2014, Oxford University Press) - libgen.li.pdf"
 )
+# Admissible Primary raw source paths for subcorpus 03 (v16 DEC-8 path A).
+# Used for the per-03 supporting-only-with-primary-PDF coupling pattern
+# (mirrors the per-06/07/08 SUBCORPUS_NN_PRIMARIES pattern). Per the v5
+# DEC-2 hybrid + v16 Kieso extension, per-03 admits 4 primary anchors:
+# CFA L1 combined PDF, Penman 2013 5ed, CFA notes OCR, and Kieso 2020 IFRS 4ed.
+SUBCORPUS_03_PRIMARIES = frozenset({
+    CFA_COMBINED_PDF, PENMAN_PDF, CFA_NOTES_PDF, KIESO_PDF,
+})
 # Admissible Primary raw source paths for subcorpus 06.
 # Used by the per-06 FM006 branch to enforce stance↔primary-source coupling.
 SUBCORPUS_06_PRIMARIES = frozenset({
@@ -850,201 +863,50 @@ def _check_frontmatter(
                                         f"{relevance_for_sub}` with "
                                         f"`{PEDERSEN_PDF}` as Primary raw source"))
     if card_sub == "05":
-        # v4 AC-51: per-05 admits {primary-damodaran, primary-cfa-notes}
-        # only (see BL-20260505-stance-enum-vs-plan-vocabulary).
+        # v4 AC-51: per-05 admit-set + error suffix in
+        # `_lint_fm006_dispatch._PER_NN_ADMIT_INFO["05"]`. The admit-set
+        # check is hoisted into the dispatch helper per DEC-5 path-(a)
+        # generalisation (v16); per-05 has no additional logic beyond the
+        # admit-set check, so the call site is one line.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
-        if stance_for_sub and stance_for_sub not in {
-            "primary-damodaran", "primary-cfa-notes",
-        }:
-            diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                    f"subcorpus 05 requires `Source Stance` ∈ "
-                                    f"{{primary-damodaran, primary-cfa-notes}} "
-                                    f"per `_source_role_map.md` (primary-cfa-notes "
-                                    f"is admissible because the source matrix "
-                                    f"authorizes `notes/CFA_note_2.ocr.pdf` for 05); "
-                                    f"got `Source Stance: {stance_for_sub}` "
-                                    f"(legacy `theoretical`/`practitioner`/"
-                                    f"`mixed` remain allowed in 06/07/08; v3 "
-                                    f"`primary-cfa`/`primary-cochrane`/"
-                                    f"`primary-pedersen`/`supporting-only` "
-                                    f"remain allowed in 09; both sets are "
-                                    f"rejected on 05)"))
+        admit_set_check(card_sub, stance_for_sub, card, diags, Diagnostic)
     if card_sub == "03":
-        # v5 AC-68 + DEC-2 hybrid: per-03 admits {primary-penman,
-        # primary-cfa, primary-cfa-notes}.
+        # v5 AC-68 + DEC-2 hybrid: per-03 admit-set + error suffix in
+        # `_lint_fm006_dispatch._PER_NN_ADMIT_INFO["03"]`. The admit-set
+        # check is hoisted into the dispatch helper per DEC-5 path-(a)
+        # generalisation (v16); per-03 has no additional logic beyond the
+        # admit-set check.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
-        if stance_for_sub and stance_for_sub not in {
-            "primary-penman", "primary-cfa", "primary-cfa-notes",
-        }:
-            diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                    f"subcorpus 03 requires "
-                                    f"`Source Stance` ∈ {{primary-penman, "
-                                    f"primary-cfa, primary-cfa-notes}} per "
-                                    f"the v5 DEC-2 hybrid policy in "
-                                    f"`_source_role_map.md` "
-                                    f"(primary-cfa-notes is admissible because "
-                                    f"the source matrix authorizes "
-                                    f"`notes/CFA_note_2.ocr.pdf` for 03); got "
-                                    f"`Source Stance: {stance_for_sub}` "
-                                    f"(legacy `theoretical`/`practitioner`/"
-                                    f"`mixed` remain allowed in 06/07/08; "
-                                    f"v3 `primary-cochrane`/"
-                                    f"`primary-pedersen`/`supporting-only` "
-                                    f"remain allowed in 09; v4 "
-                                    f"`primary-damodaran` remains allowed "
-                                    f"in 05; all are rejected on 03)"))
+        admit_set_check(card_sub, stance_for_sub, card, diags, Diagnostic)
     if card_sub == "01":
-        # Per-01 source-role-map narrows the admissible stances to the
-        # CFA-anchored pair plus the 5 CB-arb extension anchors, each
-        # paired one-to-one with a GOOD-quotable matrix row
-        # (least-privilege coupling). See BL-20260505-stance-enum-vs-plan-vocabulary.
+        # Per-01 source-role-map admit-set + error suffix in
+        # `_lint_fm006_dispatch._PER_NN_ADMIT_INFO["01"]`. Hoisted into
+        # the dispatch helper per DEC-5 path-(a) (v16); per-01 has no
+        # additional logic beyond the admit-set check.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
-        if stance_for_sub and stance_for_sub not in {
-            "primary-cfa-notes", "primary-cfa",
-            "primary-esl", "primary-tsay", "primary-wooldridge",
-            "primary-greene", "primary-isl",
-        }:
-            diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                    f"subcorpus 01 requires "
-                                    f"`Source Stance` ∈ {{primary-cfa, "
-                                    f"primary-cfa-notes, primary-esl, "
-                                    f"primary-tsay, primary-wooldridge, "
-                                    f"primary-greene, primary-isl}} per "
-                                    f"the per-01 source-role-map stance "
-                                    f"policy in `_source_role_map.md`; "
-                                    f"got `Source Stance: {stance_for_sub}` "
-                                    f"(legacy `theoretical`/`practitioner`/"
-                                    f"`mixed` remain allowed in 06/07/08; "
-                                    f"v3 `primary-cochrane`/"
-                                    f"`primary-pedersen`/`supporting-only` "
-                                    f"remain allowed in 09; v4 "
-                                    f"`primary-damodaran` remains allowed "
-                                    f"in 05; v5 `primary-penman` remains "
-                                    f"allowed in 03; all are rejected on 01)"))
+        admit_set_check(card_sub, stance_for_sub, card, diags, Diagnostic)
     if card_sub == "17":
-        # v8 AC-0: per-17 (Ethics) admits {primary-cfa, primary-cfa-notes}.
+        # v8 AC-0: per-17 (Ethics) admit-set + error suffix in
+        # `_lint_fm006_dispatch._PER_NN_ADMIT_INFO["17"]`. Hoisted into
+        # the dispatch helper per DEC-5 path-(a) (v16).
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
-        if stance_for_sub and stance_for_sub not in {
-            "primary-cfa", "primary-cfa-notes",
-        }:
-            diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                    f"subcorpus 17 requires "
-                                    f"`Source Stance` ∈ {{primary-cfa, "
-                                    f"primary-cfa-notes}} per the v8 plan's "
-                                    f"AC-1 audit-stance invariant in "
-                                    f"`_source_role_map.md`; got "
-                                    f"`Source Stance: {stance_for_sub}` "
-                                    f"(legacy `theoretical`/`practitioner`/"
-                                    f"`mixed` remain allowed in 06/07/08; "
-                                    f"v3 `primary-cochrane`/"
-                                    f"`primary-pedersen`/`supporting-only` "
-                                    f"remain allowed in 09; v4 "
-                                    f"`primary-damodaran` remains allowed "
-                                    f"in 05; v5 `primary-penman` remains "
-                                    f"allowed in 03; all are rejected on 17)"))
+        admit_set_check(card_sub, stance_for_sub, card, diags, Diagnostic)
     if card_sub == "02":
-        # v10 AC-1 per-02-subcorpus stance vocabulary enforcement
-        # (Economics). The 02 source-role map applies the v10 FRA-mirror
-        # tri-anchor design: admissible stances on 02 cards are
-        # `primary-cfa` (CFA L1 Vol.1-2 Economics readings),
-        # `primary-mwg` (Mas-Colell+Whinston+Green micro-foundation cards
-        # and utility-theory bridge cards per resolved DEC-4),
-        # `primary-romer` (Romer Advanced Macroeconomics macro-foundation
-        # cards), and `primary-cfa-notes` (notes/CFA_note_2.ocr.pdf for
-        # cards anchored on the personal-notes economics chapters
-        # pp.90-99). Every other admissible value bypasses the
-        # source-role-map's tri-anchor contract: legacy stances
-        # (`theoretical` / `practitioner` / `mixed`) remain admissible
-        # globally for 06/07/08; v3 stances (`primary-cochrane` /
-        # `primary-pedersen` / `supporting-only`) remain admissible
-        # globally for 09; v4 stance (`primary-damodaran`) remains
-        # admissible globally for 05; v5 stance (`primary-penman`)
-        # remains admissible globally for 03; but on 02 specifically
-        # every value outside the four-element set is rejected.
-        # `supporting-only` is excluded for FRA-pattern parity (matches
-        # v5 per-03 exclusion of `supporting-only`). Mirrors the v5 AC-68
-        # per-03, v4 per-05, v7 per-01, and v8 per-17 stance vocabulary
-        # discipline.
+        # v10 AC-1 per-02 (Economics) admit-set + error suffix in
+        # `_lint_fm006_dispatch._PER_NN_ADMIT_INFO["02"]`. Hoisted into
+        # the dispatch helper per DEC-5 path-(a) (v16); per-02 has no
+        # additional logic beyond the admit-set check.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
-        if stance_for_sub and stance_for_sub not in {
-            "primary-cfa", "primary-mwg", "primary-romer", "primary-cfa-notes",
-        }:
-            diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                    f"subcorpus 02 requires "
-                                    f"`Source Stance` ∈ {{primary-cfa, "
-                                    f"primary-mwg, primary-romer, "
-                                    f"primary-cfa-notes}} per the v10 "
-                                    f"FRA-mirror tri-anchor design in "
-                                    f"`_source_role_map.md` (primary-cfa-notes "
-                                    f"is admissible because the source matrix "
-                                    f"authorizes `notes/CFA_note_2.ocr.pdf` "
-                                    f"for 02); got `Source Stance: "
-                                    f"{stance_for_sub}` (legacy `theoretical`/"
-                                    f"`practitioner`/`mixed` remain allowed "
-                                    f"in 06/07/08; v3 `primary-cochrane`/"
-                                    f"`primary-pedersen`/`supporting-only` "
-                                    f"remain allowed in 09; v4 "
-                                    f"`primary-damodaran` remains allowed "
-                                    f"in 05; v5 `primary-penman` remains "
-                                    f"allowed in 03; all are rejected on 02; "
-                                    f"`supporting-only` is excluded for "
-                                    f"FRA-pattern parity)"))
+        admit_set_check(card_sub, stance_for_sub, card, diags, Diagnostic)
     if card_sub == "11":
-        # v11 AC-2 per-11-subcorpus stance vocabulary enforcement
-        # (Risk Management). The 11 source-role map applies the v11
-        # FRA-mirror bi-anchor design (mirroring v5 FRA's primary-penman
-        # + primary-cfa pair, extended with primary-cfa-notes for the
-        # 5 ledger-mapped Batch 1 cards from notes Ch.11 pp.81-88):
-        # admissible stances on 11 cards are `primary-cfa` (CFA L1
-        # Vol.6 risk-relevant readings), `primary-mcneil` (McNeil+Frey+
-        # Embrechts QRM 2015 Revised cards), and `primary-cfa-notes`
-        # (notes/CFA_note_2.ocr.pdf pp.81-88 for Batch 1 mechanics
-        # cards). Every other admissible value bypasses the source-
-        # role-map's bi-anchor + notes-bridge contract: legacy stances
-        # (`theoretical` / `practitioner` / `mixed`) remain admissible
-        # globally for 06/07/08; v3 stances (`primary-cochrane` /
-        # `primary-pedersen` / `supporting-only`) remain admissible
-        # globally for 09; v4 stance (`primary-damodaran`) remains
-        # admissible globally for 05; v5 stance (`primary-penman`)
-        # remains admissible globally for 03; v10 stances (`primary-mwg`
-        # / `primary-romer`) remain admissible globally for 02; but on
-        # 11 specifically every value outside the three-element set is
-        # rejected. `primary-crepey` is explicitly excluded per the
-        # resolved per-11 stance vocabulary (matrix authorizes Crepey
-        # for `06, 11` so cards may cite Crepey in `Supporting sources:`
-        # for portfolio-XVA aggregation, but `primary-crepey` stance is
-        # rejected on 11). `supporting-only` is excluded for FRA-pattern
-        # parity (matches v5 per-03 exclusion). Mirrors the v5 AC-68
-        # per-03, v4 per-05, v7 per-01, v8 per-17, and v10 per-02
-        # stance vocabulary discipline.
+        # v11 AC-2 per-11 (Risk Management) admit-set + error suffix in
+        # `_lint_fm006_dispatch._PER_NN_ADMIT_INFO["11"]`. Hoisted into
+        # the dispatch helper per DEC-5 path-(a) (v16). `primary-crepey`
+        # is excluded from the per-11 admit-set; cards may still cite
+        # Crepey in `Supporting sources:` (matrix authorizes Crepey for
+        # `06, 11`). `supporting-only` is excluded for FRA-pattern parity.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
-        if stance_for_sub and stance_for_sub not in {
-            "primary-cfa", "primary-mcneil", "primary-cfa-notes",
-        }:
-            diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                    f"subcorpus 11 requires "
-                                    f"`Source Stance` ∈ {{primary-cfa, "
-                                    f"primary-mcneil, primary-cfa-notes}} per "
-                                    f"the v11 FRA-mirror bi-anchor design in "
-                                    f"`_source_role_map.md` (primary-cfa-notes "
-                                    f"is admissible because the source matrix "
-                                    f"authorizes `notes/CFA_note_2.ocr.pdf` "
-                                    f"for 11); got `Source Stance: "
-                                    f"{stance_for_sub}` (legacy `theoretical`/"
-                                    f"`practitioner`/`mixed` remain allowed "
-                                    f"in 06/07/08; v3 `primary-cochrane`/"
-                                    f"`primary-pedersen`/`supporting-only` "
-                                    f"remain allowed in 09; v4 "
-                                    f"`primary-damodaran` remains allowed "
-                                    f"in 05; v5 `primary-penman` remains "
-                                    f"allowed in 03; v10 `primary-mwg`/"
-                                    f"`primary-romer` remain allowed in 02; "
-                                    f"all are rejected on 11; "
-                                    f"`primary-crepey` is excluded per the "
-                                    f"resolved per-11 stance vocabulary "
-                                    f"(Crepey is supporting-only on 11); "
-                                    f"`supporting-only` is excluded for "
-                                    f"FRA-pattern parity)"))
+        admit_set_check(card_sub, stance_for_sub, card, diags, Diagnostic)
     if card_sub == "10":
         # Per-subcorpus 10 stance vocabulary enforcement (Behavioral
         # Finance). The 10 source-role map applies a tetra-anchor design:
@@ -1085,40 +947,12 @@ def _check_frontmatter(
         # per-stance elif branches at the top of FM006 (those branches
         # use substring `in` for cross-subcorpus integrity; the per-10
         # block adds startswith strictness for behavioral cards).
+        # Admit-set check delegated to `_lint_fm006_dispatch.admit_set_check`
+        # via `_PER_NN_ADMIT_INFO["10"]` per DEC-5 path-(a) (v16); the
+        # FM006-COUPLING startswith strictness below remains inline as
+        # per-10-specific defense-in-depth.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
-        if stance_for_sub and stance_for_sub not in {
-            "primary-shleifer", "primary-gennaioli-shleifer",
-            "primary-cfa", "primary-cfa-notes",
-        }:
-            diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                    f"subcorpus 10 requires "
-                                    f"`Source Stance` ∈ {{primary-shleifer, "
-                                    f"primary-gennaioli-shleifer, "
-                                    f"primary-cfa, primary-cfa-notes}} per "
-                                    f"the behavioral-finance tetra-anchor "
-                                    f"stance vocabulary in "
-                                    f"`_corpus_planning/08_subcorpus_10_"
-                                    f"stance_vocabulary.md`; got "
-                                    f"`Source Stance: {stance_for_sub}` "
-                                    f"(legacy `theoretical`/`practitioner`/"
-                                    f"`mixed` are rejected under the "
-                                    f"closed-vertical stance policy; "
-                                    f"subcorpus-09 `primary-cochrane`/"
-                                    f"`primary-pedersen`/`supporting-only` "
-                                    f"remain allowed only in 09; "
-                                    f"`primary-damodaran` remains allowed "
-                                    f"only in 05; `primary-penman` remains "
-                                    f"allowed only in 03; subcorpus-02 "
-                                    f"`primary-mwg`/`primary-romer` remain "
-                                    f"allowed only in 02; `primary-mcneil` "
-                                    f"remains allowed only in 11; all are "
-                                    f"rejected on 10; "
-                                    f"`primary-hart-mascolell` is excluded "
-                                    f"globally per CITE-009 because the "
-                                    f"matrix row is "
-                                    f"`primary_or_supporting: supporting`; "
-                                    f"`supporting-only` is excluded for "
-                                    f"FRA-pattern parity)"))
+        admit_set_check(card_sub, stance_for_sub, card, diags, Diagnostic)
         # FM006-COUPLING: per-10 startswith coupling for the 4 admissible
         # stances. The check passes if and only if the (stripped) Primary
         # raw source starts with the corresponding PDF path. Stricter
@@ -1146,32 +980,15 @@ def _check_frontmatter(
                                     f"finance stance vocabulary); "
                                     f"got `{primary_raw}`"))
     if card_sub == "06":
-        # Per-subcorpus 06 stance vocabulary enforcement (Fixed Income &
-        # Credit). The 06 source-role-map admits 8 stances: 6 v2-closed
-        # core/extension anchors plus 2 v15 practitioner / specialty
-        # anchors (Tuckman+Serrat cash-bond + Davidson+Levin MBS).
-        # `supporting-only` on 06 additionally requires the Primary raw
-        # source to be in `SUBCORPUS_06_PRIMARIES`.
+        # Per-subcorpus 06 (Fixed Income & Credit) admit-set + error suffix
+        # in `_lint_fm006_dispatch._PER_NN_ADMIT_INFO["06"]` (v2-closed
+        # 6-anchor base + v15 Tuckman + Davidson+Levin = 8 stances incl.
+        # `supporting-only`). Hoisted into the dispatch helper per DEC-5
+        # path-(a) (v16); the `supporting-only` SUBCORPUS_06_PRIMARIES
+        # coupling check below remains inline as per-06-specific
+        # defense-in-depth.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
-        allowed_06 = {
-            "primary-cfa", "primary-hull", "primary-lando",
-            "primary-brigo", "primary-crepey",
-            "primary-tuckman", "primary-davidson-levin",
-            "supporting-only",
-        }
-        if stance_for_sub and stance_for_sub not in allowed_06:
-            diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                    f"subcorpus 06 requires "
-                                    f"`Source Stance` ∈ {{primary-cfa, "
-                                    f"primary-hull, primary-lando, "
-                                    f"primary-brigo, primary-crepey, "
-                                    f"primary-tuckman, primary-davidson-levin, "
-                                    f"supporting-only}} per the "
-                                    f"enforced stance vocabulary in "
-                                    f"`_source_role_map.md`; got "
-                                    f"`Source Stance: {stance_for_sub}` "
-                                    f"(legacy stances and cross-subcorpus "
-                                    f"stances are rejected on 06)"))
+        admit_set_check(card_sub, stance_for_sub, card, diags, Diagnostic)
         if stance_for_sub == "supporting-only":
             primary_for_sub = fm.get("Primary raw source", "")
             if not any(pdf in primary_for_sub for pdf in SUBCORPUS_06_PRIMARIES):
@@ -1185,25 +1002,13 @@ def _check_frontmatter(
                                         f"Crepey+Bielecki+Brigo); got "
                                         f"`{primary_for_sub.strip()}`"))
     if card_sub == "07":
-        # Per-subcorpus 07 stance vocabulary enforcement (Derivatives &
-        # Volatility). Admissible stances on 07 are `{primary-cfa,
-        # primary-hull, primary-glasserman, supporting-only}`.
-        # `supporting-only` on 07 additionally requires the Primary raw
-        # source to be in `SUBCORPUS_07_PRIMARIES`.
+        # Per-subcorpus 07 (Derivatives & Volatility) admit-set + error
+        # suffix in `_lint_fm006_dispatch._PER_NN_ADMIT_INFO["07"]`.
+        # Hoisted into the dispatch helper per DEC-5 path-(a) (v16);
+        # `supporting-only` SUBCORPUS_07_PRIMARIES coupling check below
+        # remains inline as per-07-specific defense-in-depth.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
-        allowed_07 = {
-            "primary-cfa", "primary-hull", "primary-glasserman",
-            "supporting-only",
-        }
-        if stance_for_sub and stance_for_sub not in allowed_07:
-            diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                    f"subcorpus 07 requires "
-                                    f"`Source Stance` ∈ {{primary-cfa, "
-                                    f"primary-hull, primary-glasserman, "
-                                    f"supporting-only}} per the "
-                                    f"enforced stance vocabulary in "
-                                    f"`_source_role_map.md`; got "
-                                    f"`Source Stance: {stance_for_sub}`"))
+        admit_set_check(card_sub, stance_for_sub, card, diags, Diagnostic)
         if stance_for_sub == "supporting-only":
             primary_for_sub = fm.get("Primary raw source", "")
             if not any(pdf in primary_for_sub for pdf in SUBCORPUS_07_PRIMARIES):
@@ -1216,37 +1021,14 @@ def _check_frontmatter(
                                         f"Hull / Glasserman); got "
                                         f"`{primary_for_sub.strip()}`"))
     if card_sub == "08":
-        # Per-subcorpus 08 stance vocabulary enforcement (Convertible
-        # Bonds, specialty drill). Admissible stances are inventory-
-        # derived from the 24 `cb-*.md` cards' `Primary raw source:`
-        # distribution plus `supporting-only`. See
-        # `_corpus_planning/07_subcorpus_08_stance_vocabulary.md` for the
-        # finalized set rationale.
+        # Per-subcorpus 08 (Convertible Bonds specialty drill) admit-set
+        # + error suffix in `_lint_fm006_dispatch._PER_NN_ADMIT_INFO["08"]`
+        # (v13a/b 14-anchor + supporting-only = 15-stance vocabulary).
+        # Hoisted into the dispatch helper per DEC-5 path-(a) (v16);
+        # `supporting-only` SUBCORPUS_08_PRIMARIES coupling check below
+        # remains inline as per-08-specific defense-in-depth.
         stance_for_sub = fm.get("Source Stance", "").strip().lower()
-        allowed_08 = {
-            "primary-calamos", "primary-despiegeleer",
-            "primary-hull", "primary-lando",
-            "primary-glasserman", "primary-anduquan",
-            "primary-anduquan-3ed", "primary-csrc",
-            "primary-lianhe-research", "primary-nafmii-dajia",
-            "primary-sse-szse", "primary-sjtu-antai",
-            "primary-hkex",
-            "supporting-only",
-        }
-        if stance_for_sub and stance_for_sub not in allowed_08:
-            diags.append(Diagnostic("ERROR", card, 1, "FM006",
-                                    f"subcorpus 08 requires "
-                                    f"`Source Stance` ∈ {{primary-calamos, "
-                                    f"primary-despiegeleer, primary-hull, "
-                                    f"primary-lando, primary-glasserman, "
-                                    f"primary-anduquan, primary-anduquan-3ed, "
-                                    f"primary-csrc, primary-lianhe-research, "
-                                    f"primary-nafmii-dajia, primary-sse-szse, "
-                                    f"primary-sjtu-antai, primary-hkex, "
-                                    f"supporting-only}} "
-                                    f"per the finalized 08 vocabulary in "
-                                    f"`_corpus_planning/07_subcorpus_08_stance_vocabulary.md`; "
-                                    f"got `Source Stance: {stance_for_sub}`"))
+        admit_set_check(card_sub, stance_for_sub, card, diags, Diagnostic)
         if stance_for_sub == "supporting-only":
             primary_for_sub = fm.get("Primary raw source", "")
             if not any(pdf in primary_for_sub for pdf in SUBCORPUS_08_PRIMARIES):
@@ -1831,6 +1613,7 @@ from _lint_doc_overview import (  # noqa: E402, F401
 )
 from _lint_fm006_dispatch import (  # noqa: E402, F401
     try_dispatch_simple_or_dual,
+    admit_set_check,
 )
 
 
