@@ -11,7 +11,10 @@ volume serving as the deepest specialty drill.
 
 > **Current state (2026-05-18 post-v11 Round 9):** **ten Codex-verified-complete verticals** with v11 Risk Management closure verified by GT-AC-7 final cross-vertical Codex review in Round 9 (verdict AGREE_WITH_CHANGES_APPLIED, one README.md skill-router-count hygiene fix applied directly by Codex) on top of v10 Economics closure: 31 matrix rows, per-subcorpus `_source_role_map.md` files across all 10 closed verticals (11 newly authored in v11 with the McNeil + CFA L1 + notes hybrid design and per-11 FM006 stance branch `{primary-cfa, primary-mcneil, primary-cfa-notes}`; 02 newly authored in v10 with the tri-anchor MWG/Romer/CFA/CFA-notes design; 06/07/08 authored in v9; 09 extended; 01/03/05/17 unchanged), per-02/06/07/08/11 FM006 stance vocabularies enforced in both validators, legacy `{theoretical, practitioner, mixed}` stance vocabulary removed from `ALLOWED_SOURCE_STANCE`, and SCOPE-001/002/003 lint diagnostics enforcing role-map ↔ card-set symmetry. v11 status follows. —
 > subcorpus 08 (Convertible Bonds, specialty drill, 24 cards, AGREE/COMPLETE in v1
-> Round 4), subcorpus 06 (Fixed Income & Credit, 22 cards, v2 Round 14), subcorpus 07
+> Round 4), subcorpus 06 (Fixed Income & Credit, 22 → 36 cards after v13a Crepey
+> cross-vertical companion + v15 06 FI extension Round 4 AGREE sign-off, anchored on
+> Tuckman+Serrat 3e + Davidson+Levin 2014 + the existing v2 CFA L1 Vol.5 spine),
+> subcorpus 07
 > (Derivatives & Volatility, 20 cards, v2 Round 21), subcorpus 09 (Portfolio Management
 > & Asset Pricing, 24 cards, v3 Round 7), subcorpus 05 (Equity, 24 cards, v4 Round 29),
 > subcorpus 03 (Financial Reporting & Analysis, 24 cards, v6 Round 1), subcorpus 01
@@ -22,7 +25,8 @@ volume serving as the deepest specialty drill.
 > Risk + 3 Operational Risk, anchored on McNeil-Frey-Embrechts QRM 2015 + CFA L1 Vol.6
 > R51 + notes Ch.11 pp.81-88; Crepey-Bielecki-Brigo as Supporting source on
 > rm-portfolio-xva-aggregation only per matrix Crepey: 06, 11 extension).
-> 235 cards total in the aggregate FTS5 manifest after v13a/v13b Chinese-CB and v14 QM extensions. The
+> 248 cards total in the aggregate FTS5 manifest after v13a/v13b Chinese-CB, v14 QM,
+> and v15 06 FI extensions. The
 > 03 closure used the post-Option-D backing-card-link pattern: each chapter lead in
 > `volumes/fra-volume-draft.md` ends with
 > `[Backing card](.../_chapter_overviews.md#chapter-N-overview)` resolving to a per-
@@ -52,8 +56,11 @@ volume serving as the deepest specialty drill.
 > hazard rate, default probability, value-added, active return); v13a/v13b
 > Chinese-CB extension bumped the floor to `MIN_CARDS = 231` and added 8
 > cb_required predicates; v14 QM extension bumped the floor to `MIN_CARDS = 235`
-> (current) with the combined required-predicate sets plus the older
-> required-kind sets.
+> and added 4 qm-required predicates; v15 06 FI extension bumped the floor to
+> `MIN_CARDS = 248` (current) and added 12 fixed_income_required predicates (MBS,
+> OAS, prepayment, CMO, burnout, swap spread, repo, butterfly, Treasury futures,
+> PCA, arbitrage-free, implied repo), with the combined required-predicate sets
+> plus the older required-kind sets.
 > Named follow-on plans remain queued: v12 Behavioral Finance (subcorpus 10;
 > Shleifer 2000 + Gennaioli-Shleifer anchors registered), Aggregate-HTML-Book-Bundle
 > infrastructure (multi-volume orchestrator generalizing the 08 cb-book.html pattern

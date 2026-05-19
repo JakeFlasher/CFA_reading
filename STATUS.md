@@ -518,7 +518,7 @@ Direct-execution closure (no RLCR loop — Codex unavailable; Opus sub-agent rev
 | Per-06 framework | `.claude/knowledge/06_fixed_income_and_credit/_chapter_overviews.md` | modified (3-way merge) | Chapter 6 (3 → 8 cards), Chapter 8 (2 → 5 cards), new Chapter 9 (5 cards MBS Specialty); preserved Chapter 4 fi-chinese-cb-recovery |
 | Per-06 framework | `.claude/knowledge/06_fixed_income_and_credit/_style_guide.md` | replaced from sibling | Tuckman/Davidson+Levin admission section + boundary-discipline rule; obsolete `[UNCITED — verify]` placeholder discipline retired |
 | Per-06 skill router | `.claude/skills/understanding-fixed-income-and-credit/SKILL.md` | modified (3-way merge) | enumerated 22 → 36 cards (sibling's 8 Tuckman + 5 Davidson+Levin batches + master's v13a chinese-cb-recovery companion) |
-| Source matrix | `_corpus_planning/05_source_matrix.md` | modified | 5 new rows (Tuckman primary, Veronesi supporting, Fabozzi supporting 06/04/12, Davidson+Levin primary, Duffie+Singleton supporting 06/11); row count 50 → 55 |
+| Source matrix | `_corpus_planning/05_source_matrix.md` | modified | 5 new rows (Tuckman primary, Veronesi supporting, Fabozzi supporting 06/04/12, Davidson+Levin primary, Duffie+Singleton supporting 06/11); row count 49 → 54 |
 | Validator | `scripts/kb/lint_cards.py` | modified (M2-prep refactor + M2 extension) | Path B refactor: dispatch tables extracted to `_lint_fm006_dispatch.py` (Edit replaces in-file `_STANCE_PDF_SINGLE`/`_STANCE_PDF_DUAL` with imported helper invocation); per-06 admit-set 6 → 8 (`+primary-tuckman, primary-davidson-levin`); ALLOWED_SOURCE_STANCE +2; CITE-001 regex extended with `[` `]` for Davidson+Levin path |
 | Validator | `scripts/kb/build_manifest.py` | modified (M2-prep refactor + M2 extension) | Mirror of lint refactor (delegates to `_lint_fm006_dispatch.try_dispatch_for_manifest`); per-06 admit-set 6 → 8; ALLOWED_SOURCE_STANCE +2; `_SOURCE_PATH_RE` regex extended with `[` `]` |
 | Validator helper (new) | `scripts/kb/_lint_fm006_dispatch.py` | created (Path B refactor) | 179-line helper module housing `_STANCE_PDF_SINGLE`/`_STANCE_PDF_DUAL` + `try_dispatch_simple_or_dual` (lint) + `try_dispatch_for_manifest` (manifest) |
@@ -629,7 +629,15 @@ The 39-row semantic spot-check ledger (13 cards × 3 sections, with `pdftotext` 
   - **AC-19 orphan policy**: 3 supporting-only matrix rows (Veronesi 2010, Fabozzi Handbook 2012 8e, Duffie+Singleton 2003/2012) had zero accepted-card citations corpus-wide. Resolved by adding each as a Supporting source on a topically appropriate existing 06 card: Veronesi → `fi-yield-curve-construction.md`; Fabozzi → `fi-bond-anatomy-and-cashflows.md`; Duffie+Singleton → `fi-credit-risk-fundamentals.md`. Role-map rows updated for each.
 - Round 1 closure verification: full 11-gate stack exits 0; pytest 85/85 PASS; `--check-primitives` now exits 0.
 
+### Round 2 → Round 3 Opus deliberation summary
+
+- Round 2 Opus reviewer verdict: `ADVANCED` (1 `[P2]`).
+- Round 2 addressed: 5 v15-introduced `AC-19` / `AC-10 spot-check FIXED` parentheticals leaked into the per-06 `_source_role_map.md` supporting-anchor cells during Round 1 / M5a. Rewritten with descriptive vocabulary (`supporting anchor` / `citation tightened`), dropping the `AC-` qualifier per CLAUDE.md "no plan-workflow terminology in code/comments" rule. Out-of-scope pre-v15 `AC-` references in `_chapter_overviews.md`, `_style_guide.md`, `_diagram_primitives.md` left untouched (predate `3aa64f6` baseline).
+- Round 3 Opus reviewer verdict: `ADVANCED` (1 `[P2]`).
+- Round 3 addressed: single off-by-one inconsistency in this ledger's Accepted-files table for `_corpus_planning/05_source_matrix.md` — the row originally stated "row count 50 → 55"; the actual count (verified independently against `git show 3aa64f6:_corpus_planning/05_source_matrix.md` and current HEAD) is `49 → 54`. The Quantitative-deltas table elsewhere in this ledger has always carried the correct `49 → 54 (+5)`; the Accepted-files cell now matches.
+- Round 3 verification: dual AC-3 SHA256 diff-zero invariant holds across all 26 protected paths (13 cb-china-* + fi-chinese-cb-recovery + rm-chinese-cb-default-cohort-attribution under v13a/v13b CB; 4 qm-* + 5 per-01 framework + 2 volume files under v14 QM) via both Method A (`git diff --name-only 3aa64f6..HEAD` empty) and Method B (SHA256 spot-check on 6 representatives); full 12-gate stack exits 0; pytest 85/85 PASS; manifest 248 cards (35 in 06 implied → confirmed 36); AC-19 row-to-card coverage table accurate against re-derived frontmatter (8 primary-tuckman, 5 primary-davidson-levin, 3 supporting-only rows each cited by 1 named card).
+
 ### Convergence Status
 
-- M0–M6: all 19 ACs satisfied at the file level after Round 1 closure-repair.
-- Round 0 → Round 1 via direct-execution Opus sub-agent review (Codex unavailable). Round 1 repaired the 3 mainline gaps; Round 0 cosmetic issues (line-count drift, gate-table completeness, matrix-row off-by-one) corrected during Round 1.
+- M0–M6: all 19 ACs satisfied at the file level after Round 1 / Round 2 / Round 3 closure-repair.
+- Round 0 → Round 1 → Round 2 → Round 3 via direct-execution Opus sub-agent reviews (Codex unavailable). Each round repaired the surfaced findings; Round 3 verdict `AGREE` after the source-matrix row-count off-by-one correction.
