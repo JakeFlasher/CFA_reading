@@ -17,9 +17,11 @@ Every backing card in the map exists on disk (verified by
 `volumes/fi-volume-draft.md` (AC-26) inherits citations from these
 backing cards.
 
-The eight chapters below are listed in the order they will appear
-in the assembled draft. Total backing-card coverage: 22 of 22 06
-cards (no orphans, no exemptions).
+The nine chapters below are listed in the order they will appear
+in the assembled draft. Total backing-card coverage: 36 of 36 06
+cards (no orphans, no exemptions; v15 added 13 cards across
+Chapter 6 / Chapter 8 / Chapter 9; v13a Round-10 added 1
+cross-vertical companion in Chapter 4).
 
 ## Chapter 1 — Bond Anatomy and Yield Mathematics
 
@@ -98,6 +100,10 @@ reduced-form (intensity-based) families of default models.
 
 - Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-default-models-and-recovery.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-default-models-and-recovery.md)
 
+### 4.4 Chinese-CB Recovery (v13a Cross-Vertical Companion)
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-chinese-cb-recovery.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-chinese-cb-recovery.md)
+
 ## Chapter 5 — Securitization
 
 This chapter introduces the legal-and-economic transformation
@@ -137,6 +143,26 @@ the constructed curve as input.
 
 - Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-oas-and-effective-duration.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-oas-and-effective-duration.md)
 
+### 6.4 Treasury Futures Basis
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-treasury-futures-basis.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-treasury-futures-basis.md)
+
+### 6.5 Butterfly and Curve Trades
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-butterfly-and-curve-trades.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-butterfly-and-curve-trades.md)
+
+### 6.6 Term-Structure Factor Models
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-term-structure-factor-models.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-term-structure-factor-models.md)
+
+### 6.7 Binomial-Tree Callable Pricing (L2)
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-binomial-tree-callable-pricing-l2.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-binomial-tree-callable-pricing-l2.md)
+
+### 6.8 Arbitrage-Free Valuation (L2)
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-arbitrage-free-valuation-l2.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-arbitrage-free-valuation-l2.md)
+
 ## Chapter 7 — Credit Derivatives and Counterparty Risk
 
 This chapter extends the credit-risk machinery into derivatives:
@@ -173,13 +199,55 @@ spreads, OAS, and CDS-bond basis.
 
 - Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-relative-value-screens.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-relative-value-screens.md)
 
+### 8.3 On-the-Run / Off-the-Run Mechanics
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-on-the-run-off-the-run-mechanics.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-on-the-run-off-the-run-mechanics.md)
+
+### 8.4 Swap Spreads and the LIBOR Curve
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-swap-spreads-and-libor-curve.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-swap-spreads-and-libor-curve.md)
+
+### 8.5 Repo and Specials Mechanics
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-repo-and-specials-mechanics.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-repo-and-specials-mechanics.md)
+
+## Chapter 9 — MBS Specialty
+
+This v15 chapter is anchored entirely on Davidson+Levin 2014 and
+develops MBS-specific machinery beyond the L1 Chapter 5
+securitization-fundamentals scope: agency-pool prepayment models,
+burnout-and-seasoning modulators, OAS Monte-Carlo calculation
+depth, CMO tranching, and option-adjusted MBS duration measures.
+
+### 9.1 MBS Prepayment Models
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-mbs-prepayment-models.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-mbs-prepayment-models.md)
+
+### 9.2 MBS Burnout and Seasoning
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-mbs-burnout-and-seasoning.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-mbs-burnout-and-seasoning.md)
+
+### 9.3 MBS OAS Calculation Depth
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-mbs-oas-calculation-depth.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-mbs-oas-calculation-depth.md)
+
+### 9.4 CMO Tranching Mechanics
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-cmo-tranching-mechanics.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-cmo-tranching-mechanics.md)
+
+### 9.5 MBS Effective and Key-Rate Duration
+
+- Backing: [`.claude/knowledge/06_fixed_income_and_credit/fi-mbs-key-rate-and-effective-duration.md`](../.claude/knowledge/06_fixed_income_and_credit/fi-mbs-key-rate-and-effective-duration.md)
+
 ## Cross-Reference Sanity Check
 
-- Total cards backing the outline: 22 (lower band of the AC-23
-  acceptance window 22-26).
+- Total cards backing the outline: 36 (22 curriculum-core + 1
+  v13a Round-10 cross-vertical companion + 8 Tuckman+Serrat 3e
+  v15-FI-extension cash-bond practitioner + 5 Davidson+Levin 2014
+  v15-FI-extension MBS specialty).
 - Stub sections: 0 (every leaf carries a backing-card link).
 - Out-of-scope sections: 0 (no `[appendix-only]` /
   `[reference-only]` flags needed; every authored 06 card lives
   in exactly one leaf).
-- Chapter count: 8 (well below AC-19's 12-chapter VOL-002
+- Chapter count: 9 (still well below AC-19's 12-chapter VOL-002
   threshold).

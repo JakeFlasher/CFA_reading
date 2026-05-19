@@ -201,7 +201,7 @@ The `fi-cash-bond-liquidity` material is the chapter-8 contribution; see the car
 
 The `fi-relative-value-screens` material is the chapter-8 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** CFA L1 (2022) Vol.5/pp.350-380.
 
-The `fi-on-the-run-off-the-run-mechanics` material is the chapter-8 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Tuckman & Serrat 3e (2011) Ch.2 pp.69-93.
+The `fi-on-the-run-off-the-run-mechanics` material is the chapter-8 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Tuckman & Serrat 3e (2011) Ch.12 pp.327-349.
 
 The `fi-swap-spreads-and-libor-curve` material is the chapter-8 contribution; see the card file for the full intuition / definition / mathematical reasoning treatment. **Source:** Tuckman & Serrat 3e (2011) Ch.16-17 pp.435-481.
 

@@ -22,11 +22,17 @@ mental model to track what changes with `c`, `T`, `y`, `D_mod`,
 `s`, `h`, and `R` rather than confirming a single point estimate.
 **Source:** CFA L1 Curriculum (2022) Vol.5/pp.110-150.
 
-The eight chapters below mirror the volume outline at
+The nine chapters below mirror the volume outline at
 [`volumes/cfa-quick-read-fi-volume-outline.md`](./cfa-quick-read-fi-volume-outline.md).
 Each chapter synthesizes a small group of backing cards into a
 coherent narrative; readers wanting more depth open the linked
-cards directly. **Source:** CFA L1 Curriculum (2022)
+cards directly. The v15 06-FI extension folded eight
+Tuckman+Serrat 3e cash-bond practitioner cards into Chapters 6 and
+8 and introduced Chapter 9 (MBS Specialty) anchored on
+Davidson+Levin 2014; the v13a Round-10 cross-vertical
+companion `fi-chinese-cb-recovery` appears in Chapter 4 as the
+Chinese-CB-recovery extension to the reduced-form default
+machinery. **Source:** CFA L1 Curriculum (2022)
 Vol.5/pp.5-30.
 
 ## Chapter 1 — Bond Anatomy and Yield Mathematics
@@ -289,6 +295,28 @@ Recovery of Treasury Value (RTV, `R · P_treasury`). RFV with
 corporate references.
 [Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-default-models-and-recovery.md#mathematical-reasoning).
 
+### 4.4 Chinese-CB Recovery (v13a Cross-Vertical Companion)
+
+Senior-unsecured Chinese convertible bonds in the post-2014
+default cohort apply the Lando reduced-form recovery framework
+with structural-seniority treatment. Recovery `R(τ) = E[recovery
+/ face value | default at τ]` is decomposed across two recovery
+branches — going-concern restructuring vs liquidation. The
+practitioner literature (Lianhe 2025, NAFMII Dajia 2024, SPC
+2020) appears as Supporting only per the Crepey precedent;
+per-06 stance vocabulary keeps `primary-lando` for the
+methodological backbone. **Source:** Lando (2004) Ch.6
+pp.130-200.
+
+The Chinese-CB context contrasts with US senior-unsecured
+recovery in two ways: investor-base composition (retail-heavy
+secondary market amplifies covenant-renegotiation churn) and
+court-judicial precedent (SPC's bond-disputes symposium
+operationalizes seniority claims). Back-links to
+`[[cb-china-distressed-workouts]]` connect the 06 reduced-form
+framing to the 08 specialty workout treatment.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-chinese-cb-recovery.md#mathematical-reasoning).
+
 ## Chapter 5 — Securitization
 
 ### 5.1 Securitization Fundamentals
@@ -340,79 +368,9 @@ within a target prepayment band; support tranches absorb the
 prepayment variability.
 [Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-prepayment-risk-intuition.md#mathematical-reasoning).
 
-## Chapter 6 — Credit Derivatives and Counterparty Risk
+## Chapter 6 — Curve Risk and Practitioner Extensions
 
-### 6.1 CDS Basics
-
-A credit default swap (CDS) is a bilateral contract: the
-protection buyer pays a periodic premium; the protection seller
-pays the loss-given-default if the reference entity defaults.
-The CDS isolates credit risk from interest-rate risk — pricing
-the premium leg vs the protection leg yields the par CDS spread,
-the rate-of-return for credit exposure as a stand-alone
-instrument. **Source:** Crepey+Bielecki+Brigo (2014) §2 pp.20-60.
-
-The premium-leg present value is a survival-probability-weighted
-sum of premium payments; the protection-leg PV integrates the
-loss payment over the default-time density `f^Q(t) = h^Q(t) ·
-S(t)`. Equating the two yields the par CDS spread `s`. For flat
-hazard and recovery, this recovers the credit-triangle
-approximation `s ≈ h^Q · (1 - R)`. The CDS-bond basis is the
-difference between the par CDS spread and the bond's Z-spread
-or asset-swap spread; persistent positive basis arises from CDS
-demand-supply dynamics and bond-side funding costs.
-[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-cds-basics.md#mathematical-reasoning).
-
-### 6.2 Counterparty Risk and CVA
-
-When two parties trade an OTC derivative, each carries the
-credit risk that the other defaults before settling. The Credit
-Valuation Adjustment (CVA) is the market price of that risk: the
-discount applied to a derivative position to reflect potential
-loss from counterparty default. DVA mirrors CVA from the
-counterparty's perspective; FVA captures funding-cost
-asymmetries between assets and liabilities. **Source:**
-Crepey+Bielecki+Brigo (2014) §3 pp.60-150.
-
-CVA scales the loss-given-default `(1 - R_C)` by the
-counterparty's default-time density
-`f^Q_C(t) = h^Q_C(t) · S_C(t)` and the expected positive
-exposure profile EPE(t). The integral aggregates expected-loss
-contributions over the position's life. EPE is the unconditional
-expected positive mark-to-market under the risk-neutral measure;
-the standard formula assumes exposure and counterparty default
-are independent, and wrong-way risk is the violation case where
-they are positively correlated. Collateralization through CSA
-agreements reduces EPE: perfect daily collateral exchange with
-zero threshold reduces CVA toward the operational delay window.
-[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-counterparty-risk-cva.md#mathematical-reasoning).
-
-### 6.3 Collateralization and CSA
-
-A Credit Support Annex (CSA) is the legal addendum that governs
-collateral exchange between OTC-derivative counterparties. CSAs
-specify collateral threshold `T`, minimum-transfer-amount `MTA`,
-eligible collateral types, haircut schedule for non-cash
-collateral, and remuneration rate for posted collateral. Daily
-mark-to-market plus collateral exchange means the unsecured
-portion of the position is the running excess of MTM above the
-threshold. **Source:** Crepey+Bielecki+Brigo (2014) §4
-pp.200-300.
-
-The CSA's specified collateral remuneration rate defines the
-appropriate discount curve for the position's MTM. Posting cash
-that earns OIS aligns the discount curve with OIS; posting bonds
-whose repo rate differs from OIS introduces a basis. The single-
-currency single-curve view of pre-2008 pricing breaks under
-non-OIS collateral. Wrong-way collateral risk arises when
-collateral value correlates negatively with the counterparty's
-solvency; ISDA standard CSAs typically exclude such collateral
-choices explicitly.
-[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-collateralization-and-csa.md#mathematical-reasoning).
-
-## Chapter 7 — Curve Risk and Practitioner Extensions
-
-### 7.1 Key-Rate and Partial Duration
+### 6.1 Key-Rate and Partial Duration
 
 Modified duration assumes a parallel yield-curve shift — all
 rates change by the same `Δy`. Real curves rarely move that way:
@@ -433,7 +391,7 @@ rates only in the local 4y-6y band, leaving adjacent forwards
 roughly unchanged.
 [Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-key-rate-and-partial-duration.md#mathematical-reasoning).
 
-### 7.2 Yield-Curve Construction
+### 6.2 Yield-Curve Construction
 
 The market doesn't quote a continuous zero curve — it quotes a
 vector of bond prices (or par-rate / swap-rate quotes). Curve
@@ -458,7 +416,7 @@ collateralized curve for discounting and a separate forwarding
 curve per reference rate.
 [Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-yield-curve-construction.md#mathematical-reasoning).
 
-### 7.3 OAS and Effective Duration
+### 6.3 OAS and Effective Duration
 
 A vanilla bond's Z-spread is the constant spread over the zero
 curve that prices the bond. For an option-embedded bond, the
@@ -481,6 +439,188 @@ it can be materially shorter than the maturity-aligned vanilla
 analog because prepayment acceleration absorbs part of the rate
 sensitivity.
 [Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-oas-and-effective-duration.md#mathematical-reasoning).
+
+### 6.4 Treasury Futures Basis
+
+A Treasury bond futures contract delivers a specific bond from
+a deliverable basket; the short controls which bond delivers
+(the cheapest-to-deliver, CTD). The basis = (cash bond invoice
+price) − (futures price × conversion factor) measures the
+arbitrage wedge between cash and futures. The conversion factor
+normalizes deliverable bonds to a notional 6% coupon, but a
+non-flat term structure makes the normalization imperfect, so
+the CTD shifts with the level and shape of the curve. **Source:**
+Tuckman & Serrat 3e (2011) Ch.13-14 pp.351-399.
+
+The implied repo rate is the financing rate that makes the cash-
+and-carry trade break even: borrow at this rate to fund the
+cash bond, deliver it into the futures at expiration, and earn
+zero. The CTD is the bond with the highest implied repo rate.
+Switching options arise because the short can re-select the CTD
+late in the delivery cycle as rates change; the short's
+optionality reduces the no-arb futures price below the
+deterministic cash-and-carry level.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-treasury-futures-basis.md#mathematical-reasoning).
+
+### 6.5 Butterfly and Curve Trades
+
+A barbell-bullet butterfly trade goes long the 2y and 30y (the
+wings) and short the 10y (the body) in DV01-neutral proportions.
+The trade is duration-neutral by construction so a parallel
+shift produces zero first-order PnL; it profits when the curve
+curvature changes. Curve-steepener trades (long short-tenor
++ short long-tenor) profit when the slope rises; curve-flattener
+trades are the mirror. **Source:** Tuckman & Serrat 3e (2011)
+§5 pp.153-169.
+
+DV01-neutrality is the linear constraint
+`N_w1 · D_w1 + N_w2 · D_w2 = N_b · D_b` on the wing and body
+face values. Key-rate-neutrality further constrains the trade's
+exposure to individual tenor shocks; a properly hedged butterfly
+is neutral to level and slope but exposed to curvature. Carry
+and roll-down are the standalone return components: positive
+carry rewards the wings (steeper curves), and roll-down rewards
+positions held through curve normalization.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-butterfly-and-curve-trades.md#mathematical-reasoning).
+
+### 6.6 Term-Structure Factor Models
+
+Empirical PCA on historical yield-curve changes decomposes
+curve moves into three orthogonal factors with descending
+variance contribution: the dominant level factor (parallel
+shift), a slope factor (steepening / flattening), and a
+curvature factor (butterfly motion). The eigenvectors are
+stable across decades within a given currency-rate regime.
+Factor-model risk reporting expresses positions in
+level-slope-curvature space, complementary to key-rate DV01.
+**Source:** Tuckman & Serrat 3e (2011) §6 pp.171-199.
+
+PCA on `Δy = (Δy_1, ..., Δy_N)` produces orthogonal factor
+loadings `L`, `S`, `C` such that `Δy ≈ L · ε_1 + S · ε_2 + C · ε_3
++ residual` with `ε_i` independent and decreasing-variance. The
+factor loadings are the eigenvectors of the empirical covariance
+matrix of yield changes; their eigenvalues quantify each factor's
+explained variance. Practitioner curve trades reduce to bets on
+specific `ε_i` realizations: butterfly trades hedge `ε_1` and
+`ε_2` exposures and isolate the curvature factor.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-term-structure-factor-models.md#mathematical-reasoning).
+
+### 6.7 Binomial-Tree Callable Pricing (L2)
+
+The practitioner L2 framework prices callable / putable bonds by
+backward induction on a binomial short-rate tree calibrated to
+the current zero curve. At each terminal node, the bond's
+no-option value is computed; at each interior node, the option
+exercise rule (call: redeem at call price if the option-free PV
+exceeds it) is applied; rolling backward yields the option-
+embedded price. OAS is the constant spread added to the tree's
+short-rate nodes that prices the option-embedded bond to the
+observed market price. **Source:** Tuckman & Serrat 3e (2011)
+Ch.7-10 pp.207-285.
+
+The Black-Derman-Toy or Hull-White-extended short-rate tree
+parameters are calibrated to match the term structure of zero
+rates and volatilities. The backward-induction step at each
+non-terminal node t < T computes
+`V_t = max(K_call, (1/(1 + r_t · Δt)) · (p · V_{t+1}^up + (1-p) · V_{t+1}^down))`
+for a callable bond. OAS pricing solves for the constant
+spread `s` such that the option-aware backward induction at the
+spread-shifted rates `r_t + s` reproduces the observed price. The
+OAS is the practitioner's normalized residual spread on
+embedded-option securities.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-binomial-tree-callable-pricing-l2.md#mathematical-reasoning).
+
+### 6.8 Arbitrage-Free Valuation (L2)
+
+The L2-aligned arbitrage-free framework prices fixed-income
+securities as no-arbitrage portfolios of zero-coupon bonds: a
+coupon bond is a linear combination of zeros at each cashflow
+date weighted by the cashflow amount, so its price is the
+sum-product of zeros and amounts. The framework's primitive is
+the spot-rate curve, and every other rate (par, forward) follows
+by no-arbitrage algebra. **Source:** Tuckman & Serrat 3e (2011)
+§7 pp.207-227.
+
+Replication is the construction principle: any cashflow stream
+is uniquely priced as `P = ∑_i CF_i · D(t_i)` where `D(t_i)` is
+the spot-discount factor at tenor `t_i`. Multi-curve frameworks
+extend the single-curve framework by introducing separate
+discount and forwarding curves indexed by collateral type and
+reference-rate tenor (OIS vs LIBOR vs SOFR), which is the
+post-2008 practitioner standard. The tree-replication intuition
+of Section 6.7 is the discrete analog of this continuous-time
+no-arbitrage framework.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-arbitrage-free-valuation-l2.md#mathematical-reasoning).
+
+## Chapter 7 — Credit Derivatives and Counterparty Risk
+
+### 7.1 CDS Basics
+
+A credit default swap (CDS) is a bilateral contract: the
+protection buyer pays a periodic premium; the protection seller
+pays the loss-given-default if the reference entity defaults.
+The CDS isolates credit risk from interest-rate risk — pricing
+the premium leg vs the protection leg yields the par CDS spread,
+the rate-of-return for credit exposure as a stand-alone
+instrument. **Source:** Crepey+Bielecki+Brigo (2014) §2 pp.20-60.
+
+The premium-leg present value is a survival-probability-weighted
+sum of premium payments; the protection-leg PV integrates the
+loss payment over the default-time density `f^Q(t) = h^Q(t) ·
+S(t)`. Equating the two yields the par CDS spread `s`. For flat
+hazard and recovery, this recovers the credit-triangle
+approximation `s ≈ h^Q · (1 - R)`. The CDS-bond basis is the
+difference between the par CDS spread and the bond's Z-spread
+or asset-swap spread; persistent positive basis arises from CDS
+demand-supply dynamics and bond-side funding costs.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-cds-basics.md#mathematical-reasoning).
+
+### 7.2 Counterparty Risk and CVA
+
+When two parties trade an OTC derivative, each carries the
+credit risk that the other defaults before settling. The Credit
+Valuation Adjustment (CVA) is the market price of that risk: the
+discount applied to a derivative position to reflect potential
+loss from counterparty default. DVA mirrors CVA from the
+counterparty's perspective; FVA captures funding-cost
+asymmetries between assets and liabilities. **Source:**
+Crepey+Bielecki+Brigo (2014) §3 pp.60-150.
+
+CVA scales the loss-given-default `(1 - R_C)` by the
+counterparty's default-time density
+`f^Q_C(t) = h^Q_C(t) · S_C(t)` and the expected positive
+exposure profile EPE(t). The integral aggregates expected-loss
+contributions over the position's life. EPE is the unconditional
+expected positive mark-to-market under the risk-neutral measure;
+the standard formula assumes exposure and counterparty default
+are independent, and wrong-way risk is the violation case where
+they are positively correlated. Collateralization through CSA
+agreements reduces EPE: perfect daily collateral exchange with
+zero threshold reduces CVA toward the operational delay window.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-counterparty-risk-cva.md#mathematical-reasoning).
+
+### 7.3 Collateralization and CSA
+
+A Credit Support Annex (CSA) is the legal addendum that governs
+collateral exchange between OTC-derivative counterparties. CSAs
+specify collateral threshold `T`, minimum-transfer-amount `MTA`,
+eligible collateral types, haircut schedule for non-cash
+collateral, and remuneration rate for posted collateral. Daily
+mark-to-market plus collateral exchange means the unsecured
+portion of the position is the running excess of MTM above the
+threshold. **Source:** Crepey+Bielecki+Brigo (2014) §4
+pp.200-300.
+
+The CSA's specified collateral remuneration rate defines the
+appropriate discount curve for the position's MTM. Posting cash
+that earns OIS aligns the discount curve with OIS; posting bonds
+whose repo rate differs from OIS introduces a basis. The single-
+currency single-curve view of pre-2008 pricing breaks under
+non-OIS collateral. Wrong-way collateral risk arises when
+collateral value correlates negatively with the counterparty's
+solvency; ISDA standard CSAs typically exclude such collateral
+choices explicitly.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-collateralization-and-csa.md#mathematical-reasoning).
 
 ## Chapter 8 — Market Structure and Relative Value
 
@@ -529,18 +669,210 @@ asset-swap spread and the CDS-implied spread surfaces relative-
 value opportunities in the cash-or-CDS direction.
 [Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-relative-value-screens.md#mathematical-reasoning).
 
+### 8.3 On-the-Run / Off-the-Run Mechanics
+
+Treasury auction cycles create a wedge between the most-
+recently-auctioned (on-the-run) bond and earlier-auctioned (off-
+the-run) bonds of similar maturity. On-the-run bonds trade at
+tight bid-ask spreads with deep dealer inventory and benchmark
+status. Off-the-run bonds trade at wider spreads with thinner
+inventory. The yield wedge `y_otr − y_off` is the on-the-run
+liquidity premium, which oscillates with the auction cycle and
+widens in distressed markets. **Source:** Tuckman & Serrat 3e
+(2011) Ch.2 pp.69-93.
+
+Specialness in the repo market is the financial link between
+auction status and yield: an on-the-run bond is in high demand
+for short-covering trades and commands a "special" repo rate
+below general collateral. A holder who can lend the bond at the
+special rate effectively earns the repo specialness as
+additional carry, which compresses the cash-market yield. The
+on-the-run wedge therefore decomposes into two components: the
+auction-status liquidity premium and the funding-side repo
+subsidy.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-on-the-run-off-the-run-mechanics.md#mathematical-reasoning).
+
+### 8.4 Swap Spreads and the LIBOR Curve
+
+The swap spread `s_swap = y_swap − y_Treasury` measures the
+wedge between the swap rate and the Treasury yield at the same
+tenor. Pre-2008, swap rates were viewed as reflecting LIBOR-bank
+credit; post-2008 multi-curve discounting, swap rates reflect
+OIS-collateralized funding plus LIBOR-fix exposure. Swap spreads
+turned negative for long-tenor swaps in the post-crisis era as
+balance-sheet constraints on dealer carry-trades widened. The
+LIBOR-OIS basis itself is a market-stress indicator. **Source:**
+Tuckman & Serrat 3e (2011) Ch.16-17 pp.435-481.
+
+The carry trade that historically anchored positive swap spreads
+— long Treasury + pay fixed in the swap — earns
+`y_Treasury − y_swap` plus the funding-rate wedge. When dealer
+balance-sheet costs rise (regulatory capital, leverage ratio),
+the trade's required return rises and the cash leg widens, which
+pushes Treasury yields up relative to swaps and can produce
+negative swap spreads at long tenors. Multi-curve discounting
+makes the swap curve a discount-curve abstraction (OIS) plus a
+forwarding curve (LIBOR or SOFR); each currency has its own
+multi-curve structure.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-swap-spreads-and-libor-curve.md#mathematical-reasoning).
+
+### 8.5 Repo and Specials Mechanics
+
+A repurchase agreement (repo) is short-term collateralized
+borrowing: the cash borrower delivers a bond as collateral and
+agrees to repurchase it at a slightly higher price the next day.
+The repo rate is the implied interest rate over the term. General
+collateral (GC) repo is the rate for any acceptable Treasury;
+specials are the lower rates that high-demand bonds command.
+The failure-to-deliver penalty (the "fail charge") sets the
+ceiling on specialness because a market participant facing
+specials below this ceiling rationally fails-to-deliver. **Source:**
+Tuckman & Serrat 3e (2011) Ch.12 pp.327-349.
+
+Decomposing the repo rate gives `repo = OIS + repo-OIS spread`,
+with the repo-OIS spread driven by GC vs specials supply / demand.
+The on-the-run security typically goes special after auction;
+specialness fades as the auction cycle rotates the on-the-run
+status to a newer bond. Repo specialness creates a wedge between
+cash-market yields and the no-arbitrage yield implied by the OIS
+discount curve; this wedge feeds back into the on-the-run
+premium of Section 8.3 and the relative-value screens of
+Section 8.2.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-repo-and-specials-mechanics.md#mathematical-reasoning).
+
+## Chapter 9 — MBS Specialty
+
+### 9.1 MBS Prepayment Models
+
+Agency-pool MBS prepayment models decompose conditional
+prepayment rate (CPR) into a refinancing component
+(driven by rate-incentive `r_mortgage − r_market`), a turnover
+component (driven by housing-market activity, age, seasonality),
+and pool-state modulators (burnout, seasoning). The S-curve
+functional form maps rate incentive to refi propensity: small
+incentive yields negligible refi, large incentive saturates
+refi, and the steepness measures the household's refinancing
+responsiveness. **Source:** Davidson & Levin (2014) Ch.7
+pp.121-144.
+
+The active/passive decomposition `λ(t) = ψ(t) · λ_a(t) + (1
+− ψ(t)) · λ_p(t)` separates rate-responsive ("active") borrowers
+from non-responsive ("passive") borrowers. As cumulative refi
+exposure depletes the active cohort, `ψ(t)` decays — the burnout
+effect of Section 9.2. Turnover is modeled separately as
+`f(age, rate, hpa) · Seasonality(month)` and is the floor
+prepayment rate that survives even when rates rise. The CPR
+schedule is the empirical input that propagates into MBS
+cashflow projection and OAS calculation.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-mbs-prepayment-models.md#mathematical-reasoning).
+
+### 9.2 MBS Burnout and Seasoning
+
+Burnout is the empirical phenomenon that pools with high
+cumulative prepayment exposure refinance less than fresh pools
+at the same rate incentive. The mechanism: borrowers who would
+respond to a rate drop have already refinanced, leaving behind
+a less-responsive residual cohort. Seasoning is the related
+phenomenon that new pools (1-12 months old) have lower
+prepayment rates than seasoned pools — household relocation and
+default-driven prepayments need time to ramp. **Source:**
+Davidson & Levin (2014) Ch.7 pp.121-144.
+
+The burnout modulator `ψ(t)` in the active/passive model evolves
+as a function of historical refi opportunity: each rate decline
+that would have triggered a refi removes some active borrowers
+from the cohort. Seasoning is modeled by the multiplicative
+ramp `Seasoning(age)` peaking at ~30 months for typical pools.
+The combined burnout-seasoning surface explains why the same
+rate-incentive trigger produces different prepayment rates on
+otherwise-similar pools.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-mbs-burnout-and-seasoning.md#mathematical-reasoning).
+
+### 9.3 MBS OAS Calculation Depth
+
+MBS OAS is computed via Monte-Carlo simulation: simulate `N`
+short-rate paths from a calibrated arbitrage-free model;
+project the prepayment-aware CPR schedule along each path;
+discount path-wise cashflows by the path-wise short-rate plus a
+constant spread `s`; average across paths; find the spread `s`
+that prices the option-aware bond to its observed market price.
+The constant-spread `s` is the OAS. **Source:** Davidson & Levin
+(2014) Ch.9-10 pp.174-220.
+
+Path-wise discounting is the key step: the prepayment-aware
+cashflow on path `i` is `CF_i(t)` driven by the path's rate
+trajectory's interaction with the borrower's refi decision; the
+discount factor is `D_i(t, s) = exp(-∫_0^t (r_i(u) + s) du)`.
+Monte-Carlo OAS converges at rate `1/√N`, and variance-reduction
+techniques (antithetic variates, control variates, importance
+sampling on the rate-incentive tail) materially accelerate
+convergence. The OAS converges to the Z-spread minus the
+embedded prepayment-option value.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-mbs-oas-calculation-depth.md#mathematical-reasoning).
+
+### 9.4 CMO Tranching Mechanics
+
+Collateralized Mortgage Obligations (CMOs) re-tranche an
+underlying MBS pool's cashflow into bonds with different
+prepayment-risk profiles. Sequential tranches receive principal
+in order (A, B, C, ...); the A tranche absorbs all early
+prepayments and pays down first. PAC (Planned Amortization Class)
+tranches receive a smoothed principal stream within a target
+PSA band; the support tranches absorb prepayment variability
+inside and outside the band. Z-tranches accrue principal until
+the senior tranches pay off. **Source:** Davidson & Levin
+(2014) Ch.2 pp.22-38.
+
+The PAC band defines the prepayment-rate envelope (e.g., 100-300
+PSA) over which the PAC tranche receives its scheduled principal.
+The support tranche absorbs variability inside the band and the
+full prepayment risk outside the band, producing materially
+higher negative convexity for the support tranche when
+prepayments accelerate beyond the band's upper edge. CMO
+structuring is loss-allocation engineering: the pool's
+prepayment-distribution tail is reallocated across tranches
+without changing the aggregate cashflow stream.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-cmo-tranching-mechanics.md#mathematical-reasoning).
+
+### 9.5 MBS Effective and Key-Rate Duration
+
+MBS duration measures interest-rate sensitivity under the
+option-adjusted prepayment surface. Empirical duration via
+shock: shift the input rate curve by `±Δy`, re-simulate the
+prepayment-aware cashflows, and divide the price change by the
+shock magnitude. Effective duration captures the prepayment
+option's truncation of the bond's price-yield curve and is
+materially shorter than the maturity-aligned vanilla duration
+for an MBS at par. **Source:** Davidson & Levin (2014) Ch.10
+pp.200-220.
+
+Key-rate effective duration applies the shock to one tenor at a
+time and measures the per-tenor sensitivity. The sum of MBS
+key-rate effective durations equals the MBS effective duration
+under a parallel shift. The prepayment-option asymmetry produces
+characteristic shapes: high duration when the borrower's refi
+incentive is low (out-of-the-money option) and low duration
+when refi incentive is high (in-the-money option). At-the-money
+is where duration changes most rapidly — the negative-convexity
+region.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-mbs-key-rate-and-effective-duration.md#mathematical-reasoning).
+
 ## Closing
 
-The eight chapters above cover the L1-aligned core of fixed
+The nine chapters above cover the L1-aligned core of fixed
 income (Chapter 1) plus its extension into embedded options
 (Chapter 2), arbitrage-free rate models (Chapter 3), credit risk
-and default modeling (Chapter 4), securitization (Chapter 5),
-credit derivatives and counterparty risk (Chapter 6), curve risk
-and practitioner extensions (Chapter 7), and market structure /
-relative value (Chapter 8). Readers wanting more depth open the
-linked backing cards directly. Readers wanting the convertible-
-bond synthesis of these primitives — equity-coupled hazard,
-hybrid security pricing, double-signed gamma — open the
-specialty volume at
+and default modeling including the v13a Round-10 Chinese-CB
+cross-vertical companion (Chapter 4), securitization (Chapter 5),
+curve risk and practitioner extensions including the v15
+Tuckman+Serrat 3e curve-trade and L2 arbitrage-free framework
+(Chapter 6), credit derivatives and counterparty risk
+(Chapter 7), market structure / relative value including the
+v15 Tuckman microstructure cluster (Chapter 8), and the v15
+Davidson+Levin 2014 MBS specialty depth (Chapter 9). Readers
+wanting more depth open the linked backing cards directly.
+Readers wanting the convertible-bond synthesis of these
+primitives — equity-coupled hazard, hybrid security pricing,
+double-signed gamma — open the specialty volume at
 [`volumes/cb-volume-draft.md`](./cb-volume-draft.md). **Source:**
 CFA L1 Curriculum (2022) Vol.5/pp.5-30.

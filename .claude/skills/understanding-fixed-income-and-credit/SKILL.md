@@ -74,7 +74,7 @@ dependency order; the prerequisite DAG lives in
 
 ### Fifth batch (Tuckman cash-bond practitioner mechanics)
 
-24. [`.claude/knowledge/06_fixed_income_and_credit/fi-on-the-run-off-the-run-mechanics.md`](../../knowledge/06_fixed_income_and_credit/fi-on-the-run-off-the-run-mechanics.md) — on-the-run / off-the-run wedge; auction-cycle liquidity premium; specialness link to repo
+24. [`.claude/knowledge/06_fixed_income_and_credit/fi-on-the-run-off-the-run-mechanics.md`](../../knowledge/06_fixed_income_and_credit/fi-on-the-run-off-the-run-mechanics.md) — on-the-run / off-the-run wedge anchored on Tuckman Ch.12 (Repo + Specials surface where the auction-cycle vocabulary and benchmark-rotation mechanics live, pp.327-349)
 25. [`.claude/knowledge/06_fixed_income_and_credit/fi-swap-spreads-and-libor-curve.md`](../../knowledge/06_fixed_income_and_credit/fi-swap-spreads-and-libor-curve.md) — swap-rate vs Treasury-yield wedge; LIBOR-funded carry; multi-curve discounting context
 26. [`.claude/knowledge/06_fixed_income_and_credit/fi-repo-and-specials-mechanics.md`](../../knowledge/06_fixed_income_and_credit/fi-repo-and-specials-mechanics.md) — repo rate decomposition; GC vs specials wedge; failure-to-deliver cost as the specialness ceiling
 

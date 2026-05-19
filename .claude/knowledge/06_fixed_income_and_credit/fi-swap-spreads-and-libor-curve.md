@@ -4,6 +4,7 @@ Primary raw source: 06_Fixed_Income_and_Credit/Wiley Finance  Fixed Income Secur
 Supporting sources:
   - 06_Fixed_Income_and_Credit/Brigo_Mercurio_Interest_Rate_Models_Theory_and_Practice.pdf pp.10-35
   - Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf pp.155-170
+  - 06_Fixed_Income_and_Credit/Wiley Finance  Fixed Income Securities  Tools for Todays Markets (University Edition) (3rd Edition) (Tuckman, Bruce(Author)) (z-library.sk, 1lib.sk, z-lib.sk).pdf pp.551-585
 Repo touchpoints:
   - .claude/knowledge/06_fixed_income_and_credit/fi-spot-par-forward-curves.md
   - .claude/knowledge/06_fixed_income_and_credit/fi-yield-curve-construction.md
