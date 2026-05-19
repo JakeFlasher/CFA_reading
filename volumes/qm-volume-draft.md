@@ -397,7 +397,7 @@ the issuer-fixed-effect `α_i` out of the score equation via the
 within transformation; the Hausman test adjudicates fixed-vs-
 random under the issuer-fixed-effect-vs-regressor correlation
 null. **Source:**
-01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
 The out-of-sample signal-validation step (4.2) wraps the pipeline
 in a K-fold cross-validation gate that prevents over-fitted rankers
 from passing into the trading book; the bias-variance decomposition

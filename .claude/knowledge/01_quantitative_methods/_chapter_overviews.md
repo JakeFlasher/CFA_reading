@@ -218,4 +218,4 @@ unit-fixed-effects within transformation controls for unobserved
 issuer heterogeneity in CB-arb cross-issuer factor regressions via
 cross-link to
 [`cb-relative-value-screens`](../08_convertible_bonds/cb-relative-value-screens.md).
-**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.343-417.
+**Source:** 01_Quantitative_Methods/William H. Greene - Econometric Analysis Global Edition (2019, Pearson-prentice Hall) - libgen.li.pdf pp.413-470.
