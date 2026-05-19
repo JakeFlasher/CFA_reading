@@ -37,6 +37,18 @@ Vol.5/pp.5-30.
 
 ## Chapter 1 — Bond Anatomy and Yield Mathematics
 
+This first chapter assembles the conceptual primitives the rest
+of the volume invokes: the bullet-cashflow structure of a vanilla
+bond, the yield-to-maturity / price relationship, the spot / par
+/ forward triplet that decomposes the curve, the duration /
+convexity sensitivities that compress price-yield exposure into
+two numbers, and the classical term-structure theories
+(expectations, liquidity preference, segmented markets). These
+five foundations underwrite every embedded-option, securitization,
+and credit construct later in the volume; the per-section primary
+sources are recorded in the chapter overview index.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/_chapter_overviews.md#chapter-1-overview)
+
 ### 1.1 What a Vanilla Bond Is at Issuance
 
 A vanilla fixed-coupon bond is a contractual stream: the issuer
@@ -138,6 +150,17 @@ forward-rate process.
 
 ## Chapter 2 — Embedded Options and Floating-Rate Notes
 
+This chapter extends vanilla bond mechanics with two structural
+twists: callable / putable optionality on the indenture and
+floating-rate coupon resets. The embedded option asymmetrically
+truncates the price-yield curve and motivates option-adjusted
+yield measures; the floater's reset schedule recasts the bond's
+duration onto the rate-reset frequency rather than the maturity.
+Both constructs reappear in later chapters as MBS prepayment
+options and callable-tranche tranching mechanisms; the per-section
+primary sources are recorded in the chapter overview index.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/_chapter_overviews.md#chapter-2-overview)
+
 ### 2.1 Callable and Putable Bonds
 
 A callable bond grants the issuer the right to redeem at a
@@ -185,6 +208,19 @@ diverse issuer set.
 
 ## Chapter 3 — Rate Models
 
+This chapter installs the stochastic-rate machinery that makes
+no-arbitrage pricing of embedded-option bonds tractable. Section
+3.1 covers single-state short-rate models (Vasicek, CIR,
+Hull-White) and their affine bond-price closed forms; section 3.2
+generalizes to the HJM forward-rate framework, where the entire
+forward curve is the state and the drift is fixed by no-
+arbitrage. HJM is the natural home for caps, floors, and
+swaptions; both frameworks feed directly into the callable-bond
+pricing of Chapter 6's L2-aligned binomial-tree extension. The
+per-section primary sources are recorded in the chapter overview
+index.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/_chapter_overviews.md#chapter-3-overview)
+
 ### 3.1 Short-Rate Models
 
 A short-rate model parameterizes the entire term structure with
@@ -206,6 +242,7 @@ drift; the physical drift differs by the market price of risk.
 The classical-theory predictions survive as parameter
 restrictions on the calibrated model. **Source:** Brigo+Mercurio
 (2006) Ch.3 pp.55-130.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-short-rate-models.md#mathematical-reasoning).
 
 ### 3.2 HJM Forward-Rate Framework
 
@@ -229,6 +266,18 @@ practitioner's tool for cap and swaption pricing.
 [Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-hjm-forward-rate-framework.md#mathematical-reasoning).
 
 ## Chapter 4 — Credit Risk and Default Modeling
+
+This chapter develops the credit-risk decomposition into default
+probability, recovery rate, and risk-premium spread, then drills
+into spread mechanics (Z-spread, asset-swap-spread, CDS-bond
+basis) and reduced-form default models in the Lando hazard-rate
+formalism. The v13a Chinese-CB recovery card extends the Lando
+framework to the post-2014 Chinese convertible-bond default
+cohort, anchoring senior-unsecured recovery rates with a
+two-branch theoretical mixture supported by Chinese-market
+practitioner data. The per-section primary sources are recorded
+in the chapter overview index.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/_chapter_overviews.md#chapter-4-overview)
 
 ### 4.1 Credit-Risk Fundamentals
 
@@ -319,6 +368,18 @@ framing to the 08 specialty workout treatment.
 
 ## Chapter 5 — Securitization
 
+This chapter introduces the cashflow-pool / tranched-claim
+construct that underwrites mortgage-backed, auto-loan, and
+credit-card securitizations. Section 5.1 covers the structural
+machinery (special-purpose entity, senior / junior tranching,
+prepayment vs default risk allocation); section 5.2 gives
+intuitive prepayment-risk treatment focused on PSA, CPR, and the
+S-curve relationship between rate-incentive and prepayment speed.
+Chapter 9 returns to MBS specialty depth with the Davidson+Levin
+agency-pool models; the per-section primary sources are recorded
+in the chapter overview index.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/_chapter_overviews.md#chapter-5-overview)
+
 ### 5.1 Securitization Fundamentals
 
 Securitization pools cashflow-generating assets (mortgages, auto
@@ -369,6 +430,19 @@ prepayment variability.
 [Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-prepayment-risk-intuition.md#mathematical-reasoning).
 
 ## Chapter 6 — Curve Risk and Practitioner Extensions
+
+This chapter integrates the three curriculum-core curve-risk
+machineries (key-rate / partial duration, yield-curve
+construction, OAS / effective-duration) with five Tuckman-
+anchored practitioner extensions covering Treasury-futures basis
+mechanics, butterfly / curve trades, principal-component term-
+structure factor models, the L2-aligned binomial-tree callable
+pricing, and arbitrage-free valuation depth. The combined surface
+matches the CFA L2 fixed-income syllabus and equips the reader to
+read a dealer-desk relative-value memo or a sell-side curve-trade
+idea; the per-section primary sources are recorded in the chapter
+overview index.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/_chapter_overviews.md#chapter-6-overview)
 
 ### 6.1 Key-Rate and Partial Duration
 
@@ -554,6 +628,18 @@ no-arbitrage framework.
 
 ## Chapter 7 — Credit Derivatives and Counterparty Risk
 
+This chapter covers the credit-derivative complement to Chapter
+4's cash-bond credit treatment: CDS basics (premium leg vs
+protection leg, par CDS spread, CDS-bond basis), counterparty-risk
+machinery (exposure profile, CVA, default contingency), and
+collateralization-and-CSA mechanics (initial margin, variation
+margin, threshold + minimum-transfer-amount). The Crepey+Bielecki+
+Brigo treatment is the practitioner reference; XVA aggregation
+(DVA, FVA, KVA) feeds into the cross-vertical risk-management
+treatment under subcorpus 11. The per-section primary sources are
+recorded in the chapter overview index.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/_chapter_overviews.md#chapter-7-overview)
+
 ### 7.1 CDS Basics
 
 A credit default swap (CDS) is a bilateral contract: the
@@ -623,6 +709,20 @@ choices explicitly.
 [Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-collateralization-and-csa.md#mathematical-reasoning).
 
 ## Chapter 8 — Market Structure and Relative Value
+
+This chapter assembles the cash-bond microstructure that drives
+day-to-day relative-value trading. Two curriculum-core cards
+treat liquidity premia and relative-value screening; three
+Tuckman-anchored extensions cover the on-the-run / off-the-run
+wedge (benchmark rotation), swap-spread / LIBOR-curve mechanics
+(asset-swap spread, Z-spread, fitted vs swap curves), and repo-
+and-specials mechanics (financing-rate dispersion, fails-charge,
+implied repo). Together they explain why the Treasury benchmark
+rolls, why off-the-run bonds trade rich or cheap to the fitted
+curve, and how dealer financing affects relative-value PnL; the
+per-section primary sources are recorded in the chapter overview
+index.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/_chapter_overviews.md#chapter-8-overview)
 
 ### 8.1 Cash-Bond Liquidity
 
@@ -741,6 +841,19 @@ Section 8.2.
 [Backing card](../.claude/knowledge/06_fixed_income_and_credit/fi-repo-and-specials-mechanics.md#mathematical-reasoning).
 
 ## Chapter 9 — MBS Specialty
+
+This chapter installs the specialty-depth treatment of agency
+mortgage-backed securities anchored on the Davidson+Levin 2014
+reference. The five cards cover agency-pool prepayment models
+(refinancing, turnover, S-curve), the burnout and seasoning
+modulators that drive deviations from the baseline curve, OAS
+Monte-Carlo calculation depth with stochastic rate paths and
+prepayment-model integration, CMO tranching mechanics (sequential,
+PAC, support, IO/PO), and the option-adjusted MBS duration
+measures (key-rate, effective duration, partial durations). The
+per-section primary sources are recorded in the chapter overview
+index.
+[Backing card](../.claude/knowledge/06_fixed_income_and_credit/_chapter_overviews.md#chapter-9-overview)
 
 ### 9.1 MBS Prepayment Models
 
