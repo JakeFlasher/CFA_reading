@@ -1,6 +1,6 @@
 ---
 name: understanding-risk-management
-description: Routes risk-management questions to the distilled cards under .claude/knowledge/11_risk_management/. Use when tasks mention VaR, Value-at-Risk, ES, expected shortfall, coherent risk measures, subadditivity, monotonicity, translation invariance, positive homogeneity, convexity axioms, dual representation, law invariance, risk-measure axioms, sensitivity-based vs simulation-based risk, delta-gamma-vega P&L decomposition, parametric VaR, variance-covariance method, historical-simulation VaR, dynamic historical simulation, Monte Carlo VaR, delta-gamma Monte Carlo, expected shortfall mechanics, scenario analysis, stress testing, reverse stress, EVT extension intuition, loss distribution, P&L convention, factor mapping, acceptance set, risk-type taxonomy, market vs credit vs operational risk, risk objectives, risk tolerance, ability vs willingness, IPS risk-tolerance bridge, backtesting investment strategies, exceedance counting, value-added active return, tracking error, information ratio, real-rate vs policy-rate as risk inputs, credit-VaR portfolio, threshold model, Bernoulli mixture model, Basel IRB asymptotic formula, PD LGD EAD restatement, portfolio XVA, CVA DVA FVA KVA, Euler-principle capital allocation, operational risk basics, BIA SA AMA approach, frequency-severity model, Panjer recursion, one-large-loss principle, integrated firm-wide risk aggregation, modular vs integrated, or anything under .claude/knowledge/11_risk_management/. Forbids EPUB citations (DEC-2 EPUB-blacklist), worked numerical examples (Critical Rule 1), and concrete confidence-level / horizon / regulatory-specific numerics in card bodies (per-11 symbolic-only discipline). The 23 deliverables anchor on McNeil-Frey-Embrechts QRM 2015 Revised (primary-mcneil), CFA L1 Vol.6 (primary-cfa for R51 risk-objectives), and notes/CFA_note_2.ocr.pdf Ch.11 (primary-cfa-notes for VaR/Greeks/backtesting/rates/active-return notes mechanics).
+description: Routes risk-management questions to the distilled cards under .claude/knowledge/11_risk_management/. Use when tasks mention VaR, Value-at-Risk, ES, expected shortfall, coherent risk measures, subadditivity, monotonicity, translation invariance, positive homogeneity, convexity axioms, dual representation, law invariance, risk-measure axioms, sensitivity-based vs simulation-based risk, delta-gamma-vega P&L decomposition, parametric VaR, variance-covariance method, historical-simulation VaR, dynamic historical simulation, Monte Carlo VaR, delta-gamma Monte Carlo, expected shortfall mechanics, scenario analysis, stress testing, reverse stress, EVT extension intuition, loss distribution, P&L convention, factor mapping, acceptance set, risk-type taxonomy, market vs credit vs operational risk, risk objectives, risk tolerance, ability vs willingness, IPS risk-tolerance bridge, backtesting investment strategies, exceedance counting, value-added active return, tracking error, information ratio, real-rate vs policy-rate as risk inputs, credit-VaR portfolio, threshold model, Bernoulli mixture model, Basel IRB asymptotic formula, PD LGD EAD restatement, portfolio XVA, CVA DVA FVA KVA, Euler-principle capital allocation, operational risk basics, BIA SA AMA approach, frequency-severity model, Panjer recursion, one-large-loss principle, integrated firm-wide risk aggregation, modular vs integrated, or anything under .claude/knowledge/11_risk_management/. Forbids EPUB citations (DEC-2 EPUB-blacklist), worked numerical examples (Critical Rule 1), and concrete confidence-level / horizon / regulatory-specific numerics in card bodies (per-11 symbolic-only discipline). The 24 deliverables anchor on McNeil-Frey-Embrechts QRM 2015 Revised (primary-mcneil), CFA L1 Vol.6 (primary-cfa for R51 risk-objectives), notes/CFA_note_2.ocr.pdf Ch.11 (primary-cfa-notes for VaR/Greeks/backtesting/rates/active-return notes mechanics), and Lando 2004 (primary-lando on the v13a cross-vertical companion `rm-chinese-cb-default-cohort-attribution`).
 ---
 
 # Understanding Risk Management
@@ -26,7 +26,7 @@ CFA Quick-Read Series alongside 01 (Quantitative Methods), 02
 Bonds), 09 (Portfolio Management & Asset Pricing), and 17 (Ethics &
 Professional Standards).
 
-The 11 surface decomposes 23 cards into four dependency-clean batches:
+The 11 surface decomposes 24 cards into four v11-closure batches plus the v13a Round-10 cross-vertical companion:
 6 Foundations cards (coherent-axioms, VaR/ES taxonomy, sensitivity-vs-
 simulation, risk-type taxonomy, IPS risk-objectives bridge, loss-
 distribution anatomy), 5 notes-anchored Mechanics cards (VaR L1-notes,
@@ -42,7 +42,7 @@ appears only as a Supporting source on `rm-portfolio-xva-aggregation.md`.
 
 ## Cards (read in this order for unfamiliar tasks)
 
-23 cards across four dependency-clean batches. Read in dependency order;
+24 cards across four v11-closure dependency-clean batches plus the v13a Round-10 cross-vertical companion. Read in dependency order;
 the prerequisite DAG lives in
 [`_dependency_order.md`](../../knowledge/11_risk_management/_dependency_order.md).
 

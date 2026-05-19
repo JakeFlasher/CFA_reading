@@ -53,16 +53,16 @@ CFA_reading/
 ├── .claude/
 │   ├── knowledge/                     ← distilled cards, one subdir per topic area
 │   │   ├── INDEX.md
-│   │   ├── 01_quantitative_methods/   ← complete (13 cards + outline + draft)
+│   │   ├── 01_quantitative_methods/   ← complete (17 cards + outline + draft; 13 v7 base + 4 v14 CB-arb synthesis)
 │   │   ├── 02_economics/              ← complete (29 cards + outline + draft + chapter overviews)
 │   │   ├── 03_financial_reporting_analysis/ ← complete (24 cards)
 │   │   ├── 05_equity/                 ← complete (24 cards)
-│   │   ├── 06_fixed_income_and_credit/ ← complete (22 cards)
+│   │   ├── 06_fixed_income_and_credit/ ← complete (36 cards + outline + draft; 22 v2 base + 1 v13a companion + 13 v15 Tuckman/Davidson+Levin)
 │   │   ├── 07_derivatives_and_volatility/ ← complete (20 cards)
-│   │   ├── 08_convertible_bonds/      ← complete (24 cards + outline + draft + interactive HTML book)
+│   │   ├── 08_convertible_bonds/      ← complete (34 cards + outline + draft + interactive HTML book; 24 v1 base + 10 v13a/v13b Chinese-CB)
 │   │   ├── 09_portfolio_management_and_asset_pricing/ ← complete (24 cards)
 │   │   ├── 17_cross_cutting/          ← complete (16 ethics cards + outline + draft)
-│   │   ├── 11_risk_management/        ← complete (23 risk cards + outline + draft, v11 Round 8)
+│   │   ├── 11_risk_management/        ← complete (24 risk cards + outline + draft, v11 Round 8 + v13a Round-10 companion)
 │   │   └── 04_corporate_finance/, 10_behavioral_finance/,
 │   │       12_alternative_investments/, 13_wealth_and_institutional/, 14_microstructure_and_trading/,
 │   │       15_performance_and_attribution/, 16_esg/  ← empty placeholders for the remaining 7 topics

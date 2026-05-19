@@ -1687,6 +1687,113 @@ def _check_fm006_per_10_coupling_cfa_with_shleifer_rejected_by_manifest() -> boo
         )
 
 
+_TUCKMAN_LABEL = (
+    "06_Fixed_Income_and_Credit/"
+    "Wiley Finance  Fixed Income Securities  Tools for Todays Markets "
+    "(University Edition) (3rd Edition) (Tuckman, Bruce(Author)) "
+    "(z-library.sk, 1lib.sk, z-lib.sk).pdf"
+)
+_DAVIDSON_LEVIN_LABEL = (
+    "06_Fixed_Income_and_Credit/"
+    "[Financial Management Association Survey and Synthesis] "
+    "Andrew Davidson, Alexander Levin - Mortgage Valuation Models_ "
+    "Embedded Options, Risk, and Uncertainty "
+    "(2014, Oxford University Press) - libgen.li.pdf"
+)
+
+
+def _check_v15_source_stance_primary_tuckman_accepted_by_manifest() -> bool:
+    """Fixed-income positive (manifest defense-in-depth): a 06 card with
+    `Source Stance: primary-tuckman` paired with the Tuckman+Serrat 3e
+    PDF as Primary raw source is accepted by the manifest validator.
+    Mirrors the per-11 primary-mcneil and per-10 primary-shleifer
+    positive fixtures (manifest-mirrors-linter defense-in-depth)."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "06_fixed_income_and_credit", "fi", "06",
+            _TUCKMAN_LABEL, "primary-tuckman", "extension", "pp.207-227",
+            "fi-tuckman-positive",
+        )
+        code, out = _run_build(tmp)
+        if code != 0:
+            return False
+        if "Source Stance" in out and "not in" in out:
+            return False
+        if "primary-tuckman" in out and "requires" in out:
+            return False
+        return (tmp / ".claude" / "kb_manifest.sqlite").exists()
+
+
+def _check_v15_source_stance_primary_davidson_levin_accepted_by_manifest() -> bool:
+    """Fixed-income positive: a 06 card with `Source Stance:
+    primary-davidson-levin` paired with the Davidson+Levin 2014 OUP PDF
+    as Primary raw source is accepted by the manifest validator."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "06_fixed_income_and_credit", "fi", "06",
+            _DAVIDSON_LEVIN_LABEL, "primary-davidson-levin",
+            "extension", "pp.121-144", "fi-davidson-levin-positive",
+        )
+        code, out = _run_build(tmp)
+        if code != 0:
+            return False
+        if "Source Stance" in out and "not in" in out:
+            return False
+        if "primary-davidson-levin" in out and "requires" in out:
+            return False
+        return (tmp / ".claude" / "kb_manifest.sqlite").exists()
+
+
+def _check_v15_primary_tuckman_on_01_rejected_by_manifest() -> bool:
+    """Fixed-income negative (cross-subcorpus): a 01 card with
+    `Source Stance: primary-tuckman` is rejected by the manifest's
+    per-01 branch (per-06 stance not admissible on 01). Matrix authorizes
+    Tuckman for 01+06 so CITE-012 does not fire — the failure isolates
+    per-NN stance-vocabulary enforcement (the hand-mirrored allowed_06
+    block in build_manifest.py is the surface this fixture protects)."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "01_quantitative_methods", "qm", "01, 06",
+            _TUCKMAN_LABEL, "primary-tuckman", "extension", "pp.207-227",
+            "qm-tuckman-cross-subcorpus-rejected",
+        )
+        code, out = _run_build(tmp)
+        if code != 1:
+            return False
+        return (
+            "subcorpus 01 requires" in out
+            and "primary-tuckman" in out
+            and "CITE-012" not in out
+        )
+
+
+def _check_v15_primary_davidson_levin_on_08_rejected_by_manifest() -> bool:
+    """Fixed-income negative (cross-subcorpus): an 08 card with
+    `Source Stance: primary-davidson-levin` is rejected by the
+    manifest's per-08 branch (per-06 stance not admissible on 08).
+    Matrix authorizes Davidson+Levin for 06+08 so CITE-012 does not
+    fire — the failure isolates per-NN stance-vocabulary enforcement."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "08_convertible_bonds", "cb", "06, 08",
+            _DAVIDSON_LEVIN_LABEL, "primary-davidson-levin",
+            "extension", "pp.121-144",
+            "cb-davidson-levin-cross-subcorpus-rejected",
+        )
+        code, out = _run_build(tmp)
+        if code != 1:
+            return False
+        return (
+            "subcorpus 08 requires" in out
+            and "primary-davidson-levin" in out
+            and "CITE-012" not in out
+        )
+
+
 def main() -> int:
     tests = [
         ("v4 AC-50 Source Stance: primary-damodaran accepted by manifest on 05 card (positive)",
@@ -1747,6 +1854,14 @@ def main() -> int:
          _check_fm006_per_10_cross_subcorpus_gennaioli_on_11_rejected_by_manifest),
         ("per-10 cross-subcorpus primary-gennaioli-shleifer on 17 rejected by manifest (negative)",
          _check_fm006_per_10_cross_subcorpus_gennaioli_on_17_rejected_by_manifest),
+        ("v15 Source Stance: primary-tuckman accepted by manifest on 06 card (positive)",
+         _check_v15_source_stance_primary_tuckman_accepted_by_manifest),
+        ("v15 Source Stance: primary-davidson-levin accepted by manifest on 06 card (positive)",
+         _check_v15_source_stance_primary_davidson_levin_accepted_by_manifest),
+        ("v15 cross-subcorpus primary-tuckman on 01 rejected by manifest (negative)",
+         _check_v15_primary_tuckman_on_01_rejected_by_manifest),
+        ("v15 cross-subcorpus primary-davidson-levin on 08 rejected by manifest (negative)",
+         _check_v15_primary_davidson_levin_on_08_rejected_by_manifest),
     ]
     failures = 0
     for name, fn in tests:

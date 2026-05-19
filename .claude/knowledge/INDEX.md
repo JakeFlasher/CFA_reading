@@ -17,10 +17,10 @@ Skill matches or a human needs a one-page topic router.
 | `05_equity/` | **Equity** | **complete** | **24** | `Damodaran_Investment_Valuation_4ed.pdf` (primary anchor for ALL 24 cards); CFA L1 Vol.4 (Readings 36-38, supporting anchor for the 19 CFA-core cards) |
 | `06_fixed_income_and_credit/` | **Fixed Income & Credit (+ v15 Tuckman / Davidson+Levin extension)** | **complete** | **36** | CFA L1 Vol.5 (Readings 41-46); `Hull_Options_Futures_and_Other_Derivatives.pdf`; `Lando_Credit_Risk_Modeling.pdf`; `Brigo_Mercurio_Interest_Rate_Models.pdf`; `Crepey_Bielecki_Brigo_Counterparty_Risk_and_Funding.pdf`; `Wiley Finance ... Tuckman 3rd Edition ...pdf` (primary-tuckman, 8 v15 cash-bond practitioner cards); `[FMA Survey] Davidson, Levin - Mortgage Valuation Models ...pdf` (primary-davidson-levin, 5 v15 MBS specialty cards) |
 | `07_derivatives_and_volatility/` | **Derivatives & Volatility** | **complete** | **20** | CFA L1 Vol.5 (Readings 45-46); `Hull_Options_Futures_and_Other_Derivatives.pdf`; `Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf` |
-| `08_convertible_bonds/` | **Convertible Bonds (targeted)** | **complete** | **24** | Calamos 2003; DeSpiegeleer/Schoutens/Van Hulle 2014; Koziol 2004; Philips 1997; Thorp+Kassouf 1967; Zubulake; theoretical anchors Hull, Lando, Glasserman; 安道全 (Chinese-market) |
+| `08_convertible_bonds/` | **Convertible Bonds (+ v13a/v13b Chinese-CB extension)** | **complete** | **34** | Calamos 2003; DeSpiegeleer/Schoutens/Van Hulle 2014; Koziol 2004; Philips 1997; Thorp+Kassouf 1967; Zubulake; theoretical anchors Hull, Lando, Glasserman; 安道全 (Chinese-market) plus 10 cb-china-* cards anchored on Chinese-CB practitioner PDFs (CSRC / SSE / SZSE / Lianhe / NAFMII Dajia / SPC) |
 | `09_portfolio_management_and_asset_pricing/` | **PM & Asset Pricing** | **complete** | **24** | CFA L1 Vol.6 (Readings 48-51); `Cochrane_2005_Asset_Pricing_Revised.pdf`; `Pedersen_2015_Efficiently_Inefficient.pdf` |
 | `10_behavioral_finance/` | Behavioral Finance | empty | 0 | `Shleifer_2000_Inefficient_Markets.pdf`; `Gennaioli_Shleifer_A_Crisis_of_Beliefs.pdf` |
-| `11_risk_management/` | Risk Management | **23 cards** (v11 closed Round 8; 6 Foundations + 11 Market Risk + 3 Credit Risk + 3 Operational Risk; per-11 FM006 stance vocabulary `{primary-cfa, primary-mcneil, primary-cfa-notes}`) | 23 | `11_Risk_Management/McNeil_Frey_Embrechts_Quantitative_Risk_Management.pdf` (primary for 18 cards); CFA L1 Vol.6 risk-relevant readings (primary for `rm-risk-objectives-and-tolerance.md`); `notes/CFA_note_2.ocr.pdf` Ch.11 pp.81-88 (5 ledger-mapped notes cards); `06_Fixed_Income_and_Credit/Crepey_Bielecki_Brigo_Counterparty_Risk_and_Funding.pdf` (supporting-only on `rm-portfolio-xva-aggregation.md` per matrix Crepey `06, 11`) |
+| `11_risk_management/` | Risk Management | **24 cards** (v11 closed Round 8 with 6 Foundations + 11 Market Risk + 3 Credit Risk + 3 Operational Risk = 23; v13a Round-10 added 1 cross-vertical Chinese-CB companion `rm-chinese-cb-default-cohort-attribution.md`; per-11 FM006 stance vocabulary `{primary-cfa, primary-mcneil, primary-cfa-notes}`) | 24 | `11_Risk_Management/McNeil_Frey_Embrechts_Quantitative_Risk_Management.pdf` (primary for 18 cards); CFA L1 Vol.6 risk-relevant readings (primary for `rm-risk-objectives-and-tolerance.md`); `notes/CFA_note_2.ocr.pdf` Ch.11 pp.81-88 (5 ledger-mapped notes cards); `06_Fixed_Income_and_Credit/Crepey_Bielecki_Brigo_Counterparty_Risk_and_Funding.pdf` (supporting-only on `rm-portfolio-xva-aggregation.md` per matrix Crepey `06, 11`) |
 | `12_alternative_investments/` | Alt Investments | empty | 0 | CFA L1 Vol.6 (raw sources TBD) |
 | `13_wealth_and_institutional/` | Wealth & Institutional | empty | 0 | CFA L1 / L3 (TBD) |
 | `14_microstructure_and_trading/` | Microstructure & Trading | empty | 0 | TBD |
@@ -49,12 +49,12 @@ See `STATUS.md` for the roadmap of which subcorpus comes next.
 |-------|-----------|
 | `navigating-cfa-kb/` | Meta-router across all 17 subcorpora — invoked when a question's specialty is unclear |
 | `understanding-convertible-bonds/` | Subcorpus 08 — enumerates all 24 cards by relative path and trigger keywords |
-| `understanding-fixed-income-and-credit/` | Subcorpus 06 — enumerates all 22 cards by relative path across four dependency-clean batches; covers L1 fixed-income / credit core plus rate models, securitization, CDS / counterparty / XVA, key-rate / partial duration, OAS, and yield-curve construction |
+| `understanding-fixed-income-and-credit/` | Subcorpus 06 — enumerates all 36 cards by relative path across eight dependency-clean batches plus the v13a Round-10 cross-vertical companion; covers L1 fixed-income / credit core plus rate models, securitization, CDS / counterparty / XVA, key-rate / partial duration, OAS, yield-curve construction (22 curriculum-core cards + 1 v13a `fi-chinese-cb-recovery` companion), and the v15 06 FI extension adds 8 Tuckman-anchored cash-bond practitioner cards (on-the-run / off-the-run, swap-spreads / LIBOR curve, repo / specials, Treasury-futures basis, butterfly / curve trades, term-structure factor models, L2 binomial-tree callable pricing, L2 arbitrage-free valuation) + 5 Davidson+Levin-anchored MBS-specialty cards (prepayment models, burnout / seasoning, OAS calculation depth, CMO tranching, key-rate / effective duration) |
 | `understanding-derivatives-and-volatility/` | Subcorpus 07 — enumerates all 20 cards by relative path across four dependency-clean batches; covers derivative anatomy / payoff / parity / no-arbitrage bounds, binomial / BSM / risk-neutral measure / Greeks / delta hedging, implied-vol surface and smile / skew / term-structure, local-vol (Dupire) and stochastic vol (Heston / SABR), Monte Carlo with variance reduction / Euler-Milstein discretization / MC Greek estimation |
 | `understanding-portfolio-management-and-asset-pricing/` | Subcorpus 09 — enumerates all 24 cards by relative path across four dependency-clean batches; covers portfolio perspective / return-and-risk / diversification / efficient frontier / CML / CAPM / SML / beta / factor models / systematic-vs-idiosyncratic decomposition / tracking error (CFA-core, batches 1-3) plus multifactor asset pricing / SDF (Cochrane extension) and efficiently-inefficient markets / active-management alpha / cross-sectional anomalies (Pedersen extension, batch 4); also covers IPS / allocation / rebalancing / performance ratios (Sharpe-Treynor-IR) / active-vs-passive / three forms of market efficiency / risk tolerance / LLTTU constraints / investor types |
 | `understanding-equity-valuation/` | Subcorpus 05 — enumerates all 24 cards by relative path across four dependency-clean batches; covers intrinsic value / DDM / DCF / FCFE-FCFF / terminal value / WACC + APV / comparable-company analysis / multiples taxonomy (P/E, P/B, EV/EBITDA, P/Sales, sector-specific) / sum-of-parts / cyclicality and cycle adjustment (CFA-core, batches 1-2) plus implied-cost-of-capital foundations / multiples dispersion / cross-sectional multiples distribution / equity-cost-of-capital estimation (CAPM input + Hamada-style bottom-up beta) / private-vs-public valuation with illiquidity discount / share-count and per-share effects (CFA-core, batch 3); plus extension surface on security-level Fama-French construction / value+momentum and quality+low-vol factor scoring / implied cost of capital from market prices (Damodaran's monthly implied-ERP series) / industry+sector factor models (extension, batch 4); all 24 cards anchor on Damodaran 4ed (primary-damodaran stance) with CFA L1 Vol.4 R36-R38 supporting the 19 CFA-core cards |
 | `understanding-financial-reporting-analysis/` | Subcorpus 03 — enumerates all 24 cards by relative path across four dependency-clean batches; covers financial-statement objectives / articulation of the four statements / double-entry mechanics / balance-sheet, income-statement, and cash-flow-statement foundations / accrual vs cash accounting (foundations, batch 1) plus IFRS vs US-GAAP framework / inventory cost methods (FIFO / LIFO / weighted average) / long-lived-asset capitalization vs expensing / depreciation and amortization / income-tax accounting and deferred taxes / non-current liabilities including bond effective-interest amortization, lease accounting, and contingent liabilities (standards / mechanics, batch 2) plus financial-analysis techniques / DuPont ratio decomposition (RNOA / FLEV / SPREAD) / earnings-quality and sustainability assessment / reporting-quality framework / financial-statement applications including IFRS 8 / ASC 280 segment reporting (analysis / quality, batch 3); plus extension surface on residual-earnings valuation / earnings-based valuation (abnormal-earnings growth / AEG) / accrual anomaly and factor scoring on accruals / equity-risk and credit-risk inferred from accounting fundamentals / quality-of-financial-statements diagnostics (Penman-anchored extension, batch 4); the 24 cards declare a hybrid Source Stance per `_source_role_map.md` — 14 `primary-cfa` cards anchor on CFA L1 Vol.2 R15-R16 + Vol.3 R17-R26 and 10 `primary-penman` cards anchor on Penman 5ed (Penman Ch.2 / Ch.4 / Ch.5 / Ch.6 / Ch.10 / Ch.12 / Ch.13 / Ch.18 / Ch.19 / Ch.20) |
-| `understanding-quantitative-methods/` | Subcorpus 01 — enumerates all 13 cards by relative path across three dependency-clean batches; covers multiple linear regression as a statistical primitive (Gauss-Markov assumption set) + ANOVA `SST = SSR + SSE` partition with the F-statistic `F = MSR / MSE` + goodness-of-fit `R²` and adjusted `R̄²` + AIC/BIC information-criterion model selection (foundations, Batch 0) plus the per-coefficient t-test and overall / partial F-tests + aggregate-residual assumption-violation diagnostics (Breusch-Pagan `n · R²` for heteroskedasticity / Durbin-Watson + Breusch-Godfrey for serial correlation / VIF for multicollinearity) + per-observation influence diagnostics (leverage threshold `h_{ii} > 3(k+1)/n` / studentised residual with `|e*_i| > 2` flag / Cook's-distance combined-influence rule) (inference + diagnostics, Batch 1) plus time-series foundations (deterministic trend models / AR(p) recursion / covariance stationarity / Dickey-Fuller unit-root test via the rearranged regression `Δx_t = b_0 + g_1 · x_{t-1} + ε_t`) + ARCH(1) conditional heteroskedasticity (`ε_t² = a_0 + a_1 · ε_{t-1}² + u_t` + OLS-to-GLS estimator switch) + LASSO penalised regression (`SSE + λ · Σ|b_j|` with simultaneous shrinkage and feature selection) + CART decision trees (root / decision / terminal nodes with binary splits) + PCA dimensionality reduction (standardise → orthogonal PCs → cumulative-explained-variance stopping) + supervised-ML pipeline with train / validation / test partition and K-fold cross-validation (extensions, Batch 2); all 13 cards declare `Source Stance: primary-cfa-notes` per `_source_role_map.md` and anchor on `notes/CFA_note_2.ocr.pdf` pp.1-20 (the OCR'd CFA L1 quantitative-methods chapter) with CFA L1 Vol.1 as supporting reference via the `LOS:` frontmatter field on non-prototype cards per RULE-01-VOL1-NARROW-OR-LOS |
+| `understanding-quantitative-methods/` | Subcorpus 01 — enumerates all 17 cards by relative path across three dependency-clean batches plus the v14 CB-arb-synthesis extension; covers multiple linear regression as a statistical primitive (Gauss-Markov assumption set) + ANOVA `SST = SSR + SSE` partition with the F-statistic `F = MSR / MSE` + goodness-of-fit `R²` and adjusted `R̄²` + AIC/BIC information-criterion model selection (foundations, Batch 0) plus the per-coefficient t-test and overall / partial F-tests + aggregate-residual assumption-violation diagnostics (Breusch-Pagan `n · R²` for heteroskedasticity / Durbin-Watson + Breusch-Godfrey for serial correlation / VIF for multicollinearity) + per-observation influence diagnostics (leverage threshold `h_{ii} > 3(k+1)/n` / studentised residual with `|e*_i| > 2` flag / Cook's-distance combined-influence rule) (inference + diagnostics, Batch 1) plus time-series foundations (deterministic trend models / AR(p) recursion / covariance stationarity / Dickey-Fuller unit-root test via the rearranged regression `Δx_t = b_0 + g_1 · x_{t-1} + ε_t`) + ARCH(1) conditional heteroskedasticity (`ε_t² = a_0 + a_1 · ε_{t-1}² + u_t` + OLS-to-GLS estimator switch) + LASSO penalised regression (`SSE + λ · Σ|b_j|` with simultaneous shrinkage and feature selection) + CART decision trees (root / decision / terminal nodes with binary splits) + PCA dimensionality reduction (standardise → orthogonal PCs → cumulative-explained-variance stopping) + supervised-ML pipeline with train / validation / test partition and K-fold cross-validation (extensions, Batch 2); plus 4 v14 CB-arb synthesis cards (cross-sectional CB-arb factor scoring with ridge / lasso shrinkage, ARCH / GARCH(1,1) conditional volatility for CB underlying-equity vega, panel-data fixed / random effects with Hausman test for cross-issuer factor inference, K-fold OOS signal validation for CB backtest realism); the 13 base cards declare `Source Stance: primary-cfa-notes` and anchor on `notes/CFA_note_2.ocr.pdf` pp.1-20, plus the 4 v14 cards declare `primary-esl` / `primary-tsay` / `primary-greene` per the per-01 7-value FM006 admit-set; CFA L1 Vol.1 supports via the `LOS:` frontmatter field on non-prototype cards per RULE-01-VOL1-NARROW-OR-LOS |
 | `understanding-ethics-and-professional-standards/` | Subcorpus 17 — enumerates all 16 cards by relative path across three dependency-clean batches; covers the Ethics & Trust foundation + Code of Ethics + Standards I-VII across four chapters of the standalone ethics volume (Foundations, Standards I-II Professionalism & Capital Markets Integrity, Standards III-IV Duties to Clients & Employers, Standards V-VII + GIPS basics + 1 application case); 15 cards declare `Source Stance: primary-cfa` and anchor on CFA L1 Vol.6 Readings 56-60 (R56 Ethics & Trust pp.255-284; R57 Code & Standards pp.285-304; R58 Guidance for Standards I-VII pp.305-490; R59 GIPS basics pp.491-498; R60 Ethics Application pp.499-532); 1 application-case card (`cc-material-info-and-dissemination-delay`) declares `Source Stance: primary-cfa-notes` and anchors on `notes/CFA_note_2.ocr.pdf` pp.115-116 (the Ghosh dissemination-delay fact pattern) with Vol.6/pp.343-354 as the controlling Standard II.A authority; per v8 DEC-4, GIPS scope is bounded to R59 claim-compliance basics with attribution methodology / composite construction depth / return-computation methodology / performance-presentation drill explicitly deferred to future-15 (Performance & Attribution); the v8 plan's RULE-17-CASE-ANSWER-DISCIPLINE, RULE-17-STANDARDS-VS-GUIDANCE-DISTINCTION, RULE-17-ETHICS-SOURCE-MARKERS (REQUIRES / RECOMMENDS / PERMITS / PROHIBITS / APPLIES / ASSERTS replacing math-flavored PROVES / ASSERTS / APPLIES per Codex Round-1 directive) govern the body |
 | `understanding-economics/` | Subcorpus 02 — enumerates all 29 cards by relative path across four dependency-clean batches; covers microeconomic foundations (consumer preference and utility, demand theory with Walrasian/Hicksian/Slutsky, expected-utility theory, Arrow-Pratt risk aversion, production functions, firm profit maximization, rental rate of capital, perfect competition, monopoly with Lerner index, externalities with Pigovian taxation, public goods with Samuelson condition, welfare theorems, aggregation conditions) under `primary-mwg`, macroeconomic foundations (Solow growth with conditional convergence, Ramsey-Cass-Koopmans optimal savings, endogenous growth via AK and Romer-Lucas R&D, real business cycle theory, New Keynesian sticky-price model with Calvo Phillips curve, permanent-income consumption, investment with Tobin's q, Taylor-rule monetary policy with ZLB, Ricardian-equivalence fiscal policy with debt sustainability) under `primary-romer`, CFA L1 exam-depth mechanics (elasticity, AS-AD, business cycles and output gaps, monetary/fiscal policy transmission, currency exchange rates with CIRP/PPP/Mundell-Fleming, commodity-price forecasting, international trade with comparative advantage and BOP) under `primary-cfa` + `primary-cfa-notes`, plus 1 cross-cutting game-theory card under `primary-mwg`; per-02 FM006 stance branch in lint_cards.py and build_manifest.py admits `{primary-cfa, primary-mwg, primary-romer, primary-cfa-notes}` only; 12 fixtures verify admission and rejection; per resolved DEC-4 Batch 0 includes 3 utility-theory bridge cards (`ec-utility-and-choice-under-uncertainty`, `ec-rental-rate-of-capital-microeconomic-foundation`, `ec-risk-aversion-utility-derivation`); per resolved DEC-6 Batch 2 includes `ec-commodity-price-forecasting` which closes the prior 05 equity `future-02 Economics` deferral via cross-link rewrite |
 
@@ -156,19 +156,34 @@ required predicates (`ethics`, `standards`, `fiduciary`,
 `confidentiality`, `suitability`, `misrepresentation`,
 `nonpublic`, `fair dealing`).
 
-- **Subcorpus 08 — Convertible Bonds (specialty drill).** 24 cards,
-  volume outline, volume draft, all 13 acceptance criteria verified by
-  Codex AGREE/COMPLETE in Round 4 of the original plan. The
-  methodology — gate-first tooling, frontmatter schema with
-  `CFA Relevance:` / `Source Stance:` labels, Codex-calibrated style
-  guide, deterministic linter, FTS5 manifest — is the prototype for the
-  remaining 16 subcorpora.
-- **Subcorpus 06 — Fixed Income & Credit (curriculum-core).** 22 cards
-  across four dependency-clean batches; AC-20 through AC-27 verified
-  closed by Rounds 5-14 of continuation plan v2; final cross-vertical
-  Codex review returned AGREE/COMPLETE in Round 14. Includes
-  `volumes/cfa-quick-read-fi-volume-outline.md` (AC-25) and
-  `volumes/fi-volume-draft.md` (AC-26).
+- **Subcorpus 08 — Convertible Bonds (specialty drill).** 34 cards
+  (24 v1 base + 10 v13a/v13b Chinese-CB cards), volume outline, volume
+  draft, all 13 acceptance criteria verified by Codex AGREE/COMPLETE
+  in Round 4 of the original plan. v13a/v13b added the Chinese-CB
+  sub-vertical (`cb-china-*` cards anchored on CSRC / SSE / SZSE /
+  HKEX practitioner PDFs) under matrix-extended `subcorpora=08`
+  authorization. The methodology — gate-first tooling, frontmatter
+  schema with `CFA Relevance:` / `Source Stance:` labels,
+  Codex-calibrated style guide, deterministic linter, FTS5 manifest —
+  is the prototype for the remaining 16 subcorpora.
+- **Subcorpus 06 — Fixed Income & Credit (curriculum-core + v15
+  Tuckman / Davidson+Levin extension).** 36 cards across eight
+  dependency-clean batches plus the v13a Round-10 cross-vertical
+  companion: 22 v2 curriculum-core cards (AC-20..AC-27 closed by
+  continuation plan v2 Rounds 5-14, Codex AGREE/COMPLETE) plus 1 v13a
+  `fi-chinese-cb-recovery` companion plus 13 v15 cards (8
+  Tuckman-anchored cash-bond practitioner: on-the-run / off-the-run,
+  swap-spreads / LIBOR curve, repo / specials, Treasury-futures basis,
+  butterfly / curve trades, term-structure factor models, L2
+  binomial-tree callable pricing, L2 arbitrage-free valuation; plus
+  5 Davidson+Levin-anchored MBS specialty: prepayment models, burnout
+  / seasoning, OAS calculation depth, CMO tranching, key-rate /
+  effective duration). Per-06 FM006 admit-set extended 6 → 8 values
+  (adds `primary-tuckman`, `primary-davidson-levin`). Includes
+  `volumes/cfa-quick-read-fi-volume-outline.md` and
+  `volumes/fi-volume-draft.md` (9 chapters, post-Option-D backing-
+  card-link pattern with chapter-lead anchors into
+  `_chapter_overviews.md#chapter-N-overview`).
 - **Subcorpus 07 — Derivatives & Volatility (curriculum-core).**
   20 cards across four dependency-clean batches; AC-28 through
   AC-31 verified closed by Rounds 15-21 of continuation plan v2;
@@ -225,34 +240,44 @@ required predicates (`ethics`, `standards`, `fiduciary`,
   Includes `volumes/cfa-quick-read-equity-volume-outline.md`
   (AC-63) and `volumes/equity-volume-draft.md` (AC-64,
   ~84 KB / 6 chapters).
-- **Subcorpus 01 — Quantitative Methods (curriculum-core).**
-  13 cards across three dependency-clean batches (4 foundational
-  regression cards in Batch 0 + 4 inference-and-diagnostics cards
-  in Batch 1 + 4 supervised-learning extension cards in Batch 2,
-  atop the existing prototype `qm-multiple-linear-regression-foundations.md`).
-  AC-1 through AC-14 verified closed across continuation plan v7
-  Rounds 0-4. The vertical anchors on `notes/CFA_note_2.ocr.pdf`
-  (the OCR'd CFA L1 quantitative-methods chapter, pp.1-20;
-  audited GOOD at 1683.2 cpp) with CFA L1 Vol.1 as supporting
-  reference; non-prototype cards satisfy FM004 via the `LOS:`
-  frontmatter field per RULE-01-VOL1-NARROW-OR-LOS to avoid
-  propagating unverified broad Vol.1 supporting citations into
-  new card bodies. The vertical adds a seven-primitive ASCII
-  registry (`regression-scatter-and-fit`,
-  `residual-vs-fitted-plot`, `anova-decomposition-box`,
-  `hypothesis-test-tail-regions`, `influence-leverage-plot`,
-  `autocorrelation-decay`, `model-selection-penalty-curve`) and
-  the new `understanding-quantitative-methods` SKILL router.
-  Includes `volumes/cfa-quick-read-quantitative-methods-volume-outline.md`
-  (AC-9) and `volumes/qm-volume-draft.md` (AC-9, 3 chapters with
-  13 H3 subsections matching the 13 authored cards 1:1; chapter
-  leads cite `_chapter_overviews.md` via the post-Option-D
-  backing-card-link pattern; TRANS-001 per-card identity
-  coverage). The v7 manifest scaling smoke test (AC-10) sets
-  `MIN_CARDS = 151` and adds 8 QM-required FTS5-tokenization-
-  validated predicates (`multiple regression`, `ANOVA`,
+- **Subcorpus 01 — Quantitative Methods (curriculum-core + v14
+  CB-arb-synthesis extension).** 17 cards across three v7 dependency-
+  clean batches plus the v14 CB-arb-synthesis extension: 13 v7 base
+  cards (4 foundational regression cards in Batch 0 + 4 inference-
+  and-diagnostics cards in Batch 1 + 4 supervised-learning extension
+  cards in Batch 2, atop the existing prototype
+  `qm-multiple-linear-regression-foundations.md`); plus 4 v14 cards
+  (cross-sectional CB-arb factor scoring with ridge / lasso shrinkage,
+  ARCH / GARCH(1,1) conditional volatility for CB underlying-equity
+  vega, panel-data fixed / random effects with Hausman test for
+  cross-issuer factor inference, K-fold OOS signal validation for
+  CB backtest realism). AC-1 through AC-14 verified closed across
+  continuation plan v7 Rounds 0-4; AC-1 through AC-12 of plan v14
+  closed across Rounds 0-3 (Codex AGREE_WITH_CHANGES_APPLIED on the
+  v14 closure). The 13 v7 base cards anchor on `notes/CFA_note_2.ocr.pdf`
+  (the OCR'd CFA L1 quantitative-methods chapter, pp.1-20; audited
+  GOOD at 1683.2 cpp) under `primary-cfa-notes` stance; the 4 v14
+  cards declare `primary-esl` / `primary-tsay` / `primary-greene`
+  per the per-01 7-value FM006 admit-set (extended from 3 → 7
+  during v14 M2). CFA L1 Vol.1 supports via the `LOS:` frontmatter
+  field on non-prototype cards per RULE-01-VOL1-NARROW-OR-LOS. The
+  vertical adds a seven-primitive ASCII registry
+  (`regression-scatter-and-fit`, `residual-vs-fitted-plot`,
+  `anova-decomposition-box`, `hypothesis-test-tail-regions`,
+  `influence-leverage-plot`, `autocorrelation-decay`,
+  `model-selection-penalty-curve`) and the
+  `understanding-quantitative-methods` SKILL router. Includes
+  `volumes/cfa-quick-read-quantitative-methods-volume-outline.md`
+  and `volumes/qm-volume-draft.md` (3 v7 chapters + 1 v14 CB-arb
+  synthesis chapter, post-Option-D backing-card-link pattern,
+  TRANS-001 per-card identity coverage). The manifest scaling smoke
+  test floor advanced 151 (v7) → 235 (v14 +4 qm-required predicates)
+  → 248 (current, after v15 06 FI extension also landed); the
+  qm-required predicate set covers `multiple regression`, `ANOVA`,
   `heteroskedasticity`, `influence leverage`, `model selection`,
-  `stationarity`, `LASSO`, `principal components`).
+  `stationarity`, `LASSO`, `principal components`, plus 4 v14
+  CB-arb-specific predicates (`ridge / lasso`, `GARCH`, `panel`,
+  `K-fold cross-validation`).
 - **Subcorpus 03 — Financial Reporting & Analysis
   (curriculum-core + Penman extension).** 24 cards across
   four dependency-clean batches (14 `primary-cfa` cards
