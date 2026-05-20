@@ -151,7 +151,9 @@ the analyst can recover: the original issue proceeds
 calculated from amortization tables), the market rate
 `r_market` (implied from `Interest_t / L_{t-1}`), and the
 remaining unamortized discount or premium. **Source:** HKICPA
-HKFRS 7 (2018) pp.8-9, pp.14-15.
+HKFRS 7 (2018) pp.8-9, pp.14-15; HKICPA HKAS 32 (2022) pp.17-18
+(paragraphs 28-31 anchor the separate-presentation requirement
+that locates the equity component `E_0` in the equity section).
 
 ```
 +----------------------------------------------------------+
@@ -196,8 +198,10 @@ cell set as a checklist. A high-quality footnote on a
 callable-puttable convertible carries: (i) explicit paragraph-17
 multiple-embedded-derivative naming when the instrument has more
 than one interdependent embedded derivative; (ii) paragraph-8
-carrying amounts of both the liability category (amortized cost)
-and the equity component separately tagged; (iii) paragraph-20
+carrying amount of the liability category (amortized cost)
+together with the equity component separately presented in the
+equity section per the HKAS 32 paragraph 28-31
+separate-presentation requirement; (iii) paragraph-20
 interest expense computed using the effective-interest method
 for the amortized-cost-classified liability; (iv) paragraph-25
 fair-value disclosure of the liability component in a way that
@@ -207,7 +211,9 @@ paragraph-29 exemptions. The absence of any of cells (i)-(iv)
 reduces the analyst's ability to apply the reconstruction
 protocol above and constitutes a reporting-quality weakness on
 the [`fra-reporting-quality-framework`](./fra-reporting-quality-framework.md)
-ladder. **Source:** HKICPA HKFRS 7 (2018) pp.14-15, pp.21-22.
+ladder. **Source:** HKICPA HKFRS 7 (2018) pp.14-15, pp.21-22;
+HKICPA HKAS 32 (2022) pp.17-18 (paragraphs 28-31 anchor the
+separate-presentation requirement invoked by cell (ii)).
 
 The classification regime determines which disclosure cells
 apply. Under the IAS 32 path (fixed-for-fixed passes per the

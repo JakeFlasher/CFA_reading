@@ -1664,25 +1664,32 @@ absence (when the instrument clearly has multiple embedded
 options) is a red flag. **Source:** HKICPA HKFRS 7 (2018) pp.14-15.
 
 The four-cell disclosure stack builds from the foundation
-paragraphs into the convertible-specific overlay. Paragraph 8
-requires the carrying amounts of each category of financial
-assets and financial liabilities, with categories tied to
-HKFRS 9 (amortized cost, FVOCI, FVTPL); for a convertible bond
-under the IAS 32 path, the liability component appears in the
-amortized-cost-category line at carrying amount `L_t`, and the
-equity component appears in the equity section at constant
-`E_0`. Paragraph 17 layers on the multiple-embedded-derivative
-existence disclosure. Paragraph 20 requires interest-expense
-disclosure using the effective-interest method, surfacing the
-period `Interest_t = r_market · L_{t-1}` on the liability leg.
-Paragraph 25 requires fair-value disclosure of each class of
-financial assets and financial liabilities in a way that permits
-comparison with the carrying amount; paragraph 26 prescribes
-the class-grouping discipline, and paragraph 29 sets out the
-exemptions where carrying amount approximates fair value — the
-gap between amortized-cost `L_t` and fair value `FV_t,L`
-becomes a credit-spread and interest-rate sensitivity signal.
-**Source:** HKICPA HKFRS 7 (2018) pp.8-9, pp.14-15, pp.21-22.
+paragraphs into the convertible-specific overlay. HKFRS 7
+paragraph 8 requires the carrying amounts of each category of
+financial assets and financial liabilities, with categories tied
+to HKFRS 9 (amortized cost, FVOCI, FVTPL); for a convertible
+bond under the IAS 32 path, the liability component appears in
+the amortized-cost-category line at carrying amount `L_t`, and
+the equity component appears in the equity section at constant
+`E_0` per the HKAS 32 paragraph 28-31 separate-presentation
+requirement (the equity-section observable is anchored on
+HKAS 32, not on HKFRS 7 §8 which addresses only financial-
+asset/liability category carrying amounts). HKFRS 7 paragraph 17
+layers on the multiple-embedded-derivative existence disclosure.
+HKFRS 7 paragraph 20 requires interest-expense disclosure using
+the effective-interest method, surfacing the period
+`Interest_t = r_market · L_{t-1}` on the liability leg.
+HKFRS 7 paragraph 25 requires fair-value disclosure of each
+class of financial assets and financial liabilities in a way
+that permits comparison with the carrying amount; paragraph 26
+prescribes the class-grouping discipline, and paragraph 29 sets
+out the exemptions where carrying amount approximates fair
+value — the gap between amortized-cost `L_t` and fair value
+`FV_t,L` becomes a credit-spread and interest-rate sensitivity
+signal. **Source:** HKICPA HKFRS 7 (2018) pp.8-9, pp.14-15,
+pp.21-22; HKICPA HKAS 32 (2022) pp.17-18 (paragraphs 28-31
+anchor the equity-component separate-presentation requirement
+invoked above).
 
 The disclosure cell stack is the analyst's reconstruction
 toolkit. From `L_t` (HKFRS 7 paragraph 8), `E_0` (equity section
