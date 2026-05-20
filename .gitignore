@@ -66,3 +66,11 @@ notes/convertible_bond_basics/
 
 # Partial browser downloads (e.g., *.crdownload from Chrome)
 *.crdownload
+
+# Binary archive downloads (unrelated zip/tarballs dropped into the tree
+# during reference acquisition; promote with `git add -f <path>` only if
+# a specific archive is anchored as a citation source via matrix activation)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
