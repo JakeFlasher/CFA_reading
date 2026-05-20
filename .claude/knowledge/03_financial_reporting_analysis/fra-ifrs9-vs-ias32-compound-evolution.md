@@ -177,22 +177,35 @@ Under the IFRS 9 path (fixed-for-fixed fails), the same issuer
 reports each period `Interest_t = r_market · L_{t-1,host}` from
 the host debt liability PLUS a fair-value-change line item on the
 separately-recognized embedded derivative. Because the embedded
-derivative on the issuer's side is a derivative LIABILITY (the
-issuer's obligation to deliver shares when the holder converts),
+derivative on the issuer's side is a derivative LIABILITY (HKAS 32
+paragraph 27 explicitly classifies a derivative that the issuer
+can settle by exchanging shares for cash as a financial liability
+unless all settlement alternatives result in equity classification),
 the P&L sign is inverted relative to a derivative asset: a
 share-price rally pushes the derivative-liability fair value UP
 (the conversion right is more valuable to the holder, so the
 issuer's obligation is more onerous) and recognizes a LOSS to the
 issuer; a share-price drop or volatility collapse pushes the
 derivative-liability fair value DOWN and recognizes a GAIN. The
-fair-value-change term is unbounded above and below; the recognition
-mechanic itself is the HKFRS 9 §4.3.3 separation rule combined
-with subsequent fair-value measurement of the bifurcated
-derivative. Total annual P&L attributable to the convertible:
+loss side is large (the derivative-liability fair value can grow
+without an explicit ceiling as the share price rises); the gain
+side is bounded by the carrying value of the derivative liability
+at the start of the period (the liability cannot fall below zero,
+so the maximum reportable gain in any period equals the
+prior-period derivative-liability balance). The recognition
+mechanic is the HKFRS 9 §4.3.3 separation rule combined with the
+§4.2.1(a) subsequent-measurement requirement that financial
+liabilities at fair value through profit or loss, including
+derivatives that are liabilities, are subsequently measured at
+fair value. Total annual P&L attributable to the convertible:
 `Interest_t,host − ΔFV_t,deriv,liability` (loss when liability
 fair value rises; gain when it falls), which can swing materially
-even when no transaction occurs. **Source:** HKICPA HKFRS 9 (2024)
-pp.20-22.
+even when no transaction occurs. **Source:** HKICPA HKAS 32 (2022)
+pp.17 (paragraph 27, derivative-liability classification of
+issuer-settled-cash-or-shares contracts); HKICPA HKFRS 9 (2024)
+pp.19 (paragraph 4.2.1(a), FVTPL subsequent-measurement of
+derivative liabilities) and pp.20-22 (paragraph 4.3.3, embedded-
+derivative separation rule).
 
 ```
 +--------------------------------------------------------+

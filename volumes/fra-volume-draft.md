@@ -1625,18 +1625,25 @@ equity component (which stays at constant carrying amount `E_0`
 through life). Under the IFRS 9 path (fixed-for-fixed fails),
 the issuer reports the same `Interest_t` on the host debt PLUS
 a fair-value-change line on the bifurcated embedded derivative.
-The derivative is recognized as a derivative LIABILITY on the
-issuer's balance sheet (the issuer's obligation to deliver shares
-to the holder), so the P&L sign is inverted relative to a
-derivative asset: a share-price rally raises the
-derivative-liability fair value and recognizes a LOSS; a
-share-price drop or volatility collapse lowers the
-derivative-liability fair value and recognizes a GAIN. Total
-annual P&L attributable to the convertible can swing materially
-under IFRS 9 even when no transaction occurs — the
-classification-vs-measurement layering matters: IAS 32 decides
-which component goes to liability vs equity; HKFRS 9 decides how
-each classified component is subsequently measured. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-ifrs9-vs-ias32-compound-evolution.md#mathematical-reasoning)
+HKAS 32 paragraph 27 explicitly classifies a derivative that the
+issuer can settle by exchanging shares for cash as a financial
+liability, and HKFRS 9 paragraph 4.2.1(a) requires financial
+liabilities at fair value through profit or loss (including
+derivatives that are liabilities) to be subsequently measured
+at fair value. The P&L sign on this derivative liability is
+therefore inverted relative to a derivative asset: a share-price
+rally raises the derivative-liability fair value and recognizes
+a LOSS; a share-price drop or volatility collapse lowers the
+derivative-liability fair value and recognizes a GAIN. The loss
+side is large (the derivative-liability fair value can grow
+without an explicit ceiling as the share price rises); the gain
+side is bounded by the carrying value at the start of the period
+(the liability cannot fall below zero). Total annual P&L
+attributable to the convertible can swing materially under IFRS 9
+even when no transaction occurs — the classification-vs-
+measurement layering matters: IAS 32 decides which component goes
+to liability vs equity; HKFRS 9 decides how each classified
+component is subsequently measured. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-ifrs9-vs-ias32-compound-evolution.md#mathematical-reasoning)
 
 ### 7.5 IFRS 7 Disclosure Baseline for Issuer Compound Instruments
 
@@ -1678,14 +1685,15 @@ becomes a credit-spread and interest-rate sensitivity signal.
 **Source:** HKICPA HKFRS 7 (2018) pp.8-9, pp.14-15, pp.21-22.
 
 The disclosure cell stack is the analyst's reconstruction
-toolkit. From `L_t` (paragraph 8), `E_0` (equity section per
-HKAS 1 + HKAS 32), and `Interest_t` (paragraph 20), the analyst
-can recover the implied effective rate `r_market_eff =
-Interest_t / L_{t-1}` and the original issue proceeds
-`P_0 = L_0 + E_0` when prior-period carrying amounts are also
-disclosed. The fair-value disclosure under paragraph 25 supplies
-`FV_t,L`; the relative gap `(FV_t,L − L_t) / L_t` captures
-combined credit-spread and rate moves since issuance. The
+toolkit. From `L_t` (HKFRS 7 paragraph 8), `E_0` (equity section
+per HKAS 32 paragraphs 28-31 separate-presentation requirement),
+and `Interest_t` (HKFRS 7 paragraph 20), the analyst can recover
+the implied effective rate `r_market_eff = Interest_t / L_{t-1}`
+and the original issue proceeds `P_0 = L_0 + E_0` when
+prior-period carrying amounts are also disclosed. The fair-value
+disclosure under HKFRS 7 paragraph 25 supplies `FV_t,L`; the
+relative gap `(FV_t,L − L_t) / L_t` captures combined
+credit-spread and rate moves since issuance. The
 reporting-quality assessment uses cell completeness as the
 diagnostic: high-quality disclosure carries cells 1-4 (§8 / §17 /
 §20 / §25) explicitly; missing cells reduce the analyst's

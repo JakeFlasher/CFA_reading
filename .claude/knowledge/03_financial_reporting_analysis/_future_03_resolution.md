@@ -220,8 +220,17 @@ Disclosures) under `03_Financial_Reporting_Analysis/` in v16
 Round 2; each PDF was audited GOOD, admitted to
 `_corpus_planning/05_source_matrix.md` as primary, and three new
 FM006 stances (`primary-hkas32`, `primary-hkfrs9`, `primary-hkfrs7`)
-were added to the per-03 admit-set (4 → 7 values) with paired
-fixtures + manifest mirrors.
+were temporarily added to the per-03 admit-set (4 → 7 values) with
+paired fixtures + manifest mirrors. Codex Round-2 review then
+identified `primary-hkfrs9` as an orphan stance because no accepted
+card uses HKFRS 9 as `Primary raw source:` (HKFRS 9 is supporting-
+only on the boundary card); Round-3 pruned `primary-hkfrs9` from
+all 8 validator/test/docs surfaces, reverting the per-03 admit-set
+to **6 values** `{primary-penman, primary-cfa, primary-cfa-notes,
+primary-kieso, primary-hkas32, primary-hkfrs7}` (see
+`_source_role_map.md` Source-stance vocabulary block). HKICPA
+HKFRS 9 remains a quotable supporting source on the boundary card
+without a primary stance per the AC-19 orphan rule.
 
 Both formerly-deferred cards have now been **RE-AUTHORED** from the
 direct HKICPA anchors and are on disk + in the manifest:

@@ -162,7 +162,8 @@ HKFRS 7 (2018) pp.8-9, pp.14-15.
 |     L_t       = liability carrying amount at reporting   |
 |                  date (amortized-cost category line)     |
 |                                                          |
-|  Observable from equity section (HKAS 1 + HKAS 32):      |
+|  Observable from equity section (separate presentation   |
+|  per HKAS 32 paragraphs 28-31):                          |
 |     E_0       = equity component (constant through life) |
 |                                                          |
 |  Observable from §20 disclosure:                         |
@@ -185,7 +186,10 @@ HKFRS 7 (2018) pp.8-9, pp.14-15.
 +----------------------------------------------------------+
 ```
 
-**Source:** HKICPA HKFRS 7 (2018) pp.8-9, pp.14-15, pp.21-22.
+**Source:** HKICPA HKFRS 7 (2018) pp.8-9, pp.14-15, pp.21-22;
+HKICPA HKAS 32 (2022) pp.17-18 (paragraphs 28-31 anchor the
+separate-presentation requirement for the equity component used
+by the equity-section reconstruction observable above).
 
 The reporting-quality assessment uses the HKFRS 7 disclosure
 cell set as a checklist. A high-quality footnote on a
@@ -216,10 +220,10 @@ comparison. Under the IFRS 9 path (fixed-for-fixed fails, host +
 bifurcated embedded derivative), the same §8 / §17 / §20 / §25
 cells still apply — the §8 categories disclosure surfaces the
 host debt at amortized cost and the bifurcated derivative under
-its own measurement category, and the §20 / §20A income-statement
-disclosure surfaces the period fair-value change on the
-bifurcated derivative alongside the host's effective-interest
-expense. The HKFRS 7 standard alone does not specify the
+its own measurement category, and the §20(a)(i) income-statement
+disclosure surfaces the period net gains or losses on the
+fair-value-through-profit-or-loss derivative alongside the host's
+effective-interest expense. The HKFRS 7 standard alone does not specify the
 fair-value-hierarchy presentation depth (Level 1 / 2 / 3) nor
 the model-input sensitivity table sometimes shown alongside;
 those depths are governed by other standards not anchored in
