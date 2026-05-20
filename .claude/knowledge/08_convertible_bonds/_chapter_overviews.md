@@ -52,7 +52,11 @@
       "cb-china-strong-call-game-theory",
       "cb-china-downward-reset-signaling",
       "cb-china-t-plus-zero-arbitrage",
-      "cb-china-hkex-offshore-cb-comparison"
+      "cb-china-hkex-offshore-cb-comparison",
+      "cb-china-szse-2025-cb-self-regulation-update",
+      "cb-china-csdc-settlement-depth-2023-2025",
+      "cb-china-asset-management-regulation-and-fund-suitability",
+      "cb-china-vs-asian-equity-linked-comparative"
     ]},
     {"n": 7, "title": "Chinese-CB Trading Strategy Playbook", "cards": [
       "cb-china-cb-vs-eb-comparison",
@@ -61,12 +65,6 @@
       "cb-china-double-low-strategy",
       "cb-china-downward-revision-game-strategy",
       "cb-china-basket-diversification-strategy"
-    ]},
-    {"n": 8, "title": "Chinese-CB SOTA Distillation (v18)", "cards": [
-      "cb-china-szse-2025-cb-self-regulation-update",
-      "cb-china-csdc-settlement-depth-2023-2025",
-      "cb-china-asset-management-regulation-and-fund-suitability",
-      "cb-china-vs-asian-equity-linked-comparative"
     ]}
   ],
   "preface_cards": ["cb-bond-anatomy-and-cashflows"],
@@ -382,7 +380,23 @@ default-cohort attribution, 不赎回承诺 no-call commitments,
 Zhang+Feng's T/T+1 conversion-arbitrage strategy regimes under
 融资融券 short-borrow availability, and the HKEX offshore listing
 regime (Ch.16 + Ch.28 convertible-securities chapters) contrasted
-against the China-onshore CSRC/SSE/SZSE regime.
+against the China-onshore CSRC/SSE/SZSE regime. Post-v18
+SOTA-distillation extension: four further cards are added in
+sections 6.10-6.13 covering the SZSE 2025 issuer-self-regulation
+update (treasury-share admission + interest-payment pre-
+announcement + same-day request arrival-priority), the
+CSDC depository-side operational layer (directional CB transfer
++ restricted/unrestricted classification + depository same-day
+request-priority ordering for Shanghai 2023 + Shenzhen 2025),
+the demand-side asset-management regulation + fund-suitability
+framework (PBOC 2018 资管新规 NAV-mandate creating the 固收+
+incremental buyer + 中国银河证券 2025-10-29 fund-suitability
+re-rating moving CB-heavy bond funds out of medium-low tier),
+and the pan-Asian equity-linked comparative legal taxonomy
+(Clifford Chance Asia-Pacific Equity-Linked Products 2e Feb 2025
+covering Japan 新株予約権付社債 detachable-warrant + HKEX Ch.28
++ Singapore SGX-ST + China onshore as the four-jurisdiction
+embedded-option-vs-detachable-warrant comparative).
 
 The china-trading-mechanics material describes the Shanghai and
 Shenzhen onshore exchanges' face/lot trading conventions (one lot is
@@ -503,6 +517,50 @@ conflict rule. Contrasted against the China-onshore CSRC/SSE/SZSE
 regime. **Source:** HKEX Ch.28 §28.01-§28.06 pp.1-2; HKEX Ch.16
 §16.01-§16.04 pp.1-1.
 
+The cb-china-szse-2025-cb-self-regulation-update material covers
+the SZSE 上市公司自律监管指引第15号 (2025 年修订) issuer-side rules:
+treasury / repurchased shares newly admitted as share-source for
+conversion (alongside new-issue), interest-payment events requiring
+3-5-trading-day pre-announcement, and same-day issuer-request
+arrival-priority ordering. The rule narrows the issuer-side
+discretion surface relative to the still-controlling 2022 SZSE
+trading rule. **Source:** SZSE Guideline 15 (2025) §1-§4 pp.1-4.
+
+The cb-china-csdc-settlement-depth-2023-2025 material covers the
+depository-side operational mechanics that sit below the SSE/SZSE
+exchange-rule layer treated in cb-china-csdc-settlement-mechanics:
+the directional CB transfer (定向 CB) mechanic for non-exchange-
+matched position transfers, the restricted-vs-unrestricted CB
+share-nature classification enforced at the CSDC level, and the
+depository-side same-day request-priority ordering (trade-settle,
+then transfer, then redeem, then convert, then custody-transfer).
+The Shanghai 2023 settlement business guide and Shenzhen 2025
+issuer business guide together codify these mechanics.
+**Source:** CSDC Shanghai (2023) §1-§3 pp.1-30; CSDC Shenzhen
+(2025-03) §1-§3 pp.1-30.
+
+The cb-china-asset-management-regulation-and-fund-suitability
+material covers the demand-side investor pipeline: the 2018
+PBOC 资管新规 (银发〔2018〕106号) NAV-based asset-management
+framework that ended implicit-guarantee bank wealth-management
+and created the 固收+ product class as the principal incremental
+CB buyer, and the 中国银河证券 fund-suitability rating
+(2025-10-29 版) that issued the first explicit allocator-side
+reclassification of CB-heavy bond funds from medium-low to medium
+risk tier. **Source:** PBOC 资管新规 (Dec 2018) §1-§3 pp.1-8;
+中国银河证券 (2025-10-29) §1-§3 pp.1-17.
+
+The cb-china-vs-asian-equity-linked-comparative material covers
+cross-Asian equity-linked product taxonomy from the Clifford
+Chance Guide to Equity-Linked Products in Asia Pacific 2e
+(Feb 2025): Japanese 新株予約権付社債 (detachable-warrant
+structure structurally distinct from Western embedded-option
+CBs), HKEX Main Board Ch.28 convertible debt (embedded-option,
+governed by HKEX Listing Rules), Singapore convertible securities
+(SGX-ST listed), and China onshore CB (embedded-option with
+mandatory 下修 reset + 强赎 trigger as China-specific features).
+**Source:** Clifford Chance APAC 2e (Feb 2025) §1-§4 pp.1-30.
+
 ## Chapter 7 Overview
 
 The Chinese-CB Trading Strategy Playbook chapter develops the
@@ -600,17 +658,4 @@ under four governing principles: 筛选分散 (screen-and-diversify),
 replicate Calamos-style cross-issuer desk-arbitrage (see boundary
 in cb-relative-value-screens). **Source:** 攻守 (2020) Ch.4 §9
 pp.83-86.
-
-
-## Chapter 8 Overview
-
-The v18 SOTA-distillation extension adds four new cards covering current-state Chinese-CB regulatory and market-structure developments not present in the v13a/v13b/v17 batches: SZSE 2025 self-regulation update, CSDC SH/SZ settlement depth, asset-management regulation + fund-suitability framework, and pan-Asian equity-linked comparative law.
-
-The cb-china-szse-2025-cb-self-regulation-update card covers the SZSE 上市公司自律监管指引第15号 (2025 年修订) issuer-side rules: treasury / repurchased shares newly admitted as share-source for conversion (alongside new-issue), interest-payment events requiring 3-5-trading-day pre-announcement, and same-day issuer-request arrival-priority ordering. The rule narrows the issuer-side discretion surface relative to the still-controlling 2022 SZSE trading rule. **Source:** SZSE Guideline 15 (2025) §1-§4 pp.1-4.
-
-The cb-china-csdc-settlement-depth-2023-2025 card covers the depository-side operational mechanics that sit below the SSE/SZSE exchange-rule layer: the directional CB transfer (定向 CB) mechanic for non-exchange-matched position transfers, the restricted-vs-unrestricted CB share-nature classification enforced at the CSDC level, and the depository-side same-day request-priority ordering (trade-settle > transfer > redeem > convert > custody-transfer). The Shanghai 2023 settlement business guide and Shenzhen 2025 issuer business guide together codify these mechanics. **Source:** CSDC Shanghai (2023) §1-§3 pp.1-30; CSDC Shenzhen (2025-03) §1-§3 pp.1-30.
-
-The cb-china-asset-management-regulation-and-fund-suitability card covers the demand-side investor pipeline: the 2018 PBOC 资管新规 (银发〔2018〕106号) NAV-based asset-management framework that ended implicit-guarantee bank wealth-management and created the 固收+ product class as the principal incremental CB buyer, and the 中国银河证券 fund-suitability rating (2025-10-29 版) that issued the first explicit allocator-side reclassification of CB-heavy bond funds from medium-low to medium risk tier. **Source:** PBOC 资管新规 (Dec 2018) §1-§3 pp.1-8; 中国银河证券 (2025-10-29) §1-§3 pp.1-17.
-
-The cb-china-vs-asian-equity-linked-comparative card covers cross-Asian equity-linked product taxonomy from the Clifford Chance Guide to Equity-Linked Products in Asia Pacific 2e (Feb 2025): Japanese 新株予約権付社債 (detachable-warrant structure structurally distinct from Western embedded-option CBs), HKEX Main Board Ch.28 convertible debt (embedded-option, governed by HKEX Listing Rules), Singapore convertible securities (SGX-ST listed), and China onshore CB (embedded-option with mandatory 下修 reset + 强赎 trigger as China-specific features). **Source:** Clifford Chance APAC 2e (Feb 2025) §1-§4 pp.1-30.
 

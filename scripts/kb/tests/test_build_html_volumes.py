@@ -1676,8 +1676,8 @@ def test_explicit_map_card_missing_from_disk_fails_strict(tmp_path) -> None:
                 / "08_convertible_bonds" / "_chapter_overviews.md")
     text = overview.read_text(encoding="utf-8")
     new_text = text.replace(
-        '"cb-china-hkex-offshore-cb-comparison"\n    ]}',
-        '"cb-china-hkex-offshore-cb-comparison",\n      "cb-does-not-exist"\n    ]}',
+        '"cb-china-vs-asian-equity-linked-comparative"\n    ]}',
+        '"cb-china-vs-asian-equity-linked-comparative",\n      "cb-does-not-exist"\n    ]}',
         1,
     )
     assert new_text != text, "mutator failed to inject fake card"

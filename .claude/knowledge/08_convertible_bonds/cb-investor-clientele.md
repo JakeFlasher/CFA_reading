@@ -4,6 +4,8 @@ Primary raw source: Convertible_Bonds/classic_books_CB_english/Calamos_2003_Conv
 Supporting sources:
   - Convertible_Bonds/classic_books_CB_english/Philips_1997_Convertible_Bond_Markets.pdf pp.50-130
   - Convertible_Bonds/classic_books_CB_english/Zubulake_Complete_Guide_to_Convertible_Securities_Worldwide.pdf pp.90-150
+  - 20_Chinese_Convertible_Bonds_Research/sell_side_research/China_Galaxy_Securities/china-galaxy-securities-fund-suitability-rating-2025-10-29.pdf pp.1-17
+  - 20_Chinese_Convertible_Bonds_Research/exchange_rules/PBOC/pboc-asset-management-guiding-opinions-2018.pdf pp.1-15
 Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-arbitrage-strategy.md
   - .claude/knowledge/08_convertible_bonds/cb-issuer-motives.md
@@ -183,3 +185,17 @@ Open Zubulake §4 pp.90-150 for the cross-jurisdictional
 clientele comparison (US, Europe, Japan) and the institutional
 holding patterns by clientele type. **Source:** Zubulake §4
 pp.90-150.
+
+For the Chinese-market-specific overlay on the generic clientele
+taxonomy above, the demand-side institutional segment is shaped by
+the PBOC 2018 资管新规 framework that ended implicit-guarantee bank
+wealth-management and created the 固收+ product class as the
+principal incremental institutional buyer of Chinese CBs, and by
+the 中国银河证券 2025-10-29 fund-suitability re-rating that pulled
+CB-heavy bond funds out of the medium-low risk tier into the
+medium tier — the first explicit allocator-side reclassification
+of CB-heavy funds in the post-资管新规 regime. The full Chinese-
+specific treatment is in
+[`cb-china-asset-management-regulation-and-fund-suitability`](cb-china-asset-management-regulation-and-fund-suitability.md#definition).
+**Source:** PBOC 资管新规 (Dec 2018) §1-§3 pp.1-15; 中国银河证券
+fund-suitability rating (2025-10-29) §1-§3 pp.1-17.

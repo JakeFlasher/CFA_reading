@@ -9,7 +9,7 @@ Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-china-hkex-offshore-cb-comparison.md
   - .claude/knowledge/08_convertible_bonds/cb-bond-anatomy-and-cashflows.md
   - .claude/knowledge/08_convertible_bonds/cb-mandatory-and-exotic-structures.md
-Out of scope: detailed Japanese tax treatment of 新株予約権付社債 (out of scope per Critical Rule 1 — would require numerical examples); Singapore-specific tax + listing requirements beyond cross-jurisdictional comparison; Indian FCCB (deferred per Chinese-CB scope filter); Korean BW (deferred — separate ADB Korea Bond Market Guide is in `deferred_books/`); worked yield-arithmetic comparisons across jurisdictions (Critical Rule 1)
+Out of scope: detailed Japanese tax treatment of 新株予約権付社債 (out of scope per Critical Rule 1 — would require numerical examples); Singapore-specific tax + listing requirements beyond cross-jurisdictional comparison; Indian FCCB (deferred per Chinese-CB scope filter); Korean BW (deferred under the 2026-05-21 Chinese-CB-filter cohort — the corresponding ADB regulatory guide is held outside the active-citation surface per CLAUDE.md Critical Rule 8); worked yield-arithmetic comparisons across jurisdictions (Critical Rule 1)
 Version family: Clifford Chance Asia-Pacific Equity-Linked Products 2e (Feb 2025); DeSpiegeleer 2014; Zubulake 1991; HKEX Main Board Listing Rules Ch.28 (current)
 CFA Relevance: extension
 Source Stance: primary-clifford-chance-ap

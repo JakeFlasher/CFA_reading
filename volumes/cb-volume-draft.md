@@ -662,6 +662,57 @@ remain out-of-scope at the v13a/v13b closure boundary per the
 out-of-scope frontmatter on the cited HKEX card.
 [Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-hkex-offshore-cb-comparison.md#intuition)
 
+### 6.10 SZSE 2025 Convertible-Bond Self-Regulation Update (v18)
+
+The SZSE 上市公司自律监管指引第15号 (2025 年修订) narrows the issuer-side
+discretion surface relative to the still-controlling 2022 SZSE trading
+rule: treasury / repurchased shares are newly admitted as share-source
+for conversion (alongside new-issue shares), interest-payment events
+require 3-5-trading-day pre-announcement, and same-day issuer requests
+on the same CB are processed in submission-arrival order. The full
+mechanics are in
+[`cb-china-szse-2025-cb-self-regulation-update`](../.claude/knowledge/08_convertible_bonds/cb-china-szse-2025-cb-self-regulation-update.md#definition).
+**Source:** SZSE Guideline 15 (2025) §1-§4 pp.1-4.
+
+### 6.11 CSDC Settlement-Depth: Shanghai 2023 and Shenzhen 2025 Operational Layering (v18)
+
+The depository-side CSDC operational layer adds three structurally
+distinct mechanics that sit below the SSE/SZSE exchange-rule layer
+covered in §6.6: directional CB transfer (定向 CB) for non-exchange-
+matched position moves, restricted-vs-unrestricted CB share-nature
+classification enforced at the depository level, and the depository-
+side same-day request-priority ordering (trade-settle, then transfer,
+then redeem, then convert, then custody-transfer). Full treatment in
+[`cb-china-csdc-settlement-depth-2023-2025`](../.claude/knowledge/08_convertible_bonds/cb-china-csdc-settlement-depth-2023-2025.md#definition).
+**Source:** CSDC Shanghai (2023) §1-§3 pp.1-30; CSDC Shenzhen (2025-03) §1-§3 pp.1-30.
+
+### 6.12 Chinese CB Demand-Side: Asset-Management Regulation and Fund Suitability (v18)
+
+The 2018 PBOC 资管新规 (银发〔2018〕106号) ended the implicit-guarantee
+era of bank wealth-management products by mandating NAV-based product
+valuation, which crystallized the 固收+ product class as the principal
+incremental buyer of Chinese CBs. The 2025-10-29 中国银河证券
+fund-suitability re-rating issued the first explicit allocator-side
+reclassification of CB-heavy bond funds out of the medium-low risk
+tier into the medium tier. Card surface in
+[`cb-china-asset-management-regulation-and-fund-suitability`](../.claude/knowledge/08_convertible_bonds/cb-china-asset-management-regulation-and-fund-suitability.md#definition).
+**Source:** 中国银河证券 (2025-10-29) §1-§3 pp.1-17; PBOC 资管新规 (Dec 2018) §1-§3 pp.1-8.
+
+### 6.13 China vs Asian Equity-Linked Products Comparative (v18)
+
+The Clifford Chance Guide to Equity-Linked Products in Asia Pacific
+2e (Feb 2025) places the Chinese onshore CB alongside three other
+Asia-Pacific equity-linked product regimes: Japanese 新株予約権付社債
+(structurally distinct detachable-warrant pattern), Hong Kong
+convertible debt under HKEX Listing Rules Ch.28 (embedded-option
+Anglo-American pattern), and Singapore convertible securities
+(SGX-ST listed, also embedded-option). The Chinese CB is the most
+issuer-friendly of the four with mandatory 下修 reset and 强赎
+trigger features absent in the other three jurisdictions. Card
+surface in
+[`cb-china-vs-asian-equity-linked-comparative`](../.claude/knowledge/08_convertible_bonds/cb-china-vs-asian-equity-linked-comparative.md#definition).
+**Source:** Clifford Chance APAC 2e (Feb 2025) §1-§4 pp.1-30.
+
 ## Chapter 7 — Chinese-CB Trading Strategy Playbook
 
 This chapter pivots from Chapter 6's regulatory and corporate-action
@@ -847,61 +898,6 @@ names captures the right-tail terminal payoff while diversifying
 issuer-specific tail risk.
 [Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-basket-diversification-strategy.md#mathematical-reasoning).
 **Source:** 攻守 (2020) Ch.4 §9 pp.84-86.
-
-## Chapter 8 — Chinese-CB SOTA Distillation (v18)
-
-[Backing card](../.claude/knowledge/08_convertible_bonds/_chapter_overviews.md#chapter-8-overview)
-
-This chapter extends the Chinese-CB sub-vertical with four current-state (2024-2025) cards covering SZSE issuer-self-regulation update, CSDC depository operational depth, demand-side asset-management regulation + fund-suitability framework, and pan-Asian equity-linked comparative legal taxonomy.
-
-### 8.1 SZSE 2025 Convertible-Bond Self-Regulation Update
-
-The SZSE 上市公司自律监管指引第15号 (2025 年修订) narrows the issuer-side
-discretion surface relative to the still-controlling 2022 SZSE trading rule:
-treasury / repurchased shares are newly admitted as share-source for
-conversion (alongside new-issue shares), interest-payment events require
-3-5-trading-day pre-announcement, and same-day issuer requests on the same
-CB are processed in submission-arrival order. The full mechanics are in
-[`cb-china-szse-2025-cb-self-regulation-update`](../.claude/knowledge/08_convertible_bonds/cb-china-szse-2025-cb-self-regulation-update.md#definition).
-**Source:** SZSE Guideline 15 (2025) §1-§4 pp.1-4.
-
-### 8.2 CSDC Settlement-Depth: Shanghai 2023 + Shenzhen 2025 Operational Layering
-
-The depository-side CSDC operational layer adds three structurally distinct
-mechanics that sit below the SSE/SZSE exchange-rule layer: directional CB
-transfer (定向 CB) for non-exchange-matched position moves, restricted-vs-
-unrestricted CB share-nature classification enforced at the depository level,
-and the depository-side same-day request-priority ordering (trade-settle >
-transfer > redeem > convert > custody-transfer). Full treatment in
-[`cb-china-csdc-settlement-depth-2023-2025`](../.claude/knowledge/08_convertible_bonds/cb-china-csdc-settlement-depth-2023-2025.md#definition).
-**Source:** CSDC Shanghai (2023) §1-§3 pp.1-30; CSDC Shenzhen (2025-03)
-§1-§3 pp.1-30.
-
-### 8.3 Chinese CB Demand-Side: Asset-Management Regulation and Fund Suitability
-
-The 2018 PBOC 资管新规 (银发〔2018〕106号) ended the implicit-guarantee era
-of bank wealth-management products by mandating NAV-based product valuation,
-which crystallized the 固收+ product class as the principal incremental
-buyer of Chinese CBs. The 2025-10-29 中国银河证券 fund-suitability re-rating
-issued the first explicit allocator-side reclassification of CB-heavy bond
-funds out of the medium-low risk tier into the medium tier. Card surface in
-[`cb-china-asset-management-regulation-and-fund-suitability`](../.claude/knowledge/08_convertible_bonds/cb-china-asset-management-regulation-and-fund-suitability.md#definition).
-**Source:** 中国银河证券 (2025-10-29) §1-§3 pp.1-17; PBOC 资管新规
-(Dec 2018) §1-§3 pp.1-8.
-
-### 8.4 China vs Asian Equity-Linked Products Comparative
-
-The Clifford Chance Guide to Equity-Linked Products in Asia Pacific 2e
-(Feb 2025) places the Chinese onshore CB alongside three other Asia-Pacific
-equity-linked product regimes: Japanese 新株予約権付社債 (structurally
-distinct detachable-warrant pattern), Hong Kong convertible debt under
-HKEX Listing Rules Ch.28 (embedded-option Anglo-American pattern), and
-Singapore convertible securities (SGX-ST listed, also embedded-option). The
-Chinese CB is the most issuer-friendly of the four with mandatory 下修
-reset and 强赎 trigger features absent in the other three jurisdictions.
-Card surface in
-[`cb-china-vs-asian-equity-linked-comparative`](../.claude/knowledge/08_convertible_bonds/cb-china-vs-asian-equity-linked-comparative.md#definition).
-**Source:** Clifford Chance APAC 2e (Feb 2025) §1-§4 pp.1-30.
 
 ## Closing Note
 
