@@ -331,6 +331,12 @@ HKEX_CH28_PDF = (
     "20_Chinese_Convertible_Bonds_Research/offshore_HKEX/"
     "hkex-mb-listing-rules-ch28-convertible-debt.pdf"
 )
+TAO_TAO_HAI_PDF = (
+    "Convertible_Bonds/targeted_books_Chinese/"
+    "饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、"
+    "优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、"
+    "交易规则、操作流程、交易策略、实.pdf"
+)
 TUCKMAN_PDF = (
     "06_Fixed_Income_and_Credit/"
     "Wiley Finance  Fixed Income Securities  Tools for Todays Markets "
@@ -359,6 +365,7 @@ SUBCORPUS_08_PRIMARIES = frozenset({
     SSE_COMPILATION_PDF, SZSE_RULE_PDF,
     SJTU_ANTAI_2014_PDF,
     HKEX_CH16_PDF, HKEX_CH28_PDF,
+    TAO_TAO_HAI_PDF,
 })
 PENMAN_PDF = (
     "03_Financial_Reporting_Analysis/"

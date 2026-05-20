@@ -448,6 +448,22 @@ def _check_08_stance_tao_tao_hai_with_anduquan_mismatch_rejected() -> bool:
         "08_convertible_bonds", "cb", ANDUQUAN_PATH, "primary-tao-tao-hai",
     )
 
+def _check_08_supporting_only_with_tao_tao_hai_primary_admitted() -> bool:
+    """v17 Round 3: 08 admits supporting-only paired with the 攻守 PDF as
+    Primary. Locks in the v17 SUBCORPUS_08_PRIMARIES extension: post-v17,
+    TAO_TAO_HAI_PDF is one of the 08-admissible primary anchors, so a card
+    declaring `Source Stance: supporting-only` with the 攻守 PDF as
+    Primary raw source passes the per-08 supporting-only check (which
+    requires Primary ∈ SUBCORPUS_08_PRIMARIES). Pre-v17-Round-3 this
+    would have been rejected because TAO_TAO_HAI_PDF was missing from
+    the anchor frozenset even though primary-tao-tao-hai was already
+    admitted in the stance vocabulary.
+    """
+    return _stance_admission(
+        "08_convertible_bonds", "cb", TAO_TAO_HAI_PATH, "supporting-only",
+        cfa_rel="extension",
+    )
+
 
 # --- Cross-vertical sanity (4) ---
 
@@ -1119,6 +1135,7 @@ _FM006_FIXTURES = [
     ("08 stance primary-calamos with Hull primary rejected", _check_08_stance_calamos_with_hull_mismatch_rejected),
     ("08 v17 primary-tao-tao-hai admitted", _check_08_primary_tao_tao_hai_admitted),
     ("08 v17 stance primary-tao-tao-hai with 安道全 2014 2ed primary rejected (FM006 coupling)", _check_08_stance_tao_tao_hai_with_anduquan_mismatch_rejected),
+    ("08 v17 Round 3 supporting-only with 攻守 PDF primary admitted (SUBCORPUS_08_PRIMARIES extension)", _check_08_supporting_only_with_tao_tao_hai_primary_admitted),
     ("09 regression: primary-cochrane still admitted on extension", _check_09_primary_cochrane_still_works),
     ("05 regression: primary-damodaran still admitted", _check_05_primary_damodaran_still_works),
     ("03 regression: primary-penman still admitted", _check_03_primary_penman_still_works),
