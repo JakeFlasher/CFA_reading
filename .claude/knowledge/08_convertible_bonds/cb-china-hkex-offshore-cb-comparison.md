@@ -232,6 +232,14 @@ Appendix D1B paragraph 21). Open DeSpiegeleer et al. (2014) §1
 pp.21-30 for the international convertible-securities
 classification framework (debt-form vs equity-form). Open
 Zubulake §1-§3 pp.5-50 for the broader cross-jurisdictional
-convertible-securities issuance survey. **Source:** HKEX Ch.28
-pp.1-2; HKEX Ch.16 pp.1-1; DeSpiegeleer et al. (2014) §1
-pp.21-30; Zubulake §1-§3 pp.5-50.
+convertible-securities issuance survey. Open Clifford Chance
+Asia-Pacific Equity-Linked Products 2e (Feb 2025) §1-§3
+pp.1-30 for the pan-Asian comparative legal framework that
+places HKEX alongside Japanese 新株予約権付社債 and Singapore
+convertible securities as the three principal Asia-Pacific
+embedded-option equity-linked issuance regimes (the parallel
+cross-Asian treatment is in the sibling card
+`cb-china-vs-asian-equity-linked-comparative`). **Source:**
+HKEX Ch.28 pp.1-2; HKEX Ch.16 pp.1-1; DeSpiegeleer et al.
+(2014) §1 pp.21-30; Zubulake §1-§3 pp.5-50; Clifford Chance
+APAC 2e (Feb 2025) §1-§3 pp.1-30.

@@ -4,6 +4,8 @@ Primary raw source: 11_Risk_Management/McNeil_Frey_Embrechts_Quantitative_Risk_M
 Supporting sources:
   - 20_Chinese_Convertible_Bonds_Research/sell_side_research/NAFMII_Dajia/dajia-cb-credit-risk-immune-2024.pdf pp.1-9
   - 20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-risk-reconstruction-2025.pdf pp.1-15
+  - 20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-2025-h1-default-review-h2-outlook.pdf pp.1-15
+  - 20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-2025-annual-bond-market-development-report.pdf pp.1-14
   - 20_Chinese_Convertible_Bonds_Research/court_judicial/spc-bond-disputes-symposium-2020.pdf pp.1-10
   - 11_Risk_Management/McNeil_Frey_Embrechts_Quantitative_Risk_Management.pdf pp.367-374
 Repo touchpoints:

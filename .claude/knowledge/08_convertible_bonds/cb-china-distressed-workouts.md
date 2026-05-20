@@ -4,6 +4,8 @@ Primary raw source: 20_Chinese_Convertible_Bonds_Research/sell_side_research/Lia
 Supporting sources:
   - 20_Chinese_Convertible_Bonds_Research/court_judicial/spc-bond-disputes-symposium-2020.pdf pp.1-10
   - 20_Chinese_Convertible_Bonds_Research/sell_side_research/NAFMII_Dajia/dajia-cb-credit-risk-immune-2024.pdf pp.1-9
+  - 20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-2025-h1-default-review-h2-outlook.pdf pp.1-15
+  - 20_Chinese_Convertible_Bonds_Research/sell_side_research/Lianhe/lianhe-cb-credit-risk-analysis-and-resolution-research.pdf pp.1-18
   - Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf pp.100-200
   - Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf pp.130-170
 Repo touchpoints:
@@ -148,7 +150,12 @@ pp.1-15; Dajia AM (2024) §2 pp.3-9.
 
 Open Lianhe (2025) pp.5-15 directly for the case-by-case workout-path
 taxonomy + 2024-2025 default cohort + 退市新规 impact analysis +
-forward-looking 2027 maturity-cliff projection. Open Supreme People's
+forward-looking 2027 maturity-cliff projection. Open Lianhe 2025 H1
+default review pp.1-15 + Lianhe CB credit-risk-analysis-and-resolution-
+research pp.1-18 for the latest cohort updates and resolution-
+mechanism specifics applied during the most recent default events.
+**Source:** Lianhe 2025 H1 default review §1 pp.1-15; Lianhe CB
+credit-risk-analysis-and-resolution research §1 pp.1-18. Open Supreme People's
 Court (2020) pp.1-10 for the judicial-framework backbone of bond-
 dispute litigation, bondholder-rights protection, and issuer-
 bankruptcy administrator duties; this is the operative legal text

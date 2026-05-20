@@ -61,6 +61,12 @@
       "cb-china-double-low-strategy",
       "cb-china-downward-revision-game-strategy",
       "cb-china-basket-diversification-strategy"
+    ]},
+    {"n": 8, "title": "Chinese-CB SOTA Distillation (v18)", "cards": [
+      "cb-china-szse-2025-cb-self-regulation-update",
+      "cb-china-csdc-settlement-depth-2023-2025",
+      "cb-china-asset-management-regulation-and-fund-suitability",
+      "cb-china-vs-asian-equity-linked-comparative"
     ]}
   ],
   "preface_cards": ["cb-bond-anatomy-and-cashflows"],
@@ -594,3 +600,17 @@ under four governing principles: 筛选分散 (screen-and-diversify),
 replicate Calamos-style cross-issuer desk-arbitrage (see boundary
 in cb-relative-value-screens). **Source:** 攻守 (2020) Ch.4 §9
 pp.83-86.
+
+
+## Chapter 8 Overview
+
+The v18 SOTA-distillation extension adds four new cards covering current-state Chinese-CB regulatory and market-structure developments not present in the v13a/v13b/v17 batches: SZSE 2025 self-regulation update, CSDC SH/SZ settlement depth, asset-management regulation + fund-suitability framework, and pan-Asian equity-linked comparative law.
+
+The cb-china-szse-2025-cb-self-regulation-update card covers the SZSE 上市公司自律监管指引第15号 (2025 年修订) issuer-side rules: treasury / repurchased shares newly admitted as share-source for conversion (alongside new-issue), interest-payment events requiring 3-5-trading-day pre-announcement, and same-day issuer-request arrival-priority ordering. The rule narrows the issuer-side discretion surface relative to the still-controlling 2022 SZSE trading rule. **Source:** SZSE Guideline 15 (2025) §1-§4 pp.1-4.
+
+The cb-china-csdc-settlement-depth-2023-2025 card covers the depository-side operational mechanics that sit below the SSE/SZSE exchange-rule layer: the directional CB transfer (定向 CB) mechanic for non-exchange-matched position transfers, the restricted-vs-unrestricted CB share-nature classification enforced at the CSDC level, and the depository-side same-day request-priority ordering (trade-settle > transfer > redeem > convert > custody-transfer). The Shanghai 2023 settlement business guide and Shenzhen 2025 issuer business guide together codify these mechanics. **Source:** CSDC Shanghai (2023) §1-§3 pp.1-30; CSDC Shenzhen (2025-03) §1-§3 pp.1-30.
+
+The cb-china-asset-management-regulation-and-fund-suitability card covers the demand-side investor pipeline: the 2018 PBOC 资管新规 (银发〔2018〕106号) NAV-based asset-management framework that ended implicit-guarantee bank wealth-management and created the 固收+ product class as the principal incremental CB buyer, and the 中国银河证券 fund-suitability rating (2025-10-29 版) that issued the first explicit allocator-side reclassification of CB-heavy bond funds from medium-low to medium risk tier. **Source:** PBOC 资管新规 (Dec 2018) §1-§3 pp.1-8; 中国银河证券 (2025-10-29) §1-§3 pp.1-17.
+
+The cb-china-vs-asian-equity-linked-comparative card covers cross-Asian equity-linked product taxonomy from the Clifford Chance Guide to Equity-Linked Products in Asia Pacific 2e (Feb 2025): Japanese 新株予約権付社債 (detachable-warrant structure structurally distinct from Western embedded-option CBs), HKEX Main Board Ch.28 convertible debt (embedded-option, governed by HKEX Listing Rules), Singapore convertible securities (SGX-ST listed), and China onshore CB (embedded-option with mandatory 下修 reset + 强赎 trigger as China-specific features). **Source:** Clifford Chance APAC 2e (Feb 2025) §1-§4 pp.1-30.
+

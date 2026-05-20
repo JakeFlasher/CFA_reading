@@ -162,7 +162,13 @@ Ch.2-3 pp.100-200 for the reduced-form default-intensity machinery
 (hazard rate, default intensity, defaultable term structure) that the
 cohort decomposition uses; and Calamos (2003) §6 pp.130-170 for the
 general practitioner framing of distressed-CB credit dynamics that
-transfers to the Chinese-market cohort. **Source:** Dajia AM (2024)
-§I-§IV pp.1-9; Lianhe (2025) §1 pp.1-15; Supreme People's Court
-(2020) §I-§V pp.1-10; Lando (2004) Ch.2-3 pp.100-200; Calamos (2003)
-§6 pp.130-170.
+transfers to the Chinese-market cohort. Open Lianhe 2025 H1 default
+review pp.1-15 for empirical confirmation of the maturity-cliff
+projection through the latest cohort + outlook period, and the NAFMII
+2025 China bond market reform report pp.30-50 for the macro-regulatory
+context that has reshaped Chinese CB issuance + secondary-market
+liquidity since the prior cohort attribution was authored.
+**Source:** Dajia AM (2024) §I-§IV pp.1-9; Lianhe (2025) §1 pp.1-15;
+Lianhe 2025 H1 default review §1 pp.1-15; NAFMII 2025 reform report
+pp.30-50; Supreme People's Court (2020) §I-§V pp.1-10; Lando (2004)
+Ch.2-3 pp.100-200; Calamos (2003) §6 pp.130-170.

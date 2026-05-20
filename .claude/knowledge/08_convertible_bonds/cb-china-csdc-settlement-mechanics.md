@@ -175,6 +175,7 @@ itself resides in the price-limit + suitability-rules layer at
 
 - [`cb-china-trading-mechanics.md`](cb-china-trading-mechanics.md) — base China-onshore CB trading mechanics (T+0, lot, conversion-ratio) at the practitioner level that this card's rule-level codification implements
 - [`cb-china-exchange-price-limit-suitability-rules.md`](cb-china-exchange-price-limit-suitability-rules.md) — sibling exchange-rule-layer card covering price-limit + suspension + investor-suitability gates
+- [`cb-china-csdc-settlement-depth-2023-2025.md`](cb-china-csdc-settlement-depth-2023-2025.md) — depository-side operational layer that extends this card's exchange-rule-side coverage with directional CB transfer + restricted-vs-unrestricted classification + same-day depository request-priority ordering
 
 ## Escalate to Raw When
 

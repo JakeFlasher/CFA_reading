@@ -189,6 +189,29 @@ the dashed line: `cb-china-csrc-disclosure-timing` (Round 2),
 `cb-china-t-plus-zero-arbitrage` (Round 13), and
 `cb-china-hkex-offshore-cb-comparison` (Round 15).
 
+## Seventh batch (v18 — Chinese-CB SOTA distillation, Round 2)
+
+Per `plans/cfa-quick-read-kb-plan-v18-chinese-cb-sota-distillation.md`,
+4 new cards extend the vertical with current-state (2024-2025) Chinese-CB
+regulatory mechanics, demand-side allocator framework, and pan-Asian
+comparative law. The stance-minimal FM006 policy admits exactly 4 new
+primary stances (`primary-szse-2025`, `primary-csdc`, `primary-china-galaxy`,
+`primary-clifford-chance-ap`).
+
+- card: `cb-china-szse-2025-cb-self-regulation-update.md`
+  - prerequisite: `cb-china-call-redemption-rules.md`
+  - prerequisite: `cb-china-downward-conversion.md`
+  - prerequisite: `cb-china-strong-call-game-theory.md`
+- card: `cb-china-csdc-settlement-depth-2023-2025.md`
+  - prerequisite: `cb-china-csdc-settlement-mechanics.md`
+  - prerequisite: `cb-china-trading-mechanics.md`
+- card: `cb-china-asset-management-regulation-and-fund-suitability.md`
+  - prerequisite: `cb-investor-clientele.md`
+  - prerequisite: `cb-china-trading-mechanics.md`
+- card: `cb-china-vs-asian-equity-linked-comparative.md`
+  - prerequisite: `cb-china-hkex-offshore-cb-comparison.md`
+  - prerequisite: `cb-bond-anatomy-and-cashflows.md`
+
 ## Sequencing notes
 
 The first-batch six are deliberately chosen so that:

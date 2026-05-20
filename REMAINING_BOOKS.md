@@ -122,6 +122,18 @@ All LOW Chinese-CB relevance — manual retry only if user wants:
 
 ---
 
+## §4B — Codex-discovered Chinese-CB nominations (v18 Round 1 — deferred to future acquisition pass)
+
+5 Chinese-CB-direct sources surfaced by Codex Round-1 RLCR Discovery (`/humanize:ask-codex`); recorded here as nominated-but-deferred-to-future-acquisition per the v18 Round 0 contract boundary. All would extend the Chinese-CB knowledge base; acquisition + audit + matrix-row + card-authoring is a separate cycle.
+
+| Source | Type | URL | Note |
+|--------|------|-----|------|
+| SSE 上市公司自律监管指引第12号 (2025年3月修订) | Chinese regulatory | https://www.sse.com.cn/lawandrules/sselawsrules2025/bond/convertible/listing/c/c_20250516_10787557.shtml | SSE-side parallel to SZSE 2025 Guideline 15 already in v18 |
+| 胡宇辰 2024 《可转债投资笔记：市场策略、行业比较和个券分析》 | Chinese practitioner monograph | https://www.tup.tsinghua.edu.cn/upload/books/yz/107389-01.pdf (Tsinghua UP free PDF) | ISBN 9787302674719; closes cross-asset strategy / industry comparison / individual-bond analysis gap |
+| 张继强 + 殷超 + 张劭文 2024 《可转债投资实战》 | Chinese sell-side handbook | https://www.megbook.com.hk/mall/detail.jsp?proID=4025857 | ISBN 9787111760153 (Mech. Industry Press); top Chinese CB strategist 张继强 (Huatai Securities); valuation / clause-game / risk-pitfall |
+| 郑振龙 + 竺添晟 + 陈蓉 et al. 2025 《中国可转债定价模型比较研究》 | Chinese academic paper | https://nsd.pku.edu.cn/docs/20250227142513335689.pdf (PKU NSD free) | Chinese-CB-specific empirical pricing-model comparison; alpha evidence gap |
+| Zhu + Chen + Langrené 2026 "A deep learning approach for pricing convertible bonds with path-dependent reset and call provisions" | Academic arXiv preprint | https://arxiv.org/abs/2605.12189 | PPDE / deep-learning pricing of reset/call clauses; uses CITIC Bank CB test case |
+
 ## §4 — CHINESE-CB REGULATORY UPDATES (Tier-S priority — manual retrieval)
 
 | # | Document | Chinese-CB priority | URL / Source |

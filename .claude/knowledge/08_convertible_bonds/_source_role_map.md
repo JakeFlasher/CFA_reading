@@ -163,3 +163,36 @@ No reverse `See also:` edits into existing master cards (the 34 v8/v13a/v13b
 cards remain byte-identical per the v17 plan's 5th SHA256 diff-zero
 invariant).
 
+## v18 SOTA distillation extension (Round 2 — 4 new cards + 5 ADD_SUPPORTING amendments)
+
+The v18 plan extends per-08 by 4 new cards and 5 ADD_SUPPORTING amendments
+to existing cards. The total cb-* card count moves from 40 to 44.
+
+### v18 new stance vocabulary (4 inventory-exact additions)
+
+Per-08 admit-set extended from 14 to 18 admitted primary stances:
+
+- `primary-csdc` — dual-stance accepting either CSDC Shanghai 2023 settlement business guide OR CSDC Shenzhen 2025 issuer business guide as Primary (mirrors `primary-sse-szse` precedent). Consumed by `cb-china-csdc-settlement-depth-2023-2025`.
+- `primary-szse-2025` — SZSE 自律监管指引第15号 (2025 年修订). Consumed by `cb-china-szse-2025-cb-self-regulation-update`.
+- `primary-china-galaxy` — 中国银河证券 公募基金产品适当性风险等级 (2025-10-29 版). Consumed by `cb-china-asset-management-regulation-and-fund-suitability`.
+- `primary-clifford-chance-ap` — Clifford Chance Guide to Equity-Linked Products in Asia Pacific 2e (Feb 2025). Consumed by `cb-china-vs-asian-equity-linked-comparative`.
+
+### v18 new cards (4 rows)
+
+| Card | Stance | CFA Relevance | Primary anchor + span | Coverage verdict |
+|------|--------|----------------|------------------------|-------------------|
+| `cb-china-szse-2025-cb-self-regulation-update.md` | primary-szse-2025 | extension | `20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/szse-self-regulation-guideline-15-convertible-bonds-2025.pdf` pp.1-12 | sufficient |
+| `cb-china-csdc-settlement-depth-2023-2025.md` | primary-csdc | extension | `20_Chinese_Convertible_Bonds_Research/exchange_rules/CSDC/csdc-shanghai-settlement-account-cash-settlement-business-guide-2023.pdf` pp.1-30 (Primary as SH guide; dual-stance accepts SZ as alternative) | sufficient |
+| `cb-china-asset-management-regulation-and-fund-suitability.md` | primary-china-galaxy | extension | `20_Chinese_Convertible_Bonds_Research/sell_side_research/China_Galaxy_Securities/china-galaxy-securities-fund-suitability-rating-2025-10-29.pdf` pp.1-17 | sufficient |
+| `cb-china-vs-asian-equity-linked-comparative.md` | primary-clifford-chance-ap | extension | `20_Chinese_Convertible_Bonds_Research/industry_reports/clifford-chance-asia-pacific-equity-linked-products-2e-feb2025.pdf` pp.1-56 | sufficient |
+
+### v18 ADD_SUPPORTING amendments (5 existing 08 cards + 1 cross-vertical 11)
+
+- `cb-china-distressed-workouts.md` — add Lianhe 2025 H1 default review + Lianhe CB credit-risk-analysis-and-resolution research as Supporting; updates 2024-2025 default cohort + resolution mechanisms coverage.
+- `cb-china-default-cohort-attribution.md` — add Lianhe 2025 H1 default review + NAFMII 2025 reform report as Supporting; updates 2027 maturity-cliff empirical confirmation + macro-regulatory context.
+- `cb-china-hkex-offshore-cb-comparison.md` — add Clifford Chance Asia-Pacific Equity-Linked Products 2e (Feb 2025) as Supporting; extends HKEX-only comparison with Japan / Singapore Asia-Pacific comparative.
+- `cb-china-investor-clientele.md` — add China Galaxy Securities 2025-10-29 fund suitability + PBOC 2018 资管新规 as Supporting; documents the 固收+ demand-side pipeline and 2025 allocator-side re-rating event.
+- `cb-china-csdc-settlement-mechanics.md` — CROSS_LINK_ADD only (See Also entry pointing to new `cb-china-csdc-settlement-depth-2023-2025`); no body content change.
+- Cross-vertical 11: `rm-chinese-cb-default-cohort-attribution.md` — add Lianhe 2025 H1 default review + Lianhe 2025 annual market report as Supporting. Per-11 FM006 admit-set NOT modified (per-11 remains `{primary-cfa, primary-mcneil, primary-cfa-notes}`).
+
+

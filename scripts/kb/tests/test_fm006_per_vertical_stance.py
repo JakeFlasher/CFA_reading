@@ -448,6 +448,97 @@ def _check_08_stance_tao_tao_hai_with_anduquan_mismatch_rejected() -> bool:
         "08_convertible_bonds", "cb", ANDUQUAN_PATH, "primary-tao-tao-hai",
     )
 
+# --- v18 SOTA-distillation fixtures: 4 new per-08 stances ---
+
+CSDC_SH_PATH = "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSDC/csdc-shanghai-settlement-account-cash-settlement-business-guide-2023.pdf"
+CSDC_SZ_PATH = "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSDC/csdc-shenzhen-securities-issuer-business-guide-2025-03.pdf"
+SZSE_2025_PATH = "20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/szse-self-regulation-guideline-15-convertible-bonds-2025.pdf"
+CHINA_GALAXY_PATH = "20_Chinese_Convertible_Bonds_Research/sell_side_research/China_Galaxy_Securities/china-galaxy-securities-fund-suitability-rating-2025-10-29.pdf"
+CLIFFORD_CHANCE_AP_PATH = "20_Chinese_Convertible_Bonds_Research/industry_reports/clifford-chance-asia-pacific-equity-linked-products-2e-feb2025.pdf"
+
+
+def _check_08_primary_szse_2025_admitted() -> bool:
+    """v18: 08 admits primary-szse-2025 with the SZSE Guideline 15 2025 PDF."""
+    return _stance_admission(
+        "08_convertible_bonds", "cb", SZSE_2025_PATH,
+        "primary-szse-2025", "extension",
+    )
+
+
+def _check_08_stance_szse_2025_with_hull_mismatch_rejected() -> bool:
+    """v18: primary-szse-2025 with Hull PDF triggers FM006 coupling rejection."""
+    return _stance_rejection(
+        "08_convertible_bonds", "cb", HULL_PATH, "primary-szse-2025",
+    )
+
+
+def _check_08_primary_csdc_sh_admitted() -> bool:
+    """v18: 08 admits primary-csdc with CSDC Shanghai PDF (dual-stance, SH leg)."""
+    return _stance_admission(
+        "08_convertible_bonds", "cb", CSDC_SH_PATH,
+        "primary-csdc", "extension",
+    )
+
+
+def _check_08_primary_csdc_sz_admitted() -> bool:
+    """v18: 08 admits primary-csdc with CSDC Shenzhen PDF (dual-stance, SZ leg)."""
+    return _stance_admission(
+        "08_convertible_bonds", "cb", CSDC_SZ_PATH,
+        "primary-csdc", "extension",
+    )
+
+
+def _check_08_stance_csdc_with_hull_mismatch_rejected() -> bool:
+    """v18: primary-csdc with Hull PDF triggers FM006 dual-stance coupling rejection."""
+    return _stance_rejection(
+        "08_convertible_bonds", "cb", HULL_PATH, "primary-csdc",
+    )
+
+
+def _check_08_primary_china_galaxy_admitted() -> bool:
+    """v18: 08 admits primary-china-galaxy with China Galaxy fund-suitability PDF."""
+    return _stance_admission(
+        "08_convertible_bonds", "cb", CHINA_GALAXY_PATH,
+        "primary-china-galaxy", "extension",
+    )
+
+
+def _check_08_stance_china_galaxy_with_anduquan_mismatch_rejected() -> bool:
+    """v18: primary-china-galaxy with 安道全 PDF triggers FM006 coupling rejection."""
+    return _stance_rejection(
+        "08_convertible_bonds", "cb", ANDUQUAN_PATH, "primary-china-galaxy",
+    )
+
+
+def _check_08_primary_clifford_chance_ap_admitted() -> bool:
+    """v18: 08 admits primary-clifford-chance-ap with Clifford Chance APAC PDF."""
+    return _stance_admission(
+        "08_convertible_bonds", "cb", CLIFFORD_CHANCE_AP_PATH,
+        "primary-clifford-chance-ap", "extension",
+    )
+
+
+def _check_08_stance_clifford_chance_ap_with_hull_mismatch_rejected() -> bool:
+    """v18: primary-clifford-chance-ap with Hull PDF triggers FM006 coupling rejection."""
+    return _stance_rejection(
+        "08_convertible_bonds", "cb", HULL_PATH, "primary-clifford-chance-ap",
+    )
+
+
+def _check_06_primary_szse_2025_rejected_cross_vertical() -> bool:
+    """v18: primary-szse-2025 stance MUST NOT leak into per-06 admit-set."""
+    return _stance_rejection(
+        "06_fixed_income_and_credit", "fi", SZSE_2025_PATH, "primary-szse-2025",
+    )
+
+
+def _check_11_primary_china_galaxy_rejected_cross_vertical() -> bool:
+    """v18: primary-china-galaxy stance MUST NOT leak into per-11 admit-set."""
+    return _stance_rejection(
+        "11_risk_management", "rm", CHINA_GALAXY_PATH, "primary-china-galaxy",
+    )
+
+
 def _check_08_supporting_only_with_tao_tao_hai_primary_admitted() -> bool:
     """v17 Round 3: 08 admits supporting-only paired with the 攻守 PDF as
     Primary. Locks in the v17 SUBCORPUS_08_PRIMARIES extension: post-v17,
@@ -1136,6 +1227,18 @@ _FM006_FIXTURES = [
     ("08 v17 primary-tao-tao-hai admitted", _check_08_primary_tao_tao_hai_admitted),
     ("08 v17 stance primary-tao-tao-hai with 安道全 2014 2ed primary rejected (FM006 coupling)", _check_08_stance_tao_tao_hai_with_anduquan_mismatch_rejected),
     ("08 v17 Round 3 supporting-only with 攻守 PDF primary admitted (SUBCORPUS_08_PRIMARIES extension)", _check_08_supporting_only_with_tao_tao_hai_primary_admitted),
+    # v18 plan AC-5: per-08 stance-minimal fixtures (10 total: 4 admit positives + 4 coupling-mismatch rejections + 2 cross-vertical rejections)
+    ("08 v18 primary-szse-2025 admitted", _check_08_primary_szse_2025_admitted),
+    ("08 v18 stance primary-szse-2025 with Hull primary rejected (FM006 coupling)", _check_08_stance_szse_2025_with_hull_mismatch_rejected),
+    ("08 v18 primary-csdc admitted with CSDC Shanghai PDF (dual-stance SH leg)", _check_08_primary_csdc_sh_admitted),
+    ("08 v18 primary-csdc admitted with CSDC Shenzhen PDF (dual-stance SZ leg)", _check_08_primary_csdc_sz_admitted),
+    ("08 v18 stance primary-csdc with Hull primary rejected (FM006 dual coupling)", _check_08_stance_csdc_with_hull_mismatch_rejected),
+    ("08 v18 primary-china-galaxy admitted", _check_08_primary_china_galaxy_admitted),
+    ("08 v18 stance primary-china-galaxy with 安道全 primary rejected (FM006 coupling)", _check_08_stance_china_galaxy_with_anduquan_mismatch_rejected),
+    ("08 v18 primary-clifford-chance-ap admitted", _check_08_primary_clifford_chance_ap_admitted),
+    ("08 v18 stance primary-clifford-chance-ap with Hull primary rejected (FM006 coupling)", _check_08_stance_clifford_chance_ap_with_hull_mismatch_rejected),
+    ("08 v18 cross-vertical primary-szse-2025 on 06 rejected", _check_06_primary_szse_2025_rejected_cross_vertical),
+    ("08 v18 cross-vertical primary-china-galaxy on 11 rejected", _check_11_primary_china_galaxy_rejected_cross_vertical),
     ("09 regression: primary-cochrane still admitted on extension", _check_09_primary_cochrane_still_works),
     ("05 regression: primary-damodaran still admitted", _check_05_primary_damodaran_still_works),
     ("03 regression: primary-penman still admitted", _check_03_primary_penman_still_works),

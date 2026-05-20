@@ -93,7 +93,7 @@ MANIFEST_PATH = REPO_ROOT / ".claude" / "kb_manifest.sqlite"
 
 LATENCY_TARGET_MS = 50
 LATENCY_HARD_MS = 200
-MIN_CARDS = 264
+MIN_CARDS = 268
 
 EQUITY_SUBCORPUS = "05_equity"
 PM_SUBCORPUS = "09_portfolio_management_and_asset_pricing"
@@ -417,6 +417,9 @@ QUERY_SPEC = [
     ("forced AND redemption", "forced AND redemption", "cb_china_strategy_required", {CB_SUBCORPUS}),
     ("basket AND diversification", "basket AND diversification", "cb_china_strategy_required", {CB_SUBCORPUS}),
     ("exchangeable AND bond", "exchangeable AND bond", "cb_china_strategy_required", {CB_SUBCORPUS}),
+    # v18 Chinese-CB SOTA-distillation predicates. English-token AND-queries.
+    ("CSDC AND settlement", "CSDC AND settlement", "cb_china_sota_2025_required", {CB_SUBCORPUS}),
+    ("Galaxy AND suitability", "Galaxy AND suitability", "cb_china_sota_2025_required", {CB_SUBCORPUS}),
     # v15 FI-extension 06-required terms (Fixed Income vertical post-v15
     # coverage). All 12 predicates are FTS5-tokenization-validated and
     # return at least one `06_fixed_income_and_credit` hit against the
@@ -557,6 +560,8 @@ def _expected_hit(kind: str, hit_subcorpora: set[str], expected_subcorpora: set[
     if kind == "cb_required":
         return CB_SUBCORPUS in hit_subcorpora
     if kind == "cb_china_strategy_required":
+        return CB_SUBCORPUS in hit_subcorpora
+    if kind == "cb_china_sota_2025_required":
         return CB_SUBCORPUS in hit_subcorpora
     if kind == "fixed_income_required":
         return "06_fixed_income_and_credit" in hit_subcorpora

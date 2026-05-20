@@ -74,6 +74,15 @@ below the dashed line in `_dependency_order.md` extend the vertical further.
 39. [`.claude/knowledge/08_convertible_bonds/cb-china-downward-revision-game-strategy.md`](../../knowledge/08_convertible_bonds/cb-china-downward-revision-game-strategy.md) — 下修博弈 3-category event-driven taxonomy (被动下修 / 主动下修 / 特殊事件博弈) with per-category selection criteria
 40. [`.claude/knowledge/08_convertible_bonds/cb-china-basket-diversification-strategy.md`](../../knowledge/08_convertible_bonds/cb-china-basket-diversification-strategy.md) — 摊大饼 multi-strategy retail-CB basket (三个尽可能 + 筛选分散 + 不做预测 + 低频轮动 + 小步调仓)
 
+### Seventh batch (v18 — Chinese-CB SOTA distillation, 4 new cards)
+
+4 v18-authored cards extend the 08 vertical with current-state (2024-2025) Chinese-CB regulatory mechanics, demand-side allocator framework, and pan-Asian comparative law. Stance-minimal FM006 admits 4 new primaries: `primary-szse-2025`, `primary-csdc` (dual-stance SH+SZ), `primary-china-galaxy`, `primary-clifford-chance-ap`.
+
+41. [`.claude/knowledge/08_convertible_bonds/cb-china-szse-2025-cb-self-regulation-update.md`](../../knowledge/08_convertible_bonds/cb-china-szse-2025-cb-self-regulation-update.md) — SZSE 自律监管指引第15号 (2025 修订): treasury / repurchased shares as conversion-source admission, 3-5-trading-day interest-payment pre-announcement, same-day issuer-request arrival-priority ordering
+42. [`.claude/knowledge/08_convertible_bonds/cb-china-csdc-settlement-depth-2023-2025.md`](../../knowledge/08_convertible_bonds/cb-china-csdc-settlement-depth-2023-2025.md) — CSDC depository-side operational layering (SH 2023 + SZ 2025): directional CB transfer (定向 CB), restricted-vs-unrestricted CB share-nature classification, depository-side same-day request-priority ordering
+43. [`.claude/knowledge/08_convertible_bonds/cb-china-asset-management-regulation-and-fund-suitability.md`](../../knowledge/08_convertible_bonds/cb-china-asset-management-regulation-and-fund-suitability.md) — Chinese CB demand-side pipeline: PBOC 2018 资管新规 NAV-based asset-management regime + 中国银河证券 2025-10-29 fund-suitability re-rating (first allocator-side CB-heavy fund tier-up)
+44. [`.claude/knowledge/08_convertible_bonds/cb-china-vs-asian-equity-linked-comparative.md`](../../knowledge/08_convertible_bonds/cb-china-vs-asian-equity-linked-comparative.md) — cross-Asian comparative legal taxonomy (Clifford Chance APAC 2e Feb 2025): Japanese 新株予約権付社債 (detachable warrant) vs HK / Singapore / China onshore (embedded-option) regimes
+
 ## Style and rule references
 
 - [`.claude/knowledge/08_convertible_bonds/_style_guide.md`](../../knowledge/08_convertible_bonds/_style_guide.md) — calibrated authoring standard

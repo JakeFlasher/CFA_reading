@@ -164,6 +164,7 @@ pp.225-260.
 - [`cb-arbitrage-strategy.md`](cb-arbitrage-strategy.md) — the arbitrage clientele's strategy
 - [`cb-issuer-motives.md`](cb-issuer-motives.md) — issuer's clientele-targeting structuring choices
 - [`cb-china-trading-mechanics.md`](cb-china-trading-mechanics.md) — retail-dominated onshore market specifics
+- [`cb-china-asset-management-regulation-and-fund-suitability.md`](cb-china-asset-management-regulation-and-fund-suitability.md) — Chinese-specific demand-side regulatory and fund-suitability framework that shapes the institutional segment of the Chinese CB clientele
 - [`cb-credit-vs-equity-decomposition.md`](cb-credit-vs-equity-decomposition.md) — regime classification each clientele uses
 
 ## Escalate to Raw When
