@@ -169,25 +169,35 @@ non-convertible bond, and the difference from carrying
 `L_t` is the gain/loss on the liability leg. **Source:**
 Kieso (2020) Ch.16 pp.1257.
 
-The income-statement consequence: REPORTED interest expense
-on a convertible bond EXCEEDS the cash coupon by exactly
-`Discount_amort_t` each period. Over the bond's full life,
-total reported interest exceeds total cash coupon by exactly
-the amortized discount `Face − L_naught` (which equals the
-original equity component `E_naught` only at par issuance
-P = Face; under general issuance E_naught = P − L_naught is
-distinct from Face − L_naught). The accounting captures the
-economic cost of accreting the bond-side carrying amount from
-L_naught to Face across the bond's life. **Source:** Kieso
-(2020) Ch.16 pp.1254-1256.
+The income-statement consequence (signed, sign-dependent on
+the issuance regime): REPORTED interest expense on a convertible
+bond differs from the cash coupon each period by exactly
+`Discount_amort_t = L_t · r_market − c · Face`, which is
+**positive in the discount-issuance case** (`c < r_market`,
+`L_0 < Face` → reported interest EXCEEDS cash coupon) and
+**negative in the mirror premium-issuance case** (`c > r_market`,
+`L_0 > Face` → reported interest is BELOW cash coupon). Over
+the bond's full life, total reported interest differs from
+total cash coupon by exactly the signed amount `Face − L_naught`
+(positive on discount issuance, negative on premium issuance;
+equals the original equity component `E_naught` only at par
+issuance P = Face; under general issuance E_naught = P − L_naught
+is distinct from Face − L_naught). The accounting captures the
+economic cost of accreting (or amortizing) the bond-side
+carrying amount from L_naught toward Face across the bond's
+life. **Source:** Kieso (2020) Ch.16 pp.1254-1256.
 
 The cash-flow statement treats the cash coupon as an
 operating cash outflow (the IFRS default, optionally
-financing per IAS 7); the NON-CASH discount amortization
-is added back in the indirect-method CFO bridge from net
-income, alongside other non-cash expense items. The
-indirect-method add-back equals exactly the period's
-`Discount_amort_t`. **Source:** Kieso (2020) Ch.16 pp.1254-1256.
+financing per IAS 7); the NON-CASH amortization is
+reconciled in the indirect-method CFO bridge from net
+income as a signed adjustment of exactly the period's
+`Discount_amort_t` — an **add-back** in the discount-
+issuance case (`Discount_amort_t > 0`, alongside other
+non-cash expense items) and a **subtraction** in the
+mirror premium-issuance case (`Discount_amort_t < 0`,
+alongside other non-cash income items). **Source:** Kieso
+(2020) Ch.16 pp.1254-1256.
 
 At any reporting date `t`, the balance sheet shows Bonds
 Payable at `L_t` (not face), Share Premium — Conversion
