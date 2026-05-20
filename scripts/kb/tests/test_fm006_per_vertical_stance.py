@@ -45,6 +45,8 @@ GLASSERMAN_PATH = "Convertible_Bonds/classic_pricing_books_english/Glasserman_20
 CALAMOS_PATH = "Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf"
 DESPIEGELEER_PATH = "Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf"
 ANDUQUAN_PATH = "Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf"
+ANDUQUAN_3ED_PATH = "Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+TAO_TAO_HAI_PATH = "Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.pdf"
 DAMODARAN_PATH = "05_Equity/Damodaran_Investment_Valuation_4ed.pdf"
 CFA_COMBINED_PATH = "CFA_Program_Curriculum/CFA_2022_Level_I_Volumes_1-6.pdf"
 MWG_PATH = "02_Economics/MasColell_Whinston_Green_1995_Microeconomic_Theory.pdf"
@@ -423,6 +425,28 @@ def _check_08_unused_primary_philips_rejected() -> bool:
 
 def _check_08_stance_calamos_with_hull_mismatch_rejected() -> bool:
     return _stance_rejection("08_convertible_bonds", "cb", HULL_PATH, "primary-calamos")
+
+def _check_08_primary_tao_tao_hai_admitted() -> bool:
+    """v17: 08 admits primary-tao-tao-hai with the 攻守 PDF.
+
+    Exercises both the per-08 admit-set helper (admission) AND the
+    `_STANCE_PDF_SINGLE` stance→PDF coupling (path matches stance).
+    """
+    return _stance_admission(
+        "08_convertible_bonds", "cb", TAO_TAO_HAI_PATH,
+        "primary-tao-tao-hai", "extension",
+    )
+
+def _check_08_stance_tao_tao_hai_with_anduquan_mismatch_rejected() -> bool:
+    """v17: primary-tao-tao-hai with the 安道全 2014 2ed PDF triggers FM006 coupling rejection.
+
+    Exercises the `_STANCE_PDF_SINGLE` coupling-table mismatch branch:
+    the stance is admitted by the per-08 admit-set, but the cited
+    primary path is the wrong PDF for the stance, so coupling fails.
+    """
+    return _stance_rejection(
+        "08_convertible_bonds", "cb", ANDUQUAN_PATH, "primary-tao-tao-hai",
+    )
 
 
 # --- Cross-vertical sanity (4) ---
@@ -1093,6 +1117,8 @@ _FM006_FIXTURES = [
     ("08 cross-vertical primary-damodaran rejected", _check_08_cross_primary_damodaran_rejected),
     ("08 unused-supporting-row primary-philips rejected (matrix supporting-only enforcement)", _check_08_unused_primary_philips_rejected),
     ("08 stance primary-calamos with Hull primary rejected", _check_08_stance_calamos_with_hull_mismatch_rejected),
+    ("08 v17 primary-tao-tao-hai admitted", _check_08_primary_tao_tao_hai_admitted),
+    ("08 v17 stance primary-tao-tao-hai with 安道全 2014 2ed primary rejected (FM006 coupling)", _check_08_stance_tao_tao_hai_with_anduquan_mismatch_rejected),
     ("09 regression: primary-cochrane still admitted on extension", _check_09_primary_cochrane_still_works),
     ("05 regression: primary-damodaran still admitted", _check_05_primary_damodaran_still_works),
     ("03 regression: primary-penman still admitted", _check_03_primary_penman_still_works),

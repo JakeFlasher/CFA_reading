@@ -82,6 +82,11 @@ _STANCE_PDF_SINGLE: dict[str, tuple[str, str]] = {
         "Convertible_Bonds/targeted_books_Chinese/"
         "可转债投资魔法书”三线—复式”策略(第3版) (安道全) "
         "(z-library.sk, 1lib.sk, z-lib.sk).pdf", ""),
+    "primary-tao-tao-hai": (
+        "Convertible_Bonds/targeted_books_Chinese/"
+        "饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，"
+        "雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、"
+        "操作流程、交易策略、实.pdf", ""),
     "primary-csrc": (
         "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSRC/"
         "csrc-disclosure-standard-no-60.pdf", ""),
@@ -283,7 +288,8 @@ _PER_NN_ADMIT_INFO: dict[str, tuple[frozenset[str], str]] = {
             "primary-calamos", "primary-despiegeleer",
             "primary-hull", "primary-lando",
             "primary-glasserman", "primary-anduquan",
-            "primary-anduquan-3ed", "primary-csrc",
+            "primary-anduquan-3ed", "primary-tao-tao-hai",
+            "primary-csrc",
             "primary-lianhe-research", "primary-nafmii-dajia",
             "primary-sse-szse", "primary-sjtu-antai",
             "primary-hkex",

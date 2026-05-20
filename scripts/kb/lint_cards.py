@@ -276,6 +276,7 @@ ALLOWED_SOURCE_STANCE = {
     "primary-despiegeleer",   # 08 (DeSpiegeleer+Schoutens+Van Hulle anchor)
     "primary-anduquan",       # 08 (安道全 2014 2ed Chinese-market anchor)
     "primary-anduquan-3ed",   # 08 (安道全 2023 3ed Chinese-market anchor; post-2022 rule regime)
+    "primary-tao-tao-hai",    # 08 (饕饕海 et al. 攻守 PDF Chinese retail-CB strategy anchor)
     "primary-csrc",           # 08 (CSRC regulatory anchor — Standard No. 60)
     "primary-lianhe-research", # 08 (Lianhe Ratings 2025 distressed-CB thematic research anchor)
     "primary-nafmii-dajia",   # 08 (NAFMII journal Dajia AM 2024 life-cycle credit-risk taxonomy anchor)

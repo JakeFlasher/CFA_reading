@@ -223,6 +223,7 @@ ALLOWED_SOURCE_STANCE = {
     "primary-despiegeleer",
     "primary-anduquan",
     "primary-anduquan-3ed",
+    "primary-tao-tao-hai",
     "primary-csrc",
     "primary-lianhe-research",
     "primary-nafmii-dajia",

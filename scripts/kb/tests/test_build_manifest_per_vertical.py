@@ -1974,6 +1974,68 @@ def _check_v16r2_primary_hkas32_on_06_rejected_by_manifest() -> bool:
         )
 
 
+# --- v17 sibling-merge 08 extension manifest-mirror fixtures (1 positive
+# admit + 1 FM006-COUPLING mismatch). The new `primary-tao-tao-hai` stance
+# is bound to the 攻守 PDF (matrix row 211); the 安道全 2014 2ed PDF
+# (matrix row 208) is a coupling-mismatch counterexample for the same
+# stance. ---
+
+_TAO_TAO_HAI_LABEL = (
+    "Convertible_Bonds/targeted_books_Chinese/"
+    "饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、"
+    "优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、"
+    "交易规则、操作流程、交易策略、实.pdf"
+)
+_ANDUQUAN_2ED_LABEL = (
+    "Convertible_Bonds/targeted_books_Chinese/"
+    "安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf"
+)
+
+
+def _check_v17_source_stance_primary_tao_tao_hai_accepted_by_manifest() -> bool:
+    """08 positive (manifest defense-in-depth): a 08 card with
+    `Source Stance: primary-tao-tao-hai` paired with the 攻守 PDF as
+    Primary raw source is accepted by the manifest validator. Mirrors
+    the v15/v16 per-vertical positive fixtures."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "08_convertible_bonds", "cb", "08",
+            _TAO_TAO_HAI_LABEL, "primary-tao-tao-hai",
+            "extension", "pp.63-86", "cb-tao-tao-hai-positive",
+        )
+        code, out = _run_build(tmp)
+        if code != 0:
+            return False
+        if "Source Stance" in out and "not in" in out:
+            return False
+        if "primary-tao-tao-hai" in out and "requires" in out:
+            return False
+        return (tmp / ".claude" / "kb_manifest.sqlite").exists()
+
+
+def _check_v17_stance_tao_tao_hai_with_anduquan_mismatch_rejected_by_manifest() -> bool:
+    """08 negative (FM006-COUPLING mismatch): a 08 card with
+    `Source Stance: primary-tao-tao-hai` paired with the 安道全 2014 2ed PDF
+    as Primary raw source is rejected by the manifest's coupling check.
+    Exercises the `_STANCE_PDF_SINGLE` stance→PDF coupling-table
+    mismatch branch defense-in-depth."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "08_convertible_bonds", "cb", "08",
+            _ANDUQUAN_2ED_LABEL, "primary-tao-tao-hai",
+            "extension", "pp.1-10", "cb-tao-tao-hai-with-anduquan-coupling-rejected",
+        )
+        code, out = _run_build(tmp)
+        if code != 1:
+            return False
+        return (
+            "primary-tao-tao-hai" in out
+            and "饕饕海" in out
+        )
+
+
 def main() -> int:
     tests = [
         ("v4 AC-50 Source Stance: primary-damodaran accepted by manifest on 05 card (positive)",
@@ -2056,6 +2118,10 @@ def main() -> int:
          _check_v16r2_source_stance_primary_hkfrs7_accepted_by_manifest),
         ("v16r2 cross-subcorpus primary-hkas32 on 06 rejected by manifest (negative)",
          _check_v16r2_primary_hkas32_on_06_rejected_by_manifest),
+        ("v17 Source Stance: primary-tao-tao-hai accepted by manifest on 08 card (positive)",
+         _check_v17_source_stance_primary_tao_tao_hai_accepted_by_manifest),
+        ("v17 FM006-COUPLING primary-tao-tao-hai with 安道全 2014 2ed primary rejected by manifest (negative)",
+         _check_v17_stance_tao_tao_hai_with_anduquan_mismatch_rejected_by_manifest),
     ]
     failures = 0
     for name, fn in tests:
