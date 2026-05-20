@@ -1,7 +1,7 @@
 # Project Status — CFA_reading
 
-**Last refreshed:** 2026-05-20 (v16 03 FRA extension merge closed Round 2; full original-plan 5-card scope satisfied; AC-18 closure audit ledger appended below; aggregate 258 cards; per-03 promoted 24→29 with new Chapter 7 spanning IAS 32 + IFRS 9 + IFRS 7).
-**Active milestone:** **ten Codex-verified-complete verticals + v13a/v13b Chinese-CB sub-vertical extension fully closed + v14 QM extension merge fully closed + v15 06 FI extension merge fully closed + v12 BF Batch 0 mid-state preserved + v16 03 FRA extension merge fully closed (Round 3 with full 5-card scope + semantic/source-role repair)**. v16 extends the v6-closed 03 financial-reporting-analysis vertical with 3 Kieso-primary issuer-side convertible-bond compound-instrument-accounting cards (fra-issuer-side-compound-instrument-split, fra-effective-interest-amortization-bond-side, fra-conversion-extinguishment-accounting) anchored on Kieso IFRS 4e Ch.16 pp.1253-1258 (Convertible Debt sub-section) per the sibling v14-03-Kieso provenance PLUS 2 HKICPA-standards-anchored cards (fra-ifrs9-vs-ias32-compound-evolution anchored on HKICPA HKAS 32 + supporting HKFRS 9; fra-compound-instrument-disclosure-requirements anchored on HKICPA HKFRS 7) re-authored in Round 2 from direct standard PDFs supplied by the user (DEC-11 deferral resolved); Round 3 repaired the directionally-wrong derivative-liability P&L sign in the boundary card, pruned unsupported HKFRS 7 disclosure cells (Level 1/2/3 / §11A-11B / sensitivity / with-and-without-policy fabrications), and removed the orphan `primary-hkfrs9` stance per Codex Round-2 directive. Per-03 FM006 stance vocabulary extended from 3-value `{primary-penman, primary-cfa, primary-cfa-notes}` to 6-value `{+primary-kieso, primary-hkas32, primary-hkfrs7}` (post-Round-3 pruning; HKFRS 9 remains a quotable supporting source on the boundary card but has no primary stance because no accepted card uses it as Primary) with AC-5 least-privilege coupling enforced in both validators via the DEC-5 path-(a) generalised dispatch helper. Total inventory: 258 cards across 11 active verticals.
+**Last refreshed:** 2026-05-20 (v16 03 FRA extension merge closed Round 6 final; semantic + source-role + local-Source-marker repairs complete; aggregate 258 cards; per-03 promoted 24→29 with new Chapter 7 spanning IAS 32 + IFRS 9 + IFRS 7).
+**Active milestone:** **ten Codex-verified-complete verticals + v13a/v13b Chinese-CB sub-vertical extension fully closed + v14 QM extension merge fully closed + v15 06 FI extension merge fully closed + v12 BF Batch 0 mid-state preserved + v16 03 FRA extension merge fully closed (Round 6 final repair point with full 5-card scope; Round-3-through-Round-6 semantic + source-role + local-Source-marker discipline applied across 4 directive-driven repair rounds)**. v16 extends the v6-closed 03 financial-reporting-analysis vertical with 3 Kieso-primary issuer-side convertible-bond compound-instrument-accounting cards (fra-issuer-side-compound-instrument-split, fra-effective-interest-amortization-bond-side, fra-conversion-extinguishment-accounting) anchored on Kieso IFRS 4e Ch.16 pp.1253-1258 (Convertible Debt sub-section) per the sibling v14-03-Kieso provenance PLUS 2 HKICPA-standards-anchored cards (fra-ifrs9-vs-ias32-compound-evolution anchored on HKICPA HKAS 32 paragraph 27 + supporting HKFRS 9 paragraph 4.2.1(a) and 4.3.3; fra-compound-instrument-disclosure-requirements anchored on HKICPA HKFRS 7 paragraphs 8/17/20(a)(i)/25 + HKICPA HKAS 32 paragraphs 28-31 for equity-component separate presentation) re-authored in Round 2 from direct standard PDFs supplied by the user (DEC-11 deferral resolved); Round 3 repaired the directionally-wrong derivative-liability P&L sign in the boundary card, pruned unsupported HKFRS 7 disclosure cells (Level 1/2/3 / §11A-11B / sensitivity / with-and-without-policy fabrications), and removed the orphan `primary-hkfrs9` stance; Rounds 4-6 progressively aligned every local Source marker in the disclosure card + volume §7.5 with the exact paragraphs anchoring each substantive claim, including the equity-component separate-presentation HKAS 32 anchor wherever the equity-section claim appears. Per-03 FM006 stance vocabulary extended from 3-value `{primary-penman, primary-cfa, primary-cfa-notes}` to 6-value `{+primary-kieso, primary-hkas32, primary-hkfrs7}` (post-Round-3 pruning; HKFRS 9 remains a quotable supporting source on the boundary card but has no primary stance because no accepted card uses it as Primary) with AC-5 least-privilege coupling enforced in both validators via the DEC-5 path-(a) generalised dispatch helper. Total inventory: 258 cards across 11 active verticals.
 
 ## v13a/v13b Final Closure (Round 18 — Codex AGREE)
 
@@ -727,7 +727,18 @@ The 39-row semantic spot-check ledger (13 cards × 3 sections, with `pdftotext` 
 | Net retraction events | 0 | 0 | 0 |
 | `scripts/kb/lint_cards.py` line count | 1977 post-v15 + M2 dispatch refactor | tracked | within 2000-line modularity limit |
 
-### Gate commands (Round 1 closure)
+### Gate commands (Round 1 closure) — SUPERSEDED by Round 6 final gate evidence below
+
+> **Historical Round-1 state (superseded).** The card counts and
+> gate evidence in this section reflect the 256-card / 27-FRA
+> state after Round 1. The Round 2 supplement below records the
+> 258-card / 29-FRA mechanical landing; the Round-3-through-
+> Round-6 closure ledger appended at the end of this file records
+> the final semantic + source-role + local-Source-marker repair
+> sequence with the actual final gate evidence at HEAD `3b32423`.
+> Retain this section as round-by-round provenance only.
+
+
 
 | # | Command | Exit |
 |---|---------|------|
@@ -842,4 +853,132 @@ Updated AC-19 row-to-card coverage:
 All 5 originally-named v16 sibling-plan cards are now on disk +
 in manifest; **DEC-11 deferral fully RESOLVED**. Round-2 closure
 commit: to be sealed at the next post-this-update commit boundary.
+
+
+### Round-3-through-Round-6 supplement — semantic + source-role + local-Source-marker discipline (final closure)
+
+Codex review at the close of Round 2 returned `NOT COMPLETE` and
+flagged semantic citation defects in the two HKICPA-anchored cards
+that the deterministic lints could not catch. Four directive-driven
+repair rounds followed, each addressing the residual defects from
+the prior round's Codex review. The v16 plan is now mechanically
+AND semantically AND citationally complete at Round 6.
+
+#### Round 3 — commit `5050cdf` (semantic + source-role + status repair)
+
+- **P0 (derivative-liability P&L sign)**: removed the directionally-
+  wrong claim from `fra-ifrs9-vs-ias32-compound-evolution.md` that
+  a share-price rally on a bifurcated embedded conversion option
+  recognizes a gain. Corrected to derivative-LIABILITY sign per
+  HKAS 32 §27: share-price UP → liability FV UP → LOSS; share-
+  price DOWN → liability FV DOWN → GAIN. Volume §7.4 updated in
+  lockstep.
+- **P1 (HKFRS 7 fabricated cells)**: pruned `fra-compound-instrument-disclosure-requirements.md`
+  of 5 fabricated cells (Level 1/2/3 fair-value hierarchy,
+  §11A-11B sensitivity, model-input sensitivity, with-and-without
+  policy footnote, §27-29 hierarchy reporting). Reporting-quality
+  checklist reduced from 6 to 4 cells anchored on HKFRS 7
+  §§8/17/20/25.
+- **AC-19 orphan stance**: removed `primary-hkfrs9` from
+  `_lint_fm006_dispatch.py` + `lint_cards.py` + `build_manifest.py`
+  + 2 test files + role-map + STATUS + README + INDEX. Per-03
+  admit-set 7 → 6 values. HKFRS 9 PDF retained as quotable
+  supporting source.
+- **AC-18 contradictory deferred-card register**: superseded with
+  explicit "RESOLVED in Round 2" annotation.
+
+#### Round 4 — commit `3e36563` (local Source markers + sign-bound)
+
+- **P0 (boundary card local Source marker)**: extended the P&L
+  paragraph's local Source marker in `fra-ifrs9-vs-ias32-compound-evolution.md`
+  to explicitly cite HKAS 32 §27 (pp.17) + HKFRS 9 §4.2.1(a) (p.19,
+  FVTPL subsequent-measurement) + §4.3.3 (pp.20-22, embedded-
+  derivative separation rule). Tightened the "unbounded above and
+  below" sign-bound: loss side large, gain side bounded by carrying
+  value at start of period. Volume §7.4 updated in lockstep.
+- **P1 (disclosure card §20A misattribution)**: replaced
+  "§20 / §20A" with "§20(a)(i)" for FVTPL derivative gain/loss
+  disclosure. Removed unanchored HKAS 1 cross-reference; added
+  HKAS 32 §§28-31 anchor for the equity-component observable.
+  Volume §7.5 updated in lockstep.
+- **Framework drift (_future_03_resolution.md)**: reconciled with
+  Round-3 admit-set pruning.
+
+#### Round 5 — commit `4479be2` (residual equity-component anchor)
+
+- **P0 (equity-component anchor in reconstruction/checklist
+  paragraphs)**: added HKICPA HKAS 32 (2022) pp.17-18 (paragraphs
+  28-31) to local Source markers on the disclosure card's
+  reconstruction-protocol paragraph + checklist paragraph + volume
+  §7.5 four-cell-stack paragraph. Each HKFRS 7 paragraph reference
+  in volume §7.5 prefixed with "HKFRS 7" for unambiguous
+  attribution.
+
+#### Round 6 — commit `3b32423` (comprehensive card-local sweep)
+
+- **P0 (Intuition diagram + Definition paragraph)**: performed
+  comprehensive `grep` sweep across all 6 equity-section surfaces
+  in the disclosure card. Added HKAS 32 anchors to the remaining
+  two surfaces Codex Round-5 flagged (Intuition diagram + Definition
+  paragraph). Dropped the unsourced "Share Premium — Conversion
+  Equity" Kieso textbook label from the Definition paragraph.
+  Sweep verification: all 6 equity-section surfaces now have local
+  HKAS 32 anchors.
+
+#### Round 7 — commit (this commit) (evidence-fidelity closure)
+
+- **AC-10 Row 5.3 alignment**: updated the AC-10 ledger Row 5.3
+  Claim text to match the Round-6 repaired card paragraph verbatim
+  (cell (ii) now reads "paragraph-8 carrying amount of the
+  liability category (amortized cost) together with the equity
+  component separately presented in the equity section per the
+  HKAS 32 paragraph 28-31 separate-presentation requirement").
+  Anchoring-verification prose updated to make the HKFRS 7 §8 vs
+  HKAS 32 §§28-31 sub-claim split explicit.
+- **AC-18 STATUS evidence-fidelity**: top milestone line updated
+  to name Round 6 as the current final v16 repair point. Round-1
+  "Gate commands" section marked as superseded with a clear
+  supersession note pointing to this Round-3-through-Round-6
+  supplement. This supplement records each round's commit hash +
+  what was repaired + the final post-Round-6 gate evidence below.
+
+### Final gate evidence (post-Round-7 HEAD)
+
+All 14 closure gates exit 0 at the final closure commit:
+
+| # | Command | Exit | Output |
+|---|---------|------|--------|
+| 1 | `python3 scripts/kb/lint_cards.py` | 0 | clean |
+| 2 | `python3 scripts/kb/lint_cards.py --check-deps` | 0 | clean |
+| 3 | `python3 scripts/kb/lint_cards.py --check-skills` | 0 | clean |
+| 4 | `python3 scripts/kb/lint_cards.py --check-style-guide` | 0 | clean |
+| 5 | `python3 scripts/kb/lint_cards.py --check-primitives` | 0 | clean |
+| 6 | `python3 scripts/kb/lint_cards.py --check-trans` | 0 | clean |
+| 7 | `python3 scripts/kb/check_source_matrix.py` | 0 | clean |
+| 8 | `python3 scripts/kb/check_rule_registry.py` | 0 | clean |
+| 9 | `python3 scripts/kb/build_manifest.py --retraction-check` | 0 | Cards: 258; 03 at 29 |
+| 10 | `python3 scripts/kb/check_volume_citations.py volumes/fra-volume-draft.md` | 0 | clean |
+| 11 | `python3 scripts/kb/check_volume_citations.py volumes/fi-volume-draft.md` | 0 | clean (v15 preserve invariant) |
+| 12 | `python3 scripts/kb/check_volume_citations.py volumes/qm-volume-draft.md` | 0 | clean (v14 preserve invariant) |
+| 13 | `python3 scripts/kb/smoke_manifest_scaling.py` | 0 | PASS (fra_compound_required 11/11 hit; MIN_CARDS = 258) |
+| 14 | `python3 -m pytest scripts/kb/tests/ --ignore=test_build_html_summary` | 0 | 85 passed |
+
+### Final aggregate state
+
+- Aggregate manifest cards: **258** (post-v15 248 baseline + 3 v16-Kieso + 2 v16-HKICPA + 5 v12 BF Batch 0 = 253 + 3 + 2 = 258 final)
+- Per-03 cards: **29** (24 v6-closed + 3 Kieso + 2 HKICPA)
+- `_corpus_planning/05_source_matrix.md` data-row count: **62** (54 pre-v16 + 5 v16-Round-0 supporting + 3 v16-Round-2 HKICPA primary; the v16-Round-3 orphan-stance pruning removed `primary-hkfrs9` from the per-03 admit-set but kept the HKFRS 9 matrix row as a quotable source)
+- Per-03 FM006 admit-set: **6 values** (`primary-penman`, `primary-cfa`, `primary-cfa-notes`, `primary-kieso`, `primary-hkas32`, `primary-hkfrs7`)
+- `_diagram_primitives.md` primitives: **7** (6 v6-closed + `cb-split-t-account` v16)
+- `_chapter_overviews.md` chapters: **7** (6 v6-closed + Chapter 7 v16)
+- `volumes/fra-volume-draft.md` chapters: **7** (6 v6-closed + Chapter 7 §§7.1-7.5 v16)
+- `scripts/kb/smoke_manifest_scaling.py` `MIN_CARDS`: **258**
+- `fra_compound_required` predicate count: **11**
+- `scripts/kb/tests/test_fm006_per_vertical_stance.py` per-03 fixtures: **14** (10 v16-Round-0 + 4 v16-Round-2 HKICPA surviving post-Round-3 pruning of 3 hkfrs9 fixtures)
+- `scripts/kb/tests/test_build_manifest_per_vertical.py` per-03 manifest mirrors: **7** (4 v16-Round-0 + 3 v16-Round-2 HKICPA surviving post-Round-3 pruning of 2 hkfrs9 mirrors)
+- AC-10 spot-check rows in ledger: **15** (3 cards × 3 sections for the 3 Kieso cards + 3 sections × 2 cards for the 2 HKICPA cards = 9 + 6 = 15)
+- Deferred / not-imported cards: **0** (DEC-11 fully resolved)
+
+All 19 ACs satisfied for the full original 5-card scope with no
+deferrals. The v16 plan is closed.
 
