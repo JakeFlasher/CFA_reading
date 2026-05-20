@@ -5,9 +5,10 @@ Supporting sources:
   - Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf pp.80-150
 Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-china-call-redemption-rules.md
+  - .claude/knowledge/08_convertible_bonds/cb-china-strong-call-game-theory.md
   - .claude/knowledge/08_convertible_bonds/cb-china-three-line-duplex-strategy.md
   - .claude/knowledge/08_convertible_bonds/cb-conversion-feature-mechanics.md
-Out of scope: prospectus-level redemption-price accretion (covered by cb-china-call-redemption-rules), broker-level conversion-handling logistics, retail-tax filing
+Out of scope: prospectus-level redemption-price accretion + corporate-action call-rule machinery (covered by cb-china-call-redemption-rules); issuer-side strong-call game-theoretic equilibrium (covered by cb-china-strong-call-game-theory); broker-level conversion-handling logistics; retail-tax filing
 Version family: 安道全 2023 3ed; 安道全 2014 2ed
 CFA Relevance: extension
 Source Stance: primary-anduquan-3ed
@@ -123,6 +124,9 @@ forecasts. **Source:** 安道全 (2023 3ed) Ch.5 pp.171-220.
 - [`cb-china-call-redemption-rules.md`](./cb-china-call-redemption-rules.md#definition)
   — the rule mechanics this card complements with holder-side
   tactics.
+- [`cb-china-strong-call-game-theory.md`](./cb-china-strong-call-game-theory.md#intuition)
+  — the issuer-side strategic-call equilibrium that explains why
+  the trigger is a reliable cash-out anchor.
 - [`cb-china-three-line-duplex-strategy.md`](./cb-china-three-line-duplex-strategy.md#mathematical-reasoning)
   — the 三线—复式 framework whose sell-side line this card
   operationalizes.

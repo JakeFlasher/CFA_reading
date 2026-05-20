@@ -53,6 +53,14 @@
       "cb-china-downward-reset-signaling",
       "cb-china-t-plus-zero-arbitrage",
       "cb-china-hkex-offshore-cb-comparison"
+    ]},
+    {"n": 7, "title": "Chinese-CB Trading Strategy Playbook", "cards": [
+      "cb-china-cb-vs-eb-comparison",
+      "cb-china-three-line-duplex-strategy",
+      "cb-china-forced-redemption-tactics-2020s",
+      "cb-china-double-low-strategy",
+      "cb-china-downward-revision-game-strategy",
+      "cb-china-basket-diversification-strategy"
     ]}
   ],
   "preface_cards": ["cb-bond-anatomy-and-cashflows"],
@@ -488,3 +496,101 @@ terms approval requirement, and the Ch.28-specific debt-vs-equity
 conflict rule. Contrasted against the China-onshore CSRC/SSE/SZSE
 regime. **Source:** HKEX Ch.28 §28.01-§28.06 pp.1-2; HKEX Ch.16
 §16.01-§16.04 pp.1-1.
+
+## Chapter 7 Overview
+
+The Chinese-CB Trading Strategy Playbook chapter develops the
+strategist-side counterpart to the Chapter 6 mechanics layer: how
+retail and prosumer Chinese-CB investors actually decide what to buy,
+when to sell, and how to construct a diversified holding under the
+post-2017 issuance regime. The six strategy cards in this chapter are
+drawn from two Snowball-KOL-tradition source streams that the master
+matrix admits as quotable primaries — 安道全's 三线—复式 framework
+(2023 3ed, matrix row 210) and 饕饕海 + 优美 + 定风波's 攻守 retail
+handbook (PDF edition, matrix row 211) — and they collectively cover
+issuance-class framing (CB vs EB), buy-side / sell-side discipline at
+the per-CB level (三线—复式 + 复式兌现), defensive screening across
+the listed universe (双低), event-driven game-theoretic tactics around
+下修 events (下修博弈), and portfolio-level diversification discipline
+(摊大饼).
+
+The china-cb-vs-eb-comparison material develops the
+"牛市都一样，熊市大不同" framing that 攻守 uses to explain why CBs
+and exchangeable-bonds (EBs) trade similarly in bull regimes but
+diverge sharply in bear regimes. The driver is the shareholder-
+incentive asymmetry on 下修 willingness: a CB issuer's controlling
+shareholder benefits from a downward conversion because dilution
+issues equity to the holder at a lower strike (avoiding put cash
+outflow), whereas an EB's controlling shareholder is the holding
+parent that pledged shares — they prefer NOT to convert because
+conversion reduces their stake in the underlying operating subsidiary.
+The card lays out the operational consequences (typical put-back
+periods, vote thresholds, settlement conventions) and frames the
+asymmetry as a structural input to expected-value comparison.
+**Source:** 攻守 (2020) Ch.3 §10-§11 pp.58-62.
+
+The china-three-line-duplex-strategy material covers 安道全's
+signature framework: per-CB analysis produces three decreasing
+buy-side **price** thresholds (建仓线 / 加仓线 / 重仓线) derived from
+安全—弹性 (safety-elasticity) reading of the prospectus and credit
+profile, plus one sell-side line at the strong-call trigger
+(typically near 130 RMB). The decision space collapses to three
+states (买买买 / 等等等 / 卖卖卖) per CB, with per-CB capital caps
+split into thirds across the three buy-side lines. The 复式 (duplex)
+overlay adds the sell-side line so that the framework operates
+symmetrically on both ends. **Source:** 安道全 (2023 3ed) Ch.3
+pp.97-149; Ch.5 §10 pp.200-213.
+
+The china-forced-redemption-tactics-2020s material covers the
+holder-side 复式兌现 playbook that operationalizes the three-line
+framework's sell-side line. The discipline has three elements:
+selling at the trigger price (typically near 130 RMB) to lock in the
+strong-call exit; re-entering at lower cost on below-trigger dips if
+the same CB retains structural appeal; and rebuilding the holding at
+a higher unit cost if a more attractive candidate appears after
+commitment. The card draws on the 2018-2022 周报撷英 retrospective
+entries that 安道全 cites and contextualizes the discipline against
+the post-2020 forced-redemption-wave empirical record.
+**Source:** 安道全 (2023 3ed) Ch.5 §10 pp.171-298.
+
+The china-double-low-strategy material develops 攻守's defensive
+screen on (price ∩ premium) implemented via the 双低数值 composite
+score `价格 + 溢价率 × 100` (and its adjustable form
+`转债价格 × X + 100 × 转债溢价率 × Y` for personalized risk tilt).
+The screen ranks all actively-trading Chinese CBs by composite score
+and picks the smallest 5–20 names by 双低数值 as the basket. A
+swap-discipline rule replaces a held name when a candidate's score
+is at least 5 units lower, with the cited backtest window
+2017-12-29 → 2020-03-06 reporting the 双低 前十指数 outperforming the
+国证转债 and 沪深 300 indices over the same span. The card classifies
+the strategy as a defensive 象限 3 (low-price ∩ low-premium)
+screen distinct from cross-issuer relative-value arbitrage.
+**Source:** 攻守 (2020) Ch.4 §7 pp.74-76.
+
+The china-downward-revision-game-strategy material develops the
+3-category 下修博弈 event-driven framework that complements the
+mechanics layer (cb-china-downward-conversion) and the signaling-
+game layer (cb-china-downward-reset-signaling). The taxonomy
+distinguishes 被动下修 (put-back avoidance: issuers facing redemption
+pressure on long-out-of-the-money CBs nearing put-eligibility),
+主动下修 (push-to-conversion: typically banks with PB > 1 whose
+controlling shareholder benefits from converting CB to equity at a
+lower strike), and 特殊事件博弈 (special events: PRC Company Law
+Article 177 capital-reduction events triggering put-back rights that
+the issuer settles via 下修). Each category carries selection
+criteria (years-since-listing thresholds, conversion-value bands,
+holdings concentration). **Source:** 攻守 (2020) Ch.4 §6 pp.71-73.
+
+The china-basket-diversification-strategy material covers 攻守's
+摊大饼 ("spreading the pancake") multi-strategy composite that 攻守
+labels the "三个尽可能" rule: max strategy types within one basket
+(double-low + 下修博弈 + 强赎博弈 + others), max name count tied to
+capital tier (10-20 / 30-50 / 60+ names at ~10万 / ~100万 / ~1000万
+RMB capital), single-name weight cap (≤ 5%). The strategy operates
+under four governing principles: 筛选分散 (screen-and-diversify),
+不做预测 (no forecasting), 低频轮动 (low-frequency rotation),
+小步调仓 (small-step rebalancing). The card explicitly frames
+摊大饼 as a long-only retail basket discipline that does NOT
+replicate Calamos-style cross-issuer desk-arbitrage (see boundary
+in cb-relative-value-screens). **Source:** 攻守 (2020) Ch.4 §9
+pp.83-86.

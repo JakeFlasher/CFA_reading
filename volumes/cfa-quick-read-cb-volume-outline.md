@@ -179,10 +179,44 @@ convertible markets.
 
 - [reference-only] covered by separate distressed-CB material; the leaf is intentionally outside this volume's scope and references no in-volume card.
 
+## Chapter 7 — Chinese-CB Trading Strategy Playbook
+
+This chapter develops the strategist-side counterpart to Chapter 6's
+mechanics layer: how retail and prosumer Chinese-CB investors decide
+what to buy, when to sell, and how to construct a diversified holding
+under the post-2017 issuance regime. The six sections draw on two
+Snowball-KOL-tradition source streams admitted as quotable primaries
+(安道全 2023 3ed; 攻守 PDF edition by 饕饕海 + 优美 + 定风波).
+
+### 7.1 CB vs Exchangeable Bond — Asymmetric Down-Reset Incentive
+
+- Backing: [`.claude/knowledge/08_convertible_bonds/cb-china-cb-vs-eb-comparison.md`](../.claude/knowledge/08_convertible_bonds/cb-china-cb-vs-eb-comparison.md)
+
+### 7.2 三线—复式 Per-CB Buy and Sell Discipline
+
+- Backing: [`.claude/knowledge/08_convertible_bonds/cb-china-three-line-duplex-strategy.md`](../.claude/knowledge/08_convertible_bonds/cb-china-three-line-duplex-strategy.md)
+
+### 7.3 复式兌现 Holder-Side Sell-and-Buy-Back Around 强赎
+
+- Backing: [`.claude/knowledge/08_convertible_bonds/cb-china-forced-redemption-tactics-2020s.md`](../.claude/knowledge/08_convertible_bonds/cb-china-forced-redemption-tactics-2020s.md)
+
+### 7.4 双低 Defensive Screen on Price ∩ Premium
+
+- Backing: [`.claude/knowledge/08_convertible_bonds/cb-china-double-low-strategy.md`](../.claude/knowledge/08_convertible_bonds/cb-china-double-low-strategy.md)
+
+### 7.5 下修博弈 Event-Driven 3-Category Taxonomy
+
+- Backing: [`.claude/knowledge/08_convertible_bonds/cb-china-downward-revision-game-strategy.md`](../.claude/knowledge/08_convertible_bonds/cb-china-downward-revision-game-strategy.md)
+
+### 7.6 摊大饼 Multi-Strategy Retail Basket Discipline
+
+- Backing: [`.claude/knowledge/08_convertible_bonds/cb-china-basket-diversification-strategy.md`](../.claude/knowledge/08_convertible_bonds/cb-china-basket-diversification-strategy.md)
+
 ## Cross-Reference Sanity Check
 
-- Total cards backing the outline: 24 (within the acceptance
-  band of 20-28).
+- Total cards backing the outline: 30 (within the acceptance
+  band of 20-34, raised in v17 to accommodate the Chapter 7 import
+  of 6 Chinese-CB strategy cards from sibling Section B).
 - Stub sections: 0.
 - Out-of-scope sections: 1 (onshore distressed-CB practice — covered
   obliquely in `cb-bond-floor-investment-value` and the China cards;

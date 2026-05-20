@@ -110,6 +110,12 @@ cb-china-hkex-offshore-cb-comparison Round 15):
 | `cb-pde-and-free-boundary.md` | primary-despiegeleer | extension | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.95-145 | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.650-653; `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf` pp.60-130 | sufficient |
 | `cb-relative-value-screens.md` | primary-calamos | extension | `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.130-260 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.65-110; `Convertible_Bonds/classic_books_CB_english/Philips_1997_Convertible_Bond_Markets.pdf` pp.90-130 | sufficient |
 | `cb-volatility-surface.md` | primary-hull | extension | `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf` pp.450-550 | `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf` pp.130-180; `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.260-300 | sufficient |
+| `cb-china-three-line-duplex-strategy.md` | primary-anduquan-3ed | extension | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.97-149 | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.200-220; `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` pp.80-150 | sufficient (v17 import; 安道全 三线—复式 buy-side price-thresholds + sell-side strong-call trigger) |
+| `cb-china-forced-redemption-tactics-2020s.md` | primary-anduquan-3ed | extension | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.171-298 | `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` pp.80-150 | sufficient (v17 import; holder-side 复式兌现 playbook anchored on strong-call trigger price) |
+| `cb-china-basket-diversification-strategy.md` | primary-tao-tao-hai | extension | `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.pdf` pp.63-86 | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.97-149 | sufficient (v17 import; 摊大饼 multi-strategy retail-CB basket discipline) |
+| `cb-china-cb-vs-eb-comparison.md` | primary-tao-tao-hai | extension | `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.pdf` pp.38-62 | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.10-59 | sufficient (v17 import; CB vs Exchangeable-Bond framing driven by shareholder-incentive asymmetry on 下修 willingness) |
+| `cb-china-double-low-strategy.md` | primary-tao-tao-hai | extension | `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.pdf` pp.63-86 | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.97-149; `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf` pp.50-80 | sufficient (v17 import; 双低 defensive screen on price ∩ premium via 双低数值 composite score) |
+| `cb-china-downward-revision-game-strategy.md` | primary-tao-tao-hai | extension | `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.pdf` pp.63-86 | `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` pp.97-149; `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` pp.100-200 | sufficient (v17 import; 下修博弈 3-category taxonomy 被动 / 主动 / 特殊事件 plus per-category selection criteria; outbound boundary excludes corporate-action mechanics + signaling-game payoff) |
 
 ## Boundary deferrals
 
@@ -118,3 +124,43 @@ cb-china-hkex-offshore-cb-comparison Round 15):
 - **Lando Pt.II+ (advanced reduced-form dynamics)** — DEFER.
 - **Glasserman Ch.8+ (American options, advanced MC)** — DEFER.
 - **Hull §35-37 (energy/weather/insurance/real options/case studies)** — OUT OF L1 SCOPE.
+
+## v17 sibling-merge Section B additions
+
+The v17 sibling-merge round imports 6 China-CB strategy cards from the sibling
+repository's Section B (Chinese retail-CB trading playbook) and admits a new
+primary-anchor stance value `primary-tao-tao-hai` bound to the 攻守 PDF
+(matrix row 211). The per-08 admit-set now holds 14 primary-anchor values
+(was 13 post-v13a-Round-15); the new value is:
+
+- `primary-tao-tao-hai` — `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.pdf` (v17 admission; 攻守 PDF retail-CB strategy anchor by 饕饕海 + 优美 + 定风波, Snowball KOLs). 4 cards use this stance: `cb-china-basket-diversification-strategy` (摊大饼), `cb-china-cb-vs-eb-comparison` (CB-vs-EB framing), `cb-china-double-low-strategy` (双低 defensive screen), `cb-china-downward-revision-game-strategy` (下修博弈 event taxonomy).
+
+Post-v17 per-stance count delta (6 cards added; no existing card frontmatter
+edited):
+
+| Stance | v13a-Round-15 count | v17 delta | Post-v17 count |
+|--------|---------------------:|----------:|----------------:|
+| `primary-anduquan-3ed` | 4 | +2 | 6 (added `cb-china-three-line-duplex-strategy`, `cb-china-forced-redemption-tactics-2020s`) |
+| `primary-tao-tao-hai` (new) | 0 | +4 | 4 (`cb-china-basket-diversification-strategy`, `cb-china-cb-vs-eb-comparison`, `cb-china-double-low-strategy`, `cb-china-downward-revision-game-strategy`) |
+| (all other 08 stances) | unchanged | 0 | unchanged |
+
+Topical-collision boundary discipline (v17 plan DEC-C resolved outbound-only):
+
+- `cb-china-downward-revision-game-strategy` declares `Out of scope:` against
+  corporate-action mechanics + signaling-game payoff structure; outbound
+  `See also:` points to `cb-china-downward-conversion` (mechanics) and
+  `cb-china-downward-reset-signaling` (signaling-game).
+- `cb-china-forced-redemption-tactics-2020s` declares `Out of scope:`
+  against call-rule machinery + issuer-side strong-call game theory;
+  outbound `See also:` points to `cb-china-call-redemption-rules` (rules)
+  and `cb-china-strong-call-game-theory` (issuer-side equilibrium).
+- `cb-china-basket-diversification-strategy` declares `Out of scope:`
+  against cross-issuer fair-value / vol / credit-equity multifactor desk-
+  arbitrage screens (Calamos-style); outbound `See also:` points to
+  `cb-relative-value-screens`. No boundary required against
+  `cb-china-distressed-workouts` (distinct surface).
+
+No reverse `See also:` edits into existing master cards (the 34 v8/v13a/v13b
+cards remain byte-identical per the v17 plan's 5th SHA256 diff-zero
+invariant).
+

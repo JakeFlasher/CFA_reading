@@ -140,6 +140,38 @@ this dependency-order section records each card as it lands on disk.
   - prerequisite: `cb-china-csrc-disclosure-timing.md`
   - prerequisite: `cb-china-exchange-price-limit-suitability-rules.md`
 
+## Sixth batch (v17 sibling-merge — Chinese-CB Trading Strategy Playbook)
+
+Per `plans/cfa-quick-read-kb-plan-v17-merge-sibling-08-cb-section-b-extension.md`
+this batch imports 6 strategy cards from the sibling repo's Section B
+(retail-CB / prosumer trading playbook anchored on 安道全 2023 3ed and 攻守
+PDF). Each card extends the Fifth-batch mechanics layer with strategy-side
+reasoning; prerequisites link into the existing Chinese-Market Practice and
+core-mechanics cards.
+
+- card: `cb-china-cb-vs-eb-comparison.md`
+  - prerequisite: `cb-china-trading-mechanics.md`
+  - prerequisite: `cb-china-downward-conversion.md`
+  - prerequisite: `cb-issuer-motives.md`
+- card: `cb-china-three-line-duplex-strategy.md`
+  - prerequisite: `cb-china-trading-mechanics.md`
+  - prerequisite: `cb-china-call-redemption-rules.md`
+- card: `cb-china-forced-redemption-tactics-2020s.md`
+  - prerequisite: `cb-china-call-redemption-rules.md`
+  - prerequisite: `cb-china-strong-call-game-theory.md`
+  - prerequisite: `cb-china-three-line-duplex-strategy.md`
+- card: `cb-china-double-low-strategy.md`
+  - prerequisite: `cb-conversion-premium.md`
+  - prerequisite: `cb-china-trading-mechanics.md`
+- card: `cb-china-downward-revision-game-strategy.md`
+  - prerequisite: `cb-china-downward-conversion.md`
+  - prerequisite: `cb-china-downward-reset-signaling.md`
+  - prerequisite: `cb-conversion-premium.md`
+- card: `cb-china-basket-diversification-strategy.md`
+  - prerequisite: `cb-china-double-low-strategy.md`
+  - prerequisite: `cb-investor-clientele.md`
+  - prerequisite: `cb-arbitrage-strategy.md`
+
 ## Later batches (planned, not yet authored)
 
 All v13a Section-B cards are now authored (post-Round 15). Cross-vertical

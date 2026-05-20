@@ -662,6 +662,192 @@ remain out-of-scope at the v13a/v13b closure boundary per the
 out-of-scope frontmatter on the cited HKEX card.
 [Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-hkex-offshore-cb-comparison.md#intuition)
 
+## Chapter 7 — Chinese-CB Trading Strategy Playbook
+
+This chapter pivots from Chapter 6's regulatory and corporate-action
+mechanics to the strategist-side reasoning that retail and prosumer
+Chinese-CB investors actually use to size, time, and rotate their
+holdings under the post-2017 issuance regime. The six sections below
+draw on two Snowball-KOL-tradition source streams admitted as
+quotable primaries in the master matrix: 安道全's 三线—复式 framework
+(2023 3ed) and 饕饕海 + 优美 + 定风波's 攻守 retail handbook (PDF
+edition). The chapter covers issuance-class framing (CB vs EB),
+buy-side / sell-side discipline at the per-CB level (三线—复式 +
+复式兌现), defensive screening across the listed universe (双低),
+event-driven game-theoretic tactics around 下修 events (下修博弈),
+and portfolio-level diversification discipline (摊大饼). Each
+strategy explicitly defers to the Chapter 6 mechanics card it sits
+on top of, and the per-section Out-of-scope discipline keeps the
+strategy/mechanics boundary clean.
+[Backing card](../.claude/knowledge/08_convertible_bonds/_chapter_overviews.md#chapter-7-overview).
+
+### 7.1 CB vs Exchangeable Bond — Asymmetric Down-Reset Incentive
+
+The CB-vs-EB framing develops 攻守's "牛市都一样，熊市大不同"
+observation: convertible bonds and exchangeable bonds trade nearly
+indistinguishably during bull regimes when both instruments behave
+as bond-plus-call hybrids, but they diverge sharply in bear regimes
+because of a structural asymmetry in shareholder incentives on
+downward conversion. A CB's controlling shareholder is the issuing
+firm itself, which benefits from a lower conversion strike because
+the resulting equity dilution displaces a put-back cash outflow.
+**Source:** 攻守 (2020) Ch.3 §11 pp.61-62.
+
+An EB's controlling shareholder is the holding parent that pledged
+shares of an operating subsidiary; this party prefers NOT to convert
+because conversion reduces their controlling stake. The shareholder-
+incentive asymmetry produces a population-level pattern: most CBs
+eventually trigger downward conversion or strong-call exit, while
+most EBs run to maturity without conversion, even when economically
+out-of-the-money. The card lays out the operational consequences
+(typical put-back periods, two-thirds vote thresholds, settlement
+conventions) and frames the asymmetry as a structural input to
+issuer-class expected-value comparison.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-cb-vs-eb-comparison.md#definition).
+**Source:** 攻守 (2020) Ch.3 §10-§11 pp.58-62.
+
+### 7.2 三线—复式 Per-CB Buy and Sell Discipline
+
+安道全's 三线—复式 framework collapses per-CB position management to
+three buy-side **price** lines and one sell-side trigger line, all
+derived from a 安全—弹性 (safety-elasticity) reading of the
+prospectus and credit profile. The three buy-side thresholds —
+建仓线 (initial entry), 加仓线 (add-on), 重仓线 (heavy load) —
+descend monotonically and partition the price axis into four
+regions where the prescribed action is buy little / buy more / buy
+much more / buy all-in. A sell-side line near the strong-call
+trigger (typically near 130 RMB) collapses the decision space to
+three states (买买买 / 等等等 / 卖卖卖) per CB.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-three-line-duplex-strategy.md#definition).
+**Source:** 安道全 (2023 3ed) Ch.3 pp.97-115.
+
+The per-CB capital cap is split into thirds across the three buy-
+side lines; 安全—弹性双佳 (safety-and-elasticity-both-good) CBs may
+receive larger allocations within the cap, while 弹性差 (low-
+elasticity) names are capped tightly. The total-portfolio band
+across all positions follows the same three-region structure: many
+positions in the 建仓 region keep total deployed capital low; many
+positions in the 加仓 region drive deployed capital into the middle
+band; many in the 重仓 region push toward fully deployed. The 复式
+overlay (Ch.5 §10) explicitly suppresses intraday over-trading by
+collapsing the 等等等 region to a no-action default — the framework
+trades fewer decisions for clearer ones.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-three-line-duplex-strategy.md#mathematical-reasoning).
+**Source:** 安道全 (2023 3ed) Ch.3 pp.115-149; Ch.5 §10 pp.200-213.
+
+### 7.3 复式兌现 Holder-Side Sell-and-Buy-Back Around 强赎
+
+The 复式兌现 (duplex realization) tactic operationalizes the three-
+line framework's sell-side line at the strong-call trigger. The
+discipline rests on three elements: selling at the trigger price
+(typically near 130 RMB) to lock in the strong-call cash-out;
+re-entering at a lower cost on below-trigger dips if the same CB
+retains structural appeal; and rebuilding the position at a higher
+unit cost if a more attractive candidate appears after commitment.
+The asymmetry in the empirical distribution of Chinese-CB price
+paths (most CBs eventually touch the trigger) makes the rule
+robust without requiring issuer-specific forecasts.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-forced-redemption-tactics-2020s.md#definition).
+**Source:** 安道全 (2023 3ed) Ch.5 §10 pp.198-213.
+
+The 2018-2022 周报撷英 (weekly-note retrospective) entries in Ch.5
+provide the historical record from which the tactic is induced.
+Each entry covers a named CB's life-cycle through the trigger
+window and assesses the realized P&L of the sell-at-trigger + buy-
+back-on-dip rule against alternative disciplines (hold-through-
+strong-call, hold-and-convert-and-sell-stock). The retrospectives
+are illustrative, not prescriptive; the card explicitly defers
+specific per-CB worked tactics to the source per Critical Rule 1.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-forced-redemption-tactics-2020s.md#mathematical-reasoning).
+**Source:** 安道全 (2023 3ed) Ch.5 pp.171-220.
+
+### 7.4 双低 Defensive Screen on Price ∩ Premium
+
+The 双低 (double-low) screen is 攻守's defensive composite-score
+ranking on (price ∩ premium). The base form computes a per-CB score
+`双低数值 = 价格 + 溢价率 × 100` where price is the CB's market
+price and premium is the conversion premium as a decimal fraction;
+the ×100 scaling balances the units so that both inputs contribute
+comparably to the composite. The author picks the smallest 5–20
+names by 双低数值 as the basket, which structurally places the
+selected names in 象限 3 (low-price ∩ low-premium) of the price-
+premium plane — the defensive quadrant.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-double-low-strategy.md#definition).
+**Source:** 攻守 (2020) Ch.4 §7 pp.74-75.
+
+A swap-discipline rule replaces a held name when a candidate name's
+双低数值 is at least 5 units lower, which keeps turnover low while
+the screen still tracks the universe. An adjustable form
+`转债价格 × X + 100 × 转债溢价率 × Y` lets a user tilt toward
+defensive (higher X, lower Y) or aggressive (lower X, higher Y);
+the default `(X, Y) = (1, 1)` recovers the base form. The cited
+2017-12-29 → 2020-03-06 backtest window reports the 双低 前十指数
+(top-10-双低 index) outperforming both the 国证转债 and 沪深 300
+benchmarks; the card defers specific per-name returns to the source
+per Critical Rule 1. The strategy is a defensive screen — not a
+cross-issuer relative-value arbitrage, which lives in
+cb-relative-value-screens.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-double-low-strategy.md#mathematical-reasoning).
+**Source:** 攻守 (2020) Ch.4 §7 pp.75-76.
+
+### 7.5 下修博弈 Event-Driven 3-Category Taxonomy
+
+The 下修博弈 (downward-revision-game) strategy taxonomy
+complements Chapter 6's mechanics card (cb-china-downward-
+conversion) and signaling-game card (cb-china-downward-reset-
+signaling) with a 3-category event-driven framework for selecting
+candidates. Category 1 — 被动下修 (passive downward revision) —
+targets issuers facing put-back pressure on long-out-of-the-money
+CBs nearing put-eligibility; the issuer revises down to displace
+the put-back cash outflow. The candidate filter requires the CB to
+be at least 4 years since listing AND conversion value below 70 RMB.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-downward-revision-game-strategy.md#definition).
+**Source:** 攻守 (2020) Ch.4 §6 pp.71-73.
+
+Category 2 — 主动下修 (active push-to-conversion) — targets issuers
+whose controlling shareholder benefits from converting CB to
+equity at a lower strike; bank CBs with PB > 1 are the prototypical
+case, where the conversion improves the issuer's capital ratio
+without requiring fresh capital raise. Selection criteria filter
+on age (≥ 4 years), share-price proximity to the 下修 trigger,
+正股 PB > 1 (ideally > 1.3), and controlling-shareholder absence
+of incentive conflicts. Category 3 — 特殊事件博弈 (special events)
+— targets PRC Company Law Article 177 capital-reduction events
+that trigger put-back rights the issuer settles via 下修. The
+strategy reads cleanly as a state-space taxonomy of who-initiates-
+why, with per-category selection criteria; it does NOT replace the
+mechanics or signaling-game machinery — it sits on top of them.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-downward-revision-game-strategy.md#mathematical-reasoning).
+**Source:** 攻守 (2020) Ch.4 §6 pp.71-73.
+
+### 7.6 摊大饼 Multi-Strategy Retail Basket Discipline
+
+摊大饼 ("spreading the pancake") is 攻守's portfolio-level
+diversification discipline that folds multiple per-CB screens
+into one combined basket rather than committing to a single
+screen. The rule has three structural caps known as 三个尽可能
+(three "as-many-as-possibles"): maximum strategy types within one
+basket (combine 双低 with 下修博弈 with 强赎博弈 etc.), maximum
+name count tied to a capital tier, and single-name weight cap
+generally ≤ 5% of basket capital.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-basket-diversification-strategy.md#definition).
+**Source:** 攻守 (2020) Ch.4 §9 pp.83-84.
+
+The four governing principles tighten the discipline: 筛选分散
+(screen-then-diversify), 不做预测 (no forecasting), 低频轮动 (low-
+frequency rotation), 小步调仓 (small-step rebalancing). These
+principles distinguish 摊大饼 from a Calamos-style cross-issuer
+desk-arbitrage: 摊大饼 is a long-only retail basket with
+explicit name-count and single-name caps, NOT a cross-sectional
+mispricing screen looking for fair-value gaps. The boundary
+discipline matters because the structural distribution of
+Chinese CBs concentrates on strong-call exit (most CBs touch
+the trigger eventually), so a basket of many low-price-low-premium
+names captures the right-tail terminal payoff while diversifying
+issuer-specific tail risk.
+[Backing card](../.claude/knowledge/08_convertible_bonds/cb-china-basket-diversification-strategy.md#mathematical-reasoning).
+**Source:** 攻守 (2020) Ch.4 §9 pp.84-86.
+
 ## Closing Note
 
 The convertible's analytic richness comes from its hybrid nature:

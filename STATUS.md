@@ -982,3 +982,159 @@ All 14 closure gates exit 0 at the final closure commit:
 All 19 ACs satisfied for the full original 5-card scope with no
 deferrals. The v16 plan is closed.
 
+## v17 08 CB Section B Extension Merge — Closure Audit Ledger (2026-05-20)
+
+The v17 sibling-merge plan extends per-08 with the 6 Chinese-CB strategy
+cards from the sibling repository (`/home/jakeshea/CFA_reading_refreshed_CB_Knowledge_base`
+at commit `a10cf88`'s Section B). The merge admits one new per-08 FM006
+stance value (`primary-tao-tao-hai`) bound to the 攻守 PDF (matrix row 211;
+未 quotable PDF, EPUB-blacklist preserved for the row-209 EPUB), extends the
+per-08 auxiliary triplet + stance vocabulary doc + smoke-test floor + smoke
+predicates + `volumes/cb-volume-draft.md` Chapter 7 + outline Chapter 7
+in lockstep, and preserves the 5-invariant SHA256 diff-zero contract
+(34 pre-import per-08 cards + all v13a/v13b/v14/v15/v16 prior-closure
+non-08 surfaces).
+
+### Baseline and target
+
+| Metric | Pre-v17 | Post-v17 | Delta |
+|--------|---------|----------|-------|
+| Per-08 cards | 34 | 40 | +6 |
+| Aggregate manifest cards | 258 | 264 | +6 (on 08 only) |
+| Per-08 FM006 admit-set primary stances | 13 | 14 | +1 (`primary-tao-tao-hai`) |
+| `_source_role_map.md` per-card table rows | 34 | 40 | +6 |
+| `_chapter_overviews.md` JSON map chapters | 6 | 7 | +1 (Chapter 7) |
+| `_dependency_order.md` per-08 entries | 34 | 40 | +6 (Sixth batch) |
+| `volumes/cb-volume-draft.md` chapters | 6 + Closing Note | 7 + Closing Note | +1 chapter (§§7.1-7.6) |
+| `volumes/cfa-quick-read-cb-volume-outline.md` chapters | 6 (§6.x) | 7 (§7.x) | +1 chapter (§§7.1-7.6) |
+| `scripts/kb/smoke_manifest_scaling.py` `MIN_CARDS` | 258 | 264 | +6 |
+| `cb_china_strategy_required` smoke predicate kind | absent | new | 6 English-token AND-queries (three+line+duplex / double+low / downward+revision / forced+redemption / basket+diversification / exchangeable+bond) |
+| `scripts/kb/tests/test_fm006_per_vertical_stance.py` per-08 fixtures | 9 | 11 | +2 (v17 admit positive + 安道全-2014 coupling negative) |
+| `scripts/kb/tests/test_build_manifest_per_vertical.py` per-08 mirror fixtures | (existing v15 cross-vertical) | +2 (v17 admit positive + 安道全-2014 coupling negative) | +2 |
+
+### Imported cards
+
+| Card | Stance | Primary anchor | Topic |
+|------|--------|----------------|-------|
+| `cb-china-three-line-duplex-strategy` | primary-anduquan-3ed | 安道全 2023 3ed pp.97-149 | 三线—复式 buy-side price-thresholds + sell-side strong-call trigger |
+| `cb-china-forced-redemption-tactics-2020s` | primary-anduquan-3ed | 安道全 2023 3ed pp.171-298 | 复式兌现 holder-side sell-and-buy-back playbook anchored on strong-call trigger |
+| `cb-china-basket-diversification-strategy` | primary-tao-tao-hai | 攻守 PDF pp.63-86 | 摊大饼 multi-strategy retail-CB basket (三个尽可能 + governing principles) |
+| `cb-china-cb-vs-eb-comparison` | primary-tao-tao-hai | 攻守 PDF pp.38-62 | CB-vs-EB framing driven by shareholder-incentive asymmetry on 下修 |
+| `cb-china-double-low-strategy` | primary-tao-tao-hai | 攻守 PDF pp.63-86 | 双低 defensive screen on (price ∩ premium) via 双低数值 composite |
+| `cb-china-downward-revision-game-strategy` | primary-tao-tao-hai | 攻守 PDF pp.63-86 | 下修博弈 3-category event-driven taxonomy (被动 / 主动 / 特殊事件) |
+
+### Critical Rule 1 audit verdict
+
+The 6 imported cards' numeric tokens were classified per the AC-4.1 5-class
+taxonomy (a-e). Result: **zero (e)-class plug-and-chug arithmetic**; all
+numeric tokens are (a) source-named symbolic formula parameters, (b)
+source-named discrete rule constants with "per source" attribution, (c)
+date / period boundaries, or (d) qualitative bands. Per-card disposition
+ledger: `.humanize/rlcr/2026-05-20_14-31-52/cr1-audit-ledger.md`.
+
+### Citation precision spot-check verdict
+
+Per BL-20260520-sibling-merge-citation-precision-check, all sibling-cited
+page spans were verified against the on-disk PDF via per-page `pdftotext`
+extraction. Both the 攻守 PDF (rows 63 + 74-75) and 安道全 2023 3ed (rows
+97-100) returned content that matches the active claim of each citing
+card. No page-span tightening required.
+
+### EPUB blacklist sweep verdict
+
+`grep -l '\.epub'` over the 6 imported cards returns zero matches; defense-
+in-depth EPUB-002/003 gates in lint_cards.py + build_manifest.py confirm
+no `.epub` substring or author-year cite-key leak from the EPUB sibling
+matrix row 209 (饕饕海 攻守 EPUB shares the path stem with the row-211 PDF,
+so substitution risk was real).
+
+### Topical-collision boundary discipline (AC-9, DEC-C resolved outbound-only)
+
+- `cb-china-downward-revision-game-strategy` `Out of scope:` excludes
+  corporate-action mechanics + signaling-game payoff; outbound `See also:`
+  links resolve to `cb-china-downward-conversion#definition` +
+  `cb-china-downward-reset-signaling#intuition`.
+- `cb-china-forced-redemption-tactics-2020s` `Out of scope:` excludes
+  call-rule machinery + issuer-side strong-call game theory; outbound
+  `See also:` links resolve to `cb-china-call-redemption-rules#definition` +
+  `cb-china-strong-call-game-theory#intuition`.
+- `cb-china-basket-diversification-strategy` `Out of scope:` excludes
+  Calamos-style cross-issuer multifactor desk-arbitrage screens; outbound
+  `See also:` link resolves to `cb-relative-value-screens#intuition`.
+
+No reverse `See also:` edits into existing master cards; the protected
+34 per-08 cards remain byte-identical to the `1dc24138e93629d2b72c5dfce6b7cb0a31d1f761` baseline.
+
+### 5th SHA256 diff-zero invariant verdict
+
+The pre-v17 baseline SHA256 snapshot of all 34 per-08 cards was captured
+at `.humanize/rlcr/2026-05-20_14-31-52/baseline/protected-set-sha256.txt`.
+Post-merge `git diff 1dc2413..HEAD` shows zero byte-level modifications
+to any path in the Protected Path Set:
+
+- 10 master-only v13a/v13b cards: byte-identical ✓
+- 24 v8-base per-08 cards (including 2 currently using `primary-anduquan`,
+  4 currently using `primary-anduquan-3ed` pre-import): byte-identical ✓
+- All non-08 cards across 11 closed verticals: byte-identical ✓
+- All non-08 auxiliary triplets (`_source_role_map.md` /
+  `_chapter_overviews.md` / `_dependency_order.md` for subcorpora ≠ 08):
+  byte-identical ✓
+- `_corpus_planning/05_source_matrix.md`: byte-identical (no matrix
+  edits in v17; rows 208 + 210 + 211 already present) ✓
+- All `volumes/*.md` ≠ `cb-volume-draft.md` and ≠
+  `cfa-quick-read-cb-volume-outline.md`: byte-identical ✓
+- Validator scripts modified ONLY at named patch sites: `lint_cards.py`
+  line 279 (1-line addition), `build_manifest.py` line 226 (1-line
+  addition), `_lint_fm006_dispatch.py` lines 81-84 (stance→PDF coupling
+  +1 entry) + line 287 (per-08 admit-set +1 entry), `smoke_manifest_scaling.py`
+  `MIN_CARDS = 258 → 264` + new `cb_china_strategy_required` block + 1-line
+  `_expected_hit()` dispatch addition.
+- Test files modified ONLY at named fixture additions:
+  `test_fm006_per_vertical_stance.py` (2 new fixtures + 2 new path
+  constants + 2 registry entries), `test_build_manifest_per_vertical.py`
+  (2 new fixtures + 2 new path constants + 2 registry entries).
+- STATUS.md modified ONLY by this v17 supplement block append (this
+  section).
+
+### 14-gate stack at v17 closure commit
+
+| # | Gate | Exit code | Notes |
+|---|------|-----------|-------|
+| 1 | `python3 scripts/kb/lint_cards.py` | 0 | clean (default whole-repo) |
+| 2 | `python3 scripts/kb/lint_cards.py --check-deps` | 0 | clean (Sixth batch's 6 new prereq edges resolve) |
+| 3 | `python3 scripts/kb/lint_cards.py --check-skills` | 0 | clean (SKILL.md card list extended to 40 entries) |
+| 4 | `python3 scripts/kb/lint_cards.py --check-style-guide` | 0 | clean |
+| 5 | `python3 scripts/kb/lint_cards.py --check-primitives` | 0 | clean |
+| 6 | `python3 scripts/kb/lint_cards.py --check-trans` | 0 | clean (TRANS-002-EXPLICIT-MAP gate: 7-chapter JSON map covers all 40 per-08 cards) |
+| 7 | `python3 scripts/kb/check_source_matrix.py` | 0 | clean |
+| 8 | `python3 scripts/kb/check_rule_registry.py` | 0 | clean |
+| 9 | `python3 scripts/kb/build_manifest.py --retraction-check` | 0 | Cards: 264; 08 at 40; zero retractions; no other-vertical drift |
+| 10-12 | `python3 scripts/kb/check_volume_citations.py volumes/{cb,fra,fi}-volume-draft.md` | 0 each | clean (cb new Chapter 7 backing-card links resolve; fra v16 / fi v15 preserve invariants) |
+| 13 | `python3 scripts/kb/smoke_manifest_scaling.py` | 0 | PASS (cb_china_strategy_required 6/6 hit; cb_required 8/8 hit; MIN_CARDS = 264) |
+| 14 | `python3 -m pytest scripts/kb/tests/` | 0 | 135 passed, 1 skipped |
+
+Bonus checks (not in the AC-13 14-gate stack, also exit 0):
+`check_volume_citations` over all 10 volumes (cb + derivatives + economics
++ equity + ethics + fi + fra + pm + qm + rm), `--check-role-maps`.
+
+### Final aggregate state
+
+- Aggregate manifest cards: **264** (post-v16 258 baseline + 6 v17 Section B = 264 final)
+- Per-08 cards: **40** (34 pre-v17 baseline + 6 v17 Section B = 40 final)
+- `_corpus_planning/05_source_matrix.md` data-row count: **62** (unchanged from v16; no matrix edits in v17)
+- Per-08 FM006 admit-set: **14 primary stances** (13 v13a-closed + `primary-tao-tao-hai`) plus `supporting-only`
+- `_chapter_overviews.md` chapters: **7** (6 v8-closed + Chapter 7 v17)
+- `volumes/cb-volume-draft.md` chapters: **7** + Closing Note (6 v8 + Chapter 7 §§7.1-7.6 v17)
+- `volumes/cfa-quick-read-cb-volume-outline.md` chapters: **7** (6 v8 + Chapter 7 §§7.1-7.6 v17)
+- `scripts/kb/smoke_manifest_scaling.py` `MIN_CARDS`: **264**
+- `cb_china_strategy_required` predicate count: **6** (three+line+duplex; double+low; downward+revision; forced+redemption; basket+diversification; exchangeable+bond)
+- `_corpus_planning/07_subcorpus_08_stance_vocabulary.md` admit-set table: **14 primary stances** + `supporting-only`
+- Deferred items per plan DEC-A/B/C/D/E: 0 PENDING; sibling-parity
+  `primary-anduquan-2ed` alias deferred to future-18; sibling source-matrix
+  `provenance` column extension deferred to future-18; sibling
+  `_phase_0_delta_list.md` NOT imported (DEC-C); sibling's 11 shared-
+  filename divergent edits deferred to future-19 if audit shows value.
+
+All 15 ACs (AC-1 through AC-15) satisfied for the full 6-card scope with
+no deferrals. The v17 plan is closed.
+

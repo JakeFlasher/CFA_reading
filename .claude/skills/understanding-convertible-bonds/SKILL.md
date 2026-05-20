@@ -67,6 +67,12 @@ below the dashed line in `_dependency_order.md` extend the vertical further.
 32. [`.claude/knowledge/08_convertible_bonds/cb-china-strong-call-game-theory.md`](../../knowledge/08_convertible_bonds/cb-china-strong-call-game-theory.md) — 强赎博弈 issuer/holder strategic interaction on forced-redemption timing; call vs no-call vs silent decision
 33. [`.claude/knowledge/08_convertible_bonds/cb-china-t-plus-zero-arbitrage.md`](../../knowledge/08_convertible_bonds/cb-china-t-plus-zero-arbitrage.md) — Chinese CB conversion-arbitrage strategy regimes (Zhang+Feng T/T+1 cases under 融资融券 short-borrow availability)
 34. [`.claude/knowledge/08_convertible_bonds/cb-china-hkex-offshore-cb-comparison.md`](../../knowledge/08_convertible_bonds/cb-china-hkex-offshore-cb-comparison.md) — HKEX Main Board Listing Rules Ch.28 + Ch.16 offshore convertible-securities listing regime contrasted against China-onshore CSRC/SSE/SZSE
+35. [`.claude/knowledge/08_convertible_bonds/cb-china-cb-vs-eb-comparison.md`](../../knowledge/08_convertible_bonds/cb-china-cb-vs-eb-comparison.md) — CB vs Exchangeable-Bond framing ("牛市都一样, 熊市大不同") driven by shareholder-incentive asymmetry on 下修 willingness
+36. [`.claude/knowledge/08_convertible_bonds/cb-china-three-line-duplex-strategy.md`](../../knowledge/08_convertible_bonds/cb-china-three-line-duplex-strategy.md) — 安道全 三线—复式 buy-side price-thresholds (建仓线 / 加仓线 / 重仓线) paired with sell-side strong-call-trigger line
+37. [`.claude/knowledge/08_convertible_bonds/cb-china-forced-redemption-tactics-2020s.md`](../../knowledge/08_convertible_bonds/cb-china-forced-redemption-tactics-2020s.md) — 复式兌现 holder-side sell-and-buy-back playbook anchored on strong-call trigger price
+38. [`.claude/knowledge/08_convertible_bonds/cb-china-double-low-strategy.md`](../../knowledge/08_convertible_bonds/cb-china-double-low-strategy.md) — 双低 defensive screen on (price ∩ premium) via 双低数值 composite score; adjustable (X, Y) weighting
+39. [`.claude/knowledge/08_convertible_bonds/cb-china-downward-revision-game-strategy.md`](../../knowledge/08_convertible_bonds/cb-china-downward-revision-game-strategy.md) — 下修博弈 3-category event-driven taxonomy (被动下修 / 主动下修 / 特殊事件博弈) with per-category selection criteria
+40. [`.claude/knowledge/08_convertible_bonds/cb-china-basket-diversification-strategy.md`](../../knowledge/08_convertible_bonds/cb-china-basket-diversification-strategy.md) — 摊大饼 multi-strategy retail-CB basket (三个尽可能 + 筛选分散 + 不做预测 + 低频轮动 + 小步调仓)
 
 ## Style and rule references
 

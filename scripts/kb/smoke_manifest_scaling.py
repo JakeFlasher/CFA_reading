@@ -93,7 +93,7 @@ MANIFEST_PATH = REPO_ROOT / ".claude" / "kb_manifest.sqlite"
 
 LATENCY_TARGET_MS = 50
 LATENCY_HARD_MS = 200
-MIN_CARDS = 258
+MIN_CARDS = 264
 
 EQUITY_SUBCORPUS = "05_equity"
 PM_SUBCORPUS = "09_portfolio_management_and_asset_pricing"
@@ -409,6 +409,49 @@ QUERY_SPEC = [
     ("Zhang", "Zhang", "cb_required", {CB_SUBCORPUS}),
     ("SZSE", "SZSE", "cb_required", {CB_SUBCORPUS}),
     ("offshore", "offshore", "cb_required", {CB_SUBCORPUS}),
+    # v17 sibling-merge Section B Chinese-CB strategy vocabulary. All 6
+    # predicates are English-token AND-queries FTS5-tokenization-validated
+    # against the 6 newly imported strategy cards. Chinese-token / mixed-
+    # CJK predicates are explicitly avoided per the resolved closure-
+    # evidence discipline (FTS5 tokenization on mixed-script terms is
+    # brittle; English-token AND-queries pair stably with the per-card
+    # English Use-when + heading content).
+    (
+        "three AND line AND duplex",
+        "three AND line AND duplex",
+        "cb_china_strategy_required",
+        {CB_SUBCORPUS},
+    ),
+    (
+        "double AND low",
+        "double AND low",
+        "cb_china_strategy_required",
+        {CB_SUBCORPUS},
+    ),
+    (
+        "downward AND revision",
+        "downward AND revision",
+        "cb_china_strategy_required",
+        {CB_SUBCORPUS},
+    ),
+    (
+        "forced AND redemption",
+        "forced AND redemption",
+        "cb_china_strategy_required",
+        {CB_SUBCORPUS},
+    ),
+    (
+        "basket AND diversification",
+        "basket AND diversification",
+        "cb_china_strategy_required",
+        {CB_SUBCORPUS},
+    ),
+    (
+        "exchangeable AND bond",
+        "exchangeable AND bond",
+        "cb_china_strategy_required",
+        {CB_SUBCORPUS},
+    ),
     # v15 FI-extension 06-required terms (Fixed Income vertical post-v15
     # coverage). All 12 predicates are FTS5-tokenization-validated and
     # return at least one `06_fixed_income_and_credit` hit against the
@@ -547,6 +590,8 @@ def _expected_hit(kind: str, hit_subcorpora: set[str], expected_subcorpora: set[
     if kind == "risk_required":
         return RISK_SUBCORPUS in hit_subcorpora
     if kind == "cb_required":
+        return CB_SUBCORPUS in hit_subcorpora
+    if kind == "cb_china_strategy_required":
         return CB_SUBCORPUS in hit_subcorpora
     if kind == "fixed_income_required":
         return "06_fixed_income_and_credit" in hit_subcorpora

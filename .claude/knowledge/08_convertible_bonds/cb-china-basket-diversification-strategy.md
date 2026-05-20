@@ -7,7 +7,8 @@ Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-china-double-low-strategy.md
   - .claude/knowledge/08_convertible_bonds/cb-investor-clientele.md
   - .claude/knowledge/08_convertible_bonds/cb-arbitrage-strategy.md
-Out of scope: optimal-weight basket construction (Markowitz), CB-options overlay strategies, prime-brokerage borrow logistics, prospectus-level capital-scale tax considerations
+  - .claude/knowledge/08_convertible_bonds/cb-relative-value-screens.md
+Out of scope: optimal-weight basket construction (Markowitz); CB-options overlay strategies; prime-brokerage borrow logistics; prospectus-level capital-scale tax considerations; cross-issuer fair-value / vol-surface / credit-equity multifactor desk-arbitrage screens (covered by cb-relative-value-screens; 摊大饼 is a long-only retail basket discipline with name-count and single-name caps, NOT the Calamos-style screen for cross-sectional mispricing)
 Version family: 攻守 2020 1ed; 安道全 2023 3ed
 CFA Relevance: extension
 Source Stance: primary-tao-tao-hai
@@ -129,6 +130,10 @@ Ch.4 §9 pp.85-86.
 - [`cb-arbitrage-strategy.md`](./cb-arbitrage-strategy.md#intuition)
   — the contrasting US-style delta-hedged trade (摊大饼 is not an
   arbitrage in the Calamos sense).
+- [`cb-relative-value-screens.md`](./cb-relative-value-screens.md#intuition)
+  — the desk-side Calamos-tradition cross-issuer fair-value / vol /
+  credit-equity multifactor screens that 摊大饼 explicitly does NOT
+  replicate (retail basket discipline vs professional arbitrage).
 
 ## Escalate to Raw When
 

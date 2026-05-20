@@ -103,7 +103,8 @@ accepting EITHER PDF as Primary).
 | `primary-sse-szse` (v13a Round 12) | `20_Chinese_Convertible_Bonds_Research/exchange_rules/SSE/sse-cb-rules-compilation.pdf` OR `20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/szse-cb-trading-rules-2022.pdf` (combined SSE-SZSE exchange-rule anchor; either PDF satisfies the per-08 FM006 path check) |
 | `primary-sjtu-antai` (v13a Round 13) | `20_Chinese_Convertible_Bonds_Research/academic_papers/SJTU_Antai/zhang-feng-cb-investment-strategy-2014.pdf` |
 | `primary-hkex` (v13a Round 15) | `20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch16-convertible-equity.pdf` OR `20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch28-convertible-debt.pdf` (HKEX Main Board Listing Rules Convertible Securities anchor; either PDF satisfies the per-08 FM006 path check) |
-| `supporting-only` | Any of the 13 admissible primaries above |
+| `primary-tao-tao-hai` (v17) | `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.pdf` (饕饕海 + 优美 + 定风波 Snowball-KOL 攻守 PDF retail-CB strategy anchor; v17 sibling-merge admission) |
+| `supporting-only` | Any of the 14 admissible primaries above |
 
 ## `supporting-only` semantics for subcorpus 08
 

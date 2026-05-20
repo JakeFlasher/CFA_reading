@@ -6,8 +6,9 @@ Supporting sources:
   - Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf pp.100-200
 Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-china-downward-conversion.md
+  - .claude/knowledge/08_convertible_bonds/cb-china-downward-reset-signaling.md
   - .claude/knowledge/08_convertible_bonds/cb-conversion-premium.md
-Out of scope: corporate-action filing timelines (covered by cb-china-downward-conversion), shareholder-vote mechanics, legal-disclosure timing, prospectus-level vote-weight rules
+Out of scope: corporate-action filing timelines + shareholder-vote mechanics + downward-reset rule machinery (all covered by cb-china-downward-conversion); cross-investor signaling-game payoff structure under partial reset (covered by cb-china-downward-reset-signaling); legal-disclosure timing; prospectus-level vote-weight rules
 Version family: 攻守 2020 1ed; 安道全 2023 3ed; 安道全 2014 2ed
 CFA Relevance: extension
 Source Stance: primary-tao-tao-hai
@@ -126,6 +127,9 @@ Critical Rule 1. **Source:** 攻守 (2020) Ch.4 §6 pp.71-73.
 
 - [`cb-china-downward-conversion.md`](./cb-china-downward-conversion.md#definition)
   — the mechanics card describing rules and shareholder vote.
+- [`cb-china-downward-reset-signaling.md`](./cb-china-downward-reset-signaling.md#intuition)
+  — the partial-reset signaling-game payoff structure separating
+  passive (被动) from active (主动) issuer behavior.
 - [`cb-conversion-premium.md`](./cb-conversion-premium.md#definition)
   — the `π = (P − V)/V` premium that this event re-anchors.
 
