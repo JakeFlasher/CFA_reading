@@ -51,6 +51,9 @@ MWG_PATH = "02_Economics/MasColell_Whinston_Green_1995_Microeconomic_Theory.pdf"
 ROMER_PATH = "02_Economics/Romer_Advanced_Macroeconomics_5ed.pdf"
 PENMAN_PATH = "03_Financial_Reporting_Analysis/Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf"
 KIESO_PATH = "03_Financial_Reporting_Analysis/Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf"
+HKAS32_PATH = "03_Financial_Reporting_Analysis/HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf"
+HKFRS9_PATH = "03_Financial_Reporting_Analysis/HKICPA_HKFRS_9_Financial_Instruments_2024.pdf"
+HKFRS7_PATH = "03_Financial_Reporting_Analysis/HKICPA_HKFRS_7_Financial_Instruments_Disclosures_2018.pdf"
 COCHRANE_PATH = "09_Portfolio_Management_and_Asset_Pricing/Cochrane_2005_Asset_Pricing_Revised.pdf"
 PEDERSEN_PATH = "09_Portfolio_Management_and_Asset_Pricing/Pedersen_2015_Efficiently_Inefficient.pdf"
 MCNEIL_PATH = "11_Risk_Management/McNeil_Frey_Embrechts_Quantitative_Risk_Management.pdf"
@@ -518,6 +521,62 @@ def _check_03_inward_primary_tuckman_rejected() -> bool:
         "03_financial_reporting_analysis", "fra", TUCKMAN_PATH,
         "primary-tuckman", cfa_rel="extension",
     )
+
+
+# --- Subcorpus 03 v16 Round-2 HKICPA-extension fixtures (6 paired):
+# admit primary-hkas32 / primary-hkfrs9 / primary-hkfrs7 with their
+# matching HKICPA PDFs; reject coupling mismatches; reject per-03
+# stance leakage onto other verticals. ---
+
+def _check_03_primary_hkas32_admitted() -> bool:
+    """03 admits primary-hkas32 with HKICPA HKAS 32."""
+    return _stance_admission(
+        "03_financial_reporting_analysis", "fra", HKAS32_PATH,
+        "primary-hkas32", cfa_rel="extension",
+    )
+
+def _check_03_primary_hkfrs9_admitted() -> bool:
+    """03 admits primary-hkfrs9 with HKICPA HKFRS 9."""
+    return _stance_admission(
+        "03_financial_reporting_analysis", "fra", HKFRS9_PATH,
+        "primary-hkfrs9", cfa_rel="extension",
+    )
+
+def _check_03_primary_hkfrs7_admitted() -> bool:
+    """03 admits primary-hkfrs7 with HKICPA HKFRS 7."""
+    return _stance_admission(
+        "03_financial_reporting_analysis", "fra", HKFRS7_PATH,
+        "primary-hkfrs7", cfa_rel="extension",
+    )
+
+def _check_03_stance_hkas32_with_kieso_mismatch_rejected() -> bool:
+    """03 rejects primary-hkas32 paired with Kieso PDF (FM006 coupling)."""
+    return _stance_rejection(
+        "03_financial_reporting_analysis", "fra", KIESO_PATH,
+        "primary-hkas32", cfa_rel="extension",
+    )
+
+def _check_03_stance_hkfrs9_with_hkas32_mismatch_rejected() -> bool:
+    """03 rejects primary-hkfrs9 paired with HKAS 32 PDF (FM006 coupling)."""
+    return _stance_rejection(
+        "03_financial_reporting_analysis", "fra", HKAS32_PATH,
+        "primary-hkfrs9", cfa_rel="extension",
+    )
+
+def _check_03_stance_hkfrs7_with_hkfrs9_mismatch_rejected() -> bool:
+    """03 rejects primary-hkfrs7 paired with HKFRS 9 PDF (FM006 coupling)."""
+    return _stance_rejection(
+        "03_financial_reporting_analysis", "fra", HKFRS9_PATH,
+        "primary-hkfrs7", cfa_rel="extension",
+    )
+
+def _check_03_primary_hkfrs9_on_06_rejected() -> bool:
+    """06 rejects primary-hkfrs9 (per-03 stance not admissible on 06)."""
+    return _stance_rejection(
+        "06_fixed_income_and_credit", "fi", HKFRS9_PATH, "primary-hkfrs9",
+        cfa_rel="extension",
+    )
+
 
 def _check_09_supporting_only_still_requires_cfa_combined() -> bool:
     """Regression: 09's supporting-only still requires CFA combined PDF (per v3 semantics)."""
@@ -1064,6 +1123,14 @@ _FM006_FIXTURES = [
     ("03 v16 cross-vertical primary-kieso on 06 rejected", _check_03_primary_kieso_on_06_rejected),
     ("03 v16 cross-vertical primary-kieso on 08 rejected", _check_03_primary_kieso_on_08_rejected),
     ("03 v16 inward cross-vertical primary-tuckman on 03 rejected", _check_03_inward_primary_tuckman_rejected),
+    # v16 Round-2 HKICPA-extension fixtures (6 paired)
+    ("03 v16r2 primary-hkas32 admitted", _check_03_primary_hkas32_admitted),
+    ("03 v16r2 primary-hkfrs9 admitted", _check_03_primary_hkfrs9_admitted),
+    ("03 v16r2 primary-hkfrs7 admitted", _check_03_primary_hkfrs7_admitted),
+    ("03 v16r2 stance primary-hkas32 with Kieso primary rejected (FM006 coupling)", _check_03_stance_hkas32_with_kieso_mismatch_rejected),
+    ("03 v16r2 stance primary-hkfrs9 with HKAS 32 primary rejected (FM006 coupling)", _check_03_stance_hkfrs9_with_hkas32_mismatch_rejected),
+    ("03 v16r2 stance primary-hkfrs7 with HKFRS 9 primary rejected (FM006 coupling)", _check_03_stance_hkfrs7_with_hkfrs9_mismatch_rejected),
+    ("03 v16r2 cross-vertical primary-hkfrs9 on 06 rejected", _check_03_primary_hkfrs9_on_06_rejected),
     ("09 regression: supporting-only still requires CFA combined", _check_09_supporting_only_still_requires_cfa_combined),
     # v10 plan AC-1: per-02 fixtures (12 total: 4 positive + 8 negative)
     ("02 primary-cfa admitted", _check_02_primary_cfa_admitted),

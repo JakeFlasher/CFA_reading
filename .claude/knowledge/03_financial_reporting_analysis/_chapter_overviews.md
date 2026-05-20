@@ -236,17 +236,19 @@ pp.590-639.
 ## Chapter 7 Overview
 
 The Issuer-Side CB Compound-Instrument Accounting chapter develops
-three Kieso-anchored cards covering the IFRS treatment of convertible
-bonds from the issuer's perspective under IAS 32: the mandatory
-liability/equity bifurcation, the effective-interest amortization of
-the bond-side liability, and the settlement-path gain/loss recognition
-mechanics. Two further cards on the IAS-32-vs-IFRS-9 classification
-boundary (fixed-for-fixed criterion) and the IAS-32 / IFRS-7
-disclosure baseline are deferred to a future repair round with a
-direct IFRS 9 anchor: the Kieso Ch.16 anchor does not substantiate
-the fixed-for-fixed reclassification mechanics nor the IFRS 7
-convertible-specific disclosure baseline at the citation precision
-required by the corpus citation discipline.
+five cards covering the IFRS treatment of convertible bonds from the
+issuer's perspective. Three Kieso-anchored cards cover the IAS 32
+mandatory liability/equity bifurcation, the effective-interest
+amortization of the bond-side liability, and the settlement-path
+gain/loss recognition mechanics. Two additional HKICPA-standards-
+anchored cards added in v16 Round 2 cover the IAS-32-vs-IFRS-9
+classification boundary (fixed-for-fixed criterion + embedded-
+derivative bifurcation under HKFRS 9 §4.3) and the IAS 32 / IFRS 7
+disclosure baseline (HKFRS 7 §17 multiple-embedded-derivatives
+disclosure + §8 categories + §20 income/expense + §25 fair-value
+disclosures). The HKICPA HK-aligned standards contain IFRS
+Foundation copyright material and supply the direct-standard anchors
+that the Kieso Ch.16 textbook treatment does not.
 
 The issuer-side-compound-instrument-split material develops the
 IAS 32 mandatory bifurcation of convertible-bond issue proceeds into
@@ -283,3 +285,27 @@ rate for a shortened-maturity non-convertible bond) and on
 induced-conversion sweetener expense; the other three settlement
 paths transfer carrying amounts within equity without P&L impact.
 **Source:** Kieso (2020) Ch.16 pp.1255-1258.
+
+The ifrs9-vs-ias32-compound-evolution material develops the
+classification boundary between an IAS 32 compound-instrument
+(equity-component-on-day-one accounting; the fixed-for-fixed
+criterion of HKAS 32 paragraph 29 holds) and an IFRS 9 host-debt-
+plus-embedded-derivative bifurcation (when fixed-for-fixed fails:
+variable conversion ratio, contingent reset, or settlement-option
+features), applies the HKFRS 9 §4.3.3 three-condition bifurcation
+gate, and contrasts the income-statement consequences (smooth
+amortized-cost interest expense under IAS 32 versus stochastic
+fair-value-through-profit-or-loss recognition each period under
+IFRS 9 for the bifurcated embedded derivative). **Source:** HKICPA
+HKAS 32 (2022) pp.17-19; HKICPA HKFRS 9 (2024) pp.20-23.
+
+The compound-instrument-disclosure-requirements material develops
+the HKFRS 7 disclosure baseline for issuer compound instruments
+across five cells (paragraph 8 categories carrying amounts;
+paragraph 17 multiple-embedded-derivative existence disclosure;
+paragraph 20 income/expense/gains/losses; paragraph 25-30 fair-
+value disclosures; cross-referenced accounting-policy footnotes),
+and provides the analyst's reconstruction protocol for recovering
+original issue proceeds, implicit market rate, and the unamortized
+discount or premium from the disclosed cells alone. **Source:**
+HKICPA HKFRS 7 (2018) pp.14-15, pp.8-9, pp.21-22.

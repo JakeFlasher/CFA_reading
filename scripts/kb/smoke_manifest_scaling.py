@@ -93,7 +93,7 @@ MANIFEST_PATH = REPO_ROOT / ".claude" / "kb_manifest.sqlite"
 
 LATENCY_TARGET_MS = 50
 LATENCY_HARD_MS = 200
-MIN_CARDS = 256
+MIN_CARDS = 258
 
 EQUITY_SUBCORPUS = "05_equity"
 PM_SUBCORPUS = "09_portfolio_management_and_asset_pricing"
@@ -494,6 +494,24 @@ QUERY_SPEC = [
     (
         "extinguishment",
         "extinguishment",
+        "fra_compound_required",
+        {FRA_SUBCORPUS},
+    ),
+    (
+        "embedded derivative",
+        '"embedded derivative"',
+        "fra_compound_required",
+        {FRA_SUBCORPUS},
+    ),
+    (
+        "bifurcation",
+        "bifurcation",
+        "fra_compound_required",
+        {FRA_SUBCORPUS},
+    ),
+    (
+        "disclosure",
+        "disclosure",
         "fra_compound_required",
         {FRA_SUBCORPUS},
     ),

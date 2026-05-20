@@ -176,20 +176,22 @@ for cross-reference. Authored at AC-76.
   - prerequisite: `fra-reporting-quality-framework.md`
   - prerequisite: `fra-earnings-quality-and-sustainability.md`
 
-### Fifth batch (v16 Kieso CB-cap extension: issuer-side compound-instrument accounting)
+### Fifth batch (v16 Kieso CB-cap + Round-2 HKICPA standards extension)
 
 Batch 5 imports three Kieso-anchored cards on issuer-side
-convertible-bond compound-instrument accounting under IAS 32. Each
-card declares Stance `primary-kieso` and anchors on Kieso IFRS 4e
-Ch.16 (Convertible Debt sub-section pp.1253-1258); prerequisites
-are `fra-ifrs-vs-us-gaap-framework` (Batch 2; IFRS framework
+convertible-bond compound-instrument accounting under IAS 32 plus
+two HKICPA-standards-anchored cards on the IAS-32-vs-IFRS-9
+classification boundary and the IFRS 7 disclosure baseline (five
+cards total). The three Kieso cards declare Stance `primary-kieso`
+and anchor on Kieso IFRS 4e Ch.16 (Convertible Debt sub-section
+pp.1253-1258); the two HKICPA cards declare Stance `primary-hkas32`
+and `primary-hkfrs7` respectively, anchoring on HKICPA HKAS 32 and
+HKICPA HKFRS 7 (with HKICPA HKFRS 9 as supporting cross-reference
+on the boundary card). Common prerequisites for the three Kieso
+cards: `fra-ifrs-vs-us-gaap-framework` (Batch 2; IFRS framework
 grounding) and `fra-non-current-liabilities` (Batch 2; bond-issuance
-plus effective-interest amortization general reference). Two
-further candidate cards (`fra-ifrs9-vs-ias32-compound-evolution`,
-`fra-compound-instrument-disclosure-requirements`) are deferred to a
-future repair round with a direct IFRS 9 / IFRS 7 anchor; they are
-not declared in this DAG and will be reintroduced when their anchor
-sources are admitted to `_corpus_planning/05_source_matrix.md`.
+plus effective-interest amortization general reference). The two
+HKICPA cards build on the three Kieso cards as upstream prerequisites.
 
 - card: `fra-issuer-side-compound-instrument-split.md`
   - prerequisite: `fra-ifrs-vs-us-gaap-framework.md`
@@ -200,6 +202,14 @@ sources are admitted to `_corpus_planning/05_source_matrix.md`.
 - card: `fra-conversion-extinguishment-accounting.md`
   - prerequisite: `fra-issuer-side-compound-instrument-split.md`
   - prerequisite: `fra-effective-interest-amortization-bond-side.md`
+- card: `fra-ifrs9-vs-ias32-compound-evolution.md`
+  - prerequisite: `fra-issuer-side-compound-instrument-split.md`
+  - prerequisite: `fra-conversion-extinguishment-accounting.md`
+- card: `fra-compound-instrument-disclosure-requirements.md`
+  - prerequisite: `fra-issuer-side-compound-instrument-split.md`
+  - prerequisite: `fra-effective-interest-amortization-bond-side.md`
+  - prerequisite: `fra-conversion-extinguishment-accounting.md`
+  - prerequisite: `fra-ifrs9-vs-ias32-compound-evolution.md`
 
 ## Topology rationale
 

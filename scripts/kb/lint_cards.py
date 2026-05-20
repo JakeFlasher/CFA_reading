@@ -269,6 +269,9 @@ ALLOWED_SOURCE_STANCE = {
     "primary-tuckman",        # 06 (Tuckman+Serrat 3e cash-bond practitioner anchor)
     "primary-davidson-levin", # 06 (Davidson+Levin MBS specialty anchor)
     "primary-kieso",          # 03 (Kieso 2020 IFRS 4ed CB-compound-instrument anchor, v16)
+    "primary-hkas32",         # 03 (HKICPA HKAS 32 / IAS 32 anchor, v16 Round 2)
+    "primary-hkfrs9",         # 03 (HKICPA HKFRS 9 / IFRS 9 anchor, v16 Round 2)
+    "primary-hkfrs7",         # 03 (HKICPA HKFRS 7 / IFRS 7 anchor, v16 Round 2)
     "primary-glasserman",     # 07/08 (Glasserman Monte Carlo anchor)
     "primary-calamos",        # 08 (Calamos convertible-arbitrage anchor)
     "primary-despiegeleer",   # 08 (DeSpiegeleer+Schoutens+Van Hulle anchor)
@@ -352,6 +355,18 @@ PENMAN_PDF = (
 KIESO_PDF = (
     "03_Financial_Reporting_Analysis/"
     "Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf"
+)
+HKAS32_PDF = (
+    "03_Financial_Reporting_Analysis/"
+    "HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf"
+)
+HKFRS9_PDF = (
+    "03_Financial_Reporting_Analysis/"
+    "HKICPA_HKFRS_9_Financial_Instruments_2024.pdf"
+)
+HKFRS7_PDF = (
+    "03_Financial_Reporting_Analysis/"
+    "HKICPA_HKFRS_7_Financial_Instruments_Disclosures_2018.pdf"
 )
 MWG_PDF = (
     "02_Economics/"
@@ -493,10 +508,13 @@ DAVIDSON_LEVIN_PDF = (
 # Admissible Primary raw source paths for subcorpus 03 (v16 DEC-8 path A).
 # Used for the per-03 supporting-only-with-primary-PDF coupling pattern
 # (mirrors the per-06/07/08 SUBCORPUS_NN_PRIMARIES pattern). Per the v5
-# DEC-2 hybrid + v16 Kieso extension, per-03 admits 4 primary anchors:
-# CFA L1 combined PDF, Penman 2013 5ed, CFA notes OCR, and Kieso 2020 IFRS 4ed.
+# DEC-2 hybrid + v16 Kieso extension + v16 Round-2 HKICPA standards
+# extension (Codex Round-1 directive), per-03 admits 7 primary anchors:
+# CFA L1 combined PDF, Penman 2013 5ed, CFA notes OCR, Kieso 2020 IFRS 4ed,
+# HKICPA HKAS 32, HKICPA HKFRS 9, and HKICPA HKFRS 7.
 SUBCORPUS_03_PRIMARIES = frozenset({
     CFA_COMBINED_PDF, PENMAN_PDF, CFA_NOTES_PDF, KIESO_PDF,
+    HKAS32_PDF, HKFRS9_PDF, HKFRS7_PDF,
 })
 # Admissible Primary raw source paths for subcorpus 06.
 # Used by the per-06 FM006 branch to enforce stance↔primary-source coupling.

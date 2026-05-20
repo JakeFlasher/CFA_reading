@@ -204,34 +204,43 @@ mid-state outcomes.
 
 ---
 
-## v16 Kieso CB-cap extension — 2 cards deferred to a future repair round
+## v16 Kieso CB-cap extension — RESOLVED in v16 Round 2 with HKICPA direct-standard anchors
 
-The v16 03 FRA Extension Merge imports three Kieso-anchored cards on
-issuer-side convertible-bond compound-instrument accounting (Batch 5)
-into master. Two further candidate cards from the sibling v14 03
-Kieso CB-Cap Add-On are NOT imported in v16 because the Kieso Ch.16
-anchor does not substantiate their primary claims at the citation
-precision required by the corpus citation discipline. The current
-dispositions are:
+The v16 03 FRA Extension Merge imported three Kieso-anchored cards
+on issuer-side convertible-bond compound-instrument accounting
+(Batch 5) into master in Round 0/1. Two further candidate cards
+were initially deferred per DEC-11 because the Kieso Ch.16 anchor
+did not substantiate their primary claims at the citation precision
+required by the corpus citation discipline.
 
-- `fra-ifrs9-vs-ias32-compound-evolution.md` — DEFERRED. The
-  fixed-for-fixed reclassification mechanics ("fixed-for-fixed" phrase
-  has zero hits in the full Kieso PDF; the embedded-derivative
-  appendix at pp.1425-1426 does not substantiate the IFRS 9 FVTPL
-  claims) require a direct IFRS 9 standard PDF or IASB conceptual
-  framework PDF as Primary source. Reactivation pathway: a future
-  repair round admitting that PDF to `_corpus_planning/05_source_matrix.md`
-  and re-authoring the card on the new anchor.
-- `fra-compound-instrument-disclosure-requirements.md` — DEFERRED.
-  Kieso Ch.16 has only EPS disclosure material; Appendix 17B has
-  general fair-value disclosure but not the IFRS 7
-  convertible-specific footnote baseline. Reactivation pathway: a
-  future repair round admitting Robinson 2020 4ed CFA-FSA or a
-  direct IFRS 7 standard PDF as new Supporting / Primary source and
-  re-authoring the card on that anchor.
+Codex Round-1 review verdict NOT COMPLETE flagged the deferral as
+incomplete closure. The user supplied three HKICPA standard PDFs
+(HKAS 32 Presentation, HKFRS 9 Financial Instruments, HKFRS 7
+Disclosures) under `03_Financial_Reporting_Analysis/` in v16
+Round 2; each PDF was audited GOOD, admitted to
+`_corpus_planning/05_source_matrix.md` as primary, and three new
+FM006 stances (`primary-hkas32`, `primary-hkfrs9`, `primary-hkfrs7`)
+were added to the per-03 admit-set (4 → 7 values) with paired
+fixtures + manifest mirrors.
 
-These two deferrals are tracked here, in the per-03 role map's
-"Batch 5 — v16 Kieso CB-cap extension" block, and in the v16 closure
-audit ledger (`STATUS.md` post-closure). The matrix rows for Robinson,
+Both formerly-deferred cards have now been **RE-AUTHORED** from the
+direct HKICPA anchors and are on disk + in the manifest:
+
+- `fra-ifrs9-vs-ias32-compound-evolution.md` — RE-AUTHORED. Primary
+  anchor HKICPA HKAS 32 (2022) pp.17-19 (Compound financial
+  instruments paragraphs 28-32 + the fixed-for-fixed classification
+  gate); supporting HKICPA HKFRS 9 (2024) pp.20-23 (§4.3 Embedded
+  derivatives bifurcation cascade). Stance: `primary-hkas32`.
+- `fra-compound-instrument-disclosure-requirements.md` — RE-AUTHORED.
+  Primary anchor HKICPA HKFRS 7 (2018) pp.14-15 (§17 Compound
+  financial instruments with multiple embedded derivatives + §20
+  income/expense/gains/losses) plus supporting pp.8-9 (§8
+  categories) and pp.21-22 (§25-30 fair-value disclosures). Stance:
+  `primary-hkfrs7`.
+
+The Robinson + White + Schilit + Stickney supporting rows admitted
+at M1 remain available for future cards; none of the v16-Round-2
+HKICPA-anchored cards required them as additional supporting cites.
+The matrix rows for Robinson,
 White, Schilit, and Stickney admitted at M1 remain available as
 supporting candidates for the future repair round.

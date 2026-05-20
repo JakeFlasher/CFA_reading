@@ -108,6 +108,21 @@ _STANCE_PDF_SINGLE: dict[str, tuple[str, str]] = {
     "primary-kieso": (
         "03_Financial_Reporting_Analysis/"
         "Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf", ""),
+    "primary-hkas32": (
+        "03_Financial_Reporting_Analysis/"
+        "HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf",
+        " (HKICPA HKAS 32; HK-aligned with IAS 32 per HKICPA copyright "
+        "notice; v16 5th-stance extension)"),
+    "primary-hkfrs9": (
+        "03_Financial_Reporting_Analysis/"
+        "HKICPA_HKFRS_9_Financial_Instruments_2024.pdf",
+        " (HKICPA HKFRS 9; HK-aligned with IFRS 9 per HKICPA copyright "
+        "notice; v16 6th-stance extension)"),
+    "primary-hkfrs7": (
+        "03_Financial_Reporting_Analysis/"
+        "HKICPA_HKFRS_7_Financial_Instruments_Disclosures_2018.pdf",
+        " (HKICPA HKFRS 7; HK-aligned with IFRS 7 per HKICPA copyright "
+        "notice; v16 7th-stance extension)"),
 }
 
 _STANCE_PDF_DUAL: dict[str, tuple[tuple[str, str], str]] = {
@@ -229,12 +244,18 @@ _PER_NN_ADMIT_INFO: dict[str, tuple[frozenset[str], str]] = {
         frozenset({
             "primary-penman", "primary-cfa", "primary-cfa-notes",
             "primary-kieso",
+            "primary-hkas32", "primary-hkfrs9", "primary-hkfrs7",
         }),
         " per the v5 DEC-2 hybrid policy in `_source_role_map.md` "
         "(primary-cfa-notes is admissible because the source matrix "
         "authorizes `notes/CFA_note_2.ocr.pdf` for 03; primary-kieso "
         "is the v16 4th-stance extension anchored on Kieso 2020 IFRS "
-        "4ed for issuer-side CB compound-instrument accounting cards)",
+        "4ed for issuer-side CB compound-instrument accounting cards; "
+        "primary-hkas32 + primary-hkfrs9 + primary-hkfrs7 are the v16 "
+        "Round-2 5th/6th/7th-stance extensions anchored on HKICPA "
+        "HK-aligned versions of IAS 32 / IFRS 9 / IFRS 7 for the "
+        "IAS-32-vs-IFRS-9 classification boundary card and the IFRS 7 "
+        "disclosure-baseline card per Codex Round-1 directive)",
     ),
     "05": (
         frozenset({

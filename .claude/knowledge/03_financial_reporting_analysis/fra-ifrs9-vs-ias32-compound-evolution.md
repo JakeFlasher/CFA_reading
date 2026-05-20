@@ -1,0 +1,279 @@
+---
+Use when: framing the issuer-side classification boundary between an IAS 32 compound-instrument (mandatory liability/equity split at issuance) and an IFRS 9 embedded-derivative bifurcation (host plus embedded derivative measured at fair value through profit or loss) — when does a convertible instrument's conversion right qualify as equity under IAS 32, and when does it fail that test and reclassify as a separated embedded derivative under IFRS 9; the analyst's read of which reporting-quality regime applies (low-volatility amortized-cost on the liability leg with constant equity component vs high-volatility FVTPL on the embedded derivative)
+Primary raw source: 03_Financial_Reporting_Analysis/HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf pp.17-19
+Supporting sources:
+  - 03_Financial_Reporting_Analysis/HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf pp.33-34
+  - 03_Financial_Reporting_Analysis/HKICPA_HKFRS_9_Financial_Instruments_2024.pdf pp.20-23
+  - CFA_Program_Curriculum/CFA_2022_Level_I_Volumes_1-6.pdf Vol.3/pp.435-488
+Repo touchpoints:
+  - .claude/knowledge/03_financial_reporting_analysis/fra-issuer-side-compound-instrument-split.md
+  - .claude/knowledge/03_financial_reporting_analysis/fra-conversion-extinguishment-accounting.md
+  - .claude/knowledge/03_financial_reporting_analysis/fra-ifrs-vs-us-gaap-framework.md
+  - .claude/knowledge/03_financial_reporting_analysis/fra-non-current-liabilities.md
+  - .claude/knowledge/08_convertible_bonds/cb-credit-vs-equity-decomposition.md
+Out of scope: detailed fair-value-tracking arithmetic for a reclassified embedded derivative (Black-Scholes / binomial-lattice machinery; cross-reference to existing-07 derivative-pricing cards rather than developed here); IFRS 9 §5 measurement of the host liability after bifurcation (the residual debt host follows ordinary amortized-cost rules per HKFRS 9 §4.1; covered in `fra-non-current-liabilities`); holder-side classification under HKFRS 9 §4.1-4.2 (Kieso Ch.17 territory; deferred); US GAAP convertible-debt accounting (ASC 470-20 takes a different path)
+Version family: HKICPA HKAS 32 (2022) + HKFRS 9 (2024)
+CFA Relevance: extension
+Source Stance: primary-hkas32
+deliverable-ready: true
+---
+
+# IAS-32-vs-IFRS-9 Classification Boundary
+
+## Intuition
+
+A convertible bond's accounting fate depends on a single
+classification question: does the conversion right qualify as
+*equity* under IAS 32, or must it be carved out as an *embedded
+derivative* under IFRS 9? The answer determines whether the
+issuer reports a quiet amortized-cost liability with a constant
+equity component (the IAS 32 path covered upstream in
+[`fra-issuer-side-compound-instrument-split`](./fra-issuer-side-compound-instrument-split.md)),
+or a host debt instrument bundled with a fair-value-through-
+profit-or-loss embedded derivative that bounces with every
+shareprice and rate move (the IFRS 9 path).
+**Source:** HKICPA HKAS 32 (2022) pp.17-19; HKICPA HKFRS 9 (2024) pp.20-23.
+
+The IAS 32 equity-classification gate is narrow by design.
+HKAS 32 paragraph 28 requires the issuer to evaluate the terms
+of a non-derivative instrument to determine whether it contains
+both a liability and an equity component; paragraph 29 makes
+clear that the equity component must "grant an option to the
+holder to convert it into a fixed number of ordinary shares of
+the entity." If the conversion feature is anything OTHER than a
+fixed-number-of-shares-for-a-fixed-amount-of-cash exchange — for
+example, a variable conversion ratio, a contingent reset that
+depends on future share price, or a settlement option that lets
+the issuer pay cash instead of shares — the conversion right
+ceases to meet the equity definition, the IAS 32 path is closed,
+and HKFRS 9 §4.3 takes over with embedded-derivative bifurcation.
+**Source:** HKICPA HKAS 32 (2022) pp.17-18.
+
+```
++----------------------------------------------------------+
+|  Classification gate: IAS 32 equity vs IFRS 9 derivative |
++----------------------------------------------------------+
+|                                                          |
+|       Convertible debt instrument at issuance            |
+|                       |                                  |
+|             does the conversion right                    |
+|             exchange a FIXED number of                   |
+|             shares for a FIXED amount                    |
+|             of cash?                                     |
+|                       |                                  |
+|         +---YES-------+-------NO----+                    |
+|         |                           |                    |
+|    IAS 32 path                IFRS 9 path                |
+|    (compound instrument)      (host + embedded deriv.)   |
+|         |                           |                    |
+|    liability + equity         host bond at amortized     |
+|    split at issuance;         cost; embedded derivative  |
+|    equity component           bifurcated and measured    |
+|    is RESIDUAL (P - L_0)      at FVTPL                   |
+|    and stays constant         each reporting period      |
+|                                                          |
+|  Reporting-quality consequence:                          |
+|    IAS 32 = low-volatility income statement              |
+|    IFRS 9 = high-volatility income statement             |
++----------------------------------------------------------+
+```
+
+**Source:** HKICPA HKAS 32 (2022) pp.17-18; HKICPA HKFRS 9 (2024) pp.20-21.
+
+## Definition
+
+The IAS 32 equity-classification test for the conversion right
+is the "fixed-for-fixed" criterion (the term commonly used in
+practice for the HKAS 32 paragraph 29 wording). A convertible
+bond's embedded conversion option qualifies as an equity
+instrument if and only if the conversion will exchange a FIXED
+number of the issuer's ordinary shares for a FIXED cash amount
+(or, equivalently, for a fixed amount of another financial
+asset). If either side of that exchange is variable, the option
+fails the test and is reclassified. **Source:** HKICPA HKAS 32
+(2022) pp.17-18.
+
+Common patterns that BREAK the fixed-for-fixed criterion:
+variable conversion ratios that flex with market share price;
+contingent-adjustment provisions that reset the conversion price
+on antidilution or down-round triggers; settlement features that
+let the issuer or holder elect cash settlement equal to the
+share value; and any contractual link of the conversion amount
+to a price index, a foreign-currency rate, or another variable
+that is not specific to a party to the contract. **Source:**
+HKICPA HKAS 32 (2022) pp.17-18.
+
+HKFRS 9 paragraph 4.3.3 then prescribes the bifurcation rule
+when the IAS 32 equity test fails. An embedded derivative shall
+be separated from the host and accounted for as a derivative if
+and only if three conditions all hold: (a) the economic
+characteristics and risks of the embedded derivative are NOT
+closely related to those of the host; (b) a separate instrument
+with the same terms as the embedded derivative would meet the
+definition of a derivative; and (c) the hybrid contract is not
+itself measured at fair value through profit or loss. For a
+conversion feature on a debt host, (a) typically holds (the
+equity-linked payoff is not closely related to the debt-service
+host) and (b) typically holds (the standalone conversion option
+would be a derivative), so the bifurcation triggers unless the
+issuer elects fair-value-option treatment for the entire hybrid
+contract under HKFRS 9 §4.3.5. **Source:** HKICPA HKFRS 9 (2024)
+pp.20-22.
+
+```
++--------------------------------------------------------+
+|  HKFRS 9 §4.3.3 bifurcation gate                       |
++--------------------------------------------------------+
+|                                                        |
+|  Three cumulative conditions for separation:           |
+|                                                        |
+|  (a) economic characteristics + risks of embedded      |
+|      derivative NOT closely related to host            |
+|  (b) standalone instrument with same terms WOULD       |
+|      meet the definition of a derivative               |
+|  (c) hybrid contract is NOT measured at FVTPL          |
+|                                                        |
+|  All three must hold ⇒ bifurcate; otherwise stay      |
+|  unified (host accounted for under appropriate         |
+|  standard; embedded derivative not separated).         |
+|                                                        |
+|  Override (§4.3.5): entity may DESIGNATE entire        |
+|  hybrid contract as at FVTPL, eliminating bifurcation  |
+|  (subject to two exceptions: derivative does not       |
+|  significantly modify cash flows, or separation is     |
+|  clearly prohibited).                                  |
++--------------------------------------------------------+
+```
+
+**Source:** HKICPA HKFRS 9 (2024) pp.20-22.
+
+The classification-vs-measurement layering is essential to the
+analyst's reading. IAS 32 (Presentation) decides the
+CLASSIFICATION of each component: which goes to liability, which
+to equity, and whether bifurcation is required. HKFRS 9
+(Financial Instruments) decides the MEASUREMENT of each
+component once classified: amortized cost vs FVTPL for the
+liability host, fair value for any separated embedded
+derivative, and equity components stay at original carrying value
+through life under IAS 32. HKAS 32 paragraph 31 cross-references
+this division explicitly: "HKFRS 9 deals with the measurement of
+financial assets and financial liabilities." **Source:** HKICPA
+HKAS 32 (2022) pp.18.
+
+## Mathematical Reasoning
+
+The income-statement consequence of misclassification is the
+real analytical bite. Under the IAS 32 path (fixed-for-fixed
+passes), the issuer reports each period a stable reported
+interest expense `Interest_t = r_market · L_{t-1}` from the
+amortized-cost liability (see
+[`fra-effective-interest-amortization-bond-side`](./fra-effective-interest-amortization-bond-side.md))
+plus zero P&L from the equity component, which sits at constant
+carrying amount `E_0 = P − L_0` through life. Total annual P&L
+attributable to the convertible: `Interest_t` only. **Source:**
+HKICPA HKAS 32 (2022) pp.18.
+
+Under the IFRS 9 path (fixed-for-fixed fails), the same issuer
+reports each period `Interest_t = r_market · L_{t-1,host}` from
+the host debt liability PLUS a fair-value-change line item
+`ΔFV_t = FV_t,deriv − FV_{t-1},deriv` from the bifurcated
+embedded derivative, recognized in profit or loss under HKFRS 9
+§4.3.3 and §5.7. The fair-value-change term is unbounded above
+and below: a share-price rally pushes `FV_t,deriv` up and
+recognizes a gain; a share-price drop or volatility collapse
+pushes it down and recognizes a loss. Total annual P&L
+attributable to the convertible: `Interest_t + ΔFV_t,deriv`,
+which can swing materially even when no transaction occurs.
+**Source:** HKICPA HKFRS 9 (2024) pp.20-22.
+
+```
++--------------------------------------------------------+
+|  Annual P&L decomposition by classification regime     |
++--------------------------------------------------------+
+|                                                        |
+|  IAS 32 path (fixed-for-fixed passes):                 |
+|     P&L_t = Interest_t                                 |
+|           = r_market · L_{t-1}                         |
+|     (deterministic given r_market and L_{t-1};         |
+|      smooth amortization trajectory)                   |
+|                                                        |
+|  IFRS 9 path (fixed-for-fixed fails):                  |
+|     P&L_t = Interest_t,host + ΔFV_t,deriv              |
+|           = r_market,host · L_{t-1,host}               |
+|             + (FV_t,deriv − FV_{t-1},deriv)            |
+|     (the ΔFV term has unbounded sign and magnitude;    |
+|      driven by share price + implied volatility +      |
+|      risk-free rate movements between reporting        |
+|      dates; FVTPL recognition every period)            |
+|                                                        |
+|  Comparative volatility:                               |
+|     σ(P&L_IAS32)  ≪  σ(P&L_IFRS9)                      |
+|     because the ΔFV term has stochastic mark-to-market |
+|     content absent from the IAS 32 amortized-cost path |
++--------------------------------------------------------+
+```
+
+**Source:** HKICPA HKAS 32 (2022) pp.18; HKICPA HKFRS 9 (2024)
+pp.20-22.
+
+The settlement-event accounting also differs. Under IAS 32 (per
+HKAS 32 AG32 + AG33), conversion at maturity derecognizes the
+liability component and reclassifies the original equity
+component within equity, with NO P&L impact; early extinguishment
+allocates the consideration paid between liability and equity
+using the original split mechanic, recognizing any gain or loss
+on the liability leg in profit or loss while the equity-leg
+adjustment stays within equity. Under IFRS 9, when the embedded
+derivative is separated, the host debt follows ordinary
+amortized-cost-derecognition mechanics on settlement and the
+embedded derivative settles at its fair value; conversion of the
+underlying hybrid is treated as the simultaneous derecognition
+of the host plus the embedded derivative, with the cumulative
+fair-value-change history already recognized period-by-period in
+P&L. **Source:** HKICPA HKAS 32 (2022) pp.33-34.
+
+The carve-out of AG30 is also worth holding: "Paragraph 28
+applies only to issuers of non-derivative compound financial
+instruments. Paragraph 28 does not deal with compound financial
+instruments from the perspective of holders." The IAS 32 split
+is asymmetric — issuer-side only — and the holder's accounting
+runs through HKFRS 9's classification framework (amortized cost
+vs FVOCI vs FVTPL based on business model and SPPI test).
+**Source:** HKICPA HKAS 32 (2022) pp.33.
+
+## See Also
+
+- [`fra-issuer-side-compound-instrument-split`](./fra-issuer-side-compound-instrument-split.md) — the upstream IAS 32 split that this card's IFRS 9 alternative replaces when the fixed-for-fixed criterion fails
+- [`fra-effective-interest-amortization-bond-side`](./fra-effective-interest-amortization-bond-side.md) — the amortized-cost mechanics that apply to the liability host under either classification regime
+- [`fra-conversion-extinguishment-accounting`](./fra-conversion-extinguishment-accounting.md) — the IAS 32 settlement-path mechanics referenced for the comparative IFRS 9 settlement treatment
+- [`fra-ifrs-vs-us-gaap-framework`](./fra-ifrs-vs-us-gaap-framework.md) — the broader IFRS-vs-US-GAAP context (ASC 470-20 historically did NOT bifurcate convertibles; the boundary discipline differs across regimes)
+- [`fra-non-current-liabilities`](./fra-non-current-liabilities.md) — the general non-current-liability framework that applies to the host debt instrument after bifurcation
+- [`cb-credit-vs-equity-decomposition`](../08_convertible_bonds/cb-credit-vs-equity-decomposition.md) — the investor-side decomposition perspective on the same classification distinction
+
+## Escalate to Raw When
+
+Open HKICPA HKAS 32 (pp.17-19 + pp.33-34) and HKICPA HKFRS 9 (pp.20-23)
+directly when any of the criteria below applies. **Source:** HKICPA
+HKAS 32 (2022) pp.17-19; HKICPA HKFRS 9 (2024) pp.20-23.
+
+- the convertible's conversion ratio explicitly varies with the
+  share price (e.g., a reset feature, a contingent
+  conversion-price adjustment, or a market-based ratchet), and
+  the analyst must determine whether the fixed-for-fixed test
+  fails outright or whether a safe-harbor anti-dilution clause
+  preserves equity classification. **Source:** HKICPA HKAS 32
+  (2022) pp.17-18.
+- the issuer has elected the HKFRS 9 §4.3.5 fair-value-option
+  override on the entire hybrid contract and the analyst must
+  reconstruct the carrying-value trajectory from the FVTPL
+  movements. **Source:** HKICPA HKFRS 9 (2024) pp.21-22.
+- the convertible has multiple interdependent embedded
+  derivatives (e.g., a conversion option PLUS an issuer call
+  PLUS a put), where HKFRS 9 §4.3.7 may apply because individual
+  fair values cannot be reliably measured. **Source:** HKICPA
+  HKFRS 9 (2024) pp.22-23.
+- the issuer's instrument has a contingent-settlement provision
+  in the conversion mechanic (e.g., cash settlement on certain
+  outcomes), and the analyst must apply HKAS 32 paragraph 25 to
+  determine whether the financial-liability classification
+  applies. **Source:** HKICPA HKAS 32 (2022) pp.17.

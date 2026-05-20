@@ -1893,6 +1893,127 @@ def _check_v16_stance_kieso_with_penman_mismatch_rejected_by_manifest() -> bool:
         )
 
 
+# --- v16 Round-2 HKICPA-extension manifest-mirror fixtures (3 paired) ---
+
+_HKAS32_LABEL = (
+    "03_Financial_Reporting_Analysis/"
+    "HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf"
+)
+_HKFRS9_LABEL = (
+    "03_Financial_Reporting_Analysis/"
+    "HKICPA_HKFRS_9_Financial_Instruments_2024.pdf"
+)
+_HKFRS7_LABEL = (
+    "03_Financial_Reporting_Analysis/"
+    "HKICPA_HKFRS_7_Financial_Instruments_Disclosures_2018.pdf"
+)
+
+
+def _check_v16r2_source_stance_primary_hkas32_accepted_by_manifest() -> bool:
+    """FRA positive (manifest defense-in-depth): a 03 card with
+    `Source Stance: primary-hkas32` paired with the HKICPA HKAS 32 PDF
+    as Primary raw source is accepted by the manifest validator."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "03_financial_reporting_analysis", "fra", "03",
+            _HKAS32_LABEL, "primary-hkas32", "extension", "pp.17-19",
+            "fra-hkas32-positive",
+        )
+        code, out = _run_build(tmp)
+        if code != 0:
+            return False
+        if "Source Stance" in out and "not in" in out:
+            return False
+        if "primary-hkas32" in out and "requires" in out:
+            return False
+        return (tmp / ".claude" / "kb_manifest.sqlite").exists()
+
+
+def _check_v16r2_source_stance_primary_hkfrs9_accepted_by_manifest() -> bool:
+    """FRA positive (manifest defense-in-depth): a 03 card with
+    `Source Stance: primary-hkfrs9` paired with the HKICPA HKFRS 9 PDF
+    as Primary raw source is accepted by the manifest validator."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "03_financial_reporting_analysis", "fra", "03",
+            _HKFRS9_LABEL, "primary-hkfrs9", "extension", "pp.20-23",
+            "fra-hkfrs9-positive",
+        )
+        code, out = _run_build(tmp)
+        if code != 0:
+            return False
+        if "Source Stance" in out and "not in" in out:
+            return False
+        if "primary-hkfrs9" in out and "requires" in out:
+            return False
+        return (tmp / ".claude" / "kb_manifest.sqlite").exists()
+
+
+def _check_v16r2_source_stance_primary_hkfrs7_accepted_by_manifest() -> bool:
+    """FRA positive (manifest defense-in-depth): a 03 card with
+    `Source Stance: primary-hkfrs7` paired with the HKICPA HKFRS 7 PDF
+    as Primary raw source is accepted by the manifest validator."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "03_financial_reporting_analysis", "fra", "03",
+            _HKFRS7_LABEL, "primary-hkfrs7", "extension", "pp.14-16",
+            "fra-hkfrs7-positive",
+        )
+        code, out = _run_build(tmp)
+        if code != 0:
+            return False
+        if "Source Stance" in out and "not in" in out:
+            return False
+        if "primary-hkfrs7" in out and "requires" in out:
+            return False
+        return (tmp / ".claude" / "kb_manifest.sqlite").exists()
+
+
+def _check_v16r2_primary_hkas32_on_06_rejected_by_manifest() -> bool:
+    """FRA negative (cross-subcorpus): a 06 card with `Source Stance:
+    primary-hkas32` is rejected by the manifest's per-06 branch (per-03
+    stance not admissible on 06)."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "06_fixed_income_and_credit", "fi", "03, 06",
+            _HKAS32_LABEL, "primary-hkas32", "extension", "pp.17-19",
+            "fi-hkas32-cross-subcorpus-rejected",
+        )
+        code, out = _run_build(tmp)
+        if code != 1:
+            return False
+        return (
+            "subcorpus 06 requires" in out
+            and "primary-hkas32" in out
+            and "CITE-012" not in out
+        )
+
+
+def _check_v16r2_stance_hkfrs9_with_hkas32_mismatch_rejected_by_manifest() -> bool:
+    """FRA negative (FM006-COUPLING mismatch): a 03 card with
+    `Source Stance: primary-hkfrs9` paired with HKAS 32 as Primary raw
+    source is rejected by the manifest's coupling check (the dispatch
+    helper rejects the stance↔PDF mismatch)."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        _build_per_10_manifest_card(
+            tmp, "03_financial_reporting_analysis", "fra", "03",
+            _HKAS32_LABEL, "primary-hkfrs9", "extension", "pp.17-19",
+            "fra-hkfrs9-with-hkas32-coupling-rejected",
+        )
+        code, out = _run_build(tmp)
+        if code != 1:
+            return False
+        return (
+            "primary-hkfrs9" in out
+            and "HKICPA_HKFRS_9_Financial_Instruments_2024.pdf" in out
+        )
+
+
 def main() -> int:
     tests = [
         ("v4 AC-50 Source Stance: primary-damodaran accepted by manifest on 05 card (positive)",
@@ -1969,6 +2090,16 @@ def main() -> int:
          _check_v16_primary_kieso_on_06_rejected_by_manifest),
         ("v16 FM006-COUPLING primary-kieso with Penman primary rejected by manifest (negative)",
          _check_v16_stance_kieso_with_penman_mismatch_rejected_by_manifest),
+        ("v16r2 Source Stance: primary-hkas32 accepted by manifest on 03 card (positive)",
+         _check_v16r2_source_stance_primary_hkas32_accepted_by_manifest),
+        ("v16r2 Source Stance: primary-hkfrs9 accepted by manifest on 03 card (positive)",
+         _check_v16r2_source_stance_primary_hkfrs9_accepted_by_manifest),
+        ("v16r2 Source Stance: primary-hkfrs7 accepted by manifest on 03 card (positive)",
+         _check_v16r2_source_stance_primary_hkfrs7_accepted_by_manifest),
+        ("v16r2 cross-subcorpus primary-hkas32 on 06 rejected by manifest (negative)",
+         _check_v16r2_primary_hkas32_on_06_rejected_by_manifest),
+        ("v16r2 FM006-COUPLING primary-hkfrs9 with HKAS 32 primary rejected by manifest (negative)",
+         _check_v16r2_stance_hkfrs9_with_hkas32_mismatch_rejected_by_manifest),
     ]
     failures = 0
     for name, fn in tests:

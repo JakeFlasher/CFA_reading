@@ -214,15 +214,15 @@ analyst-protocol checklist.
 
 - Backing: [`.claude/knowledge/03_financial_reporting_analysis/fra-quality-of-financial-statements.md`](../.claude/knowledge/03_financial_reporting_analysis/fra-quality-of-financial-statements.md)
 
-## Chapter 7 — Kieso Extension: Issuer-Side Convertible-Bond Compound-Instrument Accounting under IAS 32
+## Chapter 7 — Kieso + HKICPA Extension: Issuer-Side Convertible-Bond Compound-Instrument Accounting under IAS 32 / IFRS 9 / IFRS 7
 
 Specialty extension covering issuer-side IFRS treatment of
-convertible bonds under IAS 32. Three cards land in v16 from the
-Kieso CB-cap sibling extension; two further candidate cards
-(IAS-32-vs-IFRS-9 boundary + IFRS 7 disclosure baseline) are
-deferred to a future repair round with a direct IFRS 9 / IFRS 7
-anchor (Kieso Ch.16 does not substantiate those topics at the
-required citation precision).
+convertible bonds under IAS 32, IFRS 9, and IFRS 7. Three cards
+anchor on Kieso 2020 IFRS 4ed Ch.16 (v16 Kieso CB-cap sibling
+extension); two further cards anchor directly on HKICPA HKAS 32
++ HKFRS 9 + HKFRS 7 standards (v16 Round-2 extension added in
+response to Codex Round-1 directive). All five cards are
+deliverable-ready and on disk.
 
 ### 7.1 IAS 32 Compound-Instrument Split at Issuance
 
@@ -236,20 +236,28 @@ required citation precision).
 
 - Backing: [`.claude/knowledge/03_financial_reporting_analysis/fra-conversion-extinguishment-accounting.md`](../.claude/knowledge/03_financial_reporting_analysis/fra-conversion-extinguishment-accounting.md)
 
+### 7.4 IAS-32-vs-IFRS-9 Classification Boundary
+
+- Backing: [`.claude/knowledge/03_financial_reporting_analysis/fra-ifrs9-vs-ias32-compound-evolution.md`](../.claude/knowledge/03_financial_reporting_analysis/fra-ifrs9-vs-ias32-compound-evolution.md)
+
+### 7.5 IFRS 7 Disclosure Baseline for Issuer Compound Instruments
+
+- Backing: [`.claude/knowledge/03_financial_reporting_analysis/fra-compound-instrument-disclosure-requirements.md`](../.claude/knowledge/03_financial_reporting_analysis/fra-compound-instrument-disclosure-requirements.md)
+
 ## Cross-Reference Sanity Check
 
-- Total cards backing the outline: 27 (24 v6-closed CFA-core /
-  Penman-extension cards + 3 v16 Kieso CB-cap extension cards).
+- Total cards backing the outline: 29 (24 v6-closed CFA-core /
+  Penman-extension cards + 3 v16 Kieso CB-cap extension cards +
+  2 v16 Round-2 HKICPA standards extension cards).
 - Stub sections: 0 (every leaf carries a backing-card link).
 - Out-of-scope sections: 0 (no `[appendix-only]` /
   `[reference-only]` flags needed; every authored 03 card lives
   in exactly one leaf).
 - Chapter count: 7.
-- Deferred-card placeholders: 0 leaves in the outline (the 2
-  deferred cards have no outline entry until they are
-  reauthored from a direct IFRS 9 / IFRS 7 anchor; their absence
-  is documented in `_source_role_map.md` Batch 5 deferral section
-  and `_future_03_resolution.md`).
+- Deferred-card placeholders: 0 leaves in the outline (Codex
+  Round-1 directive satisfied: the two formerly-deferred cards
+  were re-authored in v16 Round 2 from direct HKICPA HKAS 32 +
+  HKFRS 9 + HKFRS 7 anchors; the DEC-11 deferral is now resolved).
 - Dependency-respecting progression: every chapter's leaves are
   the prerequisites of (or peers of) the next chapter's leaves;
   every leaf appears after its declared prerequisites; foundations
@@ -257,7 +265,9 @@ required citation precision).
   framework follow, then standards-driven measurement, then the
   analyst's quantitative and quality lens, then the
   Penman accounting-anchored valuation extension across two
-  chapters, then the Kieso issuer-side CB-cap extension as a
-  specialty closer. The deterministic dependency-DAG verification
-  is delegated to `--check-outline-topological`, which exits 0 on
-  this file.
+  chapters, then the Kieso + HKICPA issuer-side CB-cap extension
+  as a specialty closer (with the classification-boundary card
+  and the disclosure-baseline card building on the three Kieso
+  cards as upstream prerequisites). The deterministic
+  dependency-DAG verification is delegated to
+  `--check-outline-topological`, which exits 0 on this file.

@@ -1583,3 +1583,108 @@ as Conversion Expense in the current period — NOT as a reduction
 of equity raised — because it pays the holder for the SERVICE of
 converting earlier than the holder would have chosen otherwise.
 [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-conversion-extinguishment-accounting.md#mathematical-reasoning)
+
+### 7.4 IAS-32-vs-IFRS-9 Classification Boundary
+
+A convertible bond's accounting fate hinges on a single
+classification question evaluated at issuance: does the
+conversion right qualify as equity under IAS 32, or must it be
+carved out as an embedded derivative under IFRS 9? The IAS 32
+equity-classification gate is the "fixed-for-fixed" criterion of
+HKAS 32 paragraph 29: the conversion right qualifies as an equity
+component only if it exchanges a FIXED number of the issuer's
+ordinary shares for a FIXED cash amount. If either side of the
+exchange is variable — variable conversion ratio, contingent
+reset on share price or antidilution events, or a settlement
+option allowing cash settlement equal to share value — the
+fixed-for-fixed test fails, the IAS 32 path closes, and HKFRS 9
+§4.3 takes over with embedded-derivative bifurcation.
+**Source:** HKICPA HKAS 32 (2022) pp.17-19.
+
+HKFRS 9 paragraph 4.3.3 prescribes the bifurcation cascade when
+the IAS 32 equity test fails. An embedded derivative shall be
+separated from the host and accounted for as a derivative if and
+only if three cumulative conditions all hold: (a) the economic
+characteristics and risks of the embedded derivative are NOT
+closely related to those of the host; (b) a separate instrument
+with the same terms as the embedded derivative would meet the
+definition of a derivative; and (c) the hybrid contract is not
+itself measured at fair value through profit or loss. For a
+conversion feature on a debt host, (a) and (b) typically hold —
+the equity-linked payoff is not closely related to the debt-
+service host, and a standalone conversion option would be a
+derivative — so the bifurcation triggers unless the issuer
+elects fair-value-option treatment for the entire hybrid contract
+under HKFRS 9 §4.3.5. **Source:** HKICPA HKFRS 9 (2024) pp.20-22.
+
+The income-statement consequence is the analytical bite. Under
+the IAS 32 path (fixed-for-fixed passes), the issuer reports each
+period a stable amortized-cost interest expense `Interest_t =
+r_market · L_{t-1}` from the liability leg plus zero P&L from the
+equity component (which stays at constant carrying amount `E_0`
+through life). Under the IFRS 9 path (fixed-for-fixed fails),
+the issuer reports the same `Interest_t` on the host debt PLUS
+a fair-value-change line `ΔFV_t,deriv` recognized in profit or
+loss each period; the FV-change term is unbounded above and below
+because it depends on share price, implied volatility, and the
+risk-free rate at the reporting date. Total annual P&L
+attributable to the convertible can swing materially under
+IFRS 9 even when no transaction occurs — a reporting-quality
+red flag the analyst should expect to see in a footnote
+sensitivity disclosure. The classification-vs-measurement
+layering matters: IAS 32 decides which component goes to
+liability vs equity; HKFRS 9 decides how each classified
+component is subsequently measured. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-ifrs9-vs-ias32-compound-evolution.md#mathematical-reasoning)
+
+### 7.5 IFRS 7 Disclosure Baseline for Issuer Compound Instruments
+
+A convertible bond on the issuer's balance sheet must surface
+through a specific set of disclosure cells in the financial-
+statement footnotes — not a one-line "convertible bonds
+outstanding" entry, but a structured pattern spanning categories,
+existence disclosures for multiple embedded derivatives,
+income-statement decomposition, and fair-value disclosures. The
+convertible-specific anchor is HKFRS 7 paragraph 17, which
+attaches an explicit existence-disclosure obligation to the case
+where the convertible carries more than one embedded derivative
+whose values are interdependent — a typical callable convertible
+must disclose the existence of the conversion option, the issuer
+call, and any holder put. The presence of an explicit
+paragraph-17 disclosure is a reporting-quality positive; its
+absence (when the instrument clearly has multiple embedded
+options) is a red flag. **Source:** HKICPA HKFRS 7 (2018) pp.14-15.
+
+The five-cell disclosure stack builds from the foundation
+paragraphs into the convertible-specific overlay. Paragraph 8
+requires the carrying amounts of each category of financial
+assets and financial liabilities, with categories tied to
+HKFRS 9 (amortized cost, FVOCI, FVTPL); for a convertible bond
+under the IAS 32 path, the liability component appears in the
+amortized-cost-category line at carrying amount `L_t`, and the
+equity component appears in the equity section at constant
+`E_0`. Paragraph 17 layers on the multiple-embedded-derivative
+existence disclosure. Paragraph 20 requires interest-expense
+disclosure using the effective-interest method, surfacing the
+period `Interest_t = r_market · L_{t-1}` on the liability leg.
+Paragraphs 25-30 require fair-value disclosure of the carrying
+amount of each class, allowing comparison with the amortized-
+cost carrying value — the gap between amortized-cost `L_t` and
+fair value `FV_t,L` becomes a credit-spread and interest-rate
+sensitivity signal. **Source:** HKICPA HKFRS 7 (2018) pp.8-9,
+pp.14-15, pp.21-22.
+
+The disclosure cell stack is the analyst's reconstruction
+toolkit. From `L_t` (paragraph 8), `E_0` (equity section per
+HKAS 1 + HKAS 32), and `Interest_t` (paragraph 20), the analyst
+can recover the implied effective rate `r_market_eff =
+Interest_t / L_{t-1}` and the original issue proceeds
+`P_0 = L_0 + E_0` when prior-period carrying amounts are also
+disclosed. The fair-value disclosure under paragraph 25 supplies
+`FV_t,L`; the relative gap `(FV_t,L − L_t) / L_t` captures
+combined credit-spread and rate moves since issuance. The
+reporting-quality assessment uses cell completeness as the
+diagnostic: high-quality disclosure carries cells 1-5 explicitly;
+missing cells (especially the paragraph-17 multiple-embedded-
+derivative existence or the paragraph-25 fair-value comparison)
+reduce the analyst's reconstruction capability and signal
+weakness on the seven-tier reporting-quality ladder. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-compound-instrument-disclosure-requirements.md#mathematical-reasoning)

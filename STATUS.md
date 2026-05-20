@@ -1,7 +1,7 @@
 # Project Status — CFA_reading
 
-**Last refreshed:** 2026-05-20 (v16 03 FRA extension merge closed Round 1; AC-18 closure audit ledger appended below; aggregate 256 cards; per-03 promoted 24→27 with new Chapter 7 Issuer-Side CB Compound-Instrument Accounting under IAS 32).
-**Active milestone:** **ten Codex-verified-complete verticals + v13a/v13b Chinese-CB sub-vertical extension fully closed + v14 QM extension merge fully closed + v15 06 FI extension merge fully closed + v12 BF Batch 0 mid-state preserved + v16 03 FRA extension merge fully closed (Round 1)**. v16 extends the v6-closed 03 financial-reporting-analysis vertical with 3 Kieso-primary issuer-side convertible-bond compound-instrument-accounting cards (fra-issuer-side-compound-instrument-split, fra-effective-interest-amortization-bond-side, fra-conversion-extinguishment-accounting) anchored on Kieso IFRS 4e Ch.16 pp.1253-1258 (Convertible Debt sub-section) per the sibling v14-03-Kieso provenance. Two further candidate cards (fra-ifrs9-vs-ias32-compound-evolution, fra-compound-instrument-disclosure-requirements) deferred to a future repair round per DEC-11 path-A pending direct IFRS 9 / IFRS 7 standard PDFs. Per-03 FM006 stance vocabulary extended from 3-value `{primary-penman, primary-cfa, primary-cfa-notes}` to 4-value `{+primary-kieso}` with AC-5 least-privilege coupling enforced in both validators via the DEC-5 path-(a) generalised dispatch helper. Total inventory: 256 cards across 11 active verticals.
+**Last refreshed:** 2026-05-20 (v16 03 FRA extension merge closed Round 2; full original-plan 5-card scope satisfied; AC-18 closure audit ledger appended below; aggregate 258 cards; per-03 promoted 24→29 with new Chapter 7 spanning IAS 32 + IFRS 9 + IFRS 7).
+**Active milestone:** **ten Codex-verified-complete verticals + v13a/v13b Chinese-CB sub-vertical extension fully closed + v14 QM extension merge fully closed + v15 06 FI extension merge fully closed + v12 BF Batch 0 mid-state preserved + v16 03 FRA extension merge fully closed (Round 2 with full 5-card scope)**. v16 extends the v6-closed 03 financial-reporting-analysis vertical with 3 Kieso-primary issuer-side convertible-bond compound-instrument-accounting cards (fra-issuer-side-compound-instrument-split, fra-effective-interest-amortization-bond-side, fra-conversion-extinguishment-accounting) anchored on Kieso IFRS 4e Ch.16 pp.1253-1258 (Convertible Debt sub-section) per the sibling v14-03-Kieso provenance PLUS 2 HKICPA-standards-anchored cards (fra-ifrs9-vs-ias32-compound-evolution anchored on HKICPA HKAS 32 + HKFRS 9; fra-compound-instrument-disclosure-requirements anchored on HKICPA HKFRS 7) re-authored in Round 2 from direct standard PDFs supplied by the user (DEC-11 deferral resolved). Per-03 FM006 stance vocabulary extended from 3-value `{primary-penman, primary-cfa, primary-cfa-notes}` to 7-value `{+primary-kieso, primary-hkas32, primary-hkfrs9, primary-hkfrs7}` with AC-5 least-privilege coupling enforced in both validators via the DEC-5 path-(a) generalised dispatch helper. Total inventory: 258 cards across 11 active verticals.
 
 ## v13a/v13b Final Closure (Round 18 — Codex AGREE)
 
@@ -784,4 +784,54 @@ HEAD `5991800`); post-merge verification at this round:
 - Round-2 mid-loop Codex review: DEC-11 path-A defers 2 unsupported cards (commit `f673413`)
 - Round 0 (this loop): M3 card import + per-03 framework merge + AC-10 spot-check ledger + citation tightening discovered actual convertible-debt sub-section at pp.1253-1258, not pp.1260-1268 (commit `09f367c`)
 - Round 1 (this loop): M3 repair (Codex P0/P1 follow-ups; remove unsupported IFRS 9 prose; tighten 7 stale Kieso page-spans across framework/SKILL/role-map/cards; commit `de81dcc`); M4 manifest floor + predicate set (commit `05212e8`); M5 Chapter 7 volume + outline + DEC-2 non-FRA triage + AC-17 transient verify (this commit boundary); M6 quadruple SHA256 verify + 14-gate stack + this STATUS.md ledger + README/INDEX/CLAUDE sync (this commit boundary)
+
+
+### Round 2 supplement — DEC-11 deferral RESOLVED via HKICPA direct-standard anchors
+
+Codex Round-1 review verdict `NOT COMPLETE` flagged the 2-card
+deferral as incomplete closure (the review prompt rejects deferrals
+as a closure condition). User supplied 3 HKICPA standard PDFs in
+v16 Round 2; both deferred cards re-authored from direct anchors.
+Updated state:
+
+| Metric | Pre-Round-2 | Post-Round-2 | Delta |
+|--------|-------------|--------------|-------|
+| Aggregate manifest cards | 256 | 258 | +2 |
+| Per-03 cards | 27 | 29 | +2 |
+| `_corpus_planning/05_source_matrix.md` data-row count | 59 | 62 | +3 (HKAS 32 + HKFRS 9 + HKFRS 7) |
+| Per-03 FM006 admit-set values | 4 | 7 | +3 (primary-hkas32 + primary-hkfrs9 + primary-hkfrs7) |
+| `_STANCE_PDF_SINGLE` dispatch entries (03-scoped) | 1 | 4 | +3 |
+| `_diagram_primitives.md` primitives | 7 | 7 | 0 |
+| `_chapter_overviews.md` Chapter 7 paragraphs | 4 (1 intro + 3 card paras) | 6 (1 intro + 5 card paras) | +2 |
+| `volumes/fra-volume-draft.md` Chapter 7 sub-sections | 3 (7.1-7.3) | 5 (7.1-7.5) | +2 |
+| `scripts/kb/smoke_manifest_scaling.py` `MIN_CARDS` | 256 | 258 | +2 |
+| `fra_compound_required` predicate count | 8 | 11 | +3 (embedded derivative + bifurcation + disclosure) |
+| `test_fm006_per_vertical_stance.py` per-03 fixtures (Round 0/1/2 delta) | 10 | 17 | +7 (3 admit + 3 coupling + 1 cross-vertical) |
+| `test_build_manifest_per_vertical.py` per-03 manifest mirrors | 4 | 9 | +5 (3 admit + 1 cross-vertical + 1 coupling) |
+| AC-10 spot-check rows in ledger | 9 | 15 | +6 (2 new cards × 3 sections) |
+| Deferred / not-imported cards | 2 | **0** | -2 (DEC-11 RESOLVED) |
+
+New accepted files (Round 2):
+
+| Path | Disposition | Action |
+|------|-------------|--------|
+| `03_Financial_Reporting_Analysis/HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf` | NEW PDF | Supplied by user; renamed to canonical scheme; audited GOOD; matrix row added |
+| `03_Financial_Reporting_Analysis/HKICPA_HKFRS_9_Financial_Instruments_2024.pdf` | NEW PDF | Supplied by user; renamed; audited GOOD; matrix row added |
+| `03_Financial_Reporting_Analysis/HKICPA_HKFRS_7_Financial_Instruments_Disclosures_2018.pdf` | NEW PDF | Supplied by user; renamed; audited GOOD; matrix row added |
+| `.claude/knowledge/03_financial_reporting_analysis/fra-ifrs9-vs-ias32-compound-evolution.md` | NEW CARD | Re-authored from direct HKICPA HKAS 32 + HKFRS 9 anchors; stance `primary-hkas32` |
+| `.claude/knowledge/03_financial_reporting_analysis/fra-compound-instrument-disclosure-requirements.md` | NEW CARD | Re-authored from direct HKICPA HKFRS 7 anchor; stance `primary-hkfrs7` |
+
+Updated AC-19 row-to-card coverage:
+
+| Source-matrix row | primary_or_supporting | Cited by accepted cards |
+|-------------------|------------------------|--------------------------|
+| Kieso 2020 4ed IFRS | primary | 3 |
+| HKICPA HKAS 32 (2022) | primary | 1 (fra-ifrs9-vs-ias32-compound-evolution) |
+| HKICPA HKFRS 9 (2024) | primary | 1 (Supporting cite on fra-ifrs9-vs-ias32-compound-evolution; counts as cited under AC-19) |
+| HKICPA HKFRS 7 (2018) | primary | 1 (fra-compound-instrument-disclosure-requirements) |
+| Robinson + White + Schilit + Stickney | supporting | 0 each (admitted under master DEC-7; AC-19 hard rule applies only to primary rows) |
+
+All 5 originally-named v16 sibling-plan cards are now on disk +
+in manifest; **DEC-11 deferral fully RESOLVED**. Round-2 closure
+commit: to be sealed at the next post-this-update commit boundary.
 

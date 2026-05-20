@@ -22,9 +22,9 @@ review guidance carried from v3 AC-35).
 > approximate (typically ±2 pages near a section break), the entry
 > notes the approximation.
 
-## Source-stance vocabulary (v5 DEC-2 hybrid policy + v16 Kieso extension)
+## Source-stance vocabulary (v5 DEC-2 hybrid policy + v16 Kieso + v16 Round-2 HKICPA extension)
 
-The four allowed values for `Source Stance:` on every 03 card are:
+The seven allowed values for `Source Stance:` on every 03 card are:
 
 - `primary-penman` — card's `Primary raw source:` is
   `03_Financial_Reporting_Analysis/Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf`
@@ -65,6 +65,32 @@ The four allowed values for `Source Stance:` on every 03 card are:
   organisation; specific liability/equity-split allocation worked
   examples) whereas Penman is an analytical-valuation textbook
   (informativeness / quality-of-earnings frame). Per v16 DEC-4 path A.
+- `primary-hkas32` — card's `Primary raw source:` is the HKICPA HKAS 32
+  Financial Instruments: Presentation standard
+  (`03_Financial_Reporting_Analysis/HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf`)
+  with a `pp.<N-M>` page span. The v16 Round-2 extension anchor for the
+  IAS-32-vs-IFRS-9 classification boundary card; HKICPA HKAS 32 contains
+  IFRS Foundation copyright material and is Hong Kong-aligned with IAS 32.
+  Per Codex Round-1 directive after DEC-11 (Kieso does not anchor the
+  fixed-for-fixed reclassification mechanics — the direct standard PDF
+  is required).
+- `primary-hkfrs9` — card's `Primary raw source:` is the HKICPA HKFRS 9
+  Financial Instruments standard
+  (`03_Financial_Reporting_Analysis/HKICPA_HKFRS_9_Financial_Instruments_2024.pdf`)
+  with a `pp.<N-M>` page span. The v16 Round-2 extension anchor for the
+  embedded-derivative classification mechanics (HKFRS 9 §4.3 Embedded
+  derivatives); HKICPA HKFRS 9 contains IFRS Foundation copyright
+  material and is Hong Kong-aligned with IFRS 9. Per Codex Round-1
+  directive.
+- `primary-hkfrs7` — card's `Primary raw source:` is the HKICPA HKFRS 7
+  Financial Instruments: Disclosures standard
+  (`03_Financial_Reporting_Analysis/HKICPA_HKFRS_7_Financial_Instruments_Disclosures_2018.pdf`)
+  with a `pp.<N-M>` page span. The v16 Round-2 extension anchor for the
+  IFRS 7 convertible-specific disclosure baseline card (HKFRS 7 §17
+  Compound financial instruments with multiple embedded derivatives, plus
+  the cross-cutting disclosure provisions); HKICPA HKFRS 7 contains IFRS
+  Foundation copyright material and is Hong Kong-aligned with IFRS 7.
+  Per Codex Round-1 directive after DEC-11.
 
 The per-03-subcorpus FM006 branch in both validators rejects every
 other admissible value: legacy `theoretical` / `practitioner` /
@@ -292,43 +318,38 @@ section.
 
 Total: 24 planned cards (band 22-26 per DEC-4 lower / upper).
 
-### Batch 5 — v16 Kieso CB-cap extension (3 imported cards; 2 deferred)
+### Batch 5 — v16 Kieso CB-cap + Round-2 HKICPA standards extension (5 imported cards)
 
 The v16 extension adds three Kieso-anchored cards on issuer-side
-convertible-bond compound-instrument accounting under IAS 32. The
-import is sibling-provenanced from `/home/jakeshea/CFA_reading_03_addons`
-v14 03 Kieso CB-Cap Add-On; two further candidate cards (the
-IAS-32-vs-IFRS-9 boundary card and the IFRS 7 disclosure-baseline
-card) are deferred to a future repair round because the Kieso Ch.16
-anchor does not substantiate the fixed-for-fixed reclassification
-mechanics nor the IFRS 7 convertible-specific disclosure baseline at
-the citation precision required by the corpus citation discipline.
+convertible-bond compound-instrument accounting under IAS 32, plus
+two HKICPA-standards-anchored cards on the IAS-32-vs-IFRS-9
+classification boundary and the IFRS 7 disclosure baseline. The first
+three cards are sibling-provenanced from `/home/jakeshea/CFA_reading_03_addons`
+v14 03 Kieso CB-Cap Add-On; the latter two were initially deferred
+per DEC-11 (Kieso Ch.16 does not substantiate the fixed-for-fixed
+mechanics or the IFRS 7 baseline) and were re-authored in v16
+Round 2 from direct HKICPA standards anchors per Codex Round-1
+directive (HKICPA HKAS 32, HKFRS 9, and HKFRS 7 admitted to disk
+under `03_Financial_Reporting_Analysis/`; each PDF audited GOOD).
 
 | # | Card | Stance | Anchor span | CFA Relevance |
 |---|------|--------|-------------|---------------|
 | 25 | `fra-issuer-side-compound-instrument-split.md` | primary-kieso | Kieso (2020) Ch.16 pp.1253-1255 (Convertible Debt + Accounting for Convertible Debt + Accounting at Time of Issuance; IAS 32 with-and-without method; Illustrations 16.1–16.4) | extension |
 | 26 | `fra-effective-interest-amortization-bond-side.md` | primary-kieso | Kieso (2020) Ch.16 pp.1254-1256 (Roche issuance + Illustration 16.5 Convertible Bond Amortization Schedule; cross-ref Ch.14 for general effective-interest mechanics) | extension |
 | 27 | `fra-conversion-extinguishment-accounting.md` | primary-kieso | Kieso (2020) Ch.16 pp.1255-1258 (Settlement of Convertible Bonds: conversion at maturity p.1255, conversion before maturity p.1256, repurchase before maturity p.1257, induced conversions p.1258; Illustrations 16.6–16.7) | extension |
+| 28 | `fra-ifrs9-vs-ias32-compound-evolution.md` | primary-hkas32 | HKICPA HKAS 32 (2022) pp.17-19 (Compound financial instruments paragraphs 28-32; fixed-for-fixed classification gate) + pp.33-34 (AG30-AG35 application guidance); supporting HKICPA HKFRS 9 (2024) pp.20-23 (§4.3 Embedded derivatives bifurcation cascade) | extension |
+| 29 | `fra-compound-instrument-disclosure-requirements.md` | primary-hkfrs7 | HKICPA HKFRS 7 (2018) pp.14-15 (§17 Compound financial instruments with multiple embedded derivatives + §20 Items of income/expense/gains/losses); supporting pp.8-9 (§8 Categories of financial assets and liabilities), pp.21-22 (§25 Fair-value disclosures) | extension |
 
-Total after v16: 27 cards (24 v6-closed + 3 v16 Kieso imports).
+Total after v16: 29 cards (24 v6-closed + 3 v16 Kieso imports +
+2 v16 Round-2 HKICPA-standard-anchored cards).
 
-Deferred (not on disk; not registered in the manifest):
-
-- `fra-ifrs9-vs-ias32-compound-evolution.md` — IAS-32 / IFRS-9
-  classification boundary + embedded-derivative reclassification.
-  Deferred because the Kieso Ch.16 span does not support the
-  fixed-for-fixed reclassification mechanics ("fixed-for-fixed" has
-  zero hits in the full Kieso PDF; the embedded-derivative appendix
-  at pp.1425-1426 does not substantiate IFRS 9 FVTPL claims).
-  Reactivation pathway: a future repair round with a direct IFRS 9
-  standard PDF or IASB conceptual framework PDF as Primary source.
-- `fra-compound-instrument-disclosure-requirements.md` — IAS 32 /
-  IFRS 7 disclosure baseline for issuer compound-instrument
-  footnotes. Deferred because Kieso Ch.16 has only EPS disclosure
-  material; Appendix 17B has general fair-value disclosure but not
-  the IFRS 7 convertible-specific footnote baseline. Reactivation
-  pathway: a future repair round with Robinson 2020 4ed CFA-FSA or
-  a direct IFRS 7 standard PDF as new Supporting / Primary source.
+The v16 Round-2 HKICPA additions satisfy Codex Round-1's "no
+deferral" directive: the Round-0 DEC-11 source-quality concern that
+Kieso Ch.16 does not anchor the fixed-for-fixed / IFRS 9 / IFRS 7
+material is dissolved by anchoring the two boundary cards directly
+on HKICPA's HK-aligned IAS 32 / IFRS 9 / IFRS 7 standards (HKICPA
+HKFRS series contains IFRS Foundation copyright material per the
+HKICPA copyright notice).
 
 ## Supporting sources (v16 admission, plain supporting; no v16 card cites)
 
