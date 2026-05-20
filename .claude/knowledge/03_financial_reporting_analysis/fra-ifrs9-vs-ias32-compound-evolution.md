@@ -3,7 +3,7 @@ Use when: framing the issuer-side classification boundary between an IAS 32 comp
 Primary raw source: 03_Financial_Reporting_Analysis/HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf pp.17-19
 Supporting sources:
   - 03_Financial_Reporting_Analysis/HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf pp.33-34
-  - 03_Financial_Reporting_Analysis/HKICPA_HKFRS_9_Financial_Instruments_2024.pdf pp.20-23
+  - 03_Financial_Reporting_Analysis/HKICPA_HKFRS_9_Financial_Instruments_2024.pdf pp.19-23
   - CFA_Program_Curriculum/CFA_2022_Level_I_Volumes_1-6.pdf Vol.3/pp.435-488
 Repo touchpoints:
   - .claude/knowledge/03_financial_reporting_analysis/fra-issuer-side-compound-instrument-split.md

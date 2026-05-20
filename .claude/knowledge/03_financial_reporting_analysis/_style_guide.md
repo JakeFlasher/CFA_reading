@@ -478,15 +478,25 @@ The shared frontmatter field `CFA Relevance:` accepts `core`,
 - `extension`: REQUIRED for the 6 Batch-4 extension /
   valuation-re-teach cards. These cards re-derive valuation
   mechanics within Penman's accrual-accounting frame per DEC-3.
-  The 3 v16 Batch 5 Kieso CB-cap cards also use `extension`
-  because they extend the FRA vertical into issuer-side
-  convertible-bond compound-instrument accounting beyond the
-  original CFA-core surface. `Source Stance: primary-penman` is
-  required for Batch 4; `Source Stance: primary-kieso` is required
-  for v16 Batch 5. CFA L1 Vol.4 (Equity) supporting cite is optional
-  and used only when bridging to 05 Equity's L1-anchored framework
-  on Batch 4 cards; Batch 5 cards may also cite 05 Equity
-  cards as `Repo touchpoints:` for cross-reference.
+  All 5 v16 Batch 5 cards also use `extension` because they
+  extend the FRA vertical into issuer-side convertible-bond
+  compound-instrument accounting + the IAS-32-vs-IFRS-9
+  classification boundary + the IFRS 7 disclosure baseline,
+  beyond the original CFA-core surface. `Source Stance:
+  primary-penman` is required for Batch 4. Batch-5 stance
+  distribution: `Source Stance: primary-kieso` is required for the
+  3 Kieso-anchored cards (`fra-issuer-side-compound-instrument-split`,
+  `fra-effective-interest-amortization-bond-side`,
+  `fra-conversion-extinguishment-accounting`); `Source Stance:
+  primary-hkas32` is required for `fra-ifrs9-vs-ias32-compound-evolution`
+  (v16 Round-2 HKICPA classification-boundary card); `Source
+  Stance: primary-hkfrs7` is required for
+  `fra-compound-instrument-disclosure-requirements` (v16 Round-2
+  HKICPA disclosure-baseline card). CFA L1 Vol.4 (Equity)
+  supporting cite is optional and used only when bridging to
+  05 Equity's L1-anchored framework on Batch 4 cards; Batch 5
+  cards may also cite 05 Equity cards as `Repo touchpoints:`
+  for cross-reference.
 
 - `adjacent`: reserved for the small number of 03 cards that bridge
   into existing-05 (valuation re-derivation), existing-09 (portfolio
