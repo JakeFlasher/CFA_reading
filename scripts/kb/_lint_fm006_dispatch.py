@@ -110,6 +110,19 @@ _STANCE_PDF_SINGLE: dict[str, tuple[str, str]] = {
         "Andrew Davidson, Alexander Levin - Mortgage Valuation Models_ "
         "Embedded Options, Risk, and Uncertainty "
         "(2014, Oxford University Press) - libgen.li.pdf", ""),
+    "primary-szse-2025": (
+        "20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/"
+        "szse-self-regulation-guideline-15-convertible-bonds-2025.pdf",
+        " (SZSE 自律监管指引第15号 2025年修订; v18 self-regulation update)"),
+    "primary-china-galaxy": (
+        "20_Chinese_Convertible_Bonds_Research/sell_side_research/"
+        "China_Galaxy_Securities/"
+        "china-galaxy-securities-fund-suitability-rating-2025-10-29.pdf",
+        " (中国银河证券 公募基金产品适当性风险等级 2025-10-29 版; v18 CB-fund-suitability anchor)"),
+    "primary-clifford-chance-ap": (
+        "20_Chinese_Convertible_Bonds_Research/industry_reports/"
+        "clifford-chance-asia-pacific-equity-linked-products-2e-feb2025.pdf",
+        " (Clifford Chance Asia-Pacific Equity-Linked Products 2e Feb 2025; v18 Asia-comparative anchor)"),
     "primary-kieso": (
         "03_Financial_Reporting_Analysis/"
         "Kieso_Weygandt_Warfield_2020_IFRS_4ed.pdf", ""),
@@ -136,6 +149,12 @@ _STANCE_PDF_DUAL: dict[str, tuple[tuple[str, str], str]] = {
          "hkex-mb-listing-rules-ch16-convertible-equity.pdf",
          "20_Chinese_Convertible_Bonds_Research/offshore_HKEX/"
          "hkex-mb-listing-rules-ch28-convertible-debt.pdf"), ""),
+    "primary-csdc": (
+        ("20_Chinese_Convertible_Bonds_Research/exchange_rules/CSDC/"
+         "csdc-shanghai-settlement-account-cash-settlement-business-guide-2023.pdf",
+         "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSDC/"
+         "csdc-shenzhen-securities-issuer-business-guide-2025-03.pdf"),
+        " (CSDC Shanghai 2023 settlement business guide OR CSDC Shenzhen 2025 issuer business guide; v18 settlement-depth dual-stance per primary-sse-szse precedent)"),
 }
 
 
@@ -293,6 +312,8 @@ _PER_NN_ADMIT_INFO: dict[str, tuple[frozenset[str], str]] = {
             "primary-lianhe-research", "primary-nafmii-dajia",
             "primary-sse-szse", "primary-sjtu-antai",
             "primary-hkex",
+            "primary-csdc", "primary-szse-2025",
+            "primary-china-galaxy", "primary-clifford-chance-ap",
             "supporting-only",
         }),
         " per `_corpus_planning/07_subcorpus_08_stance_vocabulary.md`",

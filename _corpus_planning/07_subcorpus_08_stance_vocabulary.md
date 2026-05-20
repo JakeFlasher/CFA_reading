@@ -111,19 +111,26 @@ PDF by 饕饕海 + 优美 + 定风波).
 | `primary-sjtu-antai` (v13a Round 13) | `20_Chinese_Convertible_Bonds_Research/academic_papers/SJTU_Antai/zhang-feng-cb-investment-strategy-2014.pdf` |
 | `primary-hkex` (v13a Round 15) | `20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch16-convertible-equity.pdf` OR `20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch28-convertible-debt.pdf` (HKEX Main Board Listing Rules Convertible Securities anchor; either PDF satisfies the per-08 FM006 path check) |
 | `primary-tao-tao-hai` (v17) | `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.pdf` (饕饕海 + 优美 + 定风波 Snowball-KOL 攻守 PDF retail-CB strategy anchor; v17 sibling-merge admission) |
-| `supporting-only` | Any of the 14 admissible primaries above |
+| `primary-csdc` (v18) | `20_Chinese_Convertible_Bonds_Research/exchange_rules/CSDC/csdc-shanghai-settlement-account-cash-settlement-business-guide-2023.pdf` OR `20_Chinese_Convertible_Bonds_Research/exchange_rules/CSDC/csdc-shenzhen-securities-issuer-business-guide-2025-03.pdf` (CSDC settlement business guides — SH 2023 + SZ 2025; v18 dual-stance per primary-sse-szse precedent; either PDF satisfies the per-08 FM006 path check) |
+| `primary-szse-2025` (v18) | `20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/szse-self-regulation-guideline-15-convertible-bonds-2025.pdf` (SZSE 自律监管指引第15号 2025年修订; v18 SZSE 2025 self-regulation update anchor) |
+| `primary-china-galaxy` (v18) | `20_Chinese_Convertible_Bonds_Research/sell_side_research/China_Galaxy_Securities/china-galaxy-securities-fund-suitability-rating-2025-10-29.pdf` (中国银河证券 公募基金产品适当性风险等级 2025-10-29 版; v18 first allocator-side CB-heavy fund re-rating anchor) |
+| `primary-clifford-chance-ap` (v18) | `20_Chinese_Convertible_Bonds_Research/industry_reports/clifford-chance-asia-pacific-equity-linked-products-2e-feb2025.pdf` (Clifford Chance Guide to Equity-Linked Products in Asia Pacific 2e Feb 2025; v18 cross-Asian comparative anchor) |
+| `supporting-only` | Any of the 18 admissible primaries above |
 
 ## `supporting-only` semantics for subcorpus 08
 
 A card declaring `Source Stance: supporting-only` on subcorpus 08
 satisfies the 08 FM006 branch if and only if its `Primary raw source:`
-substring-matches one of the fourteen admissible 08 primary-anchor
+substring-matches one of the eighteen admissible 08 primary-anchor
 paths listed above (six original anchors from the closed 24-card
 baseline plus seven v13a Round 2-15 additions: `primary-csrc`
 (Round 2), `primary-anduquan-3ed` (Round 3), `primary-lianhe-research`
 (Round 4), `primary-nafmii-dajia` (Round 5), `primary-sse-szse`
 (Round 12), `primary-sjtu-antai` (Round 13), `primary-hkex`
-(Round 15); plus one v17 sibling-merge addition: `primary-tao-tao-hai`).
+(Round 15); plus one v17 sibling-merge addition: `primary-tao-tao-hai`;
+plus four v18 SOTA-distillation additions: `primary-csdc` (dual-stance,
+SH 2023 + SZ 2025 per primary-sse-szse precedent), `primary-szse-2025`,
+`primary-china-galaxy`, `primary-clifford-chance-ap`).
 This differs from subcorpus 09's `supporting-only`
 semantic, which requires the CFA L1 combined PDF specifically. The
 divergence is intentional: 08 has fourteen legitimate primary anchors

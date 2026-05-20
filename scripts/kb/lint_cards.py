@@ -296,6 +296,10 @@ ALLOWED_SOURCE_STANCE = {
     "primary-sse-szse",       # 08 (SSE compilation + SZSE 2022 final exchange-rule anchor)
     "primary-sjtu-antai",     # 08 (SJTU Antai Zhang+Feng 2014 CB-investment-strategy paper anchor)
     "primary-hkex",           # 08 (HKEX Main Board Listing Rules Ch.16/Ch.28 convertible-securities anchor)
+    "primary-csdc",           # 08 (CSDC SH 2023 + SZ 2025 dual-stance; v18 settlement-depth anchor)
+    "primary-szse-2025",      # 08 (SZSE 自律监管指引第15号 2025年修订; v18 SZSE 2025 self-regulation update anchor)
+    "primary-china-galaxy",   # 08 (中国银河证券 公募基金产品适当性风险等级 2025-10-29; v18 CB-fund-suitability anchor)
+    "primary-clifford-chance-ap",  # 08 (Clifford Chance Asia-Pacific Equity-Linked Products 2e Feb 2025; v18 Asia-comparative anchor)
 }
 CFA_NOTES_PDF = "notes/CFA_note_2.ocr.pdf"
 
@@ -555,6 +559,27 @@ SUBCORPUS_07_PRIMARIES = frozenset({
 # Admissible Primary raw source paths for subcorpus 08 (inventory-exact;
 # matches the seven admitted stances in
 # `_corpus_planning/07_subcorpus_08_stance_vocabulary.md`).
+CSDC_SH_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSDC/"
+    "csdc-shanghai-settlement-account-cash-settlement-business-guide-2023.pdf"
+)
+CSDC_SZ_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSDC/"
+    "csdc-shenzhen-securities-issuer-business-guide-2025-03.pdf"
+)
+SZSE_GUIDELINE_15_2025_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/"
+    "szse-self-regulation-guideline-15-convertible-bonds-2025.pdf"
+)
+CHINA_GALAXY_2025_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/sell_side_research/"
+    "China_Galaxy_Securities/"
+    "china-galaxy-securities-fund-suitability-rating-2025-10-29.pdf"
+)
+CLIFFORD_CHANCE_AP_2025_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/industry_reports/"
+    "clifford-chance-asia-pacific-equity-linked-products-2e-feb2025.pdf"
+)
 SUBCORPUS_08_PRIMARIES = frozenset({
     HULL_PDF, LANDO_PDF, GLASSERMAN_PDF,
     CALAMOS_PDF, DESPIEGELEER_PDF, ANDUQUAN_PDF,
@@ -564,6 +589,8 @@ SUBCORPUS_08_PRIMARIES = frozenset({
     SJTU_ANTAI_2014_PDF,
     HKEX_CH16_PDF, HKEX_CH28_PDF,
     TAO_TAO_HAI_PDF,
+    CSDC_SH_PDF, CSDC_SZ_PDF, SZSE_GUIDELINE_15_2025_PDF,
+    CHINA_GALAXY_2025_PDF, CLIFFORD_CHANCE_AP_2025_PDF,
 })
 # FM006 stance↔PDF coupling dispatch tables and verifier moved to
 # `_lint_fm006_dispatch.py`. Complex stances with extra conditional checks

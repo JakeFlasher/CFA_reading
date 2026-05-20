@@ -232,6 +232,10 @@ ALLOWED_SOURCE_STANCE = {
     "primary-sse-szse",
     "primary-sjtu-antai",
     "primary-hkex",
+    "primary-csdc",
+    "primary-szse-2025",
+    "primary-china-galaxy",
+    "primary-clifford-chance-ap",
 }
 
 CFA_NOTES_PDF = "notes/CFA_note_2.ocr.pdf"
@@ -359,6 +363,27 @@ SUBCORPUS_06_PRIMARIES = frozenset({
 SUBCORPUS_07_PRIMARIES = frozenset({
     CFA_COMBINED_PDF, HULL_PDF, GLASSERMAN_PDF,
 })
+CSDC_SH_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSDC/"
+    "csdc-shanghai-settlement-account-cash-settlement-business-guide-2023.pdf"
+)
+CSDC_SZ_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/exchange_rules/CSDC/"
+    "csdc-shenzhen-securities-issuer-business-guide-2025-03.pdf"
+)
+SZSE_GUIDELINE_15_2025_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/"
+    "szse-self-regulation-guideline-15-convertible-bonds-2025.pdf"
+)
+CHINA_GALAXY_2025_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/sell_side_research/"
+    "China_Galaxy_Securities/"
+    "china-galaxy-securities-fund-suitability-rating-2025-10-29.pdf"
+)
+CLIFFORD_CHANCE_AP_2025_PDF = (
+    "20_Chinese_Convertible_Bonds_Research/industry_reports/"
+    "clifford-chance-asia-pacific-equity-linked-products-2e-feb2025.pdf"
+)
 SUBCORPUS_08_PRIMARIES = frozenset({
     HULL_PDF, LANDO_PDF, GLASSERMAN_PDF,
     CALAMOS_PDF, DESPIEGELEER_PDF, ANDUQUAN_PDF,
@@ -368,6 +393,8 @@ SUBCORPUS_08_PRIMARIES = frozenset({
     SJTU_ANTAI_2014_PDF,
     HKEX_CH16_PDF, HKEX_CH28_PDF,
     TAO_TAO_HAI_PDF,
+    CSDC_SH_PDF, CSDC_SZ_PDF, SZSE_GUIDELINE_15_2025_PDF,
+    CHINA_GALAXY_2025_PDF, CLIFFORD_CHANCE_AP_2025_PDF,
 })
 PENMAN_PDF = (
     "03_Financial_Reporting_Analysis/"
