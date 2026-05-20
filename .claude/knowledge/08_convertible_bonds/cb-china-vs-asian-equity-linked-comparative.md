@@ -1,5 +1,5 @@
 ---
-Use when: explaining the cross-Asian comparative law and market-structure differences between Chinese onshore convertible bonds and the closest equity-linked product families in other Asia-Pacific jurisdictions — specifically the Japanese 新株予約権付社債 (bond with stock acquisition rights), Hong Kong convertible debt under HKEX Listing Rules Ch.28, and Singapore convertible securities — that the Clifford Chance Asia-Pacific Equity-Linked Products 2e (Feb 2025) practitioner guide codifies as the canonical cross-jurisdictional taxonomy
+Use when: explaining the cross-Asian comparative law and market-structure differences between Chinese onshore convertible bonds and the closest equity-linked product families in other Asia-Pacific jurisdictions — specifically the Japanese 新株予約権付社債 (bond with stock acquisition rights, structurally a convertible bond named per 会社法 Companies Act convention), Hong Kong convertible debt under HKEX Listing Rules Ch.28, and Singapore convertible securities — and the Chinese-CB-specific 下修 reset + 强赎 trigger structural features that distinguish the Chinese onshore CB from the other three jurisdictions; the Clifford Chance Asia-Pacific Equity-Linked Products 2e (Feb 2025) practitioner guide codifies the canonical cross-jurisdictional taxonomy
 Primary raw source: 20_Chinese_Convertible_Bonds_Research/industry_reports/clifford-chance-asia-pacific-equity-linked-products-2e-feb2025.pdf pp.1-56
 Supporting sources:
   - Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf pp.21-30
@@ -9,7 +9,7 @@ Repo touchpoints:
   - .claude/knowledge/08_convertible_bonds/cb-china-hkex-offshore-cb-comparison.md
   - .claude/knowledge/08_convertible_bonds/cb-bond-anatomy-and-cashflows.md
   - .claude/knowledge/08_convertible_bonds/cb-mandatory-and-exotic-structures.md
-Out of scope: detailed Japanese tax treatment of 新株予約権付社債 (out of scope per Critical Rule 1 — would require numerical examples); Singapore-specific tax + listing requirements beyond cross-jurisdictional comparison; Indian FCCB (deferred per Chinese-CB scope filter); Korean BW (deferred under the 2026-05-21 Chinese-CB-filter cohort — the corresponding ADB regulatory guide is held outside the active-citation surface per CLAUDE.md Critical Rule 8); worked yield-arithmetic comparisons across jurisdictions (Critical Rule 1)
+Out of scope: detailed Japanese tax treatment of 新株予約権付社債 (out of scope per Critical Rule 1 — would require numerical examples); the Japanese 分離型新株予約権付社債 (detachable-warrant variant — a structurally distinct Japanese product line where the warrant is independently transferable; out of scope for the cross-Asian standard-CB comparison in this card); Singapore-specific tax + listing requirements beyond cross-jurisdictional comparison; Indian FCCB (deferred per Chinese-CB scope filter); Korean BW (deferred under the 2026-05-21 Chinese-CB-filter cohort — the corresponding ADB regulatory guide is held outside the active-citation surface per CLAUDE.md Critical Rule 8); worked yield-arithmetic comparisons across jurisdictions (Critical Rule 1)
 Version family: Clifford Chance Asia-Pacific Equity-Linked Products 2e (Feb 2025); DeSpiegeleer 2014; Zubulake 1991; HKEX Main Board Listing Rules Ch.28 (current)
 CFA Relevance: extension
 Source Stance: primary-clifford-chance-ap
@@ -21,22 +21,37 @@ deliverable-ready: true
 
 ## Intuition
 
-The Chinese onshore convertible bond is one of three structurally-
+The Chinese onshore convertible bond is one of four structurally-
 related Asia-Pacific equity-linked product families that Clifford
-Chance's 2025 practitioner guide classifies. The Japanese 新株予約
-権付社債 ("bonds with stock acquisition rights") — sometimes
-loosely translated as "convertible bonds" in English-language
-treatment but structurally distinct — couples a fixed-income
-bond with a separate detachable stock-acquisition warrant; the
-Hong Kong convertible-debt instrument under HKEX Main Board Ch.28
-follows the Anglo-American CB structure with embedded (non-
-detachable) conversion option; the Chinese onshore CB under
-SSE/SZSE rules follows yet a third structural pattern with
-embedded conversion, mandatory issuer-side downward-reset (下修)
-provisions, and the China-specific strong-call (强赎) trigger.
-The Clifford Chance guide treats all three as members of the
-"equity-linked products" superset and documents the
-jurisdictional differences in issuance mechanics, regulatory
+Chance's 2025 practitioner guide classifies. All four jurisdictions
+— Japan, Hong Kong, Singapore, and China onshore — share the
+embedded-option convertible-bond structure (a fixed-income bond
+plus a non-detachable conversion option on the issuer's underlying
+equity). The Japanese 新株予約権付社債 ("bonds with stock
+acquisition rights") is structurally a convertible bond named per
+the 会社法 Companies Act convention that frames the conversion
+right as a "stock acquisition right" (新株予約権) attached to the
+host bond; the English-language phrase "convertible bond" applied
+to Japanese instruments is therefore appropriate at the structural
+level (the legal-framework naming is the cross-jurisdictional
+distinction, not the embedded-vs-detachable structural axis).
+A separate Japanese product line, the 分離型新株予約権付社債
+(detachable variant), allows the warrant to be detached and
+traded independently of the host bond, but this is a distinct
+product class and is OUT OF SCOPE for this card per the
+out-of-scope frontmatter. The Hong Kong convertible-debt
+instrument under HKEX Main Board Ch.28 and the Singapore
+convertible securities under SGX-ST follow the same embedded-
+option structural pattern. The Chinese onshore CB under
+SSE/SZSE rules carries TWO additional China-specific structural
+features absent in the other three jurisdictions: the mandatory
+issuer-side downward-reset (下修) on the conversion price, and
+the strong-call (强赎) trigger that converts a soft-call into a
+mandatory call when parity exceeds the trigger threshold for the
+rule-specified number of trading days. The Clifford Chance guide
+treats all four as members of the "equity-linked products"
+superset and documents the legal-framework + Chinese-specific
+structural differences in issuance mechanics, regulatory
 framework, and secondary-market mechanics. **Source:** Clifford
 Chance APAC 2e (Feb 2025) §1-§4 pp.1-30; DeSpiegeleer (2014)
 §2 pp.21-30; Zubulake (1991) §1-§3 pp.5-50.
@@ -44,20 +59,26 @@ Chance APAC 2e (Feb 2025) §1-§4 pp.1-30; DeSpiegeleer (2014)
 ```
    Asian equity-linked products taxonomy
    -------------------------------------
+   (all four use embedded-option CB structure;
+    legal-framework + Chinese-specific features distinguish them)
 
-   Japan         新株予約権付社債  =  straight bond  +  detachable warrant
-                                  (warrant transferable independently)
-   
+   Japan         新株予約権付社債  =  bond  ⊕  embedded conversion option
+                                  (named per 会社法 Companies Act
+                                   convention; standard product line.
+                                   分離型 detachable variant: OUT OF
+                                   SCOPE)
+
    Hong Kong     Convertible bond  =  bond  ⊕  embedded conversion option
                                   (under HKEX Ch.28 listing)
-   
+
    Singapore     Convertible       =  bond  ⊕  embedded conversion option
                  securities         (under SGX-ST listing)
-   
+
    China onshore Convertible bond  =  bond  ⊕  embedded conversion option
                                        ⊕  mandatory 下修 reset
                                        ⊕  strong-call (强赎) trigger
-                                  (under SSE/SZSE rules)
+                                  (under SSE/SZSE rules — most
+                                   issuer-friendly of the four)
 ```
 
 ## Definition
@@ -66,17 +87,24 @@ The four jurisdictions covered in this card. **Source:** Clifford
 Chance APAC 2e (Feb 2025) §1-§4 pp.1-30.
 
 - **Japan 新株予約権付社債 (bond with stock acquisition rights)**:
-  structurally a straight bond plus a separate detachable
-  stock-acquisition warrant. The warrant can be detached and
-  traded independently of the host bond; the host bond redeems at
-  face. This is structurally distinct from a Western-style CB
-  whose conversion option is embedded and non-detachable; the
-  English-language phrase "convertible bond" applied to Japanese
-  instruments is sometimes loose and can confuse practitioners
-  unfamiliar with the structural difference. The Japanese
-  Companies Act (会社法) governs the issuance mechanics, and the
-  Financial Instruments and Exchange Act (金商法) governs the
-  secondary-market disclosure. **Source:** Clifford Chance APAC
+  structurally a convertible bond — a fixed-income host bond
+  with an embedded (non-detachable) stock-acquisition right
+  (新株予約権) that the holder may exercise to acquire newly-
+  issued shares from the issuer. The name reflects the 会社法
+  Companies Act naming convention that frames the conversion
+  feature as a "stock acquisition right" attached to the bond,
+  rather than a substantive structural difference from the
+  embedded-option CBs of the other three jurisdictions in this
+  card. The English-language phrase "convertible bond" applied
+  to the standard Japanese instrument is therefore appropriate
+  at the structural level. The Japanese Companies Act (会社法)
+  governs the issuance mechanics, and the Financial Instruments
+  and Exchange Act (金商法) governs the secondary-market
+  disclosure. A separate Japanese product line — the 分離型
+  新株予約権付社債 (detachable-warrant variant) — is structurally
+  distinct because the warrant is independently transferable;
+  this variant is out of scope for this card (cross-Asian
+  standard-CB comparison only). **Source:** Clifford Chance APAC
   2e (Feb 2025) §2 pp.5-15; DeSpiegeleer (2014) §2 pp.21-30.
 
 - **Hong Kong convertible debt (HKEX Main Board Ch.28)**: bond
@@ -110,38 +138,46 @@ Chance APAC 2e (Feb 2025) §1-§4 pp.1-30.
 
 ## Mathematical Reasoning
 
-The structural difference between Japanese 新株予約権付社債 and
-the embedded-option CBs of the other three jurisdictions is
-captured by the value-decomposition identity. **Source:** Clifford
-Chance APAC 2e (Feb 2025) §1-§2 pp.1-15; DeSpiegeleer (2014) §2
-pp.21-30.
+The shared embedded-option structure of all four jurisdictions'
+standard CBs is captured by the value-decomposition identity
+common to Japan, Hong Kong, Singapore, and China onshore.
+**Source:** Clifford Chance APAC 2e (Feb 2025) §1-§4 pp.1-30;
+DeSpiegeleer (2014) §2 pp.21-30.
 
 ```
-Japan 新株予約権付社債 (detachable warrant):
-  V_total = V_bond + V_warrant_detachable
-  
-  After detachment:
-    V_host_bond = pure straight-bond present value
-    V_warrant = independently-tradable stock-acquisition warrant
-    
-embedded-option CB (HK / Singapore / China):
+embedded-option CB (all four jurisdictions — standard product):
   V_total = V_bond + V_embedded_conversion_option
-  
+
   V_embedded cannot be detached; the bondholder receives the
   joint payoff at maturity (or earlier conversion event).
+
+  Jurisdiction-specific naming:
+    Japan       : 新株予約権付社債 (Companies Act naming;
+                  conversion right named "stock acquisition right")
+    Hong Kong   : convertible debt (HKEX Ch.28 listing)
+    Singapore   : convertible securities (SGX-ST listing)
+    China onshore: 可转债 (SSE/SZSE rules)
+
+separate Japanese product line — OUT OF SCOPE for this card:
+  分離型新株予約権付社債 (detachable variant):
+    V_total = V_bond + V_warrant_detachable
+    (warrant independently transferable after detachment)
 ```
 
 **Source:** Clifford Chance APAC 2e (Feb 2025) §2 pp.5-15;
 DeSpiegeleer (2014) §2 pp.21-30.
 
-The mathematical consequence is that the Japanese instrument's
-warrant trades on its own market with its own bid-ask spread and
-its own implied volatility; the embedded-option CBs of the other
-three jurisdictions have a single combined market price that
-practitioners decompose using the bond-plus-call identity covered
-in
+The mathematical consequence is that all four jurisdictions'
+standard CBs admit the same single-combined-market-price
+decomposition that practitioners apply using the bond-plus-call
+identity covered in
 [`cb-payoff-decomposition-bond-plus-call`](cb-payoff-decomposition-bond-plus-call.md#mathematical-reasoning).
-**Source:** Clifford Chance APAC 2e (Feb 2025) §2 pp.10-15.
+The Japanese 分離型 detachable variant (separate product line, out
+of scope) would generalize to a bond-plus-tradable-warrant two-
+asset model after detachment, but the standard 新株予約権付社債
+treated in this card reduces to the single-price embedded-option
+decomposition. **Source:** Clifford Chance APAC 2e (Feb 2025) §2
+pp.10-15.
 
 The China-specific 下修 and 强赎 features add two structural
 modifications to the embedded-option payoff. **Source:** Clifford
@@ -172,20 +208,25 @@ that places these Chinese features alongside Western soft-call /
 reset variants).
 
 The cross-jurisdictional consequence: Chinese onshore CB
-valuation requires explicit modeling of both the reset and the
-strong-call trigger as additional state variables in the embedded-
-option pricing, whereas HK / Singapore CBs reduce to the standard
-bond-plus-embedded-call decomposition. The Japanese instrument
-is structurally simpler in valuation terms but requires two-asset
-modeling (bond + warrant) once detachment is exercised.
-**Source:** Clifford Chance APAC 2e (Feb 2025) §1-§2 pp.1-15.
+valuation requires explicit modeling of both the 下修 reset and
+the 强赎 strong-call trigger as additional state variables in
+the embedded-option pricing, whereas Japan (standard 新株予約
+権付社債) / HK / Singapore CBs reduce to the baseline bond-plus-
+embedded-call decomposition. The Japanese standard product is
+structurally on par with the HK and Singapore products in
+valuation terms — the legal-framework naming convention does
+not create a valuation-modeling difference at the standard-CB
+level. (The 分離型 detachable variant, a separate Japanese
+product line out of scope for this card, would require two-asset
+modeling once detachment is exercised.) **Source:** Clifford
+Chance APAC 2e (Feb 2025) §1-§2 pp.1-15.
 
 ## See Also
 
 - [`cb-china-hkex-offshore-cb-comparison.md`](cb-china-hkex-offshore-cb-comparison.md) — China-onshore vs HK-offshore deeper comparison; this card extends to the full Asia-Pacific four-jurisdiction comparative
 - [`cb-bond-anatomy-and-cashflows.md`](cb-bond-anatomy-and-cashflows.md) — baseline CB anatomy that the cross-jurisdictional comparison varies upon
 - [`cb-mandatory-and-exotic-structures.md`](cb-mandatory-and-exotic-structures.md) — Western mandatory + exotic CB structures (PEPS / DECS / ACES / ELKS / CoCos) that contrast with the Asian taxonomy
-- [`cb-payoff-decomposition-bond-plus-call.md`](cb-payoff-decomposition-bond-plus-call.md) — bond-plus-embedded-call identity that HK / Singapore / China CBs satisfy but Japanese 新株予約権付社債 generalizes to bond + detachable warrant
+- [`cb-payoff-decomposition-bond-plus-call.md`](cb-payoff-decomposition-bond-plus-call.md) — bond-plus-embedded-call identity that all four standard CBs in this card satisfy (Japan 新株予約権付社債, HK Ch.28, Singapore SGX-ST, China onshore); the Japanese 分離型 detachable variant generalizes to bond + tradable warrant but is out of scope for this card
 - [`cb-china-downward-conversion.md`](cb-china-downward-conversion.md) — China-specific 下修 reset mechanism documented in the China-only column of the comparative table
 
 ## Escalate to Raw When

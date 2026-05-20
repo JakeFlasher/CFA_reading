@@ -665,26 +665,34 @@ out-of-scope frontmatter on the cited HKEX card.
 ### 6.10 SZSE 2025 Convertible-Bond Self-Regulation Update (v18)
 
 The SZSE 上市公司自律监管指引第15号 (2025 年修订) narrows the issuer-side
-discretion surface relative to the still-controlling 2022 SZSE trading
-rule: treasury / repurchased shares are newly admitted as share-source
-for conversion (alongside new-issue shares), interest-payment events
-require 3-5-trading-day pre-announcement, and same-day issuer requests
-on the same CB are processed in submission-arrival order. The full
+discretion surface and disambiguates the holder-side same-day processing
+order relative to the still-controlling 2022 SZSE trading rule: treasury /
+repurchased shares are newly admitted as share-source for conversion
+(alongside new-issue shares), interest-payment events require
+3-5-trading-day pre-announcement, and §32 codifies the holder-side
+fixed-sequence processing order for same-day CB applications on the
+same position — `交易或者转让` (trading/transfer) FIRST, then `回售`
+(put-back), then `转股` (conversion), then `转托管` (custody-transfer)
+LAST, with redemption explicitly NOT in the sequence. The full
 mechanics are in
 [`cb-china-szse-2025-cb-self-regulation-update`](../.claude/knowledge/08_convertible_bonds/cb-china-szse-2025-cb-self-regulation-update.md#definition).
-**Source:** SZSE Guideline 15 (2025) §1-§4 pp.1-4.
+**Source:** SZSE Guideline 15 (2025) §1-§4 + §32 pp.1-12.
 
 ### 6.11 CSDC Settlement-Depth: Shanghai 2023 and Shenzhen 2025 Operational Layering (v18)
 
-The depository-side CSDC operational layer adds three structurally
-distinct mechanics that sit below the SSE/SZSE exchange-rule layer
-covered in §6.6: directional CB transfer (定向 CB) for non-exchange-
-matched position moves, restricted-vs-unrestricted CB share-nature
-classification enforced at the depository level, and the depository-
-side same-day request-priority ordering (trade-settle, then transfer,
-then redeem, then convert, then custody-transfer). Full treatment in
+The depository-side CSDC operational layer adds two structurally
+distinct depository-native mechanics that sit below the SSE/SZSE
+exchange-rule layer covered in §6.6 — directional CB transfer
+(定向 CB) for non-exchange-matched position moves, and restricted-
+vs-unrestricted CB share-nature classification enforced at the
+depository level — plus the depository's operational implementation
+of the SZSE Guideline 15 §32 holder-application fixed-sequence
+processing order (trading/transfer → put-back → conversion →
+custody-transfer; redemption is NOT in the sequence and flows
+through a separate issuer-account-to-holder-account channel). Full
+treatment in
 [`cb-china-csdc-settlement-depth-2023-2025`](../.claude/knowledge/08_convertible_bonds/cb-china-csdc-settlement-depth-2023-2025.md#definition).
-**Source:** CSDC Shanghai (2023) §1-§3 pp.1-30; CSDC Shenzhen (2025-03) §1-§3 pp.1-30.
+**Source:** CSDC Shanghai (2023) §1-§3 pp.1-30; CSDC Shenzhen (2025-03) §1-§3 pp.1-30; SZSE Guideline 15 (2025) §32 pp.11-12.
 
 ### 6.12 Chinese CB Demand-Side: Asset-Management Regulation and Fund Suitability (v18)
 
