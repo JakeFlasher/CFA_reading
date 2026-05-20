@@ -22,9 +22,13 @@ review guidance carried from v3 AC-35).
 > approximate (typically ±2 pages near a section break), the entry
 > notes the approximation.
 
-## Source-stance vocabulary (v5 DEC-2 hybrid policy + v16 Kieso + v16 Round-2 HKICPA extension)
+## Source-stance vocabulary (v5 DEC-2 hybrid policy + v16 Kieso + v16 Round-2 HKICPA extension + v16 Round-3 orphan-stance pruning)
 
-The seven allowed values for `Source Stance:` on every 03 card are:
+The six allowed values for `Source Stance:` on every 03 card are
+(post-Round-3 orphan-stance pruning; `primary-hkfrs9` was removed
+because no accepted card uses HKFRS 9 as `Primary raw source:` — it
+remains a quotable supporting source on the IAS-32-vs-IFRS-9
+boundary card):
 
 - `primary-penman` — card's `Primary raw source:` is
   `03_Financial_Reporting_Analysis/Penman_Financial_Statement_Analysis_and_Security_Valuation_5ed.pdf`
@@ -74,14 +78,6 @@ The seven allowed values for `Source Stance:` on every 03 card are:
   Per Codex Round-1 directive after DEC-11 (Kieso does not anchor the
   fixed-for-fixed reclassification mechanics — the direct standard PDF
   is required).
-- `primary-hkfrs9` — card's `Primary raw source:` is the HKICPA HKFRS 9
-  Financial Instruments standard
-  (`03_Financial_Reporting_Analysis/HKICPA_HKFRS_9_Financial_Instruments_2024.pdf`)
-  with a `pp.<N-M>` page span. The v16 Round-2 extension anchor for the
-  embedded-derivative classification mechanics (HKFRS 9 §4.3 Embedded
-  derivatives); HKICPA HKFRS 9 contains IFRS Foundation copyright
-  material and is Hong Kong-aligned with IFRS 9. Per Codex Round-1
-  directive.
 - `primary-hkfrs7` — card's `Primary raw source:` is the HKICPA HKFRS 7
   Financial Instruments: Disclosures standard
   (`03_Financial_Reporting_Analysis/HKICPA_HKFRS_7_Financial_Instruments_Disclosures_2018.pdf`)

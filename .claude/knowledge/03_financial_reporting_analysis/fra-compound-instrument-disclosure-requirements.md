@@ -68,14 +68,10 @@ named the interdependent features. **Source:** HKICPA HKFRS 7
 |       effective-interest method)                         |
 |     - any gain or loss on early extinguishment           |
 |                                                          |
-|  Cell 4: Fair-value disclosures (§25-30)                 |
-|     - fair value of the liability component              |
-|     - and where measured at amortized cost, comparison   |
-|       with the carrying amount                           |
-|                                                          |
-|  Cell 5 (cross-ref to HKAS 1): conversion terms,         |
-|     accounting policies for the split, allocation        |
-|     methods                                              |
+|  Cell 4: Fair-value disclosures (§25 + §26 + §29)        |
+|     - fair value of the liability component (§25)        |
+|     - class-grouping discipline (§26)                    |
+|     - exemptions when carrying ≈ fair value (§29)        |
 +----------------------------------------------------------+
 ```
 
@@ -123,18 +119,22 @@ any gain or loss on early repurchase (covered in
 [`fra-conversion-extinguishment-accounting`](./fra-conversion-extinguishment-accounting.md)).
 **Source:** HKICPA HKFRS 7 (2018) pp.14-15.
 
-Paragraph 25 requires fair-value disclosure of the carrying
-amount of each class of financial assets and financial
-liabilities, in a way that permits comparison with the carrying
-amount. For a convertible issuer that reports the liability
-component at amortized cost, the analyst expects to find both
-the carrying amount `L_t` AND a fair-value estimate of the
-liability component (often disclosed in a tabular financial-
-instruments-fair-value-hierarchy footnote per HKFRS 7 paragraphs
-27-29's fair-value-hierarchy reporting). The gap between
+Paragraph 25 requires fair-value disclosure for each class of
+financial assets and financial liabilities, in a way that permits
+comparison with the carrying amount. For a convertible issuer
+that reports the liability component at amortized cost, the
+analyst expects to find both the carrying amount `L_t` AND a
+fair-value estimate of the liability component. The gap between
 amortized-cost carrying amount and fair value is a credit-spread
-and interest-rate sensitivity signal. **Source:** HKICPA HKFRS 7
-(2018) pp.21-22.
+and interest-rate sensitivity signal. Paragraph 26 prescribes
+the class-grouping discipline (carrying amounts of financial
+instruments shall be grouped into classes appropriate to the
+nature of the information disclosed and that take into account
+the characteristics of those financial instruments). Paragraph 29
+sets out the exemptions where fair-value disclosure is not
+required (e.g., when carrying amount approximates fair value for
+short-term trade receivables and payables). **Source:** HKICPA
+HKFRS 7 (2018) pp.21-22.
 
 ## Mathematical Reasoning
 
@@ -187,22 +187,22 @@ HKFRS 7 (2018) pp.8-9, pp.14-15.
 
 **Source:** HKICPA HKFRS 7 (2018) pp.8-9, pp.14-15, pp.21-22.
 
-The reporting-quality assessment uses the disclosure cell set
-as a checklist. A high-quality footnote on a callable-puttable
-convertible carries: (i) explicit paragraph-17 multiple-
-embedded-derivative naming; (ii) carrying amounts of both
-liability and equity components separately tagged; (iii)
-interest expense decomposed into cash coupon plus effective-
-interest-method amortization; (iv) fair-value-hierarchy
-classification (Level 1 / 2 / 3) for the liability fair-value
-estimate; (v) accounting-policy footnote describing the
-with-and-without method and the market-rate assumption used at
-issuance; (vi) any reclassification triggers or contingent-
-settlement features named in the conversion terms section. The
-absence of cells (i), (iii), (iv), or (v) reduces the analyst's
-ability to apply the reconstruction protocol above and
-constitutes a reporting-quality weakness on the
-[`fra-reporting-quality-framework`](./fra-reporting-quality-framework.md)
+The reporting-quality assessment uses the HKFRS 7 disclosure
+cell set as a checklist. A high-quality footnote on a
+callable-puttable convertible carries: (i) explicit paragraph-17
+multiple-embedded-derivative naming when the instrument has more
+than one interdependent embedded derivative; (ii) paragraph-8
+carrying amounts of both the liability category (amortized cost)
+and the equity component separately tagged; (iii) paragraph-20
+interest expense computed using the effective-interest method
+for the amortized-cost-classified liability; (iv) paragraph-25
+fair-value disclosure of the liability component in a way that
+permits comparison with the amortized-cost carrying amount,
+respecting the paragraph-26 class-grouping discipline and the
+paragraph-29 exemptions. The absence of any of cells (i)-(iv)
+reduces the analyst's ability to apply the reconstruction
+protocol above and constitutes a reporting-quality weakness on
+the [`fra-reporting-quality-framework`](./fra-reporting-quality-framework.md)
 ladder. **Source:** HKICPA HKFRS 7 (2018) pp.14-15, pp.21-22.
 
 The classification regime determines which disclosure cells
@@ -213,14 +213,18 @@ the convertible's disclosure pattern is dominated by §8
 amortized-cost-category carrying amount + §17 multiple-embedded
 existence + §20 effective-interest expense + §25 fair-value
 comparison. Under the IFRS 9 path (fixed-for-fixed fails, host +
-bifurcated embedded derivative), the same cells apply to the
-host but additional cells surface: §11A-11B-style fair-value-
-hierarchy disclosure on the embedded derivative; the period
-fair-value-change recognition in P&L per §20A; and the
-sensitivity disclosures around the model inputs (volatility,
-underlying share price, risk-free rate) that drive the embedded
-derivative's fair value. **Source:** HKICPA HKFRS 7 (2018)
-pp.14-15.
+bifurcated embedded derivative), the same §8 / §17 / §20 / §25
+cells still apply — the §8 categories disclosure surfaces the
+host debt at amortized cost and the bifurcated derivative under
+its own measurement category, and the §20 / §20A income-statement
+disclosure surfaces the period fair-value change on the
+bifurcated derivative alongside the host's effective-interest
+expense. The HKFRS 7 standard alone does not specify the
+fair-value-hierarchy presentation depth (Level 1 / 2 / 3) nor
+the model-input sensitivity table sometimes shown alongside;
+those depths are governed by other standards not anchored in
+this card's source set. **Source:** HKICPA HKFRS 7 (2018)
+pp.8-9, pp.14-15.
 
 ## See Also
 
@@ -243,16 +247,13 @@ when any of the criteria below applies. **Source:** HKICPA HKFRS 7
   triggered, or whether the issuer has incorrectly disaggregated
   the derivatives into separate financial-instrument categories.
   **Source:** HKICPA HKFRS 7 (2018) pp.14.
-- the issuer reports a Level-3 fair-value classification on the
-  embedded derivative under the IFRS 9 path, and the analyst
-  must read the model-input sensitivity disclosures under HKFRS 7
-  paragraphs 27-29 to assess the discretion exercised in the
-  valuation. **Source:** HKICPA HKFRS 7 (2018) pp.21-22.
-- the issuer's accounting-policy footnote omits the market-rate
-  assumption used at issuance for the with-and-without split,
-  preventing the analyst from back-calculating the original
-  `r_market` from the disclosed `L_0` and `E_0` cells.
-  **Source:** HKICPA HKFRS 7 (2018) pp.8-9, pp.14-15.
+- the issuer reports a fair-value disclosure on the bifurcated
+  embedded derivative whose presentation depth (e.g., level-of-input
+  hierarchy or model-input sensitivity) is governed by other
+  standards not anchored in this card's source set, and the
+  analyst needs to inspect the cross-referenced HKFRS 13 / HKAS 1
+  policy notes (out of this card's scope; admit those standards to
+  the source matrix to extend coverage).
 - the issuer has reclassified the convertible mid-life (e.g., a
   contingent-settlement provision activated, triggering an
   IAS 32 → IFRS 9 boundary crossing) and HKFRS 7 paragraph 12B

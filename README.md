@@ -17,9 +17,13 @@ with ASCII diagrams and traceable PDF citations.
 > Convertible Debt sub-section) plus re-authored 2 cards (IAS-32-vs-IFRS-9
 > boundary + IFRS 7 disclosure baseline) directly from HKICPA HKAS 32 +
 > HKFRS 9 + HKFRS 7 standards in v16 Round 2 per Codex Round-1 directive
-> (DEC-11 deferral RESOLVED), with per-03 FM006 7-value vocabulary
+> (DEC-11 deferral RESOLVED); v16 Round 3 repaired Codex Round-2 semantic
+> findings (derivative-liability P&L sign, unsupported HKFRS 7 cells) and
+> pruned the orphan `primary-hkfrs9` stance, leaving per-03 FM006 with
+> 6-value vocabulary
 > `{primary-penman, primary-cfa, primary-cfa-notes, primary-kieso,
-> primary-hkas32, primary-hkfrs9, primary-hkfrs7}`; v13a/v13b CB + v14 QM +
+> primary-hkas32, primary-hkfrs7}` (HKFRS 9 retained as quotable supporting
+> source on the boundary card); v13a/v13b CB + v14 QM +
 > v15 FI closures preserved as authoritative via AC-3 quadruple SHA256
 > diff-zero invariant (SEMANTIC for `_lint_fm006_dispatch.py` per DEC-5
 > path-(a) generalised dispatch helper). v15

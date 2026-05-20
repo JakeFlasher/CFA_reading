@@ -523,23 +523,18 @@ def _check_03_inward_primary_tuckman_rejected() -> bool:
     )
 
 
-# --- Subcorpus 03 v16 Round-2 HKICPA-extension fixtures (6 paired):
-# admit primary-hkas32 / primary-hkfrs9 / primary-hkfrs7 with their
-# matching HKICPA PDFs; reject coupling mismatches; reject per-03
-# stance leakage onto other verticals. ---
+# --- Subcorpus 03 v16 Round-2 HKICPA-extension fixtures (4 paired,
+# post-Round-3 orphan-stance pruning): admit primary-hkas32 + primary-hkfrs7
+# with their matching HKICPA PDFs; reject coupling mismatches (including
+# primary-hkfrs7 paired with the HKFRS 9 PDF as wrong-Primary). The
+# primary-hkfrs9 stance was removed in Round 3 because no accepted card
+# uses it as Primary (HKFRS 9 is supporting-only on the boundary card). ---
 
 def _check_03_primary_hkas32_admitted() -> bool:
     """03 admits primary-hkas32 with HKICPA HKAS 32."""
     return _stance_admission(
         "03_financial_reporting_analysis", "fra", HKAS32_PATH,
         "primary-hkas32", cfa_rel="extension",
-    )
-
-def _check_03_primary_hkfrs9_admitted() -> bool:
-    """03 admits primary-hkfrs9 with HKICPA HKFRS 9."""
-    return _stance_admission(
-        "03_financial_reporting_analysis", "fra", HKFRS9_PATH,
-        "primary-hkfrs9", cfa_rel="extension",
     )
 
 def _check_03_primary_hkfrs7_admitted() -> bool:
@@ -556,25 +551,14 @@ def _check_03_stance_hkas32_with_kieso_mismatch_rejected() -> bool:
         "primary-hkas32", cfa_rel="extension",
     )
 
-def _check_03_stance_hkfrs9_with_hkas32_mismatch_rejected() -> bool:
-    """03 rejects primary-hkfrs9 paired with HKAS 32 PDF (FM006 coupling)."""
-    return _stance_rejection(
-        "03_financial_reporting_analysis", "fra", HKAS32_PATH,
-        "primary-hkfrs9", cfa_rel="extension",
-    )
-
 def _check_03_stance_hkfrs7_with_hkfrs9_mismatch_rejected() -> bool:
-    """03 rejects primary-hkfrs7 paired with HKFRS 9 PDF (FM006 coupling)."""
+    """03 rejects primary-hkfrs7 paired with HKFRS 9 PDF (FM006 coupling).
+    Uses HKFRS9_PATH as the wrong-Primary path to test the dispatch
+    helper's stance↔PDF coupling check on the surviving primary-hkfrs7
+    stance."""
     return _stance_rejection(
         "03_financial_reporting_analysis", "fra", HKFRS9_PATH,
         "primary-hkfrs7", cfa_rel="extension",
-    )
-
-def _check_03_primary_hkfrs9_on_06_rejected() -> bool:
-    """06 rejects primary-hkfrs9 (per-03 stance not admissible on 06)."""
-    return _stance_rejection(
-        "06_fixed_income_and_credit", "fi", HKFRS9_PATH, "primary-hkfrs9",
-        cfa_rel="extension",
     )
 
 
@@ -1123,14 +1107,11 @@ _FM006_FIXTURES = [
     ("03 v16 cross-vertical primary-kieso on 06 rejected", _check_03_primary_kieso_on_06_rejected),
     ("03 v16 cross-vertical primary-kieso on 08 rejected", _check_03_primary_kieso_on_08_rejected),
     ("03 v16 inward cross-vertical primary-tuckman on 03 rejected", _check_03_inward_primary_tuckman_rejected),
-    # v16 Round-2 HKICPA-extension fixtures (6 paired)
+    # v16 Round-2 HKICPA-extension fixtures (4 paired, post-Round-3 pruning)
     ("03 v16r2 primary-hkas32 admitted", _check_03_primary_hkas32_admitted),
-    ("03 v16r2 primary-hkfrs9 admitted", _check_03_primary_hkfrs9_admitted),
     ("03 v16r2 primary-hkfrs7 admitted", _check_03_primary_hkfrs7_admitted),
     ("03 v16r2 stance primary-hkas32 with Kieso primary rejected (FM006 coupling)", _check_03_stance_hkas32_with_kieso_mismatch_rejected),
-    ("03 v16r2 stance primary-hkfrs9 with HKAS 32 primary rejected (FM006 coupling)", _check_03_stance_hkfrs9_with_hkas32_mismatch_rejected),
     ("03 v16r2 stance primary-hkfrs7 with HKFRS 9 primary rejected (FM006 coupling)", _check_03_stance_hkfrs7_with_hkfrs9_mismatch_rejected),
-    ("03 v16r2 cross-vertical primary-hkfrs9 on 06 rejected", _check_03_primary_hkfrs9_on_06_rejected),
     ("09 regression: supporting-only still requires CFA combined", _check_09_supporting_only_still_requires_cfa_combined),
     # v10 plan AC-1: per-02 fixtures (12 total: 4 positive + 8 negative)
     ("02 primary-cfa admitted", _check_02_primary_cfa_admitted),

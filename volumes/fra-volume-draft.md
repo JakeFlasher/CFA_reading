@@ -1624,17 +1624,19 @@ r_market · L_{t-1}` from the liability leg plus zero P&L from the
 equity component (which stays at constant carrying amount `E_0`
 through life). Under the IFRS 9 path (fixed-for-fixed fails),
 the issuer reports the same `Interest_t` on the host debt PLUS
-a fair-value-change line `ΔFV_t,deriv` recognized in profit or
-loss each period; the FV-change term is unbounded above and below
-because it depends on share price, implied volatility, and the
-risk-free rate at the reporting date. Total annual P&L
-attributable to the convertible can swing materially under
-IFRS 9 even when no transaction occurs — a reporting-quality
-red flag the analyst should expect to see in a footnote
-sensitivity disclosure. The classification-vs-measurement
-layering matters: IAS 32 decides which component goes to
-liability vs equity; HKFRS 9 decides how each classified
-component is subsequently measured. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-ifrs9-vs-ias32-compound-evolution.md#mathematical-reasoning)
+a fair-value-change line on the bifurcated embedded derivative.
+The derivative is recognized as a derivative LIABILITY on the
+issuer's balance sheet (the issuer's obligation to deliver shares
+to the holder), so the P&L sign is inverted relative to a
+derivative asset: a share-price rally raises the
+derivative-liability fair value and recognizes a LOSS; a
+share-price drop or volatility collapse lowers the
+derivative-liability fair value and recognizes a GAIN. Total
+annual P&L attributable to the convertible can swing materially
+under IFRS 9 even when no transaction occurs — the
+classification-vs-measurement layering matters: IAS 32 decides
+which component goes to liability vs equity; HKFRS 9 decides how
+each classified component is subsequently measured. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-ifrs9-vs-ias32-compound-evolution.md#mathematical-reasoning)
 
 ### 7.5 IFRS 7 Disclosure Baseline for Issuer Compound Instruments
 
@@ -1654,7 +1656,7 @@ paragraph-17 disclosure is a reporting-quality positive; its
 absence (when the instrument clearly has multiple embedded
 options) is a red flag. **Source:** HKICPA HKFRS 7 (2018) pp.14-15.
 
-The five-cell disclosure stack builds from the foundation
+The four-cell disclosure stack builds from the foundation
 paragraphs into the convertible-specific overlay. Paragraph 8
 requires the carrying amounts of each category of financial
 assets and financial liabilities, with categories tied to
@@ -1666,12 +1668,14 @@ equity component appears in the equity section at constant
 existence disclosure. Paragraph 20 requires interest-expense
 disclosure using the effective-interest method, surfacing the
 period `Interest_t = r_market · L_{t-1}` on the liability leg.
-Paragraphs 25-30 require fair-value disclosure of the carrying
-amount of each class, allowing comparison with the amortized-
-cost carrying value — the gap between amortized-cost `L_t` and
-fair value `FV_t,L` becomes a credit-spread and interest-rate
-sensitivity signal. **Source:** HKICPA HKFRS 7 (2018) pp.8-9,
-pp.14-15, pp.21-22.
+Paragraph 25 requires fair-value disclosure of each class of
+financial assets and financial liabilities in a way that permits
+comparison with the carrying amount; paragraph 26 prescribes
+the class-grouping discipline, and paragraph 29 sets out the
+exemptions where carrying amount approximates fair value — the
+gap between amortized-cost `L_t` and fair value `FV_t,L`
+becomes a credit-spread and interest-rate sensitivity signal.
+**Source:** HKICPA HKFRS 7 (2018) pp.8-9, pp.14-15, pp.21-22.
 
 The disclosure cell stack is the analyst's reconstruction
 toolkit. From `L_t` (paragraph 8), `E_0` (equity section per
@@ -1683,8 +1687,11 @@ disclosed. The fair-value disclosure under paragraph 25 supplies
 `FV_t,L`; the relative gap `(FV_t,L − L_t) / L_t` captures
 combined credit-spread and rate moves since issuance. The
 reporting-quality assessment uses cell completeness as the
-diagnostic: high-quality disclosure carries cells 1-5 explicitly;
-missing cells (especially the paragraph-17 multiple-embedded-
-derivative existence or the paragraph-25 fair-value comparison)
-reduce the analyst's reconstruction capability and signal
-weakness on the seven-tier reporting-quality ladder. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-compound-instrument-disclosure-requirements.md#mathematical-reasoning)
+diagnostic: high-quality disclosure carries cells 1-4 (§8 / §17 /
+§20 / §25) explicitly; missing cells reduce the analyst's
+reconstruction capability and signal weakness on the seven-tier
+reporting-quality ladder. The fair-value-hierarchy presentation
+depth (Level 1 / 2 / 3) and model-input sensitivity disclosure
+sometimes shown alongside paragraph-25 fair-value tables are
+governed by other standards not anchored in this chapter's
+source set. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/fra-compound-instrument-disclosure-requirements.md#mathematical-reasoning)

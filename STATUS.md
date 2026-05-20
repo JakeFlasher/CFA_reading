@@ -1,7 +1,7 @@
 # Project Status — CFA_reading
 
 **Last refreshed:** 2026-05-20 (v16 03 FRA extension merge closed Round 2; full original-plan 5-card scope satisfied; AC-18 closure audit ledger appended below; aggregate 258 cards; per-03 promoted 24→29 with new Chapter 7 spanning IAS 32 + IFRS 9 + IFRS 7).
-**Active milestone:** **ten Codex-verified-complete verticals + v13a/v13b Chinese-CB sub-vertical extension fully closed + v14 QM extension merge fully closed + v15 06 FI extension merge fully closed + v12 BF Batch 0 mid-state preserved + v16 03 FRA extension merge fully closed (Round 2 with full 5-card scope)**. v16 extends the v6-closed 03 financial-reporting-analysis vertical with 3 Kieso-primary issuer-side convertible-bond compound-instrument-accounting cards (fra-issuer-side-compound-instrument-split, fra-effective-interest-amortization-bond-side, fra-conversion-extinguishment-accounting) anchored on Kieso IFRS 4e Ch.16 pp.1253-1258 (Convertible Debt sub-section) per the sibling v14-03-Kieso provenance PLUS 2 HKICPA-standards-anchored cards (fra-ifrs9-vs-ias32-compound-evolution anchored on HKICPA HKAS 32 + HKFRS 9; fra-compound-instrument-disclosure-requirements anchored on HKICPA HKFRS 7) re-authored in Round 2 from direct standard PDFs supplied by the user (DEC-11 deferral resolved). Per-03 FM006 stance vocabulary extended from 3-value `{primary-penman, primary-cfa, primary-cfa-notes}` to 7-value `{+primary-kieso, primary-hkas32, primary-hkfrs9, primary-hkfrs7}` with AC-5 least-privilege coupling enforced in both validators via the DEC-5 path-(a) generalised dispatch helper. Total inventory: 258 cards across 11 active verticals.
+**Active milestone:** **ten Codex-verified-complete verticals + v13a/v13b Chinese-CB sub-vertical extension fully closed + v14 QM extension merge fully closed + v15 06 FI extension merge fully closed + v12 BF Batch 0 mid-state preserved + v16 03 FRA extension merge fully closed (Round 3 with full 5-card scope + semantic/source-role repair)**. v16 extends the v6-closed 03 financial-reporting-analysis vertical with 3 Kieso-primary issuer-side convertible-bond compound-instrument-accounting cards (fra-issuer-side-compound-instrument-split, fra-effective-interest-amortization-bond-side, fra-conversion-extinguishment-accounting) anchored on Kieso IFRS 4e Ch.16 pp.1253-1258 (Convertible Debt sub-section) per the sibling v14-03-Kieso provenance PLUS 2 HKICPA-standards-anchored cards (fra-ifrs9-vs-ias32-compound-evolution anchored on HKICPA HKAS 32 + supporting HKFRS 9; fra-compound-instrument-disclosure-requirements anchored on HKICPA HKFRS 7) re-authored in Round 2 from direct standard PDFs supplied by the user (DEC-11 deferral resolved); Round 3 repaired the directionally-wrong derivative-liability P&L sign in the boundary card, pruned unsupported HKFRS 7 disclosure cells (Level 1/2/3 / §11A-11B / sensitivity / with-and-without-policy fabrications), and removed the orphan `primary-hkfrs9` stance per Codex Round-2 directive. Per-03 FM006 stance vocabulary extended from 3-value `{primary-penman, primary-cfa, primary-cfa-notes}` to 6-value `{+primary-kieso, primary-hkas32, primary-hkfrs7}` (post-Round-3 pruning; HKFRS 9 remains a quotable supporting source on the boundary card but has no primary stance because no accepted card uses it as Primary) with AC-5 least-privilege coupling enforced in both validators via the DEC-5 path-(a) generalised dispatch helper. Total inventory: 258 cards across 11 active verticals.
 
 ## v13a/v13b Final Closure (Round 18 — Codex AGREE)
 
@@ -769,12 +769,20 @@ HEAD `5991800`); post-merge verification at this round:
 | Schilit+Perler 2018 4ed *Financial Shenanigans* | supporting | 0 cards | Master DEC-7 path A: same as above |
 | Stickney+Brown+Wahlen 2013 8ed FRA-and-Valuation | supporting | 0 cards | Master DEC-7 path A: same as above |
 
-### Deferred / not-imported cards (DEC-11 path-A)
+### Deferred / not-imported cards (DEC-11 path-A) — SUPERSEDED by Round 2
 
-| Card | Status | Reactivation pathway |
-|------|--------|----------------------|
-| `fra-ifrs9-vs-ias32-compound-evolution.md` | DEFERRED (not on disk; not in manifest) | Future repair round admitting a direct IFRS 9 standard PDF or IASB conceptual framework PDF as Primary source. Reauthor under that anchor and recertify AC-10 spot-check. |
-| `fra-compound-instrument-disclosure-requirements.md` | DEFERRED (not on disk; not in manifest) | Future repair round admitting Robinson 2020 4ed CFA-FSA (already in matrix as plain supporting per master DEC-7) or a direct IFRS 7 standard PDF as new Primary / Supporting source. Reauthor and recertify. |
+> **Historical pre-Round-2 state (superseded).** The two cards below were
+> deferred in Round 0 per DEC-11 path-A. In Round 2 (after the user
+> supplied HKICPA HKAS 32 + HKFRS 9 + HKFRS 7 standard PDFs to disk),
+> both cards were re-authored from the direct standard anchors and are
+> now on disk + in the manifest. See the Round 2 supplement below for
+> the current accepted-files state. This historical table is retained
+> as round-by-round provenance only.
+
+| Card | Status (Round 0/1) | Round 2 outcome |
+|------|--------------------|------------------|
+| `fra-ifrs9-vs-ias32-compound-evolution.md` | DEFERRED (Round 0/1) | RE-AUTHORED in Round 2 from HKICPA HKAS 32 + supporting HKFRS 9; stance `primary-hkas32`; on disk + in manifest |
+| `fra-compound-instrument-disclosure-requirements.md` | DEFERRED (Round 0/1) | RE-AUTHORED in Round 2 from HKICPA HKFRS 7; stance `primary-hkfrs7`; on disk + in manifest |
 
 ### Round-by-round summary
 
@@ -799,7 +807,7 @@ Updated state:
 | Aggregate manifest cards | 256 | 258 | +2 |
 | Per-03 cards | 27 | 29 | +2 |
 | `_corpus_planning/05_source_matrix.md` data-row count | 59 | 62 | +3 (HKAS 32 + HKFRS 9 + HKFRS 7) |
-| Per-03 FM006 admit-set values | 4 | 7 | +3 (primary-hkas32 + primary-hkfrs9 + primary-hkfrs7) |
+| Per-03 FM006 admit-set values | 4 | 6 (post-Round-3) | +2 (primary-hkas32 + primary-hkfrs7; the Round-2-added primary-hkfrs9 was pruned in Round 3 per AC-19 orphan rule) |
 | `_STANCE_PDF_SINGLE` dispatch entries (03-scoped) | 1 | 4 | +3 |
 | `_diagram_primitives.md` primitives | 7 | 7 | 0 |
 | `_chapter_overviews.md` Chapter 7 paragraphs | 4 (1 intro + 3 card paras) | 6 (1 intro + 5 card paras) | +2 |

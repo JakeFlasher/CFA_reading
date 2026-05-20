@@ -175,16 +175,24 @@ HKICPA HKAS 32 (2022) pp.18.
 
 Under the IFRS 9 path (fixed-for-fixed fails), the same issuer
 reports each period `Interest_t = r_market · L_{t-1,host}` from
-the host debt liability PLUS a fair-value-change line item
-`ΔFV_t = FV_t,deriv − FV_{t-1},deriv` from the bifurcated
-embedded derivative, recognized in profit or loss under HKFRS 9
-§4.3.3 and §5.7. The fair-value-change term is unbounded above
-and below: a share-price rally pushes `FV_t,deriv` up and
-recognizes a gain; a share-price drop or volatility collapse
-pushes it down and recognizes a loss. Total annual P&L
-attributable to the convertible: `Interest_t + ΔFV_t,deriv`,
-which can swing materially even when no transaction occurs.
-**Source:** HKICPA HKFRS 9 (2024) pp.20-22.
+the host debt liability PLUS a fair-value-change line item on the
+separately-recognized embedded derivative. Because the embedded
+derivative on the issuer's side is a derivative LIABILITY (the
+issuer's obligation to deliver shares when the holder converts),
+the P&L sign is inverted relative to a derivative asset: a
+share-price rally pushes the derivative-liability fair value UP
+(the conversion right is more valuable to the holder, so the
+issuer's obligation is more onerous) and recognizes a LOSS to the
+issuer; a share-price drop or volatility collapse pushes the
+derivative-liability fair value DOWN and recognizes a GAIN. The
+fair-value-change term is unbounded above and below; the recognition
+mechanic itself is the HKFRS 9 §4.3.3 separation rule combined
+with subsequent fair-value measurement of the bifurcated
+derivative. Total annual P&L attributable to the convertible:
+`Interest_t,host − ΔFV_t,deriv,liability` (loss when liability
+fair value rises; gain when it falls), which can swing materially
+even when no transaction occurs. **Source:** HKICPA HKFRS 9 (2024)
+pp.20-22.
 
 ```
 +--------------------------------------------------------+
@@ -198,13 +206,16 @@ which can swing materially even when no transaction occurs.
 |      smooth amortization trajectory)                   |
 |                                                        |
 |  IFRS 9 path (fixed-for-fixed fails):                  |
-|     P&L_t = Interest_t,host + ΔFV_t,deriv              |
+|     P&L_t = Interest_t,host − ΔFV_t,deriv,liability    |
 |           = r_market,host · L_{t-1,host}               |
-|             + (FV_t,deriv − FV_{t-1},deriv)            |
-|     (the ΔFV term has unbounded sign and magnitude;    |
+|             − (FV_t,deriv − FV_{t-1},deriv)            |
+|     (the −ΔFV term reflects derivative-LIABILITY sign: |
+|      share-price up ⇒ liability FV up ⇒ LOSS;          |
+|      share-price down ⇒ liability FV down ⇒ GAIN;      |
 |      driven by share price + implied volatility +      |
 |      risk-free rate movements between reporting        |
-|      dates; FVTPL recognition every period)            |
+|      dates; fair-value recognition every period via    |
+|      HKFRS 9 §4.3.3 separation)                        |
 |                                                        |
 |  Comparative volatility:                               |
 |     σ(P&L_IAS32)  ≪  σ(P&L_IFRS9)                      |

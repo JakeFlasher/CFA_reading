@@ -217,7 +217,6 @@ ALLOWED_SOURCE_STANCE = {
     "primary-davidson-levin",
     "primary-kieso",
     "primary-hkas32",
-    "primary-hkfrs9",
     "primary-hkfrs7",
     "primary-glasserman",
     "primary-calamos",
@@ -372,20 +371,16 @@ HKAS32_PDF = (
     "03_Financial_Reporting_Analysis/"
     "HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf"
 )
-HKFRS9_PDF = (
-    "03_Financial_Reporting_Analysis/"
-    "HKICPA_HKFRS_9_Financial_Instruments_2024.pdf"
-)
 HKFRS7_PDF = (
     "03_Financial_Reporting_Analysis/"
     "HKICPA_HKFRS_7_Financial_Instruments_Disclosures_2018.pdf"
 )
 # Admissible Primary raw source paths for subcorpus 03 (v16 DEC-8 path A +
-# v16 Round-2 HKICPA standards extension).
+# v16 Round-2 HKICPA standards extension + v16 Round-3 orphan-stance pruning).
 # Mirror of lint_cards.py SUBCORPUS_03_PRIMARIES.
 SUBCORPUS_03_PRIMARIES = frozenset({
     CFA_COMBINED_PDF, PENMAN_PDF, CFA_NOTES_PDF, KIESO_PDF,
-    HKAS32_PDF, HKFRS9_PDF, HKFRS7_PDF,
+    HKAS32_PDF, HKFRS7_PDF,
 })
 MWG_PDF = (
     "02_Economics/"
