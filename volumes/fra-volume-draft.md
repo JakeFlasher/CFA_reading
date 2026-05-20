@@ -1416,27 +1416,31 @@ ratios according to the analyst's question; the L1-depth
 treatment is the unified analyst protocol that spans all three.
 **Source:** CFA L1 Curriculum (2022) Vol.3/pp.561-598.
 
-## Chapter 7 — Kieso Extension: Issuer-Side Convertible-Bond Compound-Instrument Accounting under IAS 32
+## Chapter 7 — Kieso + HKICPA Extension: Issuer-Side Convertible-Bond Compound-Instrument Accounting under IAS 32 / IFRS 9 / IFRS 7
 
 This chapter develops the issuer-side accounting for convertible
 bonds under IFRS — a specialty extension beyond the original
-CFA-core surface — anchored on Kieso IFRS 4e Chapter 16
+CFA-core surface — across five sections anchored on two source
+strands. Sections 7.1-7.3 anchor on Kieso IFRS 4e Chapter 16
 (Dilutive Securities and Earnings per Share, Convertible Debt
-sub-section). The treatment covers the IAS 32 mandatory
-liability/equity bifurcation at issuance, the effective-interest
-amortization of the bond-side liability through the bond's life,
-and the five settlement-path mechanics (conversion at maturity,
-conversion before maturity, repurchase at maturity, repurchase
-before maturity, induced conversion) — with attention to which
-paths produce gain/loss recognition in profit or loss and which
-move carrying amounts entirely within equity. Two further
-candidate cards on the IAS-32-vs-IFRS-9 classification boundary
-(fixed-for-fixed criterion) and the IAS-32 / IFRS-7 disclosure
-baseline are deferred to a future repair round with a direct IFRS
-9 / IFRS 7 anchor: the Kieso chapter does not develop the
-fixed-for-fixed reclassification mechanics nor the IFRS 7
-convertible-specific disclosure baseline at the citation precision
-required by the corpus citation discipline. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/_chapter_overviews.md#chapter-7-overview)
+sub-section) and cover the IAS 32 mandatory liability/equity
+bifurcation at issuance, the effective-interest amortization of
+the bond-side liability through the bond's life, and the five
+settlement-path mechanics (conversion at maturity, conversion
+before maturity, repurchase at maturity, repurchase before
+maturity, induced conversion) — with attention to which paths
+produce gain/loss recognition in profit or loss and which move
+carrying amounts entirely within equity. Sections 7.4-7.5 anchor
+directly on the HKICPA HK-aligned IFRS standards (HKAS 32
+Presentation + HKFRS 9 Financial Instruments + HKFRS 7
+Disclosures) and cover the IAS-32-vs-IFRS-9 classification
+boundary (the fixed-for-fixed criterion and the HKFRS 9 §4.3
+embedded-derivative bifurcation cascade) and the IAS-32 / IFRS-7
+disclosure baseline (the four-cell HKFRS 7 disclosure stack plus
+the analyst's reconstruction protocol from the disclosed cells).
+The HKICPA HK-aligned standards contain IFRS Foundation copyright
+material and supply the direct-standard anchors that Kieso's
+textbook treatment does not. [Backing card](../.claude/knowledge/03_financial_reporting_analysis/_chapter_overviews.md#chapter-7-overview)
 
 ### 7.1 IAS 32 Compound-Instrument Split at Issuance
 

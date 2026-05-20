@@ -183,19 +183,43 @@ Kieso CB-cap Batch 5 cards:
   and Penman may appear in `Supporting sources:` for context, but
   the Kieso Ch.16 page span is the controlling primary anchor. Two
   candidate cards (`fra-ifrs9-vs-ias32-compound-evolution`,
-  `fra-compound-instrument-disclosure-requirements`) are deferred to
-  a future repair round with a direct IFRS 9 / IFRS 7 anchor and
-  are not on disk at v16 closure.
+  `fra-compound-instrument-disclosure-requirements`) were re-authored
+  in v16 Round 2 from direct HKICPA HKAS 32 + HKFRS 9 + HKFRS 7
+  standards supplied by the user (DEC-11 deferral RESOLVED); they
+  declare stances `primary-hkas32` and `primary-hkfrs7` respectively
+  (HKFRS 9 is supporting-only on the boundary card).
+
+- **`primary-hkas32` admissible on the v16-Round-2 IAS-32-vs-IFRS-9
+  boundary card.** `fra-ifrs9-vs-ias32-compound-evolution.md`
+  declares `Source Stance: primary-hkas32` and cites
+  `03_Financial_Reporting_Analysis/HKICPA_HKAS_32_Financial_Instruments_Presentation_2022.pdf`
+  as the `Primary raw source:` with a page-span citation to HKAS 32
+  paragraphs 28-32 (Compound financial instruments). HKICPA HKFRS 9
+  appears in `Supporting sources:` for §4.3 embedded-derivative
+  bifurcation context.
+
+- **`primary-hkfrs7` admissible on the v16-Round-2 disclosure
+  baseline card.** `fra-compound-instrument-disclosure-requirements.md`
+  declares `Source Stance: primary-hkfrs7` and cites
+  `03_Financial_Reporting_Analysis/HKICPA_HKFRS_7_Financial_Instruments_Disclosures_2018.pdf`
+  as the `Primary raw source:` with page-span citations to HKFRS 7
+  §§8/17/20/25 (the five-cell convertible-bond disclosure stack).
+  HKICPA HKAS 32 appears in `Supporting sources:` for the equity-
+  component separate-presentation anchor (HKAS 32 §§28-31).
 
 - **Per-03-subcorpus FM006 branch enforces the FRA set.** A 03
   card with `Source Stance` not in `{primary-penman, primary-cfa,
-  primary-cfa-notes, primary-kieso}` is rejected by both
-  `lint_cards.py` and `build_manifest.py`, even if the stance value
-  is itself enum-valid for some other subcorpus. Specifically
-  rejected on 03: legacy `theoretical` / `practitioner` / `mixed`
-  (admissible globally for 06/07/08), v3 `primary-cochrane` /
-  `primary-pedersen` / `supporting-only` (admissible globally for
-  09), v4 `primary-damodaran` (admissible globally for 05).
+  primary-cfa-notes, primary-kieso, primary-hkas32, primary-hkfrs7}`
+  is rejected by both `lint_cards.py` and `build_manifest.py`, even
+  if the stance value is itself enum-valid for some other
+  subcorpus. The Round-2-added `primary-hkfrs9` stance was pruned
+  in v16 Round 3 because no accepted card uses HKFRS 9 as Primary
+  (HKFRS 9 is supporting-only on the boundary card per the AC-19
+  orphan rule). Specifically rejected on 03: legacy
+  `theoretical` / `practitioner` / `mixed` (admissible globally for
+  06/07/08), v3 `primary-cochrane` / `primary-pedersen` /
+  `supporting-only` (admissible globally for 09), v4
+  `primary-damodaran` (admissible globally for 05).
 
 - **CFA L1 Vol.2 / Vol.3 may appear as `Primary raw source:`** for
   `primary-cfa` cards (the CFA reading IS the primary anchor for
