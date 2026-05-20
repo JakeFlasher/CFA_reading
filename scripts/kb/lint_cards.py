@@ -44,6 +44,19 @@ contract):
                      cites .epub, body **Source:** marker uses author-year
                      form for a blacklisted EPUB (Maitland, 饕餮海/饕饕海,
                      攻守).
+    DEFER-001..002   Deferred-folder hard-block (CLAUDE.md Critical Rule 8,
+                     2026-05-21): no card may cite a PDF residing under
+                     `deferred_books/` — applies to the 2026-05-18 CB-focus
+                     pivot defers (04, 12, 13, 14, 15, 16, 18, 19) AND the
+                     2026-05-21 Chinese-CB-filter defers
+                     (`deferred_books/21_SOTA_Acquisitions_2026_Non_China/`).
+                     DEFER-001 = frontmatter `Primary raw source:` or
+                     `Supporting sources:` references a deferred path;
+                     DEFER-002 = card body inline-references a deferred
+                     path. To activate a deferred PDF for citation,
+                     re-move it out of `deferred_books/` per the
+                     re-activation procedure in
+                     `deferred_books/README.md`.
     NUM-001..002     Numerical example: inline `therefore var = num`
                      worked-arithmetic line; multi-line numeric streak in
                      a non-primitive-instantiation fenced block.
@@ -331,6 +344,14 @@ REQUIRED_SECTIONS = [
     "## See Also",
     "## Escalate to Raw When",
 ]
+
+# Deferred-folder hard-block (CLAUDE.md Critical Rule 8, 2026-05-21):
+# Any PDF residing under `deferred_books/` is non-citable. The rule applies
+# to both subfolders moved by the 2026-05-18 CB-focus pivot (04, 12, 13,
+# 14, 15, 16, 18, 19) and items moved by the 2026-05-21 Chinese-CB filter
+# (`deferred_books/21_SOTA_Acquisitions_2026_Non_China/`). DEFER-001 and
+# DEFER-002 enforce this in frontmatter and body respectively.
+DEFERRED_PATH_PREFIX = "deferred_books/"
 
 CFA_COMBINED_PDF = "CFA_Program_Curriculum/CFA_2022_Level_I_Volumes_1-6.pdf"
 CFA_VOLUME_RE = re.compile(
@@ -1098,6 +1119,17 @@ def _check_citation(
                                 f"`{label}: {citation.strip()}` does not start with a recognizable PDF path"))
         return diags
     path_str = cited_path.group(1).strip()
+    if path_str.startswith(DEFERRED_PATH_PREFIX):
+        diags.append(Diagnostic("ERROR", card, 1, "DEFER-001",
+                                f"`{label}` path `{path_str}` is under "
+                                f"`{DEFERRED_PATH_PREFIX}` — non-citable per "
+                                f"CLAUDE.md Critical Rule 8 (deferred-folder "
+                                f"hard-block, 2026-05-21). Either choose an "
+                                f"admitted alternative source, or re-activate "
+                                f"this PDF by moving it out of `deferred_books/` "
+                                f"per the re-activation procedure in "
+                                f"`deferred_books/README.md`"))
+        return diags
     if path_str not in src_matrix["paths"]:
         diags.append(Diagnostic("ERROR", card, 1, "CITE-002",
                                 f"`{label}` path `{path_str}` is not listed in "
@@ -1273,6 +1305,17 @@ def _check_body_text_for_epub(card: Path, body: str, body_start: int) -> list[Di
                                         f"`_corpus_planning/05_source_matrix.md` `quotable: no` "
                                         f"rows for the blacklisted set"))
                 break
+    deferred_hits = re.findall(
+        rf"\b{re.escape(DEFERRED_PATH_PREFIX)}[\w./_\-一-鿿（）()\s&,]+\.(?:pdf|PDF|html|epub)",
+        body,
+    )
+    for hit in deferred_hits:
+        diags.append(Diagnostic("ERROR", card, body_start, "DEFER-002",
+                                f"card body references a deferred path (`{hit}`); "
+                                f"`{DEFERRED_PATH_PREFIX}*` is hard-blocked from citation "
+                                f"per CLAUDE.md Critical Rule 8 (2026-05-21). Re-activate "
+                                f"the file by moving it out of `deferred_books/` before "
+                                f"citing"))
     return diags
 
 

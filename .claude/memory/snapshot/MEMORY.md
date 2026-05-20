@@ -1,5 +1,7 @@
 - [User profile](user_profile.md) — CFA Level 1 candidate building a personal study corpus, focuses on convertible securities
 - [Project goal](project_goal.md) — vivid+rigorous CFA-1 quick-read books with ASCII diagrams; reasoning yes, worked calculations no
+- [Project: Chinese-CB filter 2026-05-21](project_chinese_cb_filter_2026-05-21.md) — active KB scope narrowed to Chinese CB market & investment; non-Chinese-CB acquisitions deferred
 - [Reference repo](reference_nvidia_kb.md) — `~/NVIDIA_Sims_Predict_NCU/` is the KB-pattern model (read-only)
 - [Workflow preferences](workflow_humanize.md) — uses humanize plugin: gen-idea → gen-plan → start-rlcr-loop with Codex review
 - [Source citation discipline](feedback_source_citation.md) — every card must keep PDF + page reference so books can be re-reviewed
+- [Deferred-books hard-block](feedback_deferred_books_hardblock.md) — no card or doc may cite any PDF under `deferred_books/`; enforced via DEFER-001/002 lints + Critical Rule 8

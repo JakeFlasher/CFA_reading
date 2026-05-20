@@ -131,6 +131,44 @@ volume serving as the deepest specialty drill.
    archive are mirrored in `_corpus_planning/nonquotable_web_source_leads_20260503.md`,
    which is explicitly non-quotable: only audited PDFs in
    `_corpus_planning/05_source_matrix.md` satisfy `Primary raw source:`.
+8. **Deferred-folder hard-block (2026-05-21).** Any PDF residing under
+   `deferred_books/` is **non-citable** by any card under
+   `.claude/knowledge/<NN>_*/` and **non-referenceable** by any volume
+   draft / SKILL / `_source_role_map.md` / `_chapter_overviews.md` /
+   `_dependency_order.md` / `_style_guide.md` / `INDEX.md` / `STATUS.md` /
+   any project documentation. The block applies to two defer cohorts:
+   (a) the 2026-05-18 CB-focus-pivot defers (whole subfolders moved into
+       `deferred_books/`: `04_Corporate_Finance/`,
+       `12_Alternative_Investments/`, `13_Wealth_and_Institutional/`,
+       `14_Microstructure_and_Trading/`, `15_Performance_and_Attribution/`,
+       `16_ESG/`, `18_Climate_Finance/`, `19_Digital_Assets_and_DeFi/`);
+   (b) the 2026-05-21 Chinese-CB-filter defers
+       (`deferred_books/21_SOTA_Acquisitions_2026_Non_China/` — 36 PDFs +
+       1 HTML covering BIS Basel docs, FSB/Switzerland/Fed crisis docs,
+       FASB US-GAAP, US-focused practitioner manuals, global academic
+       papers, India/Korea regulatory, etc.).
+   Defense-in-depth enforcement:
+   - **`scripts/kb/lint_cards.py` DEFER-001** rejects any
+     `Primary raw source:` / `Supporting sources:` referencing a
+     `deferred_books/*` path (ERROR).
+   - **`scripts/kb/lint_cards.py` DEFER-002** rejects any card body
+     inline-reference to a `deferred_books/*` path (ERROR).
+   - **`scripts/kb/build_manifest.py` `_validate_rows`** mirrors both
+     checks as a defense-in-depth gate during manifest assembly.
+   - SKILL routers, `_source_role_map.md` files, and READMEs must not
+     mention deferred items as available sources. If a future need
+     surfaces for content covered only by a deferred PDF, the correct
+     action is **either** find an admitted alternative source **or**
+     re-activate the PDF (move it out of `deferred_books/`, audit, add
+     a `_corpus_planning/05_source_matrix.md` row, then cite). The
+     re-activation procedure is in
+     `deferred_books/README.md` and
+     `deferred_books/21_SOTA_Acquisitions_2026_Non_China/README.md`.
+   - Future Claude sessions encountering an apparent need for a
+     deferred source MUST acknowledge this hard-block and either pivot
+     to an admitted alternative or recommend re-activation to the user
+     before citing. Silently working around the block (e.g., by citing
+     a duplicate copy of the deferred PDF found elsewhere) is forbidden.
 
 ## Active Stack
 

@@ -4,6 +4,14 @@ Thin fallback inventory for the distilled, source-backed knowledge base. Primary
 discovery is the task-shaped Skills under `.claude/skills/`. Use this file when no
 Skill matches or a human needs a one-page topic router.
 
+**Hard-block policy (CLAUDE.md Critical Rule 8, 2026-05-21):** No card under
+`.claude/knowledge/<NN>_*/` may cite any PDF residing under `deferred_books/`.
+The hard-block spans the 2026-05-18 CB-focus pivot defers (8 non-CB topic
+subfolders) and the 2026-05-21 Chinese-CB-filter defers
+(`deferred_books/21_SOTA_Acquisitions_2026_Non_China/` — 36 PDFs + 1 HTML).
+Enforcement: `scripts/kb/lint_cards.py` DEFER-001 / DEFER-002 +
+`scripts/kb/build_manifest.py` `_validate_rows` mirror.
+
 ## Subcorpora (mirror the 17 CFA topic areas)
 
 `.claude/knowledge/`:

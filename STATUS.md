@@ -1,5 +1,16 @@
 # Project Status — CFA_reading
 
+**Active scope filter (2026-05-21):** Chinese convertible bond market &
+investment. Non-Chinese-CB acquisitions deferred to
+`deferred_books/21_SOTA_Acquisitions_2026_Non_China/` and hard-blocked from
+citation per **CLAUDE.md Critical Rule 8** (enforced by `scripts/kb/lint_cards.py`
+DEFER-001 / DEFER-002 + `scripts/kb/build_manifest.py` `_validate_rows` mirror).
+After the 2026-05-21 merge pass, the 10 Chinese-CB-direct SOTA acquisitions
+were folded into `20_Chinese_Convertible_Bonds_Research/` (existing 9 PDFs
++ 10 new = 19 total; 2 byte-identical duplicates removed; legacy
+`21_SOTA_Acquisitions_2026/` folder deleted). See project-scope memory
+entry `project_chinese_cb_filter_2026-05-21.md`.
+
 **Last refreshed:** 2026-05-20 (v16 03 FRA extension merge closed Round 6 final; semantic + source-role + local-Source-marker repairs complete; aggregate 258 cards; per-03 promoted 24→29 with new Chapter 7 spanning IAS 32 + IFRS 9 + IFRS 7).
 **Active milestone:** **ten Codex-verified-complete verticals + v13a/v13b Chinese-CB sub-vertical extension fully closed + v14 QM extension merge fully closed + v15 06 FI extension merge fully closed + v12 BF Batch 0 mid-state preserved + v16 03 FRA extension merge fully closed (Round 6 final repair point with full 5-card scope; Round-3-through-Round-6 semantic + source-role + local-Source-marker discipline applied across 4 directive-driven repair rounds)**. v16 extends the v6-closed 03 financial-reporting-analysis vertical with 3 Kieso-primary issuer-side convertible-bond compound-instrument-accounting cards (fra-issuer-side-compound-instrument-split, fra-effective-interest-amortization-bond-side, fra-conversion-extinguishment-accounting) anchored on Kieso IFRS 4e Ch.16 pp.1253-1258 (Convertible Debt sub-section) per the sibling v14-03-Kieso provenance PLUS 2 HKICPA-standards-anchored cards (fra-ifrs9-vs-ias32-compound-evolution anchored on HKICPA HKAS 32 paragraph 27 + supporting HKFRS 9 paragraph 4.2.1(a) and 4.3.3; fra-compound-instrument-disclosure-requirements anchored on HKICPA HKFRS 7 paragraphs 8/17/20(a)(i)/25 + HKICPA HKAS 32 paragraphs 28-31 for equity-component separate presentation) re-authored in Round 2 from direct standard PDFs supplied by the user (DEC-11 deferral resolved); Round 3 repaired the directionally-wrong derivative-liability P&L sign in the boundary card, pruned unsupported HKFRS 7 disclosure cells (Level 1/2/3 / §11A-11B / sensitivity / with-and-without-policy fabrications), and removed the orphan `primary-hkfrs9` stance; Rounds 4-6 progressively aligned every local Source marker in the disclosure card + volume §7.5 with the exact paragraphs anchoring each substantive claim, including the equity-component separate-presentation HKAS 32 anchor wherever the equity-section claim appears. Per-03 FM006 stance vocabulary extended from 3-value `{primary-penman, primary-cfa, primary-cfa-notes}` to 6-value `{+primary-kieso, primary-hkas32, primary-hkfrs7}` (post-Round-3 pruning; HKFRS 9 remains a quotable supporting source on the boundary card but has no primary stance because no accepted card uses it as Primary) with AC-5 least-privilege coupling enforced in both validators via the DEC-5 path-(a) generalised dispatch helper. Total inventory: 258 cards across 11 active verticals.
 

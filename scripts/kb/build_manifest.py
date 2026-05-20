@@ -17,7 +17,9 @@ The build is **atomic**: the script writes `.tmp` files first, validates with a
 round-trip FTS5 query and a JSON parse, then atomically renames into place. A
 crashed build never leaves a partial manifest at the canonical path. Defense
 in depth against EPUB-blacklist (DEC-2): any card citing a `.epub` path is
-rejected.
+rejected. Defense in depth against deferred-folder hard-block (CLAUDE.md
+Critical Rule 8, 2026-05-21): any card citing a path under `deferred_books/`
+is rejected — this mirrors `scripts/kb/lint_cards.py` DEFER-001 / DEFER-002.
 
 Usage:
     python3 scripts/kb/build_manifest.py [--root REPO_ROOT] [--quiet]
@@ -708,6 +710,18 @@ def _validate_rows(rows: list[dict]) -> list[str]:
             errors.append(
                 f"{r['path']}: card body mentions `{r['epub_hit_in_body']}`; "
                 f"DEC-2 EPUB-blacklist forbids inline EPUB citations"
+            )
+        if "deferred_books/" in primary:
+            errors.append(
+                f"{r['path']}: Primary raw source cites `deferred_books/` path "
+                f"({primary}); CLAUDE.md Critical Rule 8 hard-blocks all "
+                f"`deferred_books/*` PDFs from citation"
+            )
+        if "deferred_books/" in supporting:
+            errors.append(
+                f"{r['path']}: Supporting sources cite `deferred_books/` path; "
+                f"CLAUDE.md Critical Rule 8 hard-blocks all `deferred_books/*` "
+                f"PDFs from citation"
             )
         cfa_rel = fm.get("CFA Relevance", "").strip().lower()
         if cfa_rel and cfa_rel not in ALLOWED_CFA_RELEVANCE:
