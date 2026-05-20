@@ -710,13 +710,16 @@ tier into the medium tier. Card surface in
 
 The Clifford Chance Guide to Equity-Linked Products in Asia Pacific
 2e (Feb 2025) places the Chinese onshore CB alongside three other
-Asia-Pacific equity-linked product regimes: Japanese 新株予約権付社債
-(structurally distinct detachable-warrant pattern), Hong Kong
-convertible debt under HKEX Listing Rules Ch.28 (embedded-option
-Anglo-American pattern), and Singapore convertible securities
-(SGX-ST listed, also embedded-option). The Chinese CB is the most
-issuer-friendly of the four with mandatory 下修 reset and 强赎
-trigger features absent in the other three jurisdictions. Card
+Asia-Pacific equity-linked product regimes that all share the
+embedded-option CB structural pattern: Japanese 新株予約権付社債
+(structurally an embedded-option CB named per 会社法 Companies
+Act convention; the 分離型 detachable-warrant variant is a
+separate Japanese product line excluded from this comparison
+per the backing card), Hong Kong convertible debt under HKEX
+Listing Rules Ch.28 (Anglo-American pattern), and Singapore
+convertible securities (SGX-ST listed). The Chinese CB is the
+most issuer-friendly of the four with mandatory 下修 reset and
+强赎 trigger features absent in the other three jurisdictions. Card
 surface in
 [`cb-china-vs-asian-equity-linked-comparative`](../.claude/knowledge/08_convertible_bonds/cb-china-vs-asian-equity-linked-comparative.md#definition).
 **Source:** Clifford Chance APAC 2e (Feb 2025) §1-§4 pp.1-30.

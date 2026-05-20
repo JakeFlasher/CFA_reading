@@ -384,19 +384,23 @@ against the China-onshore CSRC/SSE/SZSE regime. Post-v18
 SOTA-distillation extension: four further cards are added in
 sections 6.10-6.13 covering the SZSE 2025 issuer-self-regulation
 update (treasury-share admission + interest-payment pre-
-announcement + same-day request arrival-priority), the
-CSDC depository-side operational layer (directional CB transfer
-+ restricted/unrestricted classification + depository same-day
-request-priority ordering for Shanghai 2023 + Shenzhen 2025),
-the demand-side asset-management regulation + fund-suitability
-framework (PBOC 2018 资管新规 NAV-mandate creating the 固收+
-incremental buyer + 中国银河证券 2025-10-29 fund-suitability
-re-rating moving CB-heavy bond funds out of medium-low tier),
-and the pan-Asian equity-linked comparative legal taxonomy
-(Clifford Chance Asia-Pacific Equity-Linked Products 2e Feb 2025
-covering Japan 新株予約権付社債 detachable-warrant + HKEX Ch.28
-+ Singapore SGX-ST + China onshore as the four-jurisdiction
-embedded-option-vs-detachable-warrant comparative).
+announcement + §32 holder-side same-day fixed-sequence
+application processing order `交易或者转让 → 回售 → 转股 →
+转托管`, redemption NOT in sequence), the CSDC depository-side
+operational layer (directional CB transfer + restricted/
+unrestricted classification + CSDC operational implementation
+of the SZSE §32 holder-application fixed-sequence for Shanghai
+2023 + Shenzhen 2025), the demand-side asset-management
+regulation + fund-suitability framework (PBOC 2018 资管新规
+NAV-mandate creating the 固收+ incremental buyer + 中国银河证券
+2025-10-29 fund-suitability re-rating moving CB-heavy bond funds
+out of medium-low tier), and the pan-Asian equity-linked
+comparative legal taxonomy (Clifford Chance Asia-Pacific Equity-
+Linked Products 2e Feb 2025 covering Japan 新株予約権付社債
+(会社法-named embedded-option CB; 分離型 detachable variant out
+of scope) + HKEX Ch.28 + Singapore SGX-ST + China onshore as
+the four-jurisdiction embedded-option comparative differentiated
+by the China-specific 下修 + 强赎 features).
 
 The china-trading-mechanics material describes the Shanghai and
 Shenzhen onshore exchanges' face/lot trading conventions (one lot is
@@ -518,26 +522,34 @@ regime. **Source:** HKEX Ch.28 §28.01-§28.06 pp.1-2; HKEX Ch.16
 §16.01-§16.04 pp.1-1.
 
 The cb-china-szse-2025-cb-self-regulation-update material covers
-the SZSE 上市公司自律监管指引第15号 (2025 年修订) issuer-side rules:
-treasury / repurchased shares newly admitted as share-source for
-conversion (alongside new-issue), interest-payment events requiring
-3-5-trading-day pre-announcement, and same-day issuer-request
-arrival-priority ordering. The rule narrows the issuer-side
-discretion surface relative to the still-controlling 2022 SZSE
-trading rule. **Source:** SZSE Guideline 15 (2025) §1-§4 pp.1-4.
+the SZSE 上市公司自律监管指引第15号 (2025 年修订) issuer- and
+holder-side rules: treasury / repurchased shares newly admitted
+as share-source for conversion (alongside new-issue), interest-
+payment events requiring 3-5-trading-day pre-announcement, and
+§32 holder-side same-day fixed-sequence application processing
+order `交易或者转让` (trading/transfer) → `回售` (put-back) →
+`转股` (conversion) → `转托管` (custody-transfer), with
+redemption explicitly NOT in the sequence. The rule narrows
+issuer-side discretion and disambiguates the holder-side
+processing order relative to the still-controlling 2022 SZSE
+trading rule. **Source:** SZSE Guideline 15 (2025) §1-§4 + §32
+pp.1-12.
 
 The cb-china-csdc-settlement-depth-2023-2025 material covers the
 depository-side operational mechanics that sit below the SSE/SZSE
 exchange-rule layer treated in cb-china-csdc-settlement-mechanics:
-the directional CB transfer (定向 CB) mechanic for non-exchange-
-matched position transfers, the restricted-vs-unrestricted CB
-share-nature classification enforced at the CSDC level, and the
-depository-side same-day request-priority ordering (trade-settle,
-then transfer, then redeem, then convert, then custody-transfer).
+two depository-native mechanics — the directional CB transfer
+(定向 CB) mechanic for non-exchange-matched position transfers,
+and the restricted-vs-unrestricted CB share-nature classification
+enforced at the CSDC level — plus the depository's operational
+implementation of the SZSE Guideline 15 §32 holder-application
+fixed-sequence processing order (`交易或者转让` → `回售` →
+`转股` → `转托管`; redemption is NOT in the sequence and flows
+through a separate issuer-account-to-holder-account channel).
 The Shanghai 2023 settlement business guide and Shenzhen 2025
-issuer business guide together codify these mechanics.
+issuer business guide codify the two depository-native mechanics.
 **Source:** CSDC Shanghai (2023) §1-§3 pp.1-30; CSDC Shenzhen
-(2025-03) §1-§3 pp.1-30.
+(2025-03) §1-§3 pp.1-30; SZSE Guideline 15 (2025) §32 pp.11-12.
 
 The cb-china-asset-management-regulation-and-fund-suitability
 material covers the demand-side investor pipeline: the 2018
@@ -553,13 +565,17 @@ risk tier. **Source:** PBOC 资管新规 (Dec 2018) §1-§3 pp.1-8;
 The cb-china-vs-asian-equity-linked-comparative material covers
 cross-Asian equity-linked product taxonomy from the Clifford
 Chance Guide to Equity-Linked Products in Asia Pacific 2e
-(Feb 2025): Japanese 新株予約権付社債 (detachable-warrant
-structure structurally distinct from Western embedded-option
-CBs), HKEX Main Board Ch.28 convertible debt (embedded-option,
-governed by HKEX Listing Rules), Singapore convertible securities
-(SGX-ST listed), and China onshore CB (embedded-option with
-mandatory 下修 reset + 强赎 trigger as China-specific features).
-**Source:** Clifford Chance APAC 2e (Feb 2025) §1-§4 pp.1-30.
+(Feb 2025): Japanese 新株予約権付社債 (structurally an embedded-
+option CB named per 会社法 Companies Act convention; the 分離型
+detachable-warrant variant is a separate Japanese product line
+out of scope for this comparison), HKEX Main Board Ch.28
+convertible debt (embedded-option, governed by HKEX Listing
+Rules), Singapore convertible securities (SGX-ST listed,
+embedded-option), and China onshore CB (embedded-option with
+mandatory 下修 reset + 强赎 trigger as China-specific features
+that make the Chinese product the most issuer-friendly of the
+four). **Source:** Clifford Chance APAC 2e (Feb 2025) §1-§4
+pp.1-30.
 
 ## Chapter 7 Overview
 
