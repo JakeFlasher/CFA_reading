@@ -75,24 +75,32 @@ named the interdependent features. **Source:** HKICPA HKFRS 7
 +----------------------------------------------------------+
 ```
 
-**Source:** HKICPA HKFRS 7 (2018) pp.8-9, pp.14-15, pp.21-22.
+**Source:** HKICPA HKFRS 7 (2018) pp.8-9, pp.14-15, pp.21-22;
+HKICPA HKAS 32 (2022) pp.17-18 (paragraphs 28-31 anchor the
+equity-component separate-presentation requirement reflected in
+Cell 1's "equity component in equity section line" diagram entry).
 
 ## Definition
 
 The HKFRS 7 cell stack for compound instruments builds from
 the foundation paragraphs into the convertible-specific overlay.
-The foundation is paragraph 8: the carrying amounts of each
-category of financial assets and financial liabilities must be
-disclosed either in the statement of financial position or in
+The foundation is HKFRS 7 paragraph 8: the carrying amounts of
+each category of financial assets and financial liabilities must
+be disclosed either in the statement of financial position or in
 the notes, with the categories defined by reference to HKFRS 9
 (amortized cost, fair value through other comprehensive income,
 fair value through profit or loss). For a convertible bond
 issuer following the IAS 32 path, the liability component appears
 in the amortized-cost category line — its carrying amount `L_t`
-at the reporting date — and the equity component appears in the
-equity section, conventionally as "Share Premium — Conversion
-Equity" at its constant value `E_0`. **Source:** HKICPA HKFRS 7
-(2018) pp.8-9.
+at the reporting date — and the equity component appears
+separately in the equity section at its constant value `E_0` per
+the HKAS 32 paragraph 28-31 separate-presentation requirement
+(HKFRS 7 paragraph 8 anchors only the financial-asset / financial-
+liability category carrying amounts; the equity-component separate
+presentation is a HKAS 32 obligation). **Source:** HKICPA HKFRS 7
+(2018) pp.8-9; HKICPA HKAS 32 (2022) pp.17-18 (paragraphs 28-31
+anchor the equity-component separate-presentation requirement
+invoked in this paragraph).
 
 Paragraph 17 then layers on the multiple-embedded-derivatives
 existence disclosure when the instrument has more than one
