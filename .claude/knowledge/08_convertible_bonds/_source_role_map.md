@@ -10,14 +10,15 @@ vocabulary is recorded in
 
 ## Source-stance vocabulary
 
-The thirteen primary-anchor `Source Stance:` values plus `supporting-only`
-on subcorpus 08 cards (inventory-exact; matches the 34-card stance
-distribution; 7 new primary stances added across v13a Rounds 2-15) are:
+The fourteen primary-anchor `Source Stance:` values plus `supporting-only`
+on subcorpus 08 cards (inventory-exact; matches the 40-card stance
+distribution; 7 new primary stances added across v13a Rounds 2-15 plus
+1 in v17 sibling-merge Section B) are:
 
 - `primary-calamos` — `Convertible_Bonds/classic_books_CB_english/Calamos_2003_Convertible_Arbitrage.pdf`.
 - `primary-despiegeleer` — `Convertible_Bonds/classic_books_CB_english/DeSpiegeleer_Schoutens_VanHulle_2014_Handbook_of_Hybrid_Securities.pdf`.
 - `primary-anduquan` — `Convertible_Bonds/targeted_books_Chinese/安道全 - 可转债投资魔法书（第2版） (2014, 电子工业出版社) - libgen.li.pdf` (legacy primary; 2014 2ed). 2 cards still use this stance (cb-china-call-redemption-rules + cb-china-downward-conversion) where Round-3 ADD_SUPPORTING amendments kept the 2014 primary.
-- `primary-anduquan-3ed` — `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (v13a Round 3 admission; post-2022 SSE/SZSE rule regime). 4 cards use this stance: `cb-china-trading-mechanics` (UPGRADE_PRIMARY Round 3), `cb-china-no-call-commitments` (authored Round 6), `cb-china-downward-reset-signaling` (authored Round 8), and `cb-china-strong-call-game-theory` (authored Round 9).
+- `primary-anduquan-3ed` — `Convertible_Bonds/targeted_books_Chinese/可转债投资魔法书”三线—复式”策略(第3版) (安道全) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (v13a Round 3 admission; post-2022 SSE/SZSE rule regime). 6 cards use this stance: 4 v13a-authored — `cb-china-trading-mechanics` (UPGRADE_PRIMARY Round 3), `cb-china-no-call-commitments` (authored Round 6), `cb-china-downward-reset-signaling` (authored Round 8), and `cb-china-strong-call-game-theory` (authored Round 9) — plus 2 v17-imported — `cb-china-three-line-duplex-strategy` (v17 sibling-merge Section B) and `cb-china-forced-redemption-tactics-2020s` (v17 sibling-merge Section B).
 - `primary-hull` — `Convertible_Bonds/classic_pricing_books_english/Hull_Options_Futures_and_Other_Derivatives.pdf`.
 - `primary-lando` — `Convertible_Bonds/classic_pricing_books_english/Lando_Credit_Risk_Modeling_Theory_and_Applications.pdf`.
 - `primary-glasserman` — `Convertible_Bonds/classic_pricing_books_english/Glasserman_2003_Monte_Carlo_Methods_in_Financial_Engineering.pdf`.
@@ -27,7 +28,8 @@ distribution; 7 new primary stances added across v13a Rounds 2-15) are:
 - `primary-sse-szse` — `20_Chinese_Convertible_Bonds_Research/exchange_rules/SSE/sse-cb-rules-compilation.pdf` OR `20_Chinese_Convertible_Bonds_Research/exchange_rules/SZSE/szse-cb-trading-rules-2022.pdf` (v13a Round 12 admission; combined SSE-SZSE exchange-rule anchor — the only multi-PDF stance, accepting either PDF as Primary). 2 cards use this stance: `cb-china-exchange-price-limit-suitability-rules` (anchor SSE compilation) and `cb-china-csdc-settlement-mechanics` (anchor SZSE 2022 rule).
 - `primary-sjtu-antai` — `20_Chinese_Convertible_Bonds_Research/academic_papers/SJTU_Antai/zhang-feng-cb-investment-strategy-2014.pdf` (v13a Round 13 admission; SJTU Antai Zhang+Feng 2014 working paper on Chinese CB T/T+1 conversion-arbitrage strategy regimes under 融资融券 short-borrow availability). 1 card uses this stance: `cb-china-t-plus-zero-arbitrage` (authored Round 13, source-tightened Rounds 14-15).
 - `primary-hkex` — `20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch16-convertible-equity.pdf` OR `20_Chinese_Convertible_Bonds_Research/offshore_HKEX/hkex-mb-listing-rules-ch28-convertible-debt.pdf` (v13a Round 15 admission; HKEX Main Board Listing Rules Convertible Securities anchor — the second multi-PDF stance after `primary-sse-szse`, accepting either PDF as Primary). 1 card uses this stance: `cb-china-hkex-offshore-cb-comparison` (authored Round 15).
-- `supporting-only` — `Primary raw source:` is any of the thirteen admissible
+- `primary-tao-tao-hai` — `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.pdf` (v17 sibling-merge Section B admission; 饕饕海 + 优美 + 定风波 Snowball-KOL 攻守 PDF retail-CB strategy anchor). 4 cards use this stance: `cb-china-basket-diversification-strategy` (摊大饼), `cb-china-cb-vs-eb-comparison`, `cb-china-double-low-strategy` (双低), and `cb-china-downward-revision-game-strategy` (下修博弈) — all v17-imported.
+- `supporting-only` — `Primary raw source:` is any of the fourteen admissible
   08 primaries above.
 
 Philips, Thorp+Kassouf, and Zubulake are matrix-registered as
@@ -37,22 +39,27 @@ Koziol is matrix-registered as `primary` but no current `cb-*.md` card
 declares it as primary; the inventory-exact rule excludes it. All four
 remain available as quotable `Supporting sources:` entries.
 
-Stance distribution across the 34 `cb-*.md` cards (24 closed + 10 v13a
-authored: cb-china-csrc-disclosure-timing Round 2, cb-china-distressed-
-workouts Round 4, cb-china-default-cohort-attribution Round 5,
-cb-china-no-call-commitments Round 6, cb-china-downward-reset-signaling
+Stance distribution across the 40 `cb-*.md` cards (24 closed + 10 v13a
+authored + 6 v17 sibling-merge Section B imports: cb-china-csrc-disclosure-timing
+Round 2, cb-china-distressed-workouts Round 4, cb-china-default-cohort-attribution
+Round 5, cb-china-no-call-commitments Round 6, cb-china-downward-reset-signaling
 Round 8, cb-china-strong-call-game-theory Round 9,
 cb-china-exchange-price-limit-suitability-rules Round 12,
 cb-china-csdc-settlement-mechanics Round 12,
 cb-china-t-plus-zero-arbitrage Round 13,
-cb-china-hkex-offshore-cb-comparison Round 15):
+cb-china-hkex-offshore-cb-comparison Round 15;
+plus the 6 v17 Section B imports: cb-china-three-line-duplex-strategy,
+cb-china-forced-redemption-tactics-2020s, cb-china-basket-diversification-strategy,
+cb-china-cb-vs-eb-comparison, cb-china-double-low-strategy,
+cb-china-downward-revision-game-strategy):
 
 | Stance | Count | Cards |
 |--------|------:|-------|
 | `primary-calamos` | 6 | `cb-arbitrage-strategy`, `cb-conversion-premium`, `cb-credit-vs-equity-decomposition`, `cb-investor-clientele`, `cb-issuer-motives`, `cb-relative-value-screens` |
 | `primary-despiegeleer` | 9 | `cb-bond-anatomy-and-cashflows`, `cb-bond-floor-investment-value`, `cb-call-and-put-protection`, `cb-conversion-feature-mechanics`, `cb-greeks-delta-gamma-vega`, `cb-mandatory-and-exotic-structures`, `cb-mandatory-vs-optional-conversion`, `cb-parity-and-conversion-value`, `cb-pde-and-free-boundary` |
 | `primary-anduquan` | 2 | `cb-china-call-redemption-rules`, `cb-china-downward-conversion` (was 3 pre-Round-3; cb-china-trading-mechanics upgraded to primary-anduquan-3ed in Round 3) |
-| `primary-anduquan-3ed` | 4 | `cb-china-trading-mechanics` (UPGRADE_PRIMARY Round 3), `cb-china-no-call-commitments` (authored Round 6), `cb-china-downward-reset-signaling` (authored Round 8), `cb-china-strong-call-game-theory` (authored Round 9) |
+| `primary-anduquan-3ed` | 6 | `cb-china-trading-mechanics` (UPGRADE_PRIMARY Round 3), `cb-china-no-call-commitments` (authored Round 6), `cb-china-downward-reset-signaling` (authored Round 8), `cb-china-strong-call-game-theory` (authored Round 9), `cb-china-three-line-duplex-strategy` (v17 import), `cb-china-forced-redemption-tactics-2020s` (v17 import) |
+| `primary-tao-tao-hai` | 4 | `cb-china-basket-diversification-strategy` (v17 import), `cb-china-cb-vs-eb-comparison` (v17 import), `cb-china-double-low-strategy` (v17 import), `cb-china-downward-revision-game-strategy` (v17 import) |
 | `primary-hull` | 3 | `cb-binomial-tree-valuation`, `cb-payoff-decomposition-bond-plus-call`, `cb-volatility-surface` |
 | `primary-lando` | 2 | `cb-credit-spread-machinery`, `cb-default-and-recovery` |
 | `primary-glasserman` | 1 | `cb-monte-carlo-pricing` |
@@ -125,24 +132,16 @@ cb-china-hkex-offshore-cb-comparison Round 15):
 - **Glasserman Ch.8+ (American options, advanced MC)** — DEFER.
 - **Hull §35-37 (energy/weather/insurance/real options/case studies)** — OUT OF L1 SCOPE.
 
-## v17 sibling-merge Section B additions
+## v17 sibling-merge Section B topical-collision boundary discipline
 
-The v17 sibling-merge round imports 6 China-CB strategy cards from the sibling
-repository's Section B (Chinese retail-CB trading playbook) and admits a new
-primary-anchor stance value `primary-tao-tao-hai` bound to the 攻守 PDF
-(matrix row 211). The per-08 admit-set now holds 14 primary-anchor values
-(was 13 post-v13a-Round-15); the new value is:
-
-- `primary-tao-tao-hai` — `Convertible_Bonds/targeted_books_Chinese/饕饕海 & 优美 & 定风波 - 攻守：可转债投资实用手册（饕餮海、定风波、优美著，雪球大V带你全流程玩转可转债，攻守兼备的投资工具，涵盖基础知识、交易规则、操作流程、交易策略、实.pdf` (v17 admission; 攻守 PDF retail-CB strategy anchor by 饕饕海 + 优美 + 定风波, Snowball KOLs). 4 cards use this stance: `cb-china-basket-diversification-strategy` (摊大饼), `cb-china-cb-vs-eb-comparison` (CB-vs-EB framing), `cb-china-double-low-strategy` (双低 defensive screen), `cb-china-downward-revision-game-strategy` (下修博弈 event taxonomy).
-
-Post-v17 per-stance count delta (6 cards added; no existing card frontmatter
-edited):
-
-| Stance | v13a-Round-15 count | v17 delta | Post-v17 count |
-|--------|---------------------:|----------:|----------------:|
-| `primary-anduquan-3ed` | 4 | +2 | 6 (added `cb-china-three-line-duplex-strategy`, `cb-china-forced-redemption-tactics-2020s`) |
-| `primary-tao-tao-hai` (new) | 0 | +4 | 4 (`cb-china-basket-diversification-strategy`, `cb-china-cb-vs-eb-comparison`, `cb-china-double-low-strategy`, `cb-china-downward-revision-game-strategy`) |
-| (all other 08 stances) | unchanged | 0 | unchanged |
+The v17 sibling-merge round imports 6 China-CB strategy cards from the
+sibling repository's Section B (Chinese retail-CB trading playbook). The
+new `primary-tao-tao-hai` admit-set entry, the 4-card-usage line for
+`primary-tao-tao-hai`, the 6-card-usage line for `primary-anduquan-3ed`,
+and the updated 40-card distribution are recorded in the
+`Source-stance vocabulary` section above (top of file). This section
+records only what is NOT duplicated there: the outbound-only boundary
+discipline applied to the 3 overlap cards per plan DEC-C.
 
 Topical-collision boundary discipline (v17 plan DEC-C resolved outbound-only):
 

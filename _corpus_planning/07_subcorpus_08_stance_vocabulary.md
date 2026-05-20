@@ -64,8 +64,8 @@ Closed-baseline distribution (pre-v13a, 24 cards): 6 `primary-calamos` + 9 `prim
 
 ## Finalized admissible 08 stance set
 
-The subcorpus 08 FM006 branch admits exactly the following fourteen
-values (thirteen primary anchors + `supporting-only`). Seven new primary
+The subcorpus 08 FM006 branch admits exactly the following fifteen
+values (fourteen primary anchors + `supporting-only`). Seven new primary
 stances were added across v13a Rounds 2-15 per the inventory-exact rule
 (stance admitted only when a card cites it as primary):
 `primary-csrc` (Round 2, anchoring `cb-china-csrc-disclosure-timing`
@@ -86,7 +86,14 @@ T/T+1 conversion-arbitrage strategy regimes), and `primary-hkex`
 (Round 15, anchoring `cb-china-hkex-offshore-cb-comparison` on
 HKEX Main Board Listing Rules Ch.16 Convertible Equity Securities
 + Ch.28 Convertible Debt Securities — the second multi-PDF stance,
-accepting EITHER PDF as Primary).
+accepting EITHER PDF as Primary). One further primary stance was
+added in v17 sibling-merge Section B: `primary-tao-tao-hai`
+(v17, anchoring the four 攻守-anchored China-CB strategy cards
+imported from the sibling repo — `cb-china-basket-diversification-
+strategy` (摊大饼), `cb-china-cb-vs-eb-comparison`,
+`cb-china-double-low-strategy` (双低), and
+`cb-china-downward-revision-game-strategy` (下修博弈) — on the 攻守
+PDF by 饕饕海 + 优美 + 定风波).
 
 | Stance | Required `Primary raw source:` substring |
 |--------|-------------------------------------------|
@@ -110,15 +117,16 @@ accepting EITHER PDF as Primary).
 
 A card declaring `Source Stance: supporting-only` on subcorpus 08
 satisfies the 08 FM006 branch if and only if its `Primary raw source:`
-substring-matches one of the thirteen admissible 08 primary-anchor
+substring-matches one of the fourteen admissible 08 primary-anchor
 paths listed above (six original anchors from the closed 24-card
 baseline plus seven v13a Round 2-15 additions: `primary-csrc`
 (Round 2), `primary-anduquan-3ed` (Round 3), `primary-lianhe-research`
 (Round 4), `primary-nafmii-dajia` (Round 5), `primary-sse-szse`
 (Round 12), `primary-sjtu-antai` (Round 13), `primary-hkex`
-(Round 15)). This differs from subcorpus 09's `supporting-only`
+(Round 15); plus one v17 sibling-merge addition: `primary-tao-tao-hai`).
+This differs from subcorpus 09's `supporting-only`
 semantic, which requires the CFA L1 combined PDF specifically. The
-divergence is intentional: 08 has thirteen legitimate primary anchors
+divergence is intentional: 08 has fourteen legitimate primary anchors
 (none of which is the CFA combined PDF), so the "primary is the anchor
 of last resort" framing maps to the per-subcorpus admissible set
 rather than to one canonical CFA anchor.
@@ -126,7 +134,7 @@ rather than to one canonical CFA anchor.
 ## Rejected stances on subcorpus 08
 
 The per-08 FM006 branch rejects, with explicit error messages, every
-stance value outside the fourteen admitted above (thirteen primary
+stance value outside the fifteen admitted above (fourteen primary
 anchors + `supporting-only`). Notably rejected:
 
 - `primary-cfa` — admissible globally for verticals 03 / 09 / 17, not 08
