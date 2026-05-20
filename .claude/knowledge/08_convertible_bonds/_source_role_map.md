@@ -79,7 +79,7 @@ cb-china-downward-revision-game-strategy):
 - **Glasserman**: Ch.4-5 + Ch.7 `pp.300-450` (variance reduction + Greeks for CB Monte Carlo).
 - **安道全**: Ch.3-8 `pp.20-200` (Chinese-market mechanics).
 
-## Per-card source-role map (34 rows post-v13a-Round-15)
+## Per-card source-role map (40 rows post-v17 sibling-merge Section B)
 
 | Card | Stance | CFA Relevance | Primary anchor + span | Supporting anchors + spans | Coverage verdict |
 |------|--------|----------------|------------------------|------------------------------|-------------------|
