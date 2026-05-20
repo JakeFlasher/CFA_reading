@@ -301,11 +301,11 @@ HKAS 32 (2022) pp.17-19; HKICPA HKFRS 9 (2024) pp.20-23.
 
 The compound-instrument-disclosure-requirements material develops
 the HKFRS 7 disclosure baseline for issuer compound instruments
-across five cells (paragraph 8 categories carrying amounts;
+across four cells (paragraph 8 categories carrying amounts;
 paragraph 17 multiple-embedded-derivative existence disclosure;
-paragraph 20 income/expense/gains/losses; paragraph 25-30 fair-
-value disclosures; cross-referenced accounting-policy footnotes),
-and provides the analyst's reconstruction protocol for recovering
-original issue proceeds, implicit market rate, and the unamortized
-discount or premium from the disclosed cells alone. **Source:**
-HKICPA HKFRS 7 (2018) pp.14-15, pp.8-9, pp.21-22.
+paragraph 20 income/expense/gains/losses; paragraph 25 fair-
+value disclosures), and provides the analyst's reconstruction
+protocol for recovering original issue proceeds, implicit market
+rate, and the unamortized discount or premium from the disclosed
+cells alone. **Source:** HKICPA HKFRS 7 (2018) pp.14-15, pp.8-9,
+pp.21-22.

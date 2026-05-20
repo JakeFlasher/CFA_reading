@@ -203,7 +203,7 @@ Kieso CB-cap Batch 5 cards:
   declares `Source Stance: primary-hkfrs7` and cites
   `03_Financial_Reporting_Analysis/HKICPA_HKFRS_7_Financial_Instruments_Disclosures_2018.pdf`
   as the `Primary raw source:` with page-span citations to HKFRS 7
-  §§8/17/20/25 (the five-cell convertible-bond disclosure stack).
+  §§8/17/20/25 (the four-cell convertible-bond disclosure stack).
   HKICPA HKAS 32 appears in `Supporting sources:` for the equity-
   component separate-presentation anchor (HKAS 32 §§28-31).
 
