@@ -47,22 +47,41 @@ references_template/
 # under Critical Rule 3 constraints, or remove if abandoned.)
 notes/convertible_bond_basics/
 
-# Quantitative-methods textbook PDFs kept on-disk for reference but
-# not tracked in git (Greene, Wooldridge, Tsay, ISL, ESL). Promote
-# individual files with `git add -f <path>` if a specific edition is
-# anchored as a citation source.
-01_Quantitative_Methods/*.pdf
+# All PDFs and EPUBs are kept on-disk for reference but not tracked in
+# git, so the repository stays under remote size limits (GitHub blocks
+# files >100 MB and warns at >50 MB). The source corpus PDFs are mirrored
+# locally; cards under .claude/knowledge/ carry the path+page citations.
+# Promote an individual file with `git add -f <path>` only if it must be
+# distributed via the remote (none currently qualify).
+*.pdf
+*.epub
+*.mobi
+*.azw
+*.azw3
 
-# Fixed-income textbook PDFs kept on-disk for reference (Veronesi,
-# Tuckman). Same policy as 01: promote with `git add -f <path>` once
-# anchored as a citation source via matrix activation.
-06_Fixed_Income_and_Credit/*.pdf
+# Office and ebook binaries — same policy as PDFs.
+*.doc
+*.docx
+*.odt
+*.ppt
+*.pptx
+*.odp
+*.xls
+*.xlsx
+*.ods
 
-# Financial-reporting / analysis textbook PDFs kept on-disk for
-# reference (Schilit Financial Shenanigans, Kieso IFRS, IFSA, etc.).
-# Same policy as 01 / 06: promote with `git add -f <path>` once anchored
-# as a citation source via matrix activation.
-03_Financial_Reporting_Analysis/*.pdf
+# Audio / video / disk images — same policy as PDFs.
+*.mp3
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.wav
+*.flac
+*.ogg
+*.iso
+*.dmg
 
 # Partial browser downloads (e.g., *.crdownload from Chrome)
 *.crdownload
@@ -74,3 +93,14 @@ notes/convertible_bond_basics/
 *.tar
 *.tar.gz
 *.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+
+# Large binary data formats
+*.pkl
+*.h5
+*.hdf5
+*.parquet
+*.feather
